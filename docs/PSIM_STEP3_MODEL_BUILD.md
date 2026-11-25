@@ -10,7 +10,7 @@ Bangun tiga skematik (D1, D2 tanpa reaktor, D2 dengan reaktor) sekali saja, hany
 
 ## 0. Rules for the whole build
 
-1. **Never type a number that is in `params.txt`.** Every R, L, gain, set point, initial value, step size and time is a parameter name. The only literal numbers in the schematic are √2, √3, 2π, 2π/3, 0, 1 and the simulation-control settings of §1.
+1. **Never type a number that is in `params.txt`.** Every R, L, gain, set point, initial value, step size and time is a parameter name. The only literal numbers in the schematic are 0, 1, 2, 3 (inside `sqrt(2)`, `sqrt(3)`), the typed π constants of §3, the 50 µF load-bus aid of §6 and the simulation-control settings of §1.
 2. **Names end in the element id**: `_INV1`, `_INV2`, `_LN1`, `_LR1`, `_L1`, `_B2`. Build INV1 completely, then copy it and replace `_INV1` by `_INV2` in every field (PSIM's find-and-replace or by hand; check every block).
 3. **Use Labels for wiring** across the sheet (Elements → Other → Label [check in PSIM]): two nodes with the same label are connected. Label names used below: power nodes `B1a B1b B1c`, control signals `P_INV1`, `Pf_INV1`, `w_INV1`, …
 4. **Probe names are the CSV column names** (§9). A wrong probe name gives `NOT_EXPORTED` in the compare.
@@ -24,12 +24,12 @@ Simulate → Simulation Control [check in PSIM]:
 | Field | Value | Why |
 |---|---|---|
 | Time step | `1E-5` | Doc 13 §10, layer 1: 10⁻⁵ s or smaller |
-| Total time | `t_end` | from the parameter file (5 s for SS, 3/4/5 s for the M4b cases) |
+| Total time | typed: `5` for `_M1` and TS, `4` for DR, `3` for SM | the field does not accept `t_end` (verified in 9.1.4); use the case's `t_end` from `params.txt` |
 | Print time | `0` | export from the start; the initial state is compared |
 | Print step | `50` | one output point every 50 steps = 0.5 ms (Doc 13 §5) [check in PSIM: the field counts time steps] |
 | Load flag / save flag | off | every run starts from the M1 point in the file, not from a saved state |
 
-If the total-time field does not accept a parameter name [check in PSIM], type the case's `t_end` and write it in the run metadata.
+Write the typed total time in the run metadata. Stage tests (§10) use `0.5`.
 
 ## 2. Parameter file
 
@@ -46,18 +46,24 @@ If the total-time field does not accept a parameter name [check in PSIM], type t
 | Label (named node) | Other → Label | everywhere |
 | Ground | Power → Ground | sources, sensors |
 | Resistor, inductor | Power → RLC Branches → Resistor, Inductor (or the three-phase RL branch) | §5 lines |
-| Controlled voltage source | Sources → Voltage → controlled source driven by a control signal [check in PSIM: "Controlled Voltage Source" / VSCC] | §4.6 |
-| Controlled current source | Sources → Current → controlled source driven by a control signal [check in PSIM] | §6 load |
-| Voltage sensor | Other → Sensors → Voltage Sensor (gain 1) | §4.1, §7 |
-| Current sensor | Other → Sensors → Current Sensor (gain 1) | §4.1, §7 |
-| Math function block (expression of inputs and parameters) | Control → Other Function Blocks → Math Function Block [check in PSIM: may be called "Math Function" or "fx"; expression syntax x1, x2, …] | §4.2–4.6, §6–8 |
-| Integrator with initial value | Control → Integrator (field "Initial Output Value") | §4.3, §4.5 |
+| Controlled voltage source | Sources → Voltage → Voltage-controlled (VCVS), gain 1; control input + to `ea/eb/ec`, input − to ground (verified) | §4.1, §4.6 |
+| Controlled current source | Sources → Current → Voltage-controlled, gain 1; **the arrow is the current direction** (verified) | §6 load |
+| Voltage sensor | Other → Sensors → Voltage Sensor, **gain 1** | §4.1, §6, §7 |
+| Current sensor | Other → Sensors → Current Sensor, **gain 1** | §4.1, §5, §7 |
+| Constant `zero` | Sources → Constant, Value `0` (fill the Value field, not only Name), label `zero` | unused math inputs |
+| Math function block (expression of inputs and parameters) | Other → Function Blocks → Math Function (2-, 3-, 5- or 10-input) (verified in 9.1.4; not Sources → Voltage → Math Function, which has no inputs) | §4.2–4.6, §6–8 |
+| Integrator with initial value | Control → Integrator: time constant 1, initial output = `P0_`/`Q0_`/`theta0_` name, reset flag 0 (verified) | §4.3, §4.5 |
 | Summer, gain | Control → Computational Blocks → Summer, Proportional (only if you prefer them over the math block) | §4.3 |
 | Step source (0 → 1 at a time) | Sources → Voltage → Step (V1 = 0, V2 = 1, T_step = `t_dist`), used as a control signal | §4.4, §4.8, §6 |
 | Bidirectional switch + on/off controller | Switches → Bi-directional Switch; Other → Switch Controllers → On-Off Controller | §4.8 (TS-02) |
 | Voltage probe (to SIMVIEW) | Other → Probes → Voltage Probe, node-to-ground; name = CSV column | §9 |
 
-The math function block is used for every equation so the formulas read exactly as in Doc 13. If 9.1.4 has no multi-input math block, build the same formula from summers, multipliers, dividers, square-root and sine blocks; the formula, not the block, is what must match.
+The math function block is used for every equation so the formulas read exactly as in Doc 13. Rules verified in 9.1.4:
+
+- Fields: Expression f(x1..xn); leave every df/dx at 0.
+- **`pi` is not defined.** `sqrt`, `sin` and Parameter File names work. Type the constants: 2π/3 = `2.094395102`, 1/(2π) = `0.1591549431`, 180/π = `57.29577951`. `atan2` is untested (fallback in §7).
+- **Every input must be connected.** Wire unused inputs to the `zero` label; open inputs stop the run.
+- **Sensors, not probes, feed the control circuit.** Probes only display; a current probe on an open branch gives a "floating" error. Every sensor gain is 1: a gain of 10 once gave P exactly 10 × too large.
 
 ## 4. One inverter (build INV1, then copy for INV2)
 
@@ -65,7 +71,7 @@ Layer 1: an ideal three-phase voltage source, no filter, no inner loop, no limit
 
 ### 4.1 Power stage and sensors
 
-1. Three controlled voltage sources, one per phase, their negative ends joined into a star point, the star point to ground.
+1. Three voltage-controlled voltage sources (gain 1, control − to ground), one per phase, their negative ends joined into a star point, the star point to ground.
 2. From each source's positive end, a current sensor in series, then a Label `<bus>a`, `<bus>b`, `<bus>c`. **Sensor arrow from the source towards the bus**: current positive from inverter into the network (Doc 13 Eq. 13.4).
 3. Three voltage sensors from `<bus>a/b/c` to ground. Outputs → labels `va_INV1`, `vb_INV1`, `vc_INV1`; current-sensor outputs → `ia_INV1`, `ib_INV1`, `ic_INV1`.
 
@@ -119,16 +125,18 @@ Three math blocks, inputs `V_INV1`, `theta_INV1`, driving the three controlled s
 
 ```
 ea = sqrt(2)*V_INV1*sin(theta_INV1)
-eb = sqrt(2)*V_INV1*sin(theta_INV1 - 2*pi/3)
-ec = sqrt(2)*V_INV1*sin(theta_INV1 + 2*pi/3)
+eb = sqrt(2)*V_INV1*sin(theta_INV1 - 2.094395102)
+ec = sqrt(2)*V_INV1*sin(theta_INV1 + 2.094395102)
 ```
+
+(2.094395102 = 2π/3; `pi` is not defined in the math block, §3.)
 
 On INV2 multiply each by `(1 - trip_INV2*u_dist)` only if you use the switch-free trip of §4.8 option B.
 
 ### 4.7 Frequency output
 
 ```
-f_INV1 = w_INV1 / (2*pi)
+f_INV1 = w_INV1 * 0.1591549431          (= 1/(2π))
 ```
 
 This is the commanded frequency (not a PLL), as the engine reports it.
@@ -160,19 +168,18 @@ PL = p_L1 + dp_L1*u_dist
 QL = q_L1 + dq_L1*u_dist
 ```
 
-3. Three math blocks:
+3. **Load-bus aid (required, verified).** A bare current source behind a line inductor is numerically unstable in PSIM: the trapezoidal inductor plus PSIM's one-step control→power delay drove B2 to about 25 kV. Fix: **50 µF per phase from `B2a/b/c` to ground**, and cancel its 50 Hz current in the load command (last term below). This is a numerical aid of Doc 13 §10: declare it in `unmodelled_elements`.
+4. Three 5-input math blocks, outputs `iLa`, `iLb`, `iLc`; x1–x3 = the bus voltages, x4 = `u_dist`, x5 = `w_INV1`. Phase a:
 
 ```
-den = va_B2^2 + vb_B2^2 + vc_B2^2
-ia_L = (PL*va_B2 + QL*(vb_B2 - vc_B2)/sqrt(3)) / den
-ib_L = (PL*vb_B2 + QL*(vc_B2 - va_B2)/sqrt(3)) / den
-ic_L = (PL*vc_B2 + QL*(va_B2 - vb_B2)/sqrt(3)) / den
+((p_L1+dp_L1*x4)*x1+(q_L1+dq_L1*x4)*(x2-x3)/sqrt(3))/(x1*x1+x2*x2+x3*x3)+x5*50e-6*(x2-x3)/sqrt(3)
 ```
 
-4. Three controlled current sources, each from `B2a/b/c` to a common star point, the star point to ground, with the current flowing **out of the bus into the source** (the load absorbs power).
-5. Check: with these currents Σ v·i = PL and Eq. 13.4 on the load gives QL, so the load draws exactly the sheet values.
+   with x1, x2, x3 = `va_B2`, `vb_B2`, `vc_B2`. Phase b: x1, x2, x3 = `vb_B2`, `vc_B2`, `va_B2`. Phase c: `vc_B2`, `va_B2`, `vb_B2`. The first term is Eq. 13.4 inverted (Σ v·i = PL, Q = QL); the last term supplies the capacitor's current, so the network sees the sheet load. The capacitor value and the `50e-6` must always match.
+5. Three voltage-controlled current sources, gain 1, from `B2a/b/c` to ground. **The arrow is the current direction: arrow from bus to ground**, `iLa` on control +, ground on control −. Do not reverse it: an earlier "opposite sign" reading was an artefact of a step-alternating numerical mode, not the arrow.
+6. **D-121 check:** run SS at 50 µF and again at 100 µF (change the capacitor and every `50e-6`). The case stays layer 1 only if the difference is below the layer-1 tolerance.
 
-**If the run fails at t = 0 or the load bus rings:** a current source fed only through inductors is stiff. Add, in this order and only as far as needed, the numerical aids of Doc 13 §10: (a) a small capacitor per phase from B2 to ground (start with 1 µF); (b) a low-pass on va_B2…vc_B2 before the load blocks. Write each aid and its value in the run metadata (`unmodelled_elements`). The case stays layer 1 only if the aid's steady effect, measured by running SS with and without it, is below the layer-1 tolerance (D-121).
+**Expected residual from the delay:** Q about +60 VAR (one-step delay) or +125 VAR (two-step) on D1's 8 006 VAR, against a 100 VAR tolerance (Python reproduction of the B2 node, not a PSIM result). If SS fails on Q, the next step is a delay correction: rotate the voltage used in the load command forward by φ = ω·n·1e-5 (not yet derived or tested). A compensated 10 Ω resistor in place of the capacitor was tried only with the reversed arrow and is unproven.
 
 ## 7. Bus voltages, angles and line currents
 
@@ -182,11 +189,11 @@ For **every bus** (B1, B2, B3, INV1T, INV2T as present) three voltage sensors to
 V_<bus> = sqrt(va^2 + vb^2 + vc^2)                         (V line-to-line RMS, balanced set)
 alpha_<bus> = (2*va - vb - vc)/3
 beta_<bus> = (vb - vc)/sqrt(3)
-A_<bus> = (180/pi)*atan2(beta_<bus>*alpha_B1 - alpha_<bus>*beta_B1,
-                          alpha_<bus>*alpha_B1 + beta_<bus>*beta_B1)
+A_<bus> = 57.29577951*atan2(beta_<bus>*alpha_B1 - alpha_<bus>*beta_B1,
+                            alpha_<bus>*alpha_B1 + beta_<bus>*beta_B1)
 ```
 
-`A_B1` is 0 by definition (export it anyway, as the constant 0). The single `atan2` gives the angle of the bus relative to **B1**, already wrapped to ±180°. If the math block has no `atan2` [check in PSIM], tell me and I give you the equivalent with `atan` and sign tests.
+Build A_<bus> as one 10-input math block: x1–x3 = the B1 voltages, x4–x6 = that bus's voltages, x7–x10 = `zero`. `A_B1` is 0 by definition (export it anyway, as the constant 0). The single `atan2` gives the angle of the bus relative to **B1**, already wrapped to ±180°. `atan2` in the math block is untested: if it is rejected, compute the two arguments in two math blocks and feed Control → Computational Blocks → Arctangent 2, then a Proportional of 57.29577951.
 
 For **every line and reactor** three current sensors (one per phase, in series anywhere along the line, arrow from the `from` bus to the `to` bus), then:
 
@@ -203,6 +210,8 @@ D1:          f_sys = f_INV1
 D2 family:   f_sys = (f_INV1 + (1 - trip_INV2*u_dist)*f_INV2) / (2 - trip_INV2*u_dist)
 ```
 
+D2 build: a 2-input block `on_INV2` = `1-trip_INV2*x1` (x1 = `u_dist`, x2 = `zero`), then a 3-input block `(x1+x3*x2)/(1+x3)` with x1 = `f_INV1`, x2 = `f_INV2`, x3 = `on_INV2`. Same formula.
+
 The engine's system frequency is the mean commanded frequency of the inverters in service; after the TS-02 trip it is INV1 alone. The transient class is judged on `f_sys`.
 
 ## 9. Probes = CSV columns
@@ -215,7 +224,7 @@ Place one voltage probe on each signal below, named exactly as written. These ar
 | D2-AB, D2-LF | `f_sys f_INV1 f_INV2 P_INV1 Q_INV1 P_INV2 Q_INV2 V_B1 V_B2 V_B3 A_B1 A_B2 A_B3 I_LN1 I_LN2` |
 | D2-LR, D2S, D2H | as D2-AB plus `V_INV1T V_INV2T A_INV1T A_INV2T I_LR1 I_LR2` |
 
-SIMVIEW adds `Time` itself. Export from SIMVIEW as text or CSV [check in PSIM: File → Save As, text format]; do not edit the file.
+Probes are display only: every signal they show must come from a sensor and math block, not from a probe on the power circuit. Delete stage-test probes before the final run. SIMVIEW adds `Time` itself. Close and reopen SIMVIEW Measure after each run; it once showed stale values. Export from SIMVIEW as text or CSV [check in PSIM: File → Save As, text format]; do not edit the file.
 
 ## 10. Assemble the three schematics
 
@@ -226,6 +235,47 @@ SIMVIEW adds `Time` itself. Export from SIMVIEW as text or CSV [check in PSIM: F
 | `D2LR.psimsch` (D2-LR, D2S, D2H) | as D2 plus LR1, LR2 and buses INV1T, INV2T | INV1 at INV1T, INV2 at INV2T |
 
 Build D1 first. Make D2 by copying D1, adding INV2 (copy of INV1 renamed), LN2 and B3. Make D2LR by inserting the two reactor lines and terminal buses. Save each in `C:\Users\Rifky Alif\Documents\PSIM\projects\`.
+
+### 10.1 Staged build (every schematic)
+
+Build one part, test it against numbers from `params.txt` (the record is the authority), fix it, then move on. Stage tests run 0.5 s.
+
+| Stage | Build | Test | D1 pass |
+|---|---|---|---|
+| 0 | Parameter File, Simulation Control (§1), `zero`, step `u_dist` | – | – |
+| 1 | Inverter power stage (§4.1) | 10 Ω per phase bus → ground | balanced, 120° apart |
+| 2 | P, Q, filters, droop, θ, ea/eb/ec, f (§4.2–4.7) | same 10 Ω | P ≈ 3·254.03²/10 = 19 360 W, Q ≈ 0, V → 254.03 V, f → 49.846 Hz, flat |
+| 3 | Line (§5) | 10 Ω moved to the far bus | line current = inverter current |
+| 4 | Load with the aid (§6) | `_M1` params | clean sine at B2; P ≈ 20 112 W, Q ≈ 8 006–8 130 VAR, f ≈ 49.840 Hz |
+| 5 | Measurements (§7–8) | `_M1` params | V and I flat, A_B2 ≈ +0.096° |
+| 6 | Probes (§9), test probes deleted | – | – |
+| 7 | Full run, export, compare (§11) | – | all PASS, angles REPORTED |
+
+### 10.2 D2.psimsch (D2-AB `d2_*`, D2-LF `d2-lf_M1`)
+
+Topology: INV1 @ B1, INV2 @ B3, LN1 B1→B2, LN2 B2→B3, L1 @ B2 (`d2_M1/sheet.json`). Do D1 stage 5 before copying, so the measurements are built once.
+
+1. **Copy.** Save D1 as D2; Parameter File → `d2_M1\params.txt`.
+2. **INV2 (stages 1–2).** Copy the whole INV1 group; rename every `_INV1` to `_INV2` (parameters, labels, `P0_/Q0_/theta0_INV2`, `w_INV2`, `f_INV2`); bus labels `B3a/b/c`. Keep one `u_dist` and one `zero`. Test alone into 10 Ω at B3 (LN2 not yet wired): P ≈ 19 360 W, Q ≈ 0, V → 254.03 V, f → 49.806 Hz (INV2's mp = 6.283e-5).
+3. **LN2 (stages 3–4).** Remove the 10 Ω; per phase `B2x` → current sensor (B2→B3) → `r_LN2` → `l_LN2` → `B3x`, outputs `ia/ib/ic_LN2`. The B2 load and its aid are unchanged (x5 stays `w_INV1`). B2 now has two inductive lines: re-check that it starts flat. Pass on `d2_M1`: f 49.8909 Hz; INV1 16 368.0 W / 6 257.0 VAR; INV2 10 912.0 W / 4 618.6 VAR.
+4. **f_sys** as §8 (D2 build).
+5. **Measurements (stage 5).** V_B3 and A_B3 from INV2's sensors (`va_INV2…`, they sit at B3), I_LN2 from `ia/ib/ic_LN2`. Pass: V B1/B2/B3 436.33/434.62/435.94 V, A_B2/A_B3 +0.0732°/+0.0100°, I LN1/LN2 23.19/15.69 A.
+6. **Probes** as §9 D2 row; full run; compare against `records\d2_M1.mgrun.json`.
+7. **Trip (§4.8)** only before TS-02.
+
+Q tolerance on `d2_M1`: 82.6 VAR on INV1, 66.2 VAR on INV2 (policy v2). The delay residual of §6 will use part of it.
+
+D2-AB is the unstable design (Doc 13 §5, D-123): growth in the M4b cases is expected, but SS on `d2_M1` must start flat. D2-LF uses the same schematic with its own `params.txt`.
+
+### 10.3 D2LR.psimsch (D2-LR `d2-lr_*`, D2S `d2s_M1`, D2H `d2h_M1`)
+
+Topology: INV1 @ INV1T, INV2 @ INV2T, LR1 INV1T→B1, LR2 INV2T→B3, plus all of D2.
+
+1. Save D2 as D2LR. Rename the inverter bus labels to `INV1Ta/b/c`, `INV2Ta/b/c`.
+2. Add LR1 (`r_LR1`, `l_LR1`) and LR2 (`r_LR2`, `l_LR2`) as §5, current sensors `ia/ib/ic_LR1…`.
+3. Add voltage sensors at B1 and B3 (`va_B1…`, `va_B3…`); the inverter sensors now measure INV1T, INV2T. The angle reference stays **B1**: every A_ block takes `va_B1…` as x1–x3. `theta0_INV1` is no longer 0.
+4. Extra measurements and probes: `V_INV1T V_INV2T A_INV1T A_INV2T I_LR1 I_LR2`.
+5. Pass on `d2-lr_M1`: f 49.8909 Hz; INV1 16 372.3 W / 6 470.8 VAR; INV2 10 914.9 W / 4 656.2 VAR; V B1/B2/B3 434.77/433.05/434.37 V; V INV1T/INV2T 436.20/435.90 V; I LN1/LN2/LR1/LR2 23.30/15.72/23.30/15.72 A. D2S and D2H carry 65.2 kW and 108.7 kW: re-check the load-bus aid and the Q delay residual there.
 
 **Checklist before the first run (per schematic):**
 
@@ -259,3 +309,4 @@ Change only the Parameter File path (and the total time if it is typed), run, ex
 | Date | Change |
 |---|---|
 | 2026-11-22 | Created; parameter files now define every disturbance name (zero when unused) so one schematic per topology runs every case. |
+| 2026-11-26 | Corrections verified while building D1 in 9.1.4: math-block path and rules (no `pi`, all inputs wired, `zero` constant), typed total time, VCVS/VCCS and sensor gains, integrator fields, load arrow, 50 µF load-bus aid with current cancellation, expected Q delay residual, SIMVIEW refresh. Added staged build and D2/D2LR recipes (§10.1–10.3). |
