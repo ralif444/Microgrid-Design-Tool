@@ -69,6 +69,10 @@ def test_layer2_scaling_keeps_pu_and_needs_double_update() -> None:
     assert 30 < pm < 40  # Holmes 2009 asks 40 deg; recorded as a finding in Doc 13 §7
     single = layer2.current_loop_margin(d["lf_h"], d["rf_ohm"], d["kpc"], d["kic"], 1.5 / 8e3)
     assert single < 0  # 1.5 carrier-period delay: unstable current loop
+    # V_dc keeps sine-triangle PWM linear at the limit: bridge peak (L_f drop in phase) < V_dc/2
+    z = math.hypot(d["rf_ohm"], 2 * math.pi * 50 * d["lf_h"])
+    v_peak = math.sqrt(2) * (440 / math.sqrt(3) + d["i_limit_a_rms"] * z)
+    assert v_peak / (d["v_dc"] / 2) < 0.8
 
 
 def test_policy_is_hash_locked() -> None:

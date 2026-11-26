@@ -38,6 +38,10 @@ TD_CARRIER = 0.75  # Holmes 2009: transport 0.25 + sampling 0.5 carrier periods
 # 1 min (manual pp. 17-18), which covers the 5 s TS runs. Circular limit on |i_dq*| with
 # anti-windup on the voltage-loop integrators (Baeckeland 2024, Sec. VIII).
 I_LIMIT_PU = 1.5
+# Pogaku 2007 gives no DC-link voltage (p. 615: dc bus dynamics neglected). TRUMPF AC 3025 manual
+# pp. 18-19, Tab. 5: DC range 750-950 V, 950 V maximum. User 2026-11-27: the maximum, so the
+# sine-triangle bridge stays linear at the limit (m 0.79 at 1.5 p.u., 440 V; 750 V gives 1.00).
+V_DC = 950.0
 
 
 def z_base(s_va: float, v_ll: float) -> float:
@@ -52,6 +56,7 @@ def scaled(s_va: float, v_ll: float, f_hz: float) -> dict[str, float]:
     i_base = s_va / (math.sqrt(3) * v_ll)
     return {
         "fs_hz": p["fs_hz"],
+        "v_dc": V_DC,
         "td_s": TD_CARRIER / p["fs_hz"],
         "lf_h": p["lf_h"] * k * kf,
         "cf_f": p["cf_f"] / k * kf,

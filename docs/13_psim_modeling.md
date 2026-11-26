@@ -182,7 +182,7 @@ Sources read 2026-11-21 from the PDFs (user's IEEE access); values are computed 
 | 75 kVA, 440 V (D2 INV1) | $L_f$ 0.241 mH, $C_f$ 279.7 µF, $r_f$ 17.9 mΩ, $L_c$ 0.0626 mH, $r_{Lc}$ 5.36 mΩ, $K_{pv}$ 0.2797, $K_{iv}$ 2182, $K_{pc}$ 1.877, $K_{ic}$ 2860 | DERIVED |
 | Delay | Asymmetric regular sampled PWM (sampling at twice the carrier): $T_d = 0.75/f_s$ = 93.75 µs. Current-loop phase margin 37.7° (Holmes Eq. 18 with crossover $K_{pc}/L_f$), below Holmes' 40° target but positive. With single-update sampling ($T_d$ = 1.5 sample periods, Liserre p. 1286) the margin is negative: the PSIM controller must sample twice per carrier. | Holmes et al. 2009 p. 2420, Fig. 4, Eq. 18–21 |
 | Current limiter | Circular saturation of the current reference $\lvert i_{dq}^*\rvert$ at 1.5 p.u. (98.4 A at 50 kVA, 147.6 A at 75 kVA), anti-windup on the voltage-loop integrators. 1.5 p.u. is the TRUMPF 1-min overload (covers the 5 s TS runs). Plain saturation can destabilise a GFM unit after the reference saturates (Paquette 2015 Fig. 6, 14); a virtual-impedance limiter is the documented alternative, not used here because the engine has none. Every case records whether the limiter engaged. | Q39; TRUMPF manual pp. 17–18; Baeckeland 2024 Sec. VIII; Paquette & Divan 2015 |
-| DC side | Ideal DC voltage source (A2 kept on the DC side). | §2 |
+| DC side | Ideal DC voltage source (A2 kept on the DC side), $V_{dc}$ = 950 V for every unit. Pogaku gives no value (p. 615: dc bus dynamics neglected); the TRUMPF AC 3025 allows 750–950 V (750 V minimum at 440 V +10 %). The maximum keeps sine-triangle PWM linear with the limiter engaged: m ≤ 0.79 at 1.5 p.u. (750 V would give 1.00). Not scaled with rating. | §2; TRUMPF manual pp. 18–19, Tab. 5; user 2026-11-27 (D-124) |
 | $\tau_{in}$ for $r_{in}$ | $1/(2\pi \cdot 400\ \text{Hz})$ = 0.398 ms, passed as the optional M4a input. | §7 rule, Pogaku text |
 | Freeze | The sheet carries the layer-2 block and its SHA-256 (`layer2_hash`); the policy file is hash-locked (`m5/policy_v1.sha256`). | WP 1.6.2 |
 
@@ -249,6 +249,7 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-11-27 | §7 DC side: $V_{dc}$ = 950 V from the TRUMPF manual (D-124); layer-2 sheets regenerated, new `layer2_hash`. |
 | 2026-11-21 | Build-readiness audit (D-123): angle reference is B1 on every design (§3); D1 row filled; SM-01 network loss 1.595 s; §7 formulas repaired; D2-AB rules revised and SS-02 split (§5); policy v2 (§6); `f_sys` export (§10); step-by-step build guide `docs/PSIM_BUILD_GUIDE.md`; open points 14, 15. |
 | 2026-11-21 | §7 filled from Pogaku 2007, Liserre 2005, Holmes 2009, Paquette 2015 and Baeckeland 2024 (D-122); offline script `validation/m5`; open points 2, 3 closed, 13 added. Decisions on $L_c$, $C_f$ and the limiter frozen with the M1 current check, the engine limiter prediction and case SM-01-NLC (§5, §7). |
 | 2026-11-19 | Streamlined (D-121): prototype history removed; designs D2-AB, D2-LR, D2-LF named in the case table; engine 0.5.0 M4b fix and outputs; engine class table; output alignment rule; settling convention; layer-1 aids rule; §11 (second comparator) dropped; open points 1, 7–10 closed. |
