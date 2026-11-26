@@ -145,7 +145,7 @@ This is the commanded frequency (not a PLL), as the engine reports it.
 
 The engine removes INV2 at `t_dist` and keeps its bus and line or reactor in the network (Doc 13 §5, guide §4.4).
 
-- **Option A (preferred, as the guide):** one bidirectional switch per phase between INV2's current sensor and its bus label, each driven by an on-off controller whose input is `1 - trip_INV2*u_dist` (closed = 1). In every other case `trip_INV2` is 0 and the switch never opens. Opening a current-carrying ideal switch spikes the voltage: if the spike stops the run or rings, add a small RC snubber across each switch and declare it in `unmodelled_elements` (Doc 13 §10). Run TS-02 last.
+- **Option A (preferred, as the guide):** a current-zero breaker: two thyristors in anti-parallel per phase between INV2's current sensor and the node where its bus label and voltage sensors attach (B3 on D2, INV2T on D2LR), all gates driven by an On-Off Controller whose input is `on_INV2` = `1 - trip_INV2*u_dist` (§8). Gates off at `t_dist`; each thyristor stops at its next current zero, so INV2 is out within 10 ms without a spike. Declare it in `unmodelled_elements`. Built in the separate files `D2_TS02.psimsch` and `D2LR_TS02.psimsch` (§10). Run TS-02 last.
 - **Option B (no switch):** multiply ea, eb, ec by `(1 - trip_INV2*u_dist)`. This shorts INV2's terminals to the star point instead of opening them, which is **not** what the engine does; use it only if option A cannot run, and declare it.
 
 After the trip, INV2's P, Q and f are no longer meaningful: the engine reports P = Q = 0 and no frequency (the script ignores `f_INV2` after the trip).
@@ -177,6 +177,7 @@ QL = q_L1 + dq_L1*u_dist
 
    with x1, x2, x3 = `va_B2`, `vb_B2`, `vc_B2`. Phase b: x1, x2, x3 = `vb_B2`, `vc_B2`, `va_B2`. Phase c: `vc_B2`, `va_B2`, `vb_B2`. The first term is Eq. 13.4 inverted (Σ v·i = PL, Q = QL); the last term supplies the capacitor's current, so the network sees the sheet load. The capacitor value and the `50e-6` must always match.
 5. Three voltage-controlled current sources, gain 1, from `B2a/b/c` to ground. **The arrow is the current direction: arrow from bus to ground**, `iLa` on control +, ground on control −. Do not reverse it: an earlier "opposite sign" reading was an artefact of a step-alternating numerical mode, not the arrow.
+   **D2LR files: damp the aid.** With the reactors, the 50 µF forms an LC at about 1.7 kHz with only about 25 mΩ of damping, and the constant-power load (about −6.9 Ω per phase) drives it: B1–B3 fill with kV "noise" (the 1.7 kHz aliased by the 0.5 ms print step). Fix: **1 Ω in series with each 50 µF** (Z0 ≈ 1.9 Ω), and replace the last term of the load expression by `+(x5*50e-6*(x2-x3)/sqrt(3)-x5*x5*2.5e-9*x1)/(1+x5*x5*2.5e-9)` (the RC branch's exact 50 Hz current; 2.5e-9 = C²·R). Python check (`%TEMP%\b2sim\sim_lr.py`, stiff sources, 1–2 step delay): stable, P −43/−87 W and Q +85/+170 VAR at B2. D2S and D2H were not stable with this aid in that check (200–500 µF with 1 Ω was); re-check there.
 6. **D-121 check:** run SS at 50 µF and again at 100 µF (change the capacitor and every `50e-6`). The case stays layer 1 only if the difference is below the layer-1 tolerance.
 
 **Expected residual from the delay:** Q about +60 VAR (one-step delay) or +125 VAR (two-step) on D1's 8 006 VAR, against a 100 VAR tolerance (Python reproduction of the B2 node, not a PSIM result). If SS fails on Q, the next step is a delay correction: rotate the voltage used in the load command forward by φ = ω·n·1e-5 (not yet derived or tested). A compensated 10 Ω resistor in place of the capacitor was tried only with the reversed arrow and is unproven.
@@ -233,6 +234,8 @@ Probes are display only: every signal they show must come from a sensor and math
 | `D1.psimsch` | INV1, LN1, L1, buses B1 B2 | INV1 at B1 |
 | `D2.psimsch` (D2-AB, D2-LF) | INV1, INV2, LN1, LN2, L1, buses B1 B2 B3 | INV1 at B1, INV2 at B3 |
 | `D2LR.psimsch` (D2-LR, D2S, D2H) | as D2 plus LR1, LR2 and buses INV1T, INV2T | INV1 at INV1T, INV2 at INV2T |
+| `D2_TS02.psimsch` (`d2_TS-02`) | D2 plus the INV2 breaker of §4.8 | as D2 |
+| `D2LR_TS02.psimsch` (`d2-lr_TS-02`) | D2LR plus the INV2 breaker of §4.8 | as D2LR |
 
 Build D1 first. Make D2 by copying D1, adding INV2 (copy of INV1 renamed), LN2 and B3. Make D2LR by inserting the two reactor lines and terminal buses. Save each in `C:\Users\Rifky Alif\Documents\PSIM\projects\`.
 
@@ -257,15 +260,15 @@ Topology: INV1 @ B1, INV2 @ B3, LN1 B1→B2, LN2 B2→B3, L1 @ B2 (`d2_M1/sheet.
 
 1. **Copy.** Save D1 as D2; Parameter File → `d2_M1\params.txt`.
 2. **INV2 (stages 1–2).** Copy the whole INV1 group; rename every `_INV1` to `_INV2` (parameters, labels, `P0_/Q0_/theta0_INV2`, `w_INV2`, `f_INV2`); bus labels `B3a/b/c`. Keep one `u_dist` and one `zero`. Test alone into 10 Ω at B3 (LN2 not yet wired): P ≈ 19 360 W, Q ≈ 0, V → 254.03 V, f → 49.806 Hz (INV2's mp = 6.283e-5).
-3. **LN2 (stages 3–4).** Remove the 10 Ω; per phase `B2x` → current sensor (B2→B3) → `r_LN2` → `l_LN2` → `B3x`, outputs `ia/ib/ic_LN2`. The B2 load and its aid are unchanged (x5 stays `w_INV1`). B2 now has two inductive lines: re-check that it starts flat. Pass on `d2_M1`: f 49.8909 Hz; INV1 16 368.0 W / 6 257.0 VAR; INV2 10 912.0 W / 4 618.6 VAR.
+3. **LN2 (stages 3–4).** Remove the 10 Ω; per phase `B2x` → current sensor (B2→B3) → `r_LN2` → `l_LN2` → `B3x`, outputs `ia/ib/ic_LN2`. The B2 load and its aid are unchanged (x5 stays `w_INV1`). B2 now has two inductive lines: re-check that it starts flat. **Test on `d2-lf_M1`, not `d2_M1`:** D2-AB grows at +25.3 s⁻¹ (11.3 Hz, guide §1, D-123), so it cannot hold its M1 point long enough to check the build. Pass on `d2-lf_M1`: f 49.8890 Hz; INV1 16 650.9 W / 3 516.0 VAR; INV2 11 100.6 W / 7 383.6 VAR.
 4. **f_sys** as §8 (D2 build).
-5. **Measurements (stage 5).** V_B3 and A_B3 from INV2's sensors (`va_INV2…`, they sit at B3), I_LN2 from `ia/ib/ic_LN2`. Pass: V B1/B2/B3 436.33/434.62/435.94 V, A_B2/A_B3 +0.0732°/+0.0100°, I LN1/LN2 23.19/15.69 A.
-6. **Probes** as §9 D2 row; full run; compare against `records\d2_M1.mgrun.json`.
+5. **Measurements (stage 5).** V_B3 and A_B3 from INV2's sensors (`va_INV2…`, they sit at B3), I_LN2 from `ia/ib/ic_LN2`. Pass on `d2-lf_M1`: V B1/B2/B3 437.94/428.08/433.50 V, I LN1/LN2 22.44/17.76 A, A_B2/A_B3 +0.2091°/−0.2229°.
+6. **Probes** as §9 D2 row; 5 s run on `d2-lf_M1`; `steady` compare against `records\d2-lf_M1.mgrun.json` (the D2 schematic's PASS gate). Then `d2_M1` (SS-02 on D2-AB): run and export, **reported only**: the time until any V or f deviates 10 % from its M1 value (guide §1).
 7. **Trip (§4.8)** only before TS-02.
 
-Q tolerance on `d2_M1`: 82.6 VAR on INV1, 66.2 VAR on INV2 (policy v2). The delay residual of §6 will use part of it.
+Q tolerance on `d2-lf_M1`: 55.2 VAR on INV1, 93.8 VAR on INV2 (policy v2). The delay residual of §6 will use part of it.
 
-D2-AB is the unstable design (Doc 13 §5, D-123): growth in the M4b cases is expected, but SS on `d2_M1` must start flat. D2-LF uses the same schematic with its own `params.txt`.
+D2-AB is the unstable design (Doc 13 §5, D-123): growth is expected in every D2-AB case, SS included. D2-LF uses the same schematic with its own `params.txt`.
 
 ### 10.3 D2LR.psimsch (D2-LR `d2-lr_*`, D2S `d2s_M1`, D2H `d2h_M1`)
 
