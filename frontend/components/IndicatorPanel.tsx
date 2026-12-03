@@ -60,16 +60,17 @@ export const indicatorText = (r: IndicatorRow) =>
   r.value === null ? `${translate(displayLang(), "not evaluated")}: ${r.reason}` : fixed(r.value, "ratio");
 
 export const sourceText = (r: IndicatorRow) =>
-  r.record ? `${r.record.analysis_type} ${translate(displayLang(), "run")} ${r.record.record_id}${r.record.engine_kind === "FAKE" ? ` (${translate(displayLang(), "Fake Engine")})` : ""}` : translate(displayLang(), "none");
+  r.record ? `${r.record.analysis_type} ${translate(displayLang(), "run")} ${r.record.record_id.slice(0, 8)}${r.record.engine_kind === "FAKE" ? ` (${translate(displayLang(), "Fake Engine")})` : ""}` : translate(displayLang(), "none");
 
-export function IndicatorPanel() {
+/** `folded`: inside a disclosure on the study screens, where the answer comes first (design review 2026-12-03 #6). */
+export function IndicatorPanel({ folded = false }: { folded?: boolean }) {
   const rows = useIndicatorRows();
   const { t } = useLanguage();
   const [version, setVersion] = useState<string | null>(null);
   useEffect(() => {
     void getMeta().then((m) => m.ok && setVersion(m.data.indicator_threshold_version ?? null));
   }, []);
-  return (
+  const table = (
     <table aria-label={t("Validity indicators")} data-testid="indicator-panel">
       <caption>
         {t("Validity indicators")}: {version === null ? t("threshold not yet calibrated") : t("threshold version {v}", { v: version })}
@@ -93,5 +94,13 @@ export function IndicatorPanel() {
         ))}
       </tbody>
     </table>
+  );
+  return folded ? (
+    <details>
+      <summary>{t("Validity indicators")}</summary>
+      {table}
+    </details>
+  ) : (
+    table
   );
 }

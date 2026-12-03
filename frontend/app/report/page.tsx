@@ -23,7 +23,7 @@ import { RequireProject } from "../../components/RequireProject";
 import { SldFigure } from "../../components/sld/SldFigure";
 import { ResultSheet } from "../../components/ResultSheet";
 import { statusIcon, TOKEN_ROLE } from "../../components/StatusBanner";
-import { bannerText, statusWord } from "../../components/status-text";
+import { type BannerText, bannerText, statusWord } from "../../components/status-text";
 import { useValidation } from "../../components/useValidation";
 import { BarChart } from "../../components/charts/BarChart";
 import { ReportCharts } from "../../components/charts/ChartFrame";
@@ -53,6 +53,10 @@ const HAS_PAYLOAD = new Set(["FEASIBLE", "INFEASIBLE"]);
 
 type Summary = [string, number | string, string];
 
+const VERDICT_NAME: Record<string, string> = { M4a: "small-signal", M4b: "transient" };
+const ROLE_ORDER: BannerText["role"][] = ["error", "warning", "caution", "attention", "neutral", "success"];
+const worstRole = (roles: BannerText["role"][]) => ROLE_ORDER.find((r) => roles.includes(r)) ?? "neutral";
+
 function Report() {
   const { t } = useLanguage();
   const SUMMARY: DataColumn<Summary>[] = [
@@ -76,7 +80,8 @@ function Report() {
   const m2 = latest("M2");
   const ps = latest("PS");
   const m4a = latest("M4a");
-  const used = [ps, m1, m2, m4a].filter((r): r is RunRecord => r !== null);
+  const m4b = latest("M4b");
+  const used = [ps, m1, m2, m4a, m4b].filter((r): r is RunRecord => r !== null);
 
   if (used.length === 0)
     return (
@@ -108,6 +113,7 @@ function Report() {
   const psp = ps?.result.status === "FEASIBLE" ? (ps.result.payload as unknown as PsPayload) : null;
   const m4ap = m4a?.result.status === "FEASIBLE" ? (m4a.result.payload as unknown as M4aPayload) : null;
   const limiting = m2?.result.limiting_constraints ?? [];
+  const verdictRuns = ([["M2", m2], ["M4a", m4a], ["M4b", m4b]] as const).filter((x): x is readonly ["M2" | "M4a" | "M4b", RunRecord] => x[1] !== null);
 
   return (
     <ReportCharts.Provider value>
@@ -132,7 +138,7 @@ function Report() {
         </span>
       </p>
       {example && (
-        <p data-testid="example-report">{t("Produced in example mode from the guided example D2.")}</p>
+        <p data-testid="example-report">{t("Produced in example mode from the guided example {name}.", { name: example.settings.id.replace(/^guided-/, "").toUpperCase() })}</p>
       )}
       {used.some((r) => r.engine_kind === "FAKE") && (
         <p role="note" data-testid="fake-note" className="problems">
@@ -145,15 +151,20 @@ function Report() {
 
       <h2>{t("1 Verdict")}</h2>
       {m2 ? (
-        <section data-testid="verdict" className={styles.verdict} data-role={TOKEN_ROLE[bannerText("M2", m2.result).role]}>
-          <p>
-            <strong className={styles.word}>
-              <Icon name={statusIcon(m2.result)} size={20} />
-              {t(statusWord("M2", m2.result))}
-            </strong>
-            : {t(bannerText("M2", m2.result).headline)}
-          </p>
-          {outdated(m2)}
+        // one combined verdict: limits (M2) plus stability (M4a, M4b) when run (design review 2026-12-03 #3)
+        <section data-testid="verdict" className={styles.verdict} data-role={TOKEN_ROLE[worstRole(verdictRuns.map(([type, r]) => bannerText(type, r.result).role))]}>
+          {verdictRuns.map(([type, r]) => (
+            <div key={type} data-role={TOKEN_ROLE[bannerText(type, r.result).role]}>
+              <p>
+                <strong className={styles.word}>
+                  <Icon name={statusIcon(r.result)} size={20} />
+                  {t(statusWord(type, r.result))}
+                </strong>
+                {type !== "M2" && ` (${t(VERDICT_NAME[type])})`}: {t(bannerText(type, r.result).headline)}
+              </p>
+              {outdated(r)}
+            </div>
+          ))}
         </section>
       ) : (
         <p data-testid="verdict">{t("No constraint check (M2) yet, so there is no verdict.")}</p>

@@ -3,9 +3,10 @@
 // Doc 9 D-103): hidden unless /api/meta reports the flag; settings panel (Project defaults, held in
 // the session), table file picker, Run gated on a current M2, status banner, the fixed caveat above
 // the results table, rows that expand to the factors with their table and page. Advice only.
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { useCatalog } from "../../components/Catalog";
 import { EmptyState } from "../../components/EmptyState";
+import { ExampleGuide } from "../../components/ExampleForm";
 import { Icon } from "../../components/Icon";
 import { useLanguage } from "../../components/Language";
 import { NumberField } from "../../components/NumberField";
@@ -21,6 +22,7 @@ import {
   matchText,
   CONDUCTORS,
   CONSTRUCTIONS,
+  EMPTY_SETTINGS,
   factorSources,
   INSULATIONS,
   m2Ref,
@@ -208,13 +210,18 @@ function Row({ e, open, toggle, tables, construction, match }: { e: CbElement; o
 
 function CableSizing() {
   const { t } = useLanguage();
-  const { design, runRecords } = useProject();
+  const { design, runRecords, example } = useProject();
   const report = useValidation(design);
+  const exSettings = example?.settings.screens["cable-sizing"]?.fields.settings;
   const current = report?.snapshot_hash ?? null;
   const ref = m2Ref(runRecords, current);
   const lastM2 = runRecords.findLast((r) => r.analysis_type === "M2");
   const [s, update] = useCbSession();
   const set = (patch: Partial<CbSettings>) => update({ settings: { ...s.settings, ...patch } });
+  // example mode fills untouched settings once (Doc 12 X9)
+  useEffect(() => {
+    if (exSettings && s.settings === EMPTY_SETTINGS) set(exSettings.value as CbSettings);
+  }, []);
   const { busy, error, setError, call } = useAnalysisCall();
   const [open, setOpen] = useState<Set<string>>(new Set());
   const { catalog, checks } = useCatalog();
@@ -264,6 +271,7 @@ function CableSizing() {
       <div className={further.head}>
         <h1>{t("Cable and breaker sizing")}</h1>
       </div>
+      <ExampleGuide screen="cable-sizing" />
       <p data-testid="cb-experimental" className={styles.experimental}>
         <strong>{t("Experimental.")}</strong> {t("Advice on the overload rating of the breaker and the conductor size only; the supervisor approved this extension. Nothing is written back into the design.")}
       </p>

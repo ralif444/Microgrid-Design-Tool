@@ -27,6 +27,7 @@ def test_fr_61_fr_62_fr_63_panel_and_checklist(server: Callable[[str], str], pag
 
     step(page, "Small-signal (M4a)")
     page.get_by_role("button", name="Run small-signal analysis").click()
+    page.get_by_text("Validity indicators", exact=True).click()  # folded under the answer (D-126 K395)
     rows = panel.locator("tbody tr")
     expect(rows).to_have_count(4)
     for k, (assumption, value) in enumerate(

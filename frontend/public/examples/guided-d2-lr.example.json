@@ -64,13 +64,15 @@
             "TOTAL_LOSSES"
           ],
           "source": "Author's study setting (all six metrics of Doc 3 §6.4), D-92 K230"
+        },
+        "step_relative": {
+          "value": 0.01,
+          "source": "Author's study setting (1 % relative step, Eq. 4.17), user decision 2026-12-03, D-125"
         }
       },
-      "needs_value": [
-        "step_relative"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "Sensitivity (M3a) changes each selected parameter by a small relative step and shows how each output metric responds. The example selects the droop gains and ratings of both inverters and all output metrics. Enter a relative step: the example does not set one, because the method has no default step.",
+        "text": "Sensitivity (M3a) changes each selected parameter by a small relative step and shows how each output metric responds. The example selects the droop gains and ratings of both inverters and all output metrics. The example uses a relative step of one percent.",
         "source": "manuscript 4.2.5; Eq. 4.17"
       }
     },
@@ -80,9 +82,10 @@
           "value": {
             "kind": "LOAD_SCALE",
             "range_min": 1.0,
-            "range_max": 4.0
+            "range_max": 4.0,
+            "step_count": 16
           },
-          "source": "Author's study setting (spans D2, D2S and D2H of Doc 13 §4), D-92 K230"
+          "source": "Author's study setting (1.0 – 4.0 × the D2 load in 16 points, so D2, D2S (2.4 ×) and D2H (4.0 ×) of Doc 13 §4 are grid points), user decision 2026-12-03, D-125"
         },
         "point_metrics": {
           "value": [
@@ -95,11 +98,9 @@
           "source": "Author's study setting, D-92 K230"
         }
       },
-      "needs_value": [
-        "axis.step_count"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "A sweep (M3b) repeats the power flow along one axis and shows how the metrics change along it. The example scales the load over a range that covers D2, D2S and D2H, and records the minimum damping ratio at each point. Enter the number of points: the example does not set it.",
+        "text": "A sweep (M3b) repeats the power flow along one axis and shows how the metrics change along it. The example scales the load over a range that covers D2, D2S and D2H, and records the minimum damping ratio at each point. It uses sixteen points, so D2, D2S and D2H fall on grid points.",
         "source": "manuscript 4.2.5; Doc 13 §4"
       }
     },
@@ -109,17 +110,29 @@
           "value": {
             "kind": "LOAD_SCALE",
             "range_min": 1.0,
-            "range_max": 4.0
+            "range_max": 4.0,
+            "step_count": 16
           },
-          "source": "Author's study setting (same range as the sweep), D-92 K230"
+          "source": "Author's study setting (same axis as the sweep), user decision 2026-12-03, D-125"
+        },
+        "axis_y": {
+          "value": {
+            "kind": "SCALE_FACTOR",
+            "element_set": [
+              "inverters/INV1",
+              "inverters/INV2"
+            ],
+            "field": "frequency_droop_hz_per_kw",
+            "range_min": 0.5,
+            "range_max": 2.0,
+            "step_count": 7
+          },
+          "source": "Author's study setting (frequency droop gain k_P of every inverter scaled 0.5 – 2.0 ×, 7 points; one shared factor keeps the per-unit droop equal, so sharing stays rating-proportional), user decision 2026-12-03, D-125"
         }
       },
-      "needs_value": [
-        "axis_x.step_count",
-        "axis_y"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "The envelope (M3d) sweeps two axes at once and maps where the design stays feasible. The example sets the X axis to the load scale over the same range as the sweep. Choose the Y axis and the number of points on both axes: the example does not set them.",
+        "text": "The envelope (M3d) sweeps two axes at once and maps where the design stays feasible. The example scales the load on X (the sweep axis) and the frequency droop gain k_P of every inverter on Y, from half to twice its value, the main design lever of the droop control, so the map shows how much droop the load range allows.",
         "source": "manuscript 4.2.5"
       }
     },
@@ -299,6 +312,28 @@
       "guidance": {
         "text": "The report lists every run of this Project with its Status, the engine that produced it and its snapshot and result hashes, so each result can be traced and re-run. The results are not yet validated against PSIM.",
         "source": "Doc 7 S-16; Doc 13 §1"
+      }
+    },
+    "cable-sizing": {
+      "fields": {
+        "settings": {
+          "value": {
+            "method": "D_DUCT",
+            "conductor": "CU",
+            "insulation": "XLPE",
+            "ambient_temp_c": 20,
+            "soil_resistivity_k_m_per_w": 2.5,
+            "grouping_count": 1,
+            "grouping_arrangement": "DUCT_TOUCHING",
+            "cable_construction": "MULTICORE"
+          },
+          "source": "PUIL 2011 / IEC 60364-5-52 reference conditions: ground 20 °C (A.52-15), soil 2.5 K·m/W (A.52-16), one circuit (A.52-19, factor 1, so the arrangement has no effect); Cu and XLPE from the catalogue cable N2XY, multicore; buried in duct (method D); user decision 2026-12-03, D-125"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "Cable and breaker sizing checks each feeder against the cable tables. The example fills the installation with the reference conditions of the tables (buried duct, the reference ground temperature and soil resistivity, one circuit) and the conductor and insulation of the catalogue cable N2XY. Load your table file (cable_tables.json), run M2 first, then press Run.",
+        "source": "Doc 12 X10; CABLE_BREAKER_SIZING_GUIDE §2.2; PUIL 2011 A.52"
       }
     }
   }

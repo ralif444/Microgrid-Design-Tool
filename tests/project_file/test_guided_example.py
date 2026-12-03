@@ -20,20 +20,22 @@ from mgapp.adapters.real_engine import RealEngine
 from mgapp.main import create_app
 
 EXAMPLES = Path(__file__).parents[2] / "frontend" / "public" / "examples"
+DESIGNS = ["d1", "d2", "d2-lr", "d2-lf", "d2s", "d2h"]  # every example opens guided (D-125)
+GUIDED = [f"guided-{d}" for d in DESIGNS]
 
 
 def load(name: str) -> dict[str, Any]:
     return json.loads((EXAMPLES / name).read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("name", ["guided-d2", "guided-d2-lr"])
+@pytest.mark.parametrize("name", GUIDED)
 def test_fr_99_guided_project_opens_and_validates(name: str) -> None:
     client = TestClient(create_app(engine=FakeEngine(), serve_static=False))
     out = client.post("/api/projects/import", json=load(f"{name}.mgproj.json")).json()
     assert out["file_check"]["accepted"] and out["validation"]["valid"], out
 
 
-@pytest.mark.parametrize("name", ["d2", "d2-lr"])
+@pytest.mark.parametrize("name", DESIGNS)
 def test_fr_101_guided_design_is_d2_with_sourced_limits_and_scenarios(
     name: str,
 ) -> None:
@@ -51,6 +53,10 @@ def test_fr_101_guided_design_is_d2_with_sourced_limits_and_scenarios(
         s["name"]: {o["parameter_path"]: o["value"] for o in s["overrides"]}
         for s in guided["scenarios"]
     }
+    assert guided["scenarios"][0]["name"] == f"{name.upper()} base"
+    assert len(guided["scenarios"]) >= 2  # M3c compares at least two (SCENARIO_COUNT_INVALID)
+    if name not in ("d2", "d2-lr"):
+        return
     # Doc 13 §4 D2S and D2H on the catalogue design (D-116); the reference is first (Doc 3
     # §6.6, D-92 K234)
     assert loads == {
@@ -61,7 +67,7 @@ def test_fr_101_guided_design_is_d2_with_sourced_limits_and_scenarios(
     assert guided["scenarios"][0]["name"] == f"{name.upper()} base"
 
 
-@pytest.mark.parametrize("name", ["guided-d2", "guided-d2-lr"])
+@pytest.mark.parametrize("name", GUIDED)
 def test_fr_100_every_example_path_resolves_on_the_guided_project(name: str) -> None:
     guided, settings = load(f"{name}.mgproj.json"), load(f"{name}.example.json")
     assert settings["project"] == name and settings["example_settings_version"] == 1
@@ -74,6 +80,8 @@ def test_fr_100_every_example_path_resolves_on_the_guided_project(name: str) -> 
 
     paths = settings["screens"]["sensitivity"]["fields"]["parameter_paths"]["value"]
     paths += [o["parameter_path"] for s in guided["scenarios"] for o in s["overrides"]]
+    axis_y = settings["screens"]["envelope"]["fields"]["axis_y"]["value"]
+    paths += [f"{e}/{axis_y['field']}" for e in axis_y["element_set"]]
     assert paths and all(resolves(p) for p in paths), paths
     ids = {r["id"] for c in ("loads", "inverters") for r in guided[c]}
     assert all(
@@ -88,11 +96,15 @@ SOLVER = {
     "max_iterations": 50,
     "initial_guess": "DEFAULT",
 }
-NEEDS_VALUE = {
-    "M3a",
-    "M3b",
-    "M3d",
-}  # the example leaves a required field empty (D-92 K231)
+NEEDS_VALUE: set[str] = set()  # D-125: every required field is prefilled (was M3a, M3b, M3d)
+
+
+@pytest.mark.parametrize("name", GUIDED)
+def test_every_example_screen_is_prefilled(name: str) -> None:
+    """D-125: no example leaves a value for the user to type."""
+    screens = load(f"{name}.example.json")["screens"]
+    assert {k: s["needs_value"] for k, s in screens.items() if s.get("needs_value")} == {}
+    assert screens["transient"]["presets"] and screens["cable-sizing"]["fields"]["settings"]
 
 
 def with_overrides(snap: dict[str, Any], overrides: list[dict[str, Any]]) -> dict[str, Any]:

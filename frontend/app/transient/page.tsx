@@ -8,7 +8,6 @@ import type { M4bPayload } from "../../api-types";
 import { LineChart } from "../../components/charts/LineChart";
 import { EmptyState } from "../../components/EmptyState";
 import { ExampleGuide, ExampleNext, ExampleTag, nextReady, NotSet, useExampleForm } from "../../components/ExampleForm";
-import { fixedOr } from "../../components/format";
 import { fmt, InfeasibleNote, OutOfDate, RunButton, tauMissing, useDependentRun } from "../../components/Further";
 import { IndicatorPanel } from "../../components/IndicatorPanel";
 import { useLanguage } from "../../components/Language";
@@ -42,11 +41,6 @@ const REFS: [Ref, string, string][] = [
   ["V_SETPOINT", "V* voltage set-point, line-to-line", "kV"],
   ["F_SETPOINT", "ω* frequency set-point", "Hz"],
 ];
-const CLASS_WORDS: Record<string, string> = {
-  RECOVERED_STABLE: "Recovered and stable: settled and inside the frequency and voltage bands.",
-  CRITERIA_VIOLATED: "Settled, but the frequency or voltage left its band after the disturbance.",
-  UNSTABLE: "Unstable: not settled, or the network solution was lost.",
-};
 
 function Transient() {
   const { t } = useLanguage();
@@ -278,15 +272,7 @@ function Transient() {
       {p && resp && <KpiStrip label={t("Transient key figures")} kpis={m4bKpis(p)} record={resp.run_record} />}
       {p && resp && (
         <>
-          <h2>{t("Class: {value}", { value: p.transient_class ?? t("not set") })}</h2>
-          <p data-testid="transient-class">
-            {p.transient_class ? t(CLASS_WORDS[p.transient_class]) : t("No class: {reason}.", { reason: p.class_reason ?? t("reason not given") })}
-          </p>
-          <ul className={styles.facts}>
-            <li>{t("Settled: {value}", { value: p.settled === null || p.settled === undefined ? t("not judged") : p.settled ? t("yes") : t("no") })}</li>
-            <li>{t("Largest rate of change of frequency (descriptive): {value} Hz/s", { value: fixedOr(p.max_rocof_hz_per_s, "Hz/s") })}</li>
-          </ul>
-          <IndicatorPanel />
+          <IndicatorPanel folded />
           {(
             [
               ["System frequency", "Hz", [{ name: t("system"), values: p.system_frequency_hz }]],

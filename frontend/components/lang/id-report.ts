@@ -22,7 +22,7 @@ export const ID_REPORT: Record<string, string> = {
   "Date": "Tanggal",
   "Engine": "Engine",
   "App": "Aplikasi",
-  "Produced in example mode from the guided example D2.": "Dibuat dalam mode contoh dari contoh terpandu D2.",
+  "Produced in example mode from the guided example {name}.": "Dibuat dalam mode contoh dari contoh terpandu {name}.",
   "FAKE engine:": "Engine FAKE:",
   "These results come from the Fake Engine. They are placeholders, not engineering results.": "Hasil ini berasal dari Fake Engine. Ini hanya pengganti, bukan hasil rekayasa.",
   "1 Verdict": "1 Putusan",

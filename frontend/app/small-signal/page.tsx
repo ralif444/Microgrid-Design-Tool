@@ -25,13 +25,7 @@ import { StatusBanner } from "../../components/StatusBanner";
 import { Toast } from "../../components/Toast";
 import styles from "../../components/Further.module.css";
 
-const CLASS_WORDS: Record<string, string> = {
-  STABLE: "Stable: every eigenvalue lies in the left half-plane.",
-  MARGINAL: "Marginal: the largest real part is zero within the tolerance.",
-  UNSTABLE: "Unstable: at least one eigenvalue has a positive real part.",
-};
 
-const yesNo = (b: boolean | null | undefined, none: string) => (b === null || b === undefined ? none : b ? "yes" : "no");
 
 type Dom = M4aPayload["dominant_modes"][number];
 const dominantCols = (t: (k: string) => string): DataColumn<Dom>[] => [
@@ -117,14 +111,7 @@ function SmallSignal() {
       {p && resp && <KpiStrip label={t("Small-signal key figures")} kpis={m4aKpis(p, thresholdGiven)} record={resp.run_record} />}
       {p && resp && (
         <>
-          <h2>{t("Class: {value}", { value: p.stability_class })}</h2>
-          <p data-testid="stability-class">{t(CLASS_WORDS[p.stability_class])}</p>
-          <ul className={styles.facts}>
-            <li>{t("Lowest damping of the oscillatory modes ζ_min: {value}", { value: fixedOr(p.zeta_min, "ratio") })}</li>
-            <li>{t("Damping passes the threshold: {value}", { value: t(yesNo(p.damping_pass, "not judged (no threshold or no oscillatory mode)")) })}</li>
-            {p.outside_definition && <li>{t("The operating point violates constraints: outside definition [19].")}</li>}
-          </ul>
-          <IndicatorPanel />
+          <IndicatorPanel folded />
           <M4aCharts p={p} record={resp.run_record} reason={r?.diagnostics?.participation_reason} />
           {p.dominant_modes.length > 0 && (
             <DataTable label={t("Dominant modes")} caption={t("Dominant modes")} columns={dominantCols(t)} rows={p.dominant_modes} rowKey={(d) => d.eigenvalue_index} rowName={(d) => `#${d.eigenvalue_index}`} />

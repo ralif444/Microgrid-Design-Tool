@@ -40,7 +40,7 @@ const limiting = (g: SweepPoint) => {
 function Envelope() {
   const { t } = useLanguage();
   const { design, fresh, busy, resp, stale, error, clearError, run, m2Infeasible } = useDependentRun("M3d");
-  // Example mode (Doc 12 X9, D-92 K230/K231): X axis from the guided example, Y axis left to the user.
+  // Example mode (Doc 12 X9, D-92 K230, D-125): both axes and point counts from the guided example.
   const { example } = useProject();
   const s = example?.settings.screens.envelope;
   const x = useAxis(design, "X axis: ", s && { ex: s.fields.axis_x ?? null, needs: axisNeeds(s.needs_value, "axis_x") });

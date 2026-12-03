@@ -23,6 +23,9 @@ export function statusIcon(r: Pick<AnalysisResult, "status" | "status_code">): I
   return ({ FEASIBLE: "feasible", INFEASIBLE: "misuse", SOLVER_FAILED: "alert", PHYSICALLY_INADMISSIBLE: "hex", INPUT_INVALID: "list" } as Record<string, IconName>)[r.status];
 }
 
+// the answer sentence keeps the test ids the class paragraphs had
+const ANSWER_ID: Partial<Record<AnalysisType, string>> = { M4a: "stability-class", M4b: "transient-class" };
+
 const plain = (s: string) => s.trim().replace(/\.$/, "");
 
 export function StatusBanner({ type, result }: { type: AnalysisType; result: AnalysisResult }) {
@@ -31,7 +34,9 @@ export function StatusBanner({ type, result }: { type: AnalysisType; result: Ana
   const issues = (result.diagnostics?.issues ?? []) as ValidationIssue[];
   const fake = result.warnings?.find((w) => w.code === "ENGINE_KIND_FAKE"); // D-48 K20
   // The engine message often repeats the headline; show it only when it adds something.
-  const message = result.message && !t.headline.includes(plain(result.message)) ? result.message : null;
+  const answer = result.status === "FEASIBLE" ? ANSWER_ID[type] : undefined;
+  // The M4a answer already says the engine's "completed: CLASS"; the M4b message adds when and why, so it stays.
+  const message = result.message && !(answer && type === "M4a") && !t.headline.includes(plain(result.message)) ? result.message : null;
   return (
     <section role="status" aria-label={tr("Status")} data-status={result.status} data-role={TOKEN_ROLE[t.role]} className={styles.banner}>
       <h2 className={styles.status}>
@@ -39,7 +44,7 @@ export function StatusBanner({ type, result }: { type: AnalysisType; result: Ana
         {statusWord(type, result)}
         <Term k={result.status} />
       </h2>
-      <p className={styles.headline}>{t.headline}</p>
+      <p className={styles.headline} data-testid={answer}>{t.headline}</p>
       {message && <p className={styles.message}>{message}</p>}
       {fake && (
         <p className="fake-note" data-testid="fake-warning">
@@ -55,9 +60,11 @@ export function StatusBanner({ type, result }: { type: AnalysisType; result: Ana
           ))}
         </ul>
       )}
-      <p className={styles.next}>
-        <strong>{tr("Next step:")}</strong> {t.hint}
-      </p>
+      {t.hint && (
+        <p className={styles.next}>
+          <strong>{tr("Next step:")}</strong> {t.hint}
+        </p>
+      )}
       <details className={styles.details}>
         <summary>{tr("Details")}</summary>
         <dl>

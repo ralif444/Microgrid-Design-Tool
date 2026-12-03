@@ -20,10 +20,9 @@ import { UNSAVED_CONFIRM } from "../components/ProjectFileMenu";
 import { useProject, useProjectDispatch } from "../store";
 import { HOME } from "../components/AreaNav";
 
-const GUIDED = ["guided-d2", "guided-d2-lr"];
-
 // Doc 13 §4 reference designs on the base catalogue (D-116), one example per design; each lists the
-// Doc 13 §5 validation cases it serves and what each case tests.
+// Doc 13 §5 validation cases it serves and what each case tests. Every example opens guided, with
+// every study screen prefilled (D-125); a missing or invalid settings file hides its button.
 const EXAMPLES: { key: string; label: string; cases: string[] }[] = [
   { key: "d1", label: "D1: one TRUMPF 50 kVA inverter, 20 kW + 8 kvar", cases: ["SS-01 steady state: V, f, P, Q, losses"] },
   {
@@ -61,7 +60,7 @@ export default function Home() {
   const [hz, setHz] = useState<number | null>(50); // default 50, editable (Doc 3 §3.1)
   const [note, setNote] = useState<string | null>(null);
   const [engine, setEngine] = useState<string | null>(null);
-  const [guided, setGuided] = useState<ExampleSettings[]>([]);
+  const [guided, setGuided] = useState<Record<string, ExampleSettings>>({});
   const [draft, setDraft] = useState<Draft | null>(null);
   const { dialog, confirm, ask } = useConfirmDelete();
   useEffect(() => {
@@ -69,9 +68,11 @@ export default function Home() {
       setEngine(m.ok ? m.data.engine.engine_kind : null);
       if (m.ok && !project) setDraft(readDraft(m.data.schema_version));
     });
-    // D2 and its stable counterpart D2-LR (D-121); a missing or invalid settings file hides its button
-    void Promise.all(GUIDED.map((g) => getExampleSettings(g))).then((all) =>
-      setGuided(all.flatMap((s) => (s.ok ? (parseExampleSettings(s.data) ?? []) : []))),
+    void Promise.all(EXAMPLES.map(({ key }) => getExampleSettings(`guided-${key}`))).then((all) =>
+      setGuided(Object.fromEntries(all.flatMap((s, i) => {
+        const p = s.ok ? parseExampleSettings(s.data) : null;
+        return p ? [[EXAMPLES[i].key, p]] : [];
+      }))),
     );
   }, []);
 
@@ -175,23 +176,12 @@ export default function Home() {
       </form>
       <section aria-label={t("Example projects")}>
         <h2>{t("Example projects")}</h2>
-        {guided.length > 0 && (
-          <div>
-            {guided.map((g) => (
-              <span key={g.project}>
-                <button type="button" className="primary" onClick={() => void openExample(g.project, g)}>
-                  {t(g.project === "guided-d2" ? "Open guided example (D2)" : "Open guided example (D2-LR, with coupling reactors)")}
-                </button>{" "}
-              </span>
-            ))}
-            <p>{t("Every screen is pre-filled. Press Run on each step to see the whole pipeline.")}</p>
-          </div>
-        )}
+        <p>{t("Every screen is pre-filled. Press Run on each step to see the whole pipeline.")}</p>
         <p>{t("Reference designs of the validation plan, built from catalogue products (TRUMPF inverters, First Cable N2XY 4×16 mm² lines). Opening one makes a new unsaved copy.")}</p>
         <ul>
-          {EXAMPLES.map(({ key, label, cases }) => (
+          {EXAMPLES.filter(({ key }) => guided[key]).map(({ key, label, cases }) => (
             <li key={key}>
-              <button type="button" onClick={() => void openExample(key)}>
+              <button type="button" onClick={() => void openExample(guided[key].project, guided[key])}>
                 {t("Open example {label}", { label: t(label) })}
               </button>
               <ul aria-label={t("Validation cases of {key}", { key: key.toUpperCase() })}>

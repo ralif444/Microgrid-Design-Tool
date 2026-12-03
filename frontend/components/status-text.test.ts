@@ -38,3 +38,19 @@ describe("BA headline (audit 2026-11-15 B3)", () => {
     expect(statusWord("BA", ba("OK", "NOT_EVALUATED"))).toBe("Advice ready");
   });
 });
+
+describe("M4a / M4b answer sentence (design review 2026-12-03 #5, #10)", () => {
+  const r = (payload: object) => ({ status: "FEASIBLE", status_code: "OK", message: "m", payload }) as unknown as AnalysisResult;
+  it("states the class and, when not stable, the dominant oscillation", () => {
+    expect(bannerText("M4a", r({ stability_class: "UNSTABLE", dominant_modes: [{ frequency_hz: 2.5 }] })).headline).toBe(
+      "Unstable: at least one eigenvalue has a positive real part. Dominant oscillation: 2.500 Hz.",
+    );
+    expect(bannerText("M4a", r({ stability_class: "STABLE", dominant_modes: [{ frequency_hz: 2.5 }] })).headline).toBe("Stable: every eigenvalue lies in the left half-plane.");
+    expect(bannerText("M4a", r({ stability_class: "STABLE", dominant_modes: [] })).hint).toBe("");
+  });
+  it("titles M4b with its class, not with the run status", () => {
+    expect(statusWord("M4b", r({ transient_class: "UNSTABLE" }))).toBe("Unstable");
+    expect(statusWord("M4b", r({ transient_class: null }))).toBe("Not classified");
+    expect(bannerText("M4b", r({ transient_class: null, class_reason: "no settling criteria" })).headline).toBe("No class: no settling criteria.");
+  });
+});

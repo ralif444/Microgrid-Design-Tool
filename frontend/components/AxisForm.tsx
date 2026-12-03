@@ -39,17 +39,18 @@ export function axisNeeds(needs: string[] | undefined, key: string): string[] {
 }
 
 // `prefix` keeps ids and labels unique when two axes share a screen ("" for one axis).
-// shortcut: the example sets kind, range and step count only (LOAD_SCALE in guided D2); a PARAMETER or
-// SCALE_FACTOR example axis would also need its path or element set here.
+// shortcut: a SCALE_FACTOR example axis gives its collection and field (the element set is then every
+// element of that collection with the field, D-56 K98); a PARAMETER example axis would also need its path.
 export function useAxis(design: ProjectSnapshot, prefix = "", example?: AxisExample, hourOk = false): AxisInput {
   const { t } = useLanguage();
   const pre = prefix ? t(prefix) : ""; // `prefix` stays English: it keys the kept state and the ids
-  const init = example?.ex?.value as { kind?: Kind; range_min?: number; range_max?: number; step_count?: number } | undefined;
+  const init = example?.ex?.value as { kind?: Kind; range_min?: number; range_max?: number; step_count?: number; element_set?: string[]; field?: string } | undefined;
+  const initColl = init?.element_set?.[0]?.split("/")[0] as Coll | undefined;
   const [tagged, setTagged] = useKept(`${prefix}tagged`, !!init);
   const [kind, setKindRaw] = useKept<Kind>(`${prefix}kind`, init?.kind ?? "PARAMETER");
   const [path, setPath] = useKept(`${prefix}path`, "");
-  const [coll, setColl] = useKept<Coll>(`${prefix}coll`, "inverters");
-  const [field, setField] = useKept(`${prefix}field`, FIELDS.inverters[0]);
+  const [coll, setColl] = useKept<Coll>(`${prefix}coll`, initColl ?? "inverters");
+  const [field, setField] = useKept(`${prefix}field`, init?.field ?? FIELDS.inverters[0]);
   const [lo, setLoRaw] = useKept<number | null>(`${prefix}lo`, init?.range_min ?? null);
   const [hi, setHiRaw] = useKept<number | null>(`${prefix}hi`, init?.range_max ?? null);
   const [steps, setSteps] = useKept<number | null>(`${prefix}steps`, init?.step_count ?? null);
@@ -60,6 +61,7 @@ export function useAxis(design: ProjectSnapshot, prefix = "", example?: AxisExam
   const reset = () => {
     if (!init) return;
     setKindRaw(init.kind ?? "PARAMETER");
+    if (initColl && init.field) (setColl(initColl), setField(init.field));
     setLoRaw(init.range_min ?? null);
     setHiRaw(init.range_max ?? null);
     setSteps(init.step_count ?? null);

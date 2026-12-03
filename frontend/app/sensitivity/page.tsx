@@ -22,6 +22,7 @@ import { RequireProject } from "../../components/RequireProject";
 import { ResultSheet } from "../../components/ResultSheet";
 import { StatusBanner } from "../../components/StatusBanner";
 import { Toast } from "../../components/Toast";
+import { useProject } from "../../store";
 
 type Sens = M3aPayload["sensitivities"][number];
 const FLAG = "status differs between the two sides";
@@ -30,7 +31,7 @@ function Sensitivity() {
   const { t } = useLanguage();
   const { design, fresh, busy, resp, stale, error, clearError, run, m2Infeasible } = useDependentRun("M3a");
   // Example mode (Doc 12 X9, D-92 K230): paths and metrics from the guided example; a path that does not
-  // resolve on this Project is dropped (Doc 7 §2.3). The step stays the user's (D-92 K231).
+  // resolve on this Project is dropped (Doc 7 §2.3). The relative step comes from the example too (D-125).
   const ex = useExampleForm<{ parameter_paths: string[] | null; output_metrics: OutputMetric[] | null }>(
     "sensitivity",
     { parameter_paths: null, output_metrics: null },
@@ -47,7 +48,8 @@ function Sensitivity() {
   const setPaths = (v: string[]) => ex.set("parameter_paths", v);
   const setMetrics = (v: OutputMetric[]) => ex.set("output_metrics", v);
   const [stepKind, setStepKind] = useKept<"step_relative" | "step_absolute">("stepKind", "step_relative");
-  const [step, setStep] = useKept<number | null>("step", null);
+  const exStep = useProject().example?.settings.screens.sensitivity?.fields.step_relative?.value as number | undefined;
+  const [step, setStep] = useKept<number | null>("step", exStep ?? null);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const pre = shortcutPrefill(design, q.get("kind") ?? "", q.get("element") ?? "");

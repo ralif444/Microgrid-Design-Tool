@@ -41,7 +41,9 @@ const axis: Check = (v) => {
   if (v === null || typeof v !== "object") return false;
   const a = v as Record<string, unknown>;
   const steps = a.step_count === undefined || (Number.isInteger(a.step_count) && (a.step_count as number) >= 1);
-  return oneOf(AXIS_KINDS)(a.kind) && num(a.range_min) && num(a.range_max) && a.range_min < a.range_max && steps;
+  // a SCALE_FACTOR axis carries its contract element set and field (Doc 3 §6.5)
+  const scale = a.kind !== "SCALE_FACTOR" || (listOf((e) => typeof e === "string" && /^(lines|loads|inverters)\/[^/]+$/.test(e))(a.element_set) && typeof a.field === "string");
+  return oneOf(AXIS_KINDS)(a.kind) && num(a.range_min) && num(a.range_max) && a.range_min < a.range_max && steps && scale;
 };
 
 // Stage-1 rule per field (Doc 3 §6.1 – §6.6), by screen route.
@@ -53,6 +55,7 @@ const FIELD_RULES: Record<string, Record<string, Check>> = {
   },
   "constraint-check": { inverter_margin_ratio: ratio, line_margin_ratio: ratio },
   sensitivity: {
+    step_relative: (v) => num(v) && v > 0, // Eq. 4.17, h = step_relative·|p0| (D-55 K92)
     parameter_paths: listOf((p) => typeof p === "string" && PATH.test(p)),
     output_metrics: listOf(
       oneOf(["SYSTEM_FREQUENCY", "MIN_BUS_VOLTAGE", "MAX_BUS_VOLTAGE", "MAX_INVERTER_LOADING", "MAX_LINE_CURRENT", "TOTAL_LOSSES", "MAX_Q_SHARING_ERROR"]),
@@ -70,6 +73,13 @@ const FIELD_RULES: Record<string, Record<string, Check>> = {
     settling: (v) => {
       const st = v as Record<string, unknown> | null;
       return !!st && typeof st === "object" && ["frequency_band_hz", "voltage_band_kv", "window_s"].every((k) => num(st[k]) && (st[k] as number) > 0);
+    },
+  },
+  // S-19 installation settings (CbSettings); the table file stays the user's to load (D-103)
+  "cable-sizing": {
+    settings: (v) => {
+      const s = v as Record<string, unknown> | null;
+      return !!s && typeof s === "object" && num(s.ambient_temp_c) && Number.isInteger(s.grouping_count) && ["method", "conductor", "insulation", "grouping_arrangement", "cable_construction"].every((k) => typeof s[k] === "string");
     },
   },
   // screens with guidance only (FR-102)

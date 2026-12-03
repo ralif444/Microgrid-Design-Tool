@@ -1,5 +1,6 @@
 // Status presentation texts (Doc 7 §5). Headline and next-step hint per Status / reason.
 import type { AnalysisResult, AnalysisType } from "../api-types";
+import { fixed } from "./format";
 import { displayLang, translate } from "./i18n";
 
 export interface BannerText {
@@ -53,7 +54,8 @@ export function bannerText(type: AnalysisType, r: AnalysisResult): BannerText {
         const p = r.payload as { stability_class?: string; transient_class?: string } | null;
         const cls = p?.stability_class ?? p?.transient_class;
         const role = cls === "UNSTABLE" ? "warning" : cls === "MARGINAL" || cls === "CRITERIA_VIOLATED" ? "caution" : "success";
-        return { role, headline: T("Analysis completed."), hint: T("Explore further analyses or open the report.") };
+        // answer first (design review 2026-12-03 #5, #10): the class sentence is the headline, no generic hint
+        return { role, headline: answerText(type, r.payload), hint: "" };
       }
       return { role: "success", headline: T("Analysis completed."), hint: T("Explore further analyses or open the report.") };
     case "INFEASIBLE":
@@ -105,6 +107,28 @@ export function bannerText(type: AnalysisType, r: AnalysisResult): BannerText {
   }
 }
 
+export const M4A_CLASS_TEXT: Record<string, string> = {
+  STABLE: "Stable: every eigenvalue lies in the left half-plane.",
+  MARGINAL: "Marginal: the largest real part is zero within the tolerance.",
+  UNSTABLE: "Unstable: at least one eigenvalue has a positive real part.",
+};
+export const M4B_CLASS_TEXT: Record<string, string> = {
+  RECOVERED_STABLE: "Recovered and stable: settled and inside the frequency and voltage bands.",
+  CRITERIA_VIOLATED: "Settled, but the frequency or voltage left its band after the disturbance.",
+  UNSTABLE: "Unstable: not settled, or the network solution was lost.",
+};
+
+type M4Answer = { stability_class?: string; dominant_modes?: { frequency_hz: number }[]; transient_class?: string | null; class_reason?: string | null };
+/** One answer sentence for a FEASIBLE M4a / M4b result: the class in words, plus the dominant oscillation when not stable. */
+export function answerText(type: AnalysisType, payload: unknown): string {
+  const p = (payload ?? {}) as M4Answer;
+  if (type === "M4b")
+    return p.transient_class ? T(M4B_CLASS_TEXT[p.transient_class]) : T("No class: {reason}.", { reason: p.class_reason ?? T("reason not given") });
+  const cls = T(M4A_CLASS_TEXT[p.stability_class ?? ""] ?? "Analysis completed.");
+  const f = p.dominant_modes?.[0]?.frequency_hz;
+  return p.stability_class !== "STABLE" && f ? `${cls} ${T("Dominant oscillation: {value} Hz.", { value: fixed(f, "Hz") })}` : cls;
+}
+
 // BA: no bank got a power or autonomy verdict, so "Advice ready" would overstate it (audit 2026-11-15 B3).
 const baNothingEvaluated = (r: AnalysisResult) => {
   const banks = (r.payload as { banks?: { power: { outcome: string }; autonomy: { outcome: string } }[] } | null)?.banks ?? [];
@@ -118,7 +142,7 @@ export function statusWord(type: AnalysisType, r: AnalysisResult): string {
     case "FEASIBLE":
       if (type === "M1") return T("Solved");
       if (type === "M4a") return T(CLASS_WORD[(r.payload as { stability_class?: string } | null)?.stability_class ?? ""] ?? "Analysed");
-      if (type === "M4b") return T("Simulated");
+      if (type === "M4b") return T(({ RECOVERED_STABLE: "Recovered", CRITERIA_VIOLATED: "Outside the bands", UNSTABLE: "Unstable" } as Record<string, string>)[(r.payload as { transient_class?: string | null } | null)?.transient_class ?? ""] ?? "Not classified");
       if (type === "M2") return T(m2NothingChecked(r.payload) ? "Not evaluated" : "Meets the limits");
       if (type === "BA" && baNothingEvaluated(r)) return T("Not evaluated");
       if (type === "PS" || type === "CB" || type === "BA" || type === "RS") return T("Advice ready");
