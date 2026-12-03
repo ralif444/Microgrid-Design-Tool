@@ -50,7 +50,7 @@ export default function AboutPage() {
               ["Engine", e.engine_kind === "FAKE" ? t("FAKE (placeholder results, not engine results)") : e.engine_kind, ""],
               ["Engine version", e.engine_version, ""],
               ["Engine commit", e.engine_git_commit, ""],
-              ["Indicator threshold version", meta.indicator_threshold_version ?? t("not calibrated"), ""],
+              ["Indicator validity range version", meta.indicator_threshold_version ?? t("not calibrated"), ""],
             ]}
             rowKey={(r) => r[0]}
             rowName={(r) => r[0]}

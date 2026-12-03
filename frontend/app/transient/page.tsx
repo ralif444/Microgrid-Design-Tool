@@ -158,10 +158,11 @@ function Transient() {
         }}
       >
         {presets.length > 0 && (
-          <p>
+          <p className={styles.stack}>
             <label htmlFor="d-preset">{t("Example disturbance")}</label>{" "}
             <select
               id="d-preset"
+              title={chosen?.label}
               value={preset}
               onChange={(e) => {
                 const pr = presets.find((x) => x.id === e.target.value);

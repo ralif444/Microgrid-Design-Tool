@@ -4,6 +4,7 @@ stale-M1 rule (FR-38, FR-40, FR-93) and shows the results in the drawer."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 
 from flows import area, enter_design, gui_snapshot, step, step_link, studies
@@ -55,9 +56,8 @@ def test_w4_model_inspector_edits_the_design(server: Callable[[str], str], page:
     # a new element opens in the inspector at once
     page.get_by_role("button", name="+ Add inverter").click()
     expect(page.get_by_role("complementary", name="Inspector: Inverter INV3")).to_be_visible()
-    page.get_by_label("New bus id").fill("B9")
-    page.get_by_role("button", name="Add bus").click()
-    expect(page.get_by_role("complementary", name="Inspector: Bus B9")).to_be_visible()
+    page.get_by_role("button", name="+ Add bus").click()  # next free id, as for the other kinds
+    expect(page.get_by_role("complementary", name=re.compile(r"^Inspector: Bus B\d+$"))).to_be_visible()
     # the tables show the same design
     step(page, "Network")
     page.get_by_role("tab", name="Inverters").click()

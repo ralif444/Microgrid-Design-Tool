@@ -68,21 +68,23 @@ export function AppShell({ children }: { children: ReactNode }) {
               <AreaScreens />
             </Suspense>
             {/* status of the open project, on the sub-tab row so the header stays one row (audit 2026-11-24) */}
-            <span className={styles.spacer} />
-            {example && (
-              <span className={styles.example} data-testid="example-mode">
-                <Tag type="blue" size="md">
-                  {t("Example mode")}
-                </Tag>
-                <Toggletip label={t("About example mode")} className={styles.tip}>
-                  {t("Analysis forms are pre-filled from the guided example, each value with its source. Save writes a normal Project file: the example settings are not saved, so reopening the file opens a normal Project.")}
-                </Toggletip>
-                <button type="button" onClick={() => dispatch({ type: "exampleLeft" })}>
-                  {t("Leave example mode")}
-                </button>
-              </span>
-            )}
-            <EngineBadge />
+            {/* one unit, so a long screen row wraps its own tabs instead of stranding the engine chip (design review #9) */}
+            <span className={styles.status}>
+              {example && (
+                <span className={styles.example} data-testid="example-mode">
+                  <Tag type="blue" size="md">
+                    {t("Example mode")}
+                  </Tag>
+                  <Toggletip label={t("About example mode")} className={styles.tip}>
+                    {t("Analysis forms are pre-filled from the guided example, each value with its source. Save writes a normal Project file: the example settings are not saved, so reopening the file opens a normal Project.")}
+                  </Toggletip>
+                  <button type="button" onClick={() => dispatch({ type: "exampleLeft" })}>
+                    {t("Leave example mode")}
+                  </button>
+                </span>
+              )}
+              <EngineBadge />
+            </span>
           </div>
         </div>
       )}

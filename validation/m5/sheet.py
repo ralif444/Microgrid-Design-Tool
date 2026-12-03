@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 from typing import Any
 
 from m5 import layer2
@@ -20,6 +21,12 @@ class RefusedRecordError(ValueError):
 
 
 def _check(record: dict[str, Any]) -> None:
+    # P9: evidence is void once the engine changes after the evidence tag; the tag's commit locks it.
+    lock = os.environ.get("M5_ENGINE_COMMIT")
+    if lock and record.get("engine_git_commit") != lock:
+        raise RefusedRecordError(
+            f"engine commit {record.get('engine_git_commit')!r} is not the evidence engine {lock!r}: re-run the case"
+        )
     if record.get("engine_kind") != "REAL":
         raise RefusedRecordError(f"engine_kind {record.get('engine_kind')!r}: only REAL records")
     if record["result"].get("status_code") != "OK":

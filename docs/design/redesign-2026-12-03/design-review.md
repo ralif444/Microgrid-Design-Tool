@@ -3,7 +3,9 @@
 Scope: the running app (REAL engine 0.5.0), guided examples D1 and D2 after "Run the whole example". The screens checked were Start, Model, Check, Studies overview, Small-signal (M4a), Transient (M4b) and Report, at a 1440 × 900 viewport in the light theme.
 Maturity: L2. Carbon is bridged through `app/tokens.css`. There is no DESIGN.md and no lint tool, so DS compliance was checked by hand.
 Sub-agents: visual quality, UX heuristics, accessibility (measured with a script), DS compliance. Motion was skipped because the app has no animation worth reviewing.
-Total findings: 15 (P0: 1, P1: 3, P2: 8, P3: 3).
+Total findings: 15 (P0: 1, P1: 3, P2: 8, P3: 3). One (#2) was later withdrawn.
+
+**Status 2026-12-03:** all findings are done (D-125, D-126, D-127) except #2, which was withdrawn. #11 is done in part: the smallest text token and the chart text are now 13 px. The diagram (SLD) labels stay at 12 px.
 
 ## Verdict on density
 
@@ -35,7 +37,7 @@ The structure (areas Model, Check, Studies and Report, the diagram workspace, th
 
 | # | Category | Location | Issue | Effort | Fix |
 |---|---|---|---|---|---|
-| 2 | Bug, data loss (H3, H5) | Any full page load in example mode: refresh, typed URL, bookmark | The whole Project and all its runs are dropped without warning, and the page shows "Create or open a Project first". Example mode is never autosaved (by design, D-92), but nothing warns before the loss. | M | Add a `beforeunload` prompt while the Project is unsaved, or autosave example mode as a draft as well. |
+| 2 | ~~Bug, data loss (H3, H5)~~ **Withdrawn** | Any full page load in example mode | The Project is dropped on a full page load (example mode is never autosaved, D-92). **Correction:** a `beforeunload` guard already runs while the Project is unsaved (`components/ProjectFileMenu.tsx`), and an opened example is unsaved, so a real browser asks "Leave site?" first. The review's automated pane never shows that dialog, which is why no warning appeared. | — | None needed. |
 | 3 | UX, misleading verdict (H1, H2) | Report §1 Verdict on guided D2 | The report shows a green "Meets the limits" tick at the top for a design that is small-signal UNSTABLE. The instability first appears in §5. | M | Make one top verdict that combines M2, M4a and M4b, as in the mockup's "Report opening" view. |
 | 4 | Bug, content | Report in example mode | It said "Produced in example mode from the guided example D2." for every example, D1 included. **Fixed in this change:** the name now comes from the example id. | S | Done. |
 

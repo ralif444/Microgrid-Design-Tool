@@ -73,7 +73,7 @@ export function IndicatorPanel({ folded = false }: { folded?: boolean }) {
   const table = (
     <table aria-label={t("Validity indicators")} data-testid="indicator-panel">
       <caption>
-        {t("Validity indicators")}: {version === null ? t("threshold not yet calibrated") : t("threshold version {v}", { v: version })}
+        {t("Validity indicators")}: {version === null ? t("validity not yet calibrated") : t("validity range version {v}", { v: version })}
       </caption>
       <thead>
         <tr>

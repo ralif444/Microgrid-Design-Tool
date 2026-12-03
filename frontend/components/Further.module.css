@@ -13,6 +13,9 @@
 .form p:has(> select) { display: grid; grid-template-columns: var(--field-cols, var(--field-label) auto); align-items: center; gap: var(--space-1) var(--space-3); }
 .form p:has(> select) > select { justify-self: start; max-width: 100%; }
 .form p:has(> select) > :not(label):not(select) { grid-column: -2; }
+/* long preset labels ("SM-01 small load step +3 %…"): label above, select across the column (design review #14) */
+.form p.stack:has(> select) { grid-template-columns: 1fr; }
+.form p.stack:has(> select) > select { justify-self: stretch; }
 .source { font-size: var(--text-sm); color: var(--color-fg-muted); }
 .facts { max-width: var(--prose-max); }
 .record { color: var(--color-fg-muted); font-size: var(--text-sm); max-width: var(--prose-max); }

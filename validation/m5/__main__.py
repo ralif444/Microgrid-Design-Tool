@@ -1,6 +1,9 @@
 """CLI (Doc 13 §8 steps 5-7).
 
 python -m m5 sheet RECORD.json OUTDIR [--layer2]   input sheet JSON + PSIM parameter file
+python -m m5 diff RECORD_A.json RECORD_B.json      max abs/rel difference per quantity (P3)
+
+Set M5_ENGINE_COMMIT to the evidence tag's engine commit to refuse records of any other engine (P9).
 python -m m5 steady M1_RECORD.json PSIM.csv LAYER  Eq. 13.5 per quantity
 python -m m5 series M4B_RECORD.json PSIM.csv LAYER NRMSE and settling per signal
 python -m m5 class M4B_RECORD.json PSIM.csv        transient class, engine rule on the PSIM run
@@ -21,12 +24,16 @@ from pathlib import Path
 
 import numpy as np
 
-from m5 import compare, psim, sheet
+from m5 import compare, psim, sheet, tolerance
 
 
 def main(argv: list[str]) -> int:
     cmd, rec_path, *rest = argv
     rec = json.loads(Path(rec_path).read_text(encoding="utf-8"))
+    if cmd == "diff":
+        other = json.loads(Path(rest[0]).read_text(encoding="utf-8"))
+        print(json.dumps(tolerance.differences(rec, other), indent=1))
+        return 0
     if cmd == "sheet":
         odir = Path(rest[0])
         odir.mkdir(parents=True, exist_ok=True)

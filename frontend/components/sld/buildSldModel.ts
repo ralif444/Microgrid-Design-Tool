@@ -150,7 +150,7 @@ export function buildSldModel({ design, m1 = null, m2 = null, issues = [], margi
           rrow("Total load, active", m1.total_load_kw, "kW"),
           rrow("Total load, reactive", m1.total_load_kvar, "kvar"),
           rrow("Total losses", m1.total_losses_kw, "kW"),
-          { ...rrow("Validity indicator ε_X", m1.epsilon_x_ratio, "ratio"), note: "threshold not yet calibrated" },
+          { ...rrow("Validity indicator ε_X", m1.epsilon_x_ratio, "ratio"), note: "validity not yet calibrated" },
         ],
         !!m1,
       ),

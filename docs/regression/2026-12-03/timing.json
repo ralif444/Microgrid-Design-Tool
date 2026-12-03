@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-03",
+  "engine": {
+    "engine_kind": "REAL",
+    "engine_version": "0.5.0",
+    "engine_git_commit": "7cb9c9fa2862dc658aae1c4d3d8055bc2468589c"
+  },
+  "repeats": 10,
+  "rows": [
+    {
+      "case": "d1",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.008601299952715635,
+      "min_s": 0.007199999992735684
+    },
+    {
+      "case": "d1",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01022749999538064,
+      "min_s": 0.008623500005342066
+    },
+    {
+      "case": "d1",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.29672590002883226,
+      "min_s": 0.26770680001936853
+    },
+    {
+      "case": "d1",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01250609999988228,
+      "min_s": 0.010049300035461783
+    },
+    {
+      "case": "d1",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.05402699997648597,
+      "min_s": 0.04683629993814975
+    },
+    {
+      "case": "d2",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.008971500094048679,
+      "min_s": 0.007788299932144582
+    },
+    {
+      "case": "d2",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.011224300018511713,
+      "min_s": 0.009563000057823956
+    },
+    {
+      "case": "d2",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.5258325000759214,
+      "min_s": 0.44603460002690554
+    },
+    {
+      "case": "d2",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.018866200000047684,
+      "min_s": 0.01351100008469075
+    },
+    {
+      "case": "d2",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.0832436999771744,
+      "min_s": 0.05961309990379959
+    },
+    {
+      "case": "d2-lr",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.011371899978257716,
+      "min_s": 0.009270899929106236
+    },
+    {
+      "case": "d2-lr",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01345149998087436,
+      "min_s": 0.011568999965675175
+    },
+    {
+      "case": "d2-lr",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.26723140000831336,
+      "min_s": 0.22909080004319549
+    },
+    {
+      "case": "d2-lr",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01733040006365627,
+      "min_s": 0.015119399991817772
+    },
+    {
+      "case": "d2-lr",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.09397260006517172,
+      "min_s": 0.07614239992108196
+    },
+    {
+      "case": "d2-lf",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012350099976174533,
+      "min_s": 0.008696800097823143
+    },
+    {
+      "case": "d2-lf",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012552500003948808,
+      "min_s": 0.010164899984374642
+    },
+    {
+      "case": "d2-lf",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.17846279998775572,
+      "min_s": 0.15702090004924685
+    },
+    {
+      "case": "d2-lf",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.018402099958620965,
+      "min_s": 0.01374640001449734
+    },
+    {
+      "case": "d2-lf",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.08207399991806597,
+      "min_s": 0.06187949993181974
+    },
+    {
+      "case": "d2s",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.009721600101329386,
+      "min_s": 0.008554600062780082
+    },
+    {
+      "case": "d2s",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012238999945111573,
+      "min_s": 0.01040700008161366
+    },
+    {
+      "case": "d2s",
+      "type": "M2",
+      "status": "INFEASIBLE/CONSTRAINT_VIOLATED",
+      "max_s": 0.11688710004091263,
+      "min_s": 0.10669980000238866
+    },
+    {
+      "case": "d2s",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.017456000088714063,
+      "min_s": 0.01418520009610802
+    },
+    {
+      "case": "d2s",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.0843419999582693,
+      "min_s": 0.07323549990542233
+    },
+    {
+      "case": "d2h",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.010945099988020957,
+      "min_s": 0.009178699925541878
+    },
+    {
+      "case": "d2h",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012480100034736097,
+      "min_s": 0.010498699964955449
+    },
+    {
+      "case": "d2h",
+      "type": "M2",
+      "status": "INFEASIBLE/CONSTRAINT_VIOLATED",
+      "max_s": 0.10486850002780557,
+      "min_s": 0.08934189996216446
+    },
+    {
+      "case": "d2h",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.018202900071628392,
+      "min_s": 0.015861900057643652
+    },
+    {
+      "case": "d2h",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.08616880001500249,
+      "min_s": 0.07303309999406338
+    }
+  ]
+}

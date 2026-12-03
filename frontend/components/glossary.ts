@@ -52,22 +52,22 @@ export const GLOSSARY = {
   },
   eps_x: {
     term: "ε_X",
-    short: "Galat relatif reaktansi akibat asumsi A4. Indikator keabsahan; ambangnya dikalibrasi pada tahap 1.6.",
+    short: "Galat relatif reaktansi akibat asumsi A4. Indikator keabsahan; rentang keberlakuannya dikalibrasi pada tahap 1.6.",
     source: "Naskah Tabel 2.10, 4.2.7 Pers. (4.1); Doc 3 §2",
   },
   r_tau: {
     term: "r_τ",
-    short: "Indikator keabsahan asumsi A1: konstanta waktu saluran terbesar terhadap konstanta waktu filter daya terkecil. Ambangnya dikalibrasi pada tahap 1.6.",
+    short: "Indikator keabsahan asumsi A1: konstanta waktu saluran terbesar terhadap konstanta waktu filter daya terkecil. Rentang keberlakuannya dikalibrasi pada tahap 1.6.",
     source: "Naskah Tabel 2.10, 4.2.7 Pers. (4.23); Doc 3 §2",
   },
   kappa: {
     term: "κ",
-    short: "Indikator keabsahan asumsi A1: konstanta waktu saluran terbesar dikali besar nilai eigen dominan terbesar. Ambangnya dikalibrasi pada tahap 1.6.",
+    short: "Indikator keabsahan asumsi A1: konstanta waktu saluran terbesar dikali besar nilai eigen dominan terbesar. Rentang keberlakuannya dikalibrasi pada tahap 1.6.",
     source: "Naskah Tabel 2.10, 4.2.7 Pers. (4.23); Doc 3 §2",
   },
   r_in: {
     term: "r_in",
-    short: "Indikator keabsahan asumsi A2: konstanta waktu inner loop terhadap konstanta waktu filter daya terkecil. Ambangnya dikalibrasi pada tahap 1.6.",
+    short: "Indikator keabsahan asumsi A2: konstanta waktu inner loop terhadap konstanta waktu filter daya terkecil. Rentang keberlakuannya dikalibrasi pada tahap 1.6.",
     source: "Naskah Tabel 2.10, 4.2.7 Pers. (4.23); Doc 3 §2",
   },
   eigen: {

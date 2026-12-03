@@ -18,6 +18,7 @@ import { useLanguage } from "../../components/Language";
 import { IndicatorPanel, indicatorText, useIndicatorRows } from "../../components/IndicatorPanel";
 import { M1Results } from "../../components/M1Results";
 import { fixed, localDate } from "../../components/format";
+import { type Kpi, m3bKpis, m3dKpis, m4bKpis } from "../../components/kpi";
 import { ConstraintTable, KIND_WORDS, M2Results } from "../../components/M2Results";
 import { RequireProject } from "../../components/RequireProject";
 import { SldFigure } from "../../components/sld/SldFigure";
@@ -29,7 +30,7 @@ import { BarChart } from "../../components/charts/BarChart";
 import { ReportCharts } from "../../components/charts/ChartFrame";
 import { M4aCharts } from "../../components/M4aCharts";
 import { GUIDANCE, needsReactorAdvice } from "../../components/ReactorAdvice";
-import { useProject } from "../../store";
+import { latestRun, useProject } from "../../store";
 import styles from "./report.module.css";
 
 /** the reported run's own voltage limits as reference lines; 1.0 p.u. when none is set */
@@ -52,6 +53,15 @@ const MODEL_ASSUMPTIONS: [string, string, string][] = [
 const HAS_PAYLOAD = new Set(["FEASIBLE", "INFEASIBLE"]);
 
 type Summary = [string, number | string, string];
+
+type StudyType = "M3a" | "M3b" | "M3c" | "M3d" | "M4b";
+const STUDY_NAME: Record<StudyType, string> = { M3a: "Sensitivity (M3a)", M3b: "Sweep (M3b)", M3c: "Scenarios (M3c)", M3d: "Envelope (M3d)", M4b: "Transient (M4b)" };
+// the screens' own key figures where they have them; the sweep axis unit lives in the screen form, so none here
+const studyFigures = (type: StudyType, r: RunRecord): Kpi[] => {
+  if (r.result.status !== "FEASIBLE" || !r.result.payload) return [];
+  const p = r.result.payload as never;
+  return type === "M3b" ? m3bKpis(p, "").slice(0, 2) : type === "M3d" ? m3dKpis(p).slice(0, 2) : type === "M4b" ? m4bKpis(p) : [];
+};
 
 const VERDICT_NAME: Record<string, string> = { M4a: "small-signal", M4b: "transient" };
 const ROLE_ORDER: BannerText["role"][] = ["error", "warning", "caution", "attention", "neutral", "success"];
@@ -81,7 +91,8 @@ function Report() {
   const ps = latest("PS");
   const m4a = latest("M4a");
   const m4b = latest("M4b");
-  const used = [ps, m1, m2, m4a, m4b].filter((r): r is RunRecord => r !== null);
+  const studies = (["M3a", "M3b", "M3c", "M3d", "M4b"] as const).map((type) => [type, latest(type)] as const).filter((x): x is readonly [StudyType, RunRecord] => x[1] !== null);
+  const used = [ps, m1, m2, m4a, ...studies.map(([, r]) => r)].filter((r): r is RunRecord => r !== null);
 
   if (used.length === 0)
     return (
@@ -249,6 +260,31 @@ function Report() {
         </>
       )}
 
+      {studies.length > 0 && (
+        <>
+          {/* every study run in the Project, so "Run the whole example" leaves none unreported (design review #8) */}
+          <h3>{t("Other studies")}</h3>
+          <table aria-label={t("Other studies")}>
+            <thead>
+              <tr><th>{t("Study")}</th><th>{t("Outcome")}</th><th>{t("Key figures")}</th><th>{t("RunRecord id")}</th></tr>
+            </thead>
+            <tbody>
+              {studies.map(([type, r]) => (
+                <tr key={type}>
+                  <td>{t(STUDY_NAME[type])}</td>
+                  <td>
+                    {statusWord(type, r.result)}
+                    {current !== null && latestRun(runRecords, type, current) !== r && ` (${t("Out of date")})`}
+                  </td>
+                  <td>{studyFigures(type, r).map((k) => `${t(k.label)}: ${k.value === null ? "—" : typeof k.value === "string" ? t(k.value) : `${fixed(k.value, k.unit)} ${k.unit === "count" ? "" : k.unit}`.trim()}`).join("; ") || "—"}</td>
+                  <td><code title={r.record_id}>{r.record_id.slice(0, 8)}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+
       <h2>{t("6 Assumptions")}</h2>
       {psp && (
         <AdvisoryPanel label={t("Sizing advice basis")} title={t("Sizing advice (advice, not design data)")}>
@@ -297,6 +333,19 @@ function Report() {
           ))}
         </tbody>
       </table>
+      {/* the runs' result warnings, as the manuscript's report list names them (alignment B8) */}
+      <h3>{t("Warnings")}</h3>
+      {used.some((r) => (r.result.warnings ?? []).length > 0) ? (
+        <ul data-testid="report-warnings" className={styles.sentences}>
+          {used.flatMap((r) => (r.result.warnings ?? []).map((w, k) => (
+            <li key={`${r.record_id}-${k}`}>
+              {r.analysis_type}: <code>{w.code}</code> {w.message}
+            </li>
+          )))}
+        </ul>
+      ) : (
+        <p data-testid="report-warnings">{t("None.")}</p>
+      )}
       <CableReportSection current={current} />
       {ba && <BatteryReportSection record={ba} n={cbShown ? 9 : 8} />}
     </article>

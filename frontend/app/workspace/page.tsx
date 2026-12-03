@@ -52,8 +52,6 @@ function ElementList({ selected, onSelect, editable }: { selected: Selection; on
   const { design } = useProject();
   const dispatch = useProjectDispatch();
   const { full } = useSldModel();
-  const [busId, setBusId] = useState("");
-  const [busNote, setBusNote] = useState<string | null>(null);
   const firstBus = design.buses?.[0]?.id ?? null;
   // a new element opens in the inspector at once; the id is the one the reducer will give it
   const add = (collection: "inverters" | "lines" | "loads", kind: "inverter" | "line" | "load", row: Record<string, unknown>) => {
@@ -63,7 +61,8 @@ function ElementList({ selected, onSelect, editable }: { selected: Selection; on
   };
   const groups = [
     { title: "Inverters", kind: "inverter", list: full.inverters, add: () => add("inverters", "inverter", { bus_id: firstBus }), table: "/network/?tab=Inverters" },
-    { title: "Buses", kind: "bus", list: full.buses, add: null, table: "/network/" },
+    // same "+ Add" pattern as the other kinds (design review #13); the table editor still takes a typed id
+    { title: "Buses", kind: "bus", list: full.buses, add: () => { const id = nextId("B", design.buses ?? []); dispatch({ type: "rowAdded", collection: "buses", row: { id } }); onSelect({ kind: "bus", id }); }, table: "/network/" },
     { title: "Lines", kind: "line", list: full.lines, add: () => add("lines", "line", { from_bus_id: null, to_bus_id: null }), table: "/network/?tab=Lines" },
     { title: "Loads", kind: "load", list: full.loads, add: () => add("loads", "load", { bus_id: firstBus, p_kw: null, q_kvar: null }), table: "/loads/" },
   ] as const;
@@ -111,26 +110,6 @@ function ElementList({ selected, onSelect, editable }: { selected: Selection; on
               );
             })}
           </ul>
-          {editable && g.kind === "bus" && (
-            <form
-              className={styles.add}
-              onSubmit={(e) => {
-                e.preventDefault();
-                const id = busId.trim();
-                // rows are matched by id, so a blank or repeated id would edit and delete two buses at once
-                if (!id || (design.buses ?? []).some((b) => b.id === id)) return setBusNote(id ? t("Bus {id} already exists.", { id }) : t("Enter a bus id."));
-                setBusNote(null);
-                dispatch({ type: "rowAdded", collection: "buses", row: { id } });
-                onSelect({ kind: "bus", id });
-                setBusId("");
-              }}
-            >
-              <label htmlFor="ws-bus-id">{t("New bus id")}</label>
-              <input id="ws-bus-id" required value={busId} onChange={(e) => setBusId(e.target.value)} />
-              <button type="submit">{t("Add bus")}</button>
-              {busNote && <span role="alert">{busNote}</span>}
-            </form>
-          )}
           {editable && g.add && (
             <button type="button" className={styles.add} onClick={g.add}>
               {t("+ Add {kind}", { kind: t(g.kind) })}

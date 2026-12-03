@@ -77,7 +77,7 @@ export function bannerText(type: AnalysisType, r: AnalysisResult): BannerText {
       return {
         role: "error",
         headline: T("A solution was found but it is not physically possible, so it is not used."),
-        hint: T("Review loads, ratings and impedances; later analyses stay blocked."),
+        hint: T("Check Inverter and Line data; later analyses stay blocked."),
       };
     case "INPUT_INVALID":
       if (r.status_code === "SWEEP_CAP_EXCEEDED")

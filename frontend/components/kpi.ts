@@ -32,7 +32,7 @@ export function m1Kpis(p: M1Payload): Kpi[] {
     { label: "Total load, reactive", value: p.total_load_kvar, unit: "kvar", term: "kvar" },
     { label: "Total losses", value: p.total_losses_kw, unit: "kW", term: "kw" },
     { label: "Iterations", value: p.iterations, unit: "count" },
-    { label: "Validity indicator ε_X", value: p.epsilon_x_ratio, unit: "ratio", term: "eps_x", detail: "threshold not yet calibrated" },
+    { label: "Validity indicator ε_X", value: p.epsilon_x_ratio, unit: "ratio", term: "eps_x", detail: "validity not yet calibrated" },
   ];
 }
 

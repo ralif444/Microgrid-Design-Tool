@@ -11,13 +11,19 @@ import { fixedOr } from "./format";
 import { useLanguage } from "./Language";
 import { participationRows } from "./participation";
 
-export type EigRow = { k: number; re: number; im: number; zeta: number | null | undefined; f: number | undefined; dominant: boolean };
+// `pair`: the conjugate twin of a dominant eigenvalue, the same mode; the plot marks both (design review #15)
+export type EigRow = { k: number; re: number; im: number; zeta: number | null | undefined; f: number | undefined; dominant: boolean; pair: boolean };
+
+const twin = (a: { real_per_s: number; imag_per_s: number }, b: { real_per_s: number; imag_per_s: number }) =>
+  a.imag_per_s !== 0 && Math.abs(a.real_per_s - b.real_per_s) <= 1e-9 * Math.max(1, Math.abs(a.real_per_s)) && Math.abs(a.imag_per_s + b.imag_per_s) <= 1e-9 * Math.max(1, Math.abs(a.imag_per_s));
 
 export function eigenRows(p: M4aPayload): EigRow[] {
   const dom = new Set(p.dominant_modes.map((d) => d.eigenvalue_index));
+  const domEig = [...dom].map((k) => p.eigenvalues[k]).filter(Boolean);
   return p.eigenvalues.map((e, k) => {
     const m = p.modes.find((x) => x.eigenvalue_index === k);
-    return { k, re: e.real_per_s, im: e.imag_per_s, zeta: m?.damping_ratio, f: m?.frequency_hz, dominant: dom.has(k) };
+    const dominant = dom.has(k);
+    return { k, re: e.real_per_s, im: e.imag_per_s, zeta: m?.damping_ratio, f: m?.frequency_hz, dominant, pair: dominant || domEig.some((d) => twin(d, e)) };
   });
 }
 
@@ -37,7 +43,7 @@ export function M4aCharts({ p, record, reason }: { p: M4aPayload; record: RunRec
           {
             name: t("Eigenvalue"),
             values: eig.map((e) => e.im),
-            marker: (i) => (eig[i].dominant ? { m: "diamond", filled: true } : { m: "circle" }),
+            marker: (i) => (eig[i].pair ? { m: "diamond", filled: true } : { m: "circle" }),
             title: (i) => `#${eig[i].k}: ζ ${fixedOr(eig[i].zeta, "ratio")}, f ${fixedOr(eig[i].f, "Hz")} Hz${eig[i].dominant ? ` ${t("(dominant)")}` : ""}`,
           },
         ]}

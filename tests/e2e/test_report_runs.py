@@ -37,6 +37,8 @@ def test_fr_58_fr_59_report_shows_verdict_constraints_hash_table_chart(
     expect(page.get_by_role("table", name="Limiting constraints")).to_contain_text("Violated by")
     expect(page.get_by_role("img", name="Bus voltage (p.u.) dot chart")).to_be_visible()
     expect(page.get_by_role("table", name="Bus voltages")).to_be_visible()
+    # alignment B8: the runs' result warnings are listed (Fake runs carry ENGINE_KIND_FAKE)
+    expect(page.get_by_test_id("report-warnings")).to_contain_text("ENGINE_KIND_FAKE")
     trace = page.get_by_role("table", name="Traceability")
     expect(trace).to_contain_text("M2")
     expect(trace.locator("code").first).to_have_text(re.compile(r"^[0-9a-f]{64}$"))

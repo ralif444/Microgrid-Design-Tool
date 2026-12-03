@@ -105,7 +105,7 @@ export const ID_MODEL: Record<string, string> = {
   "Total load, reactive": "Total Load, reaktif",
   "Total losses": "Total rugi-rugi",
   "Validity indicator ε_X": "Indikator validitas ε_X",
-  "threshold not yet calibrated": "ambang belum dikalibrasi",
+  "validity not yet calibrated": "keabsahan belum dikalibrasi",
   "Voltage": "Tegangan",
   "Angle": "Sudut",
   "Required rating": "Rating yang diperlukan",
