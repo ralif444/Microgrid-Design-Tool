@@ -35,8 +35,10 @@ def test_fr_58_fr_59_report_shows_verdict_constraints_hash_table_chart(
     step(page, "Report")
     expect(page.get_by_test_id("verdict")).to_contain_text("Limits violated")
     expect(page.get_by_role("table", name="Limiting constraints")).to_contain_text("Violated by")
-    expect(page.get_by_role("img", name="Bus voltage (p.u.) bar chart")).to_be_visible()
+    expect(page.get_by_role("img", name="Bus voltage (p.u.) dot chart")).to_be_visible()
     expect(page.get_by_role("table", name="Bus voltages")).to_be_visible()
+    # alignment B8: the runs' result warnings are listed (Fake runs carry ENGINE_KIND_FAKE)
+    expect(page.get_by_test_id("report-warnings")).to_contain_text("ENGINE_KIND_FAKE")
     trace = page.get_by_role("table", name="Traceability")
     expect(trace).to_contain_text("M2")
     expect(trace.locator("code").first).to_have_text(re.compile(r"^[0-9a-f]{64}$"))
@@ -81,11 +83,13 @@ def test_fr_49_fr_50_fr_53_runs_export_import_rerun_and_project_file(
 
     page.get_by_role("link", name="Microgrid design tool").click()
     page.get_by_label("Project name").fill("Other")
-    page.get_by_role("button", name="Create project").click()  # just saved: nothing to discard, no question
+    # just saved: nothing to discard, no question
+    page.get_by_role("button", name="Create project").click()
     expect(page.get_by_test_id("project-name")).to_contain_text("Other")
 
     page.get_by_label("Open project file").set_input_files(saved)
-    page.get_by_role("dialog").get_by_role("button", name="Discard", exact=True).click()  # unsaved changes (K17, audit O9)
+    # unsaved changes (K17, audit O9)
+    page.get_by_role("dialog").get_by_role("button", name="Discard", exact=True).click()
     expect(page.get_by_test_id("project-name")).to_have_text("E2E project")
     step(page, "Run history")
     expect(rows).to_have_count(2)
@@ -116,12 +120,12 @@ def test_fr_85_example_opens_as_copy(server: Callable[[str], str], page: Page) -
     base = server("default")
     page.goto(base + "/")
     page.get_by_role("button", name="Open example D2:").click()
-    expect(page.get_by_test_id("project-name")).to_have_text(re.compile(r"^Example D2\s*\*unsaved"))
+    expect(page.get_by_test_id("project-name")).to_have_text(re.compile(r"^Guided example D2\s*\*unsaved"))
     step(page, "Network")
     page.get_by_role("tab", name="Inverters").click()
     expect(page.get_by_label("Rating (kVA) of INV2")).to_have_value("50")
     page.get_by_label("Rating (kVA) of INV2").fill("45")
     # The shipped example is unchanged: it is a static file of the frontend.
-    shipped = page.request.get(base + "/examples/d2.mgproj.json").json()
+    shipped = page.request.get(base + "/examples/guided-d2.mgproj.json").json()  # D-125
     assert shipped["inverters"][1]["rated_kva"] == 50
-    assert shipped["project"]["id"] == "example-d2"
+    assert shipped["project"]["id"] == "guided-d2"

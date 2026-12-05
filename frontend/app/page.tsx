@@ -1,6 +1,6 @@
 "use client";
 // S-01 Start (Doc 7 §2): create a new Project (FR-01) or open a Project file (header, D-47 K17),
-// or open an example Project as a new unsaved copy (Doc 12 FR-85), or the guided example D2, which also
+// or open an example Project as a new unsaved copy (Doc 12 FR-85), or the guided example D2 or D2-LR, which also
 // enters example mode (Doc 12 X9, FR-99); the action is hidden when its settings file is missing or invalid.
 // With no Project open, an autosave draft is offered for restore (plan F3; Doc 7 S-01): it goes through
 // the same file check as Open and stays unsaved.
@@ -11,8 +11,9 @@ import { getExample, getExampleSettings, getMeta, importProject } from "../api-c
 import type { ProjectFile } from "../api-types";
 import { clearDraft, DRAFT_REPLACE, readDraft, type Draft } from "../store/draft";
 import { parseExampleSettings, type ExampleSettings } from "../store/example";
-import { CANNOT_UNDO, useConfirmDelete } from "../components/ConfirmDelete";
+import { useConfirmDelete } from "../components/ConfirmDelete";
 import { Icon } from "../components/Icon";
+import { useLanguage } from "../components/Language";
 import { NumberField } from "../components/NumberField";
 import uiStyles from "../components/ui.module.css";
 import { UNSAVED_CONFIRM } from "../components/ProjectFileMenu";
@@ -20,7 +21,8 @@ import { useProject, useProjectDispatch } from "../store";
 import { HOME } from "../components/AreaNav";
 
 // Doc 13 §4 reference designs on the base catalogue (D-116), one example per design; each lists the
-// Doc 13 §5 validation cases it serves and what each case tests.
+// Doc 13 §5 validation cases it serves and what each case tests. Every example opens guided, with
+// every study screen prefilled (D-125); a missing or invalid settings file hides its button.
 const EXAMPLES: { key: string; label: string; cases: string[] }[] = [
   { key: "d1", label: "D1: one TRUMPF 50 kVA inverter, 20 kW + 8 kvar", cases: ["SS-01 steady state: V, f, P, Q, losses"] },
   {
@@ -34,12 +36,23 @@ const EXAMPLES: { key: string; label: string; cases: string[] }[] = [
       "The SM, DR and TS disturbances are presets on the Transient screen of the guided example",
     ],
   },
-  { key: "d2s", label: "D2S: D2 stressed, 2.4 × load, 65.22 kW + 26.09 kvar", cases: ["SS-03 steady state at 56 % of rating"] },
-  { key: "d2h", label: "D2H: D2 near the limit, 4.0 × load, 108.7 kW + 43.48 kvar", cases: ["SS-04 steady state at 94 % of rating"] },
+  {
+    key: "d2-lr",
+    label: "D2-LR: D2 with BLOCK coupling reactors (0.30 mH, 0.42 mH), small-signal stable",
+    cases: ["The D2 cases repeated on a stable design: SM, DR and TS compared by value, not only by class (Doc 13 §5)"],
+  },
+  {
+    key: "d2-lf",
+    label: "D2-LF: D2 on CIGRE LV benchmark feeder lengths (175 m, 140 m), small-signal unstable",
+    cases: ["Steady state on realistic feeder lengths; shows that length alone does not stabilise the design (Doc 13 §4)"],
+  },
+  { key: "d2s", label: "D2S: D2-LR stressed, 2.4 × load, 65.22 kW + 26.09 kvar", cases: ["SS-03 steady state at 56 % of rating"] },
+  { key: "d2h", label: "D2H: D2-LR near the limit, 4.0 × load, 108.7 kW + 43.48 kvar", cases: ["SS-04 steady state at 94 % of rating"] },
 ];
 
 export default function Home() {
   const { project, unsaved } = useProject();
+  const { t } = useLanguage();
   const dispatch = useProjectDispatch();
   const router = useRouter();
   const [name, setName] = useState("");
@@ -47,7 +60,7 @@ export default function Home() {
   const [hz, setHz] = useState<number | null>(50); // default 50, editable (Doc 3 §3.1)
   const [note, setNote] = useState<string | null>(null);
   const [engine, setEngine] = useState<string | null>(null);
-  const [guided, setGuided] = useState<ExampleSettings | null>(null);
+  const [guided, setGuided] = useState<Record<string, ExampleSettings>>({});
   const [draft, setDraft] = useState<Draft | null>(null);
   const { dialog, confirm, ask } = useConfirmDelete();
   useEffect(() => {
@@ -55,7 +68,12 @@ export default function Home() {
       setEngine(m.ok ? m.data.engine.engine_kind : null);
       if (m.ok && !project) setDraft(readDraft(m.data.schema_version));
     });
-    void getExampleSettings("guided-d2").then((s) => setGuided(s.ok ? parseExampleSettings(s.data) : null));
+    void Promise.all(EXAMPLES.map(({ key }) => getExampleSettings(`guided-${key}`))).then((all) =>
+      setGuided(Object.fromEntries(all.flatMap((s, i) => {
+        const p = s.ok ? parseExampleSettings(s.data) : null;
+        return p ? [[EXAMPLES[i].key, p]] : [];
+      }))),
+    );
   }, []);
 
   // a new Project is autosaved over the draft, so ask while the draft is still offered
@@ -105,75 +123,70 @@ export default function Home() {
 
   return (
     <>
-      <h1>Microgrid design tool</h1>
-      {engine === "FAKE" && <p>The calculation engine is the Fake Engine; results are placeholders.</p>}
-      <p>To continue earlier work, use “Open project file” in the header.</p>
+      <h1>{t("Microgrid design tool")}</h1>
+      {engine === "FAKE" && <p>{t("The calculation engine is the Fake Engine; results are placeholders.")}</p>}
+      <p>{t("To continue earlier work, use “Open project file” in the header.")}</p>
       {project && (
         <p>
-          Open Project: <Link href={HOME}>{project.name}</Link>
+          {t("Open Project:")} <Link href={HOME}>{project.name}</Link>
         </p>
       )}
       {draft && !project && (
-        <section aria-label="Unsaved work" className={uiStyles.blocked}>
+        <section aria-label={t("Unsaved work")} className={uiStyles.blocked}>
           <Icon name="clock" />
           <p className={uiStyles.draftText}>
-            Unsaved work from {new Date(draft.saved_at).toLocaleString()}: {draft.file.project.name}. It was kept in this browser, not saved to a
-            file; results are not kept, run them again.
+            {t("Unsaved work from {date}: {name}. It was kept in this browser, not saved to a file; results are not kept, run them again.", {
+              date: new Date(draft.saved_at).toLocaleString(),
+              name: draft.file.project.name,
+            })}
           </p>
           <span>
             <button type="button" className="primary" onClick={() => void restore(draft)}>
-              Restore unsaved work
+              {t("Restore unsaved work")}
             </button>{" "}
             <button
               type="button"
               onClick={() =>
-                confirm("Discard unsaved work?", `The unsaved work on ${draft.file.project.name} is removed from this browser. ${CANNOT_UNDO}`, () => {
+                confirm(t("Discard unsaved work?"), t("The unsaved work on {name} is removed from this browser. This cannot be undone.", { name: draft.file.project.name }), () => {
                   clearDraft();
                   setDraft(null);
                 })
               }
             >
-              Discard
+              {t("Discard")}
             </button>
           </span>
         </section>
       )}
       {dialog}
-      <form onSubmit={(e) => void create(e)} aria-label="New project">
-        <h2>New project</h2>
+      <form onSubmit={(e) => void create(e)} aria-label={t("New project")}>
+        <h2>{t("New project")}</h2>
         <p>
-          <label htmlFor="name">Project name</label>{" "}
+          <label htmlFor="name">{t("Project name")}</label>{" "}
           <input id="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
         </p>
         <p>
-          <NumberField id="kv" label="Nominal voltage, line-to-line" unit="kV" value={kv} onChange={setKv} />
+          <NumberField id="kv" label={t("Nominal voltage, line-to-line")} unit="kV" value={kv} onChange={setKv} />
         </p>
         <p>
-          <NumberField id="hz" label="Nominal frequency" unit="Hz" value={hz} onChange={setHz} />
+          <NumberField id="hz" label={t("Nominal frequency")} unit="Hz" value={hz} onChange={setHz} />
         </p>
-        <button type="submit">Create project</button>
-        {project && <span> (replaces the open Project)</span>}
+        <button type="submit">{t("Create project")}</button>
+        {project && <span> {t("(replaces the open Project)")}</span>}
       </form>
-      <section aria-label="Example projects">
-        <h2>Example projects</h2>
-        {guided && (
-          <div>
-            <button type="button" className="primary" onClick={() => void openExample(guided.project, guided)}>
-              Open guided example (D2)
-            </button>
-            <p>Every screen is pre-filled. Press Run on each step to see the whole pipeline.</p>
-          </div>
-        )}
-        <p>Reference designs of the validation plan, built from catalogue products (TRUMPF inverters, First Cable N2XY 4×16 mm² lines). Opening one makes a new unsaved copy.</p>
+      <section aria-label={t("Example projects")}>
+        <h2>{t("Example projects")}</h2>
+        <p>{t("Every screen is pre-filled. Press Run on each step to see the whole pipeline.")}</p>
+        <p>{t("Reference designs of the validation plan, built from catalogue products (TRUMPF inverters, First Cable N2XY 4×16 mm² lines). Opening one makes a new unsaved copy.")}</p>
         <ul>
-          {EXAMPLES.map(({ key, label, cases }) => (
+          {EXAMPLES.filter(({ key }) => guided[key]).map(({ key, label, cases }) => (
             <li key={key}>
-              <button type="button" onClick={() => void openExample(key)}>
-                Open example {label}
+              <button type="button" onClick={() => void openExample(guided[key].project, guided[key])}>
+                {t("Open example {label}", { label: t(label) })}
               </button>
-              <ul aria-label={`Validation cases of ${key.toUpperCase()}`}>
+              <ul aria-label={t("Validation cases of {key}", { key: key.toUpperCase() })}>
                 {cases.map((c) => (
-                  <li key={c}>{c}</li>
+                  <li key={c}>{t(c)}</li>
                 ))}
               </ul>
             </li>

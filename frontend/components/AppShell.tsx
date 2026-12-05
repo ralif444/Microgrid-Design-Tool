@@ -13,15 +13,16 @@ import { EngineBadge } from "./EngineBadge";
 import { AreaScreens, AreaTabs } from "./AreaNav";
 import { ProjectFileMenu } from "./ProjectFileMenu";
 import { Toggletip } from "./Term";
-import { LanguageSwitch } from "./Language";
+import { LanguageSwitch, useLanguage } from "./Language";
 import { ThemeSwitch } from "./ThemeSwitch";
 
 // The visible mark is a dot; the text stays for assistive tech and tests.
 export function UnsavedFlag() {
+  const { t } = useLanguage();
   return (
-    <span className={styles.unsaved} title="Unsaved changes">
+    <span className={styles.unsaved} title={t("Unsaved changes")}>
       <span aria-hidden="true" className={styles.dot} />
-      <span className="sr-only"> *unsaved</span>
+      <span className="sr-only"> {t("*unsaved")}</span>
     </span>
   );
 }
@@ -29,6 +30,7 @@ export function UnsavedFlag() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { project, unsaved, example } = useProject();
   const dispatch = useProjectDispatch();
+  const { t } = useLanguage();
   return (
     <>
       <Header aria-label="Microgrid Design Tool" className={styles.header}>
@@ -49,29 +51,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
         <span className={styles.spacer} />
         <Link href="/catalogue/" className={styles.util}>
-          Catalogue
+          {t("Catalogue")}
         </Link>
         <Link href="/about/" className={styles.util}>
-          About
+          {t("About")}
         </Link>
         <ProjectFileMenu />
         <ThemeSwitch className={styles.seg} />
         <LanguageSwitch className={styles.seg} />
-        {example && (
-          <span className={styles.example} data-testid="example-mode">
-            <Tag type="blue" size="md">
-              Example mode
-            </Tag>
-            <Toggletip label="About example mode" className={styles.tip}>
-              Analysis forms are pre-filled from the guided example D2, each value with its source. Save writes a
-              normal Project file: the example settings are not saved, so reopening the file opens a normal Project.
-            </Toggletip>
-            <button type="button" onClick={() => dispatch({ type: "exampleLeft" })}>
-              Leave example mode
-            </button>
-          </span>
-        )}
-        <EngineBadge />
+        {!project && <EngineBadge />}
       </Header>
       {project && (
         <div className={`no-print ${styles.below}`}>
@@ -79,6 +67,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Suspense fallback={null}>
               <AreaScreens />
             </Suspense>
+            {/* status of the open project, on the sub-tab row so the header stays one row (audit 2026-11-24) */}
+            {/* one unit, so a long screen row wraps its own tabs instead of stranding the engine chip (design review #9) */}
+            <span className={styles.status}>
+              {example && (
+                <span className={styles.example} data-testid="example-mode">
+                  <Tag type="blue" size="md">
+                    {t("Example mode")}
+                  </Tag>
+                  <Toggletip label={t("About example mode")} className={styles.tip}>
+                    {t("Analysis forms are pre-filled from the guided example, each value with its source. Save writes a normal Project file: the example settings are not saved, so reopening the file opens a normal Project.")}
+                  </Toggletip>
+                  <button type="button" onClick={() => dispatch({ type: "exampleLeft" })}>
+                    {t("Leave example mode")}
+                  </button>
+                </span>
+              )}
+              <EngineBadge />
+            </span>
           </div>
         </div>
       )}

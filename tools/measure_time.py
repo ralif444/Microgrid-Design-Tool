@@ -1,62 +1,42 @@
-"""WP 1.4.3: measure PS, M1, M2 request time on the Real Engine (NFR-04, Doc 9 A-01).
+"""WP 1.4.3 / P4: measure request time on the Real Engine (NFR-04, Doc 9 A-01, alignment P4).
 
 Usage: python tools/measure_time.py [repeats]   (default 10)
 
-Cases are the Doc 13 §4 reference designs D1, D2, D2S, D2H (440 V, 50 Hz), converted to
-contract units (Hz/kW = m_p / (2π·10⁻³), kV/kvar = n_q·√3, Doc 3 §1). Limits are the
-reference-design study settings of Doc 3 §3.7 (0.95–1.05 p.u., 49.75–50.25 Hz, μ = 1).
-Each request goes through the full HTTP pipeline; the largest wall time per type is reported.
+Cases are the catalogue reference designs shipped as examples (`frontend/public/examples/<id>.mgproj.json`,
+D-118). Types: PS, M1, M2, M4a and one M3b sweep with the guided example's axis and point metrics
+(D-125). Each request goes through the full HTTP pipeline; the largest and smallest wall time per
+case and type are printed and archived in `docs/regression/<date>/timing.json` with the engine identity.
 """
 
 from __future__ import annotations
 
-import math
+import datetime
+import json
 import subprocess
 import sys
 import time
 
-from _common import BACKEND, uv
+from _common import BACKEND, ROOT, uv
 
-# Doc 13 §4: (id, bus, kVA, m_p rad/(s·W), n_q V/VAR)
-D1_INV = [("INV1", "B1", 50.0, 5e-5, 5e-4)]
-D2_INV = [("INV1", "B1", 70.0, 5e-5, 5e-4), ("INV2", "B3", 45.0, 8e-5, 7e-4)]
-# (id, from, to, R Ω, X Ω)
-D1_LINES = [("L1", "B1", "B2", 0.02, 0.04)]
-D2_LINES = [*D1_LINES, ("L2", "B2", "B3", 0.025, 0.045)]
-CASES = {  # load at B2: kW, kvar
-    "D1": (["B1", "B2"], D1_LINES, D1_INV, 20.0, 8.0),
-    "D2": (["B1", "B2", "B3"], D2_LINES, D2_INV, 25.0, 10.0),
-    "D2S": (["B1", "B2", "B3"], D2_LINES, D2_INV, 60.0, 24.0),
-    "D2H": (["B1", "B2", "B3"], D2_LINES, D2_INV, 100.0, 40.0),
-}
+EXAMPLES = ROOT / "frontend" / "public" / "examples"
+CASES = ["d1", "d2", "d2-lr", "d2-lf", "d2s", "d2h"]
+SNAPSHOT_KEYS = ["buses", "lines", "loads", "load_profile", "inverters", "design_constraints"]
 
 
 def snapshot(case: str) -> dict:
-    buses, lines, invs, p, q = CASES[case]
+    d = json.loads((EXAMPLES / f"guided-{case}.mgproj.json").read_text(encoding="utf-8"))
+    p = d["project"]
     return {
-        "nominal_voltage_kv": 0.44,
-        "nominal_frequency_hz": 50.0,
-        "buses": [{"id": b} for b in buses],
-        "lines": [
-            {"id": i, "from_bus_id": f, "to_bus_id": t, "r_ohm_per_km": r, "x_ohm_per_km": x,
-             "length_km": 1.0}
-            for i, f, t, r, x in lines
-        ],
-        "loads": [{"id": "LD1", "bus_id": "B2", "p_kw": p, "q_kvar": q}],
-        "inverters": [
-            {"id": i, "bus_id": b, "rated_kva": s,
-             "frequency_droop_hz_per_kw": mp / (2 * math.pi * 1e-3),
-             "voltage_droop_kv_per_kvar": nq * math.sqrt(3),
-             "frequency_setpoint_hz": 50.0, "voltage_setpoint_kv": 0.44,
-             "tau_p_s": 0.05, "tau_q_s": 0.05}
-            for i, b, s, mp, nq in invs
-        ],
-        "design_constraints": {
-            "voltage_min_pu": 0.95, "voltage_max_pu": 1.05,
-            "frequency_min_hz": 49.75, "frequency_max_hz": 50.25,
-            "inverter_loading_limit_ratio": 1.0,
-        },
-    }  # fmt: skip
+        "nominal_voltage_kv": p["nominal_voltage_kv"],
+        "nominal_frequency_hz": p["nominal_frequency_hz"],
+        **{k: d[k] for k in SNAPSHOT_KEYS},
+    }
+
+
+def sweep_parameters(case: str) -> dict:
+    f = json.loads((EXAMPLES / f"guided-{case}.example.json").read_text(encoding="utf-8"))
+    fields = f["screens"]["sweep"]["fields"]
+    return {k: v["value"] for k, v in fields.items()}
 
 
 def inner(repeats: int) -> int:
@@ -66,8 +46,9 @@ def inner(repeats: int) -> int:
     from mgapp.main import create_app
 
     c = TestClient(create_app(Settings(engine=EngineChoice.REAL), serve_static=False))
-    print(f"engine {c.get('/api/meta').json()['engine']}, repeats {repeats}")
-    worst = {"PS": 0.0, "M1": 0.0, "M2": 0.0}
+    engine = c.get("/api/meta").json()["engine"]
+    print(f"engine {engine}, repeats {repeats}")
+    rows: list[dict] = []
     for case in CASES:
         snap = snapshot(case)
         base = {"project_snapshot": snap, "solver_config": {}}  # contract defaults (Doc 3 §5.1)
@@ -75,17 +56,18 @@ def inner(repeats: int) -> int:
             "PS": {"inverter_margin_ratio": 0.2, "unit_count": 1, "redundancy": 0},
             "M1": {},
             "M2": {"inverter_margin_ratio": 0.2, "line_margin_ratio": 0.2},
+            "M4a": {},
+            "M3b": sweep_parameters(case),
         }  # margins only steer advisory sizing, not run time
-        m1 = c.post("/api/analyses/M1", json={**base, "parameters": {}}).json()
-        rec = m1["run_record"]
+        rec = c.post("/api/analyses/M1", json={**base, "parameters": {}}).json()["run_record"]
         ref = {
             "record_id": rec["record_id"], "analysis_type": "M1",
             "snapshot_hash": rec["snapshot_hash"], "status": rec["result"]["status"],
             "result_hash": rec["result_hash"], "result_payload": rec["result"]["payload"],
         }  # fmt: skip
-        for t in worst:
-            body = {**base, "parameters": params[t]}
-            if t == "M2":
+        for t, prm in params.items():
+            body = {**base, "parameters": prm}
+            if t != "PS" and t != "M1":
                 body["depends_on"] = ref
             times, status = [], ""
             for _ in range(repeats):
@@ -94,9 +76,13 @@ def inner(repeats: int) -> int:
                 times.append(time.perf_counter() - t0)
                 status = f"{r['status']}/{r['status_code']}"
                 assert r["status"] != "INPUT_INVALID", r["diagnostics"]
-            worst[t] = max(worst[t], max(times))
-            print(f"{case:4} {t:3} {status:28} max {max(times):.4f} s  min {min(times):.4f} s")
-    print("worst per type:", {k: round(v, 4) for k, v in worst.items()})
+            rows.append({"case": case, "type": t, "status": status, "max_s": max(times), "min_s": min(times)})
+            print(f"{case:6} {t:3} {status:28} max {max(times):.4f} s  min {min(times):.4f} s")
+    today = datetime.date.today().isoformat()
+    out = ROOT / "docs" / "regression" / today / "timing.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"date": today, "engine": engine, "repeats": repeats, "rows": rows}, indent=2), encoding="utf-8")
+    print(f"written {out.relative_to(ROOT)}")
     return 0
 
 

@@ -6,7 +6,8 @@
 // `labelWidth` widens the category column for long names.
 import { memo, useMemo } from "react";
 import type { RunRecord } from "../../api-types";
-import { fixed, num } from "../format";
+import { fixed, numText } from "../format";
+import { useLanguage } from "../Language";
 import { ChartFrame } from "./ChartFrame";
 import { MarkerShape, Swatch } from "./marks";
 import { SERIES } from "./palette";
@@ -16,6 +17,7 @@ const W = 560;
 const BAR = 20;
 const GAP = 12;
 const M = { l: 72, r: 64, t: 22, b: 44 };
+const CHAR = 6.6; // width of one 12 px digit in viewBox units
 
 export type BarSeries = { name: string; values: (number | null)[] };
 export type RefLine = { value: number; label: string };
@@ -51,6 +53,7 @@ export const BarChart = memo(function BarChart({
   negative?: string;
   labelWidth?: number;
 }) {
+  const { t } = useLanguage();
   const band = dots ? BAR : BAR * series.length;
   const h = M.t + categories.length * (band + GAP) + M.b;
   const g = useMemo(() => {
@@ -58,12 +61,14 @@ export const BarChart = memo(function BarChart({
     const fin = vals.filter((v): v is number => v !== null);
     const raw: [number, number] = dots ? niceDomain(vals) : [Math.min(0, ...fin), Math.max(0, ...fin)];
     const d: [number, number] = raw[0] === raw[1] ? [raw[0], raw[0] + 1] : raw;
-    const ticks = niceTicks(d);
-    const dom: [number, number] = [Math.min(d[0], ticks[0]), Math.max(d[1], ticks[ticks.length - 1])];
     // room left of the plot for the value labels of negative bars, so they never meet a category name
-    const pad = !dots && fin.some((v) => v < 0) ? 36 : 0;
+    const neg = dots ? [] : fin.filter((v) => v < 0).map((v) => fixed(v, unit).length);
+    const pad = neg.length ? Math.max(...neg) * CHAR + 8 : 0;
+    // one tick per ~60 units of plot width, so long tick labels (-0.0012) never overlap
+    const ticks = niceTicks(d, Math.min(5, Math.max(2, Math.floor((W - M.r - labelWidth - pad) / 60))));
+    const dom: [number, number] = [Math.min(d[0], ticks[0]), Math.max(d[1], ticks[ticks.length - 1])];
     return { sx: linearScale(dom, [labelWidth + pad, W - M.r]), ticks, zero: dots ? null : 0, lo: dom[0] };
-  }, [series, refs, limits, dots, labelWidth]);
+  }, [series, refs, limits, dots, labelWidth, unit]);
   const multi = series.length > 1;
   return (
     <ChartFrame
@@ -71,9 +76,9 @@ export const BarChart = memo(function BarChart({
       record={record}
       note={note}
       legend={series.map((s, k) => ({ name: s.name, swatch: <Swatch color={SERIES[k % SERIES.length]} dash={dots ? undefined : "bar"} marker={dots ? "circle" : undefined} filled /> }))}
-      data={{ columns: [categoryTitle, ...series.map((s) => (multi ? `${s.name}, ${valueTitle}` : valueTitle)), ...(limits ? [`Limit (${unit})`] : [])], rows: categories.map((c, i) => [c, ...series.map((s) => s.values[i] ?? null), ...(limits ? [limits[i] ?? null] : [])]) }}
+      data={{ columns: [categoryTitle, ...series.map((s) => (multi ? `${s.name}, ${valueTitle}` : valueTitle)), ...(limits ? [t("Limit ({unit})", { unit })] : [])], rows: categories.map((c, i) => [c, ...series.map((s) => s.values[i] ?? null), ...(limits ? [limits[i] ?? null] : [])]) }}
     >
-      <svg role="img" aria-label={`${valueTitle} ${dots ? "dot" : "bar"} chart, ${categories.length} ${dots ? "points" : "bars"}`} viewBox={`0 0 ${W} ${h}`} className="chart-svg">
+      <svg role="img" aria-label={t("{title} {kind} chart, {n} {what}", { title: valueTitle, kind: t(dots ? "dot" : "bar"), n: categories.length, what: t(dots ? "points" : "bars") })} viewBox={`0 0 ${W} ${h}`} className="chart-svg">
         {negative && g.zero !== null && g.lo < 0 && (
           <g>
             <rect x={g.sx(g.lo)} y={M.t} width={g.sx(0) - g.sx(g.lo)} height={h - M.t - M.b} className="chart-negative" />
@@ -86,7 +91,7 @@ export const BarChart = memo(function BarChart({
           <g key={t}>
             <line x1={g.sx(t)} x2={g.sx(t)} y1={M.t} y2={h - M.b} className="chart-grid" />
             <text x={g.sx(t)} y={h - M.b + 16} textAnchor="middle">
-              {num(t)}
+              {numText(t)}
             </text>
           </g>
         ))}

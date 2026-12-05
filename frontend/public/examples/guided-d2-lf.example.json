@@ -1,0 +1,340 @@
+{
+  "example_settings_version": 1,
+  "id": "guided-d2-lf",
+  "project": "guided-d2-lf",
+  "screens": {
+    "sizing": {
+      "fields": {
+        "inverter_margin_ratio": {
+          "value": 0.2,
+          "source": "Author's study setting, D-92 K230"
+        },
+        "unit_count": {
+          "value": 2,
+          "source": "Author's study setting (the 2 inverter(s) of D2-LF), user decision 2026-12-03, D-125"
+        },
+        "redundancy": {
+          "value": 0,
+          "source": "Author's study setting, D-92 K230"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "Sizing advice (PS, saran kapasitas awal) estimates the inverter capacity from the load data alone, before a network exists, so it ignores line losses and voltage drop. The example fills the inverter margin and the number of units; press Run to see the advice. Do not Accept it here: accepting replaces the inverters with equal units, and the rest of the example would no longer match D2-LF. Press Skip and go on to the network.",
+        "source": "manuscript 4.2.2; FR-09"
+      }
+    },
+    "constraint-check": {
+      "fields": {
+        "inverter_margin_ratio": {
+          "value": 0.2,
+          "source": "Author's study setting (demo script step 5, D-70), D-92 K230"
+        },
+        "line_margin_ratio": {
+          "value": 0.2,
+          "source": "Author's study setting (demo script step 5, D-70), D-92 K230"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "The constraint check (M2) compares the M1 operating point with the limits and gives a verdict, the margin of each check and the limiting constraint. Checks with an empty limit appear in the not-evaluated list. The loadability margins λ_c and λ_s tell how far the load can be scaled while a solution exists; they are not a stability limit.",
+        "source": "manuscript 4.2.4; Eq. 4.15, 4.18"
+      }
+    },
+    "sensitivity": {
+      "fields": {
+        "parameter_paths": {
+          "value": [
+            "inverters/INV1/frequency_droop_hz_per_kw",
+            "inverters/INV1/voltage_droop_kv_per_kvar",
+            "inverters/INV1/rated_kva",
+            "inverters/INV2/frequency_droop_hz_per_kw",
+            "inverters/INV2/voltage_droop_kv_per_kvar",
+            "inverters/INV2/rated_kva"
+          ],
+          "source": "Author's study setting (droop gains and ratings of both inverters), D-92 K230"
+        },
+        "output_metrics": {
+          "value": [
+            "SYSTEM_FREQUENCY",
+            "MIN_BUS_VOLTAGE",
+            "MAX_BUS_VOLTAGE",
+            "MAX_INVERTER_LOADING",
+            "MAX_LINE_CURRENT",
+            "TOTAL_LOSSES"
+          ],
+          "source": "Author's study setting (all six metrics of Doc 3 §6.4), D-92 K230"
+        },
+        "step_relative": {
+          "value": 0.01,
+          "source": "Author's study setting (1 % relative step, Eq. 4.17), user decision 2026-12-03, D-125"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "Sensitivity (M3a) changes each selected parameter by a small relative step and shows how each output metric responds. The example selects the droop gains and ratings of both inverters and all output metrics. The example uses a relative step of one percent.",
+        "source": "manuscript 4.2.5; Eq. 4.17"
+      }
+    },
+    "sweep": {
+      "fields": {
+        "axis": {
+          "value": {
+            "kind": "LOAD_SCALE",
+            "range_min": 1.0,
+            "range_max": 4.0,
+            "step_count": 16
+          },
+          "source": "Author's study setting (1.0 – 4.0 × the D2 load in 16 points, so D2, D2S (2.4 ×) and D2H (4.0 ×) of Doc 13 §4 are grid points), user decision 2026-12-03, D-125"
+        },
+        "point_metrics": {
+          "value": [
+            "ZETA_MIN"
+          ],
+          "source": "Author's study setting (no LAMBDA_C per point, D-67), D-92 K230"
+        },
+        "include_eigenvalues": {
+          "value": false,
+          "source": "Author's study setting, D-92 K230"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "A sweep (M3b) repeats the power flow along one axis and shows how the metrics change along it. The example scales the load over a range that covers D2, D2S and D2H, and records the minimum damping ratio at each point. It uses sixteen points, so D2, D2S and D2H fall on grid points.",
+        "source": "manuscript 4.2.5; Doc 13 §4"
+      }
+    },
+    "envelope": {
+      "fields": {
+        "axis_x": {
+          "value": {
+            "kind": "LOAD_SCALE",
+            "range_min": 1.0,
+            "range_max": 4.0,
+            "step_count": 16
+          },
+          "source": "Author's study setting (same axis as the sweep), user decision 2026-12-03, D-125"
+        },
+        "axis_y": {
+          "value": {
+            "kind": "SCALE_FACTOR",
+            "element_set": [
+              "inverters/INV1",
+              "inverters/INV2"
+            ],
+            "field": "frequency_droop_hz_per_kw",
+            "range_min": 0.5,
+            "range_max": 2.0,
+            "step_count": 7
+          },
+          "source": "Author's study setting (frequency droop gain k_P of every inverter scaled 0.5 – 2.0 ×, 7 points; one shared factor keeps the per-unit droop equal, so sharing stays rating-proportional), user decision 2026-12-03, D-125"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "The envelope (M3d) sweeps two axes at once and maps where the design stays feasible. The example scales the load on X (the sweep axis) and the frequency droop gain k_P of every inverter on Y, from half to twice its value, the main design lever of the droop control, so the map shows how much droop the load range allows.",
+        "source": "manuscript 4.2.5"
+      }
+    },
+    "transient": {
+      "fields": {
+        "settling": {
+          "value": {
+            "frequency_band_hz": 0.05,
+            "voltage_band_kv": 0.0088,
+            "window_s": 0.5
+          },
+          "source": "Author's declared settling convention (2 % style: frequency band 0.05 Hz, voltage band 0.02 p.u. of 0.44 kV, final window 0.5 s), D-121; Doc 13 §6"
+        }
+      },
+      "needs_value": [],
+      "presets": [
+        {
+          "id": "SM-01",
+          "label": "SM-01 small load step +3 %: dominant mode",
+          "source": "Doc 13 §5 case SM-01 (small-signal check: the dominant mode, unstable on the catalogue D2) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "LOAD_STEP",
+              "element_id": "L1",
+              "magnitude": 0.815,
+              "magnitude_kvar": 0.326,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 3.0
+          }
+        },
+        {
+          "id": "SM-02",
+          "label": "SM-02 P* step +2.14 % of INV1: dominant mode",
+          "source": "Doc 13 §5 case SM-02 (small-signal check from a reference step) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "REFERENCE_STEP",
+              "element_id": "INV1",
+              "reference": "P_SETPOINT",
+              "magnitude": 1.607,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 3.0
+          }
+        },
+        {
+          "id": "DR-01",
+          "label": "DR-01 load step +10 %: dynamic response",
+          "source": "Doc 13 §5 case DR-01 (settling, overshoot and RoCoF after a load step) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "LOAD_STEP",
+              "element_id": "L1",
+              "magnitude": 2.717,
+              "magnitude_kvar": 1.087,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 4.0
+          }
+        },
+        {
+          "id": "DR-02",
+          "label": "DR-02 P* step +2.86 % of INV1: dynamic response",
+          "source": "Doc 13 §5 case DR-02 (response to a power-reference step) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "REFERENCE_STEP",
+              "element_id": "INV1",
+              "reference": "P_SETPOINT",
+              "magnitude": 2.143,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 4.0
+          }
+        },
+        {
+          "id": "TS-01",
+          "label": "TS-01 load +300 %: large disturbance",
+          "source": "Doc 13 §5 case TS-01 (transient class after a large load step (to the D2H level)) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "LOAD_STEP",
+              "element_id": "L1",
+              "magnitude": 81.51,
+              "magnitude_kvar": 32.61,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 5.0
+          }
+        },
+        {
+          "id": "TS-02",
+          "label": "TS-02 INV2 trip: inverter outage",
+          "source": "Doc 13 §5 case TS-02 (transient class when INV2 trips and INV1 carries the load) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "INVERTER_OUTAGE",
+              "element_id": "INV2",
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 5.0
+          }
+        },
+        {
+          "id": "TS-03",
+          "label": "TS-03 P* step +21.43 % of INV1: large reference step",
+          "source": "Doc 13 §5 case TS-03 (transient class after a large reference step) magnitudes applied to D2-LF (same load and INV1 as D2); not a Doc 13 §5 case on D2-LF, user decision 2026-12-03, D-125",
+          "fields": {
+            "disturbance": {
+              "kind": "REFERENCE_STEP",
+              "element_id": "INV1",
+              "reference": "P_SETPOINT",
+              "magnitude": 16.071,
+              "start_time_s": 1.0,
+              "duration_s": null
+            },
+            "simulation_end_s": 5.0
+          }
+        }
+      ],
+      "guidance": {
+        "text": "Transient stability (M4b) simulates one disturbance in time on the reduced-order model. The presets are the D2 disturbances of the PSIM validation basis applied to D2-LF, which has the same load and INV1; they are study cases here, not validation cases. D2-LF is small-signal unstable but grows slowly, so compare how long each response holds against D2.",
+        "source": "manuscript 4.2.6; Doc 13 §5, §6"
+      }
+    },
+    "loads": {
+      "fields": {},
+      "guidance": {
+        "text": "The guided example D2-LF is D2 on the CIGRE LV benchmark residential feeder lengths without coupling reactors. It shows that realistic lengths alone do not stabilise D2: the dominant mode is still unstable, but grows slowly. The steady-state sharing case of the validation basis compares it numerically.",
+        "source": "Doc 13 §4, §5; Doc 9 D-116, D-119, D-120"
+      }
+    },
+    "network": {
+      "fields": {},
+      "guidance": {
+        "text": "The network is radial as in D2, on the CIGRE LV benchmark residential feeder lengths, N2XY cable. Nothing needs to change here for the example.",
+        "source": "Doc 13 §4 (D-120); Doc 3 §3.3"
+      }
+    },
+    "constraints": {
+      "fields": {},
+      "guidance": {
+        "text": "Limits are study settings chosen for a design, not values from a standard. The example uses the reference-design study settings for voltage, frequency and inverter loading. The line-current limit and the balance tolerance are left empty on purpose: an empty limit is \"not evaluated\", listed separately and never counted as satisfied.",
+        "source": "manuscript 4.2.4; Doc 3 §3.7"
+      }
+    },
+    "power-flow": {
+      "fields": {},
+      "guidance": {
+        "text": "Power flow (M1) solves the droop equations with frequency as a state and no slack bus. Look at the common frequency, at how the droop gains share the active power between INV1 and INV2, and at the power-sharing advice, which compares that sharing with rating-proportional sharing and is not a constraint. The validity indicators tell whether the model assumptions hold for this design.",
+        "source": "manuscript 4.2.3, 4.2.7; Doc 12 P9"
+      }
+    },
+    "scenarios": {
+      "fields": {},
+      "guidance": {
+        "text": "Scenario comparison (M3c) runs every scenario and compares each one with the reference scenario. The example holds D2-LF base as the reference and the other load levels of the validation basis as load overrides. \"Generate N−1 scenarios\" adds one scenario per inverter with that inverter removed.",
+        "source": "manuscript 4.2.5; Doc 13 §4; FR-80"
+      }
+    },
+    "small-signal": {
+      "fields": {},
+      "guidance": {
+        "text": "Small-signal stability (M4a) linearises the reduced-order model at the M1 operating point. On D2-LF the dominant mode is still unstable, with a slowly growing oscillation: the longer feeders weaken the coupling but do not damp it. Compare it with D2 (fast growth) and D2-LR (stable).",
+        "source": "manuscript 4.2.6; Doc 13 §4 (Real Engine results, D-120)"
+      }
+    },
+    "report": {
+      "fields": {},
+      "guidance": {
+        "text": "The report lists every run of this Project with its Status, the engine that produced it and its snapshot and result hashes, so each result can be traced and re-run. The results are not yet validated against PSIM.",
+        "source": "Doc 7 S-16; Doc 13 §1"
+      }
+    },
+    "cable-sizing": {
+      "fields": {
+        "settings": {
+          "value": {
+            "method": "D_DUCT",
+            "conductor": "CU",
+            "insulation": "XLPE",
+            "ambient_temp_c": 20,
+            "soil_resistivity_k_m_per_w": 2.5,
+            "grouping_count": 1,
+            "grouping_arrangement": "DUCT_TOUCHING",
+            "cable_construction": "MULTICORE"
+          },
+          "source": "PUIL 2011 / IEC 60364-5-52 reference conditions: ground 20 °C (A.52-15), soil 2.5 K·m/W (A.52-16), one circuit (A.52-19, factor 1, so the arrangement has no effect); Cu and XLPE from the catalogue cable N2XY, multicore; buried in duct (method D); user decision 2026-12-03, D-125"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "Cable and breaker sizing checks each feeder against the cable tables. The example fills the installation with the reference conditions of the tables (buried duct, the reference ground temperature and soil resistivity, one circuit) and the conductor and insulation of the catalogue cable N2XY. Load your table file (cable_tables.json), run M2 first, then press Run.",
+        "source": "Doc 12 X10; CABLE_BREAKER_SIZING_GUIDE §2.2; PUIL 2011 A.52"
+      }
+    }
+  }
+}

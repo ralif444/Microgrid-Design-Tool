@@ -2,7 +2,7 @@
 .frame { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); max-width: 40rem; background: var(--cds-layer-01); border: var(--border-width) solid var(--color-border); }
 .title { font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
 .plot { overflow-x: auto; position: relative; }
-.plot svg { display: block; width: 100%; min-width: 30rem; height: auto; font-size: 12px; fill: var(--cds-text-primary); }
+.plot svg { display: block; width: 100%; min-width: 30rem; height: auto; font-size: 13px; fill: var(--cds-text-primary); }
 .plot :global(.chart-grid) { stroke: var(--cds-border-subtle-01); }
 .plot :global(.chart-axis) { stroke: var(--cds-border-strong-01); }
 .plot :global(.chart-ref) { stroke: var(--cds-text-primary); stroke-dasharray: 4 3; }

@@ -64,13 +64,15 @@
             "TOTAL_LOSSES"
           ],
           "source": "Author's study setting (all six metrics of Doc 3 §6.4), D-92 K230"
+        },
+        "step_relative": {
+          "value": 0.01,
+          "source": "Author's study setting (1 % relative step, Eq. 4.17), user decision 2026-12-03, D-125"
         }
       },
-      "needs_value": [
-        "step_relative"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "Sensitivity (M3a) changes each selected parameter by a small relative step and shows how each output metric responds. The example selects the droop gains and ratings of both inverters and all output metrics. Enter a relative step: the example does not set one, because the method has no default step.",
+        "text": "Sensitivity (M3a) changes each selected parameter by a small relative step and shows how each output metric responds. The example selects the droop gains and ratings of both inverters and all output metrics. The example uses a relative step of one percent.",
         "source": "manuscript 4.2.5; Eq. 4.17"
       }
     },
@@ -80,9 +82,10 @@
           "value": {
             "kind": "LOAD_SCALE",
             "range_min": 1.0,
-            "range_max": 4.0
+            "range_max": 4.0,
+            "step_count": 16
           },
-          "source": "Author's study setting (spans D2, D2S and D2H of Doc 13 §4), D-92 K230"
+          "source": "Author's study setting (1.0 – 4.0 × the D2 load in 16 points, so D2, D2S (2.4 ×) and D2H (4.0 ×) of Doc 13 §4 are grid points), user decision 2026-12-03, D-125"
         },
         "point_metrics": {
           "value": [
@@ -95,11 +98,9 @@
           "source": "Author's study setting, D-92 K230"
         }
       },
-      "needs_value": [
-        "axis.step_count"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "A sweep (M3b) repeats the power flow along one axis and shows how the metrics change along it. The example scales the load over a range that covers D2, D2S and D2H, and records the minimum damping ratio at each point. Enter the number of points: the example does not set it.",
+        "text": "A sweep (M3b) repeats the power flow along one axis and shows how the metrics change along it. The example scales the load over a range that covers D2, D2S and D2H, and records the minimum damping ratio at each point. It uses sixteen points, so D2, D2S and D2H fall on grid points.",
         "source": "manuscript 4.2.5; Doc 13 §4"
       }
     },
@@ -109,30 +110,49 @@
           "value": {
             "kind": "LOAD_SCALE",
             "range_min": 1.0,
-            "range_max": 4.0
+            "range_max": 4.0,
+            "step_count": 16
           },
-          "source": "Author's study setting (same range as the sweep), D-92 K230"
+          "source": "Author's study setting (same axis as the sweep), user decision 2026-12-03, D-125"
+        },
+        "axis_y": {
+          "value": {
+            "kind": "SCALE_FACTOR",
+            "element_set": [
+              "inverters/INV1",
+              "inverters/INV2"
+            ],
+            "field": "frequency_droop_hz_per_kw",
+            "range_min": 0.5,
+            "range_max": 2.0,
+            "step_count": 7
+          },
+          "source": "Author's study setting (frequency droop gain k_P of every inverter scaled 0.5 – 2.0 ×, 7 points; one shared factor keeps the per-unit droop equal, so sharing stays rating-proportional), user decision 2026-12-03, D-125"
         }
       },
-      "needs_value": [
-        "axis_x.step_count",
-        "axis_y"
-      ],
+      "needs_value": [],
       "guidance": {
-        "text": "The envelope (M3d) sweeps two axes at once and maps where the design stays feasible. The example sets the X axis to the load scale over the same range as the sweep. Choose the Y axis and the number of points on both axes: the example does not set them.",
+        "text": "The envelope (M3d) sweeps two axes at once and maps where the design stays feasible. The example scales the load on X (the sweep axis) and the frequency droop gain k_P of every inverter on Y, from half to twice its value, the main design lever of the droop control, so the map shows how much droop the load range allows.",
         "source": "manuscript 4.2.5"
       }
     },
     "transient": {
-      "fields": {},
-      "needs_value": [
-        "settling"
-      ],
+      "fields": {
+        "settling": {
+          "value": {
+            "frequency_band_hz": 0.05,
+            "voltage_band_kv": 0.0088,
+            "window_s": 0.5
+          },
+          "source": "Author's declared settling convention (2 % style: frequency band 0.05 Hz, voltage band 0.02 p.u. of 0.44 kV, final window 0.5 s), D-121; Doc 13 §6"
+        }
+      },
+      "needs_value": [],
       "presets": [
         {
           "id": "SM-01",
           "label": "SM-01 small load step +3 %: dominant mode",
-          "source": "Doc 13 §5 case SM-01 (small-signal check: ring-down gives the dominant mode); magnitude kept as the same % of load or of INV1 rating on the catalogue design, D-116; duration read as permanent, D-92 K232",
+          "source": "Doc 13 §5 case SM-01 (small-signal check: the dominant mode, unstable on the catalogue D2); magnitude kept as the same % of load or of INV1 rating on the catalogue design, D-116; duration read as permanent, D-92 K232",
           "fields": {
             "disturbance": {
               "kind": "LOAD_STEP",
@@ -241,8 +261,8 @@
         }
       ],
       "guidance": {
-        "text": "Transient stability (M4b) simulates one disturbance in time on the reduced-order model. The example disturbances are the D2 cases of the PSIM validation basis: the small-signal cases (SM) are small steps for the dominant mode, the dynamic-response cases (DR) medium steps, and the transient cases (TS) large disturbances for the transient class. Load steps are a share of the D2 load and P* steps a share of the INV1 rating, as in the validation cases. RoCoF is reported as a description, not a pass or fail. The settling criteria are not set in the example, so the response gets no transient class until you enter them.",
-        "source": "manuscript 4.2.6; Doc 13 §5"
+        "text": "Transient stability (M4b) simulates one disturbance in time on the reduced-order model. The example disturbances are the D2 cases of the PSIM validation basis: the small-signal cases (SM) are small steps for the dominant mode, the dynamic-response cases (DR) medium steps, and the transient cases (TS) large disturbances for the transient class. Load steps are a share of the D2 load and P* steps a share of the INV1 rating, as in the validation cases. RoCoF is reported as a description, not a pass or fail. The example fills the settling criteria with the author's declared bands, so each response gets a transient class. Because D2 is small-signal unstable, the steps grow into an oscillation until the network solution is lost; only the INV2 trip recovers, since INV1 alone has no inverter-to-inverter mode.",
+        "source": "manuscript 4.2.6; Doc 13 §5, open point 7 (D-118)"
       }
     },
     "loads": {
@@ -276,15 +296,15 @@
     "scenarios": {
       "fields": {},
       "guidance": {
-        "text": "Scenario comparison (M3c) runs every scenario and compares each one with the reference scenario. The example holds D2 base as the reference and the stressed designs D2S and D2H as load overrides. \"Generate N−1 scenarios\" adds one scenario per inverter with that inverter removed.",
+        "text": "Scenario comparison (M3c) runs every scenario and compares each one with the reference scenario. The example holds D2 base as the reference and the load levels of D2S and D2H as load overrides on D2 itself (the D2S and D2H example files also carry the coupling reactors). \"Generate N−1 scenarios\" adds one scenario per inverter with that inverter removed.",
         "source": "manuscript 4.2.5; Doc 13 §4; FR-80"
       }
     },
     "small-signal": {
       "fields": {},
       "guidance": {
-        "text": "Small-signal stability (M4a) linearises the reduced-order model at the M1 operating point. Look at the eigenvalues, the damping of the dominant mode and the participation factors, which show the states that take part in that mode. The inner-loop time constant τ_in is left empty, so the indicator r_in is not evaluated, and without a damping threshold there is no pass or fail on damping.",
-        "source": "manuscript 4.2.6, 4.2.7"
+        "text": "Small-signal stability (M4a) linearises the reduced-order model at the M1 operating point. Look at the eigenvalues, the damping of the dominant mode and the participation factors, which show the states that take part in that mode. The inner-loop time constant τ_in is left empty, so the indicator r_in is not evaluated, and without a damping threshold there is no pass or fail on damping. On this catalogue D2 the dominant mode is unstable (an oscillation with a positive real part): the real cable's high R/X couples the two inverters too tightly for this droop. The PSIM validation checks that mode, it does not expect a ring-down.",
+        "source": "manuscript 4.2.6, 4.2.7; Doc 13 §4, §5 (D-118)"
       }
     },
     "report": {
@@ -292,6 +312,28 @@
       "guidance": {
         "text": "The report lists every run of this Project with its Status, the engine that produced it and its snapshot and result hashes, so each result can be traced and re-run. The results are not yet validated against PSIM.",
         "source": "Doc 7 S-16; Doc 13 §1"
+      }
+    },
+    "cable-sizing": {
+      "fields": {
+        "settings": {
+          "value": {
+            "method": "D_DUCT",
+            "conductor": "CU",
+            "insulation": "XLPE",
+            "ambient_temp_c": 20,
+            "soil_resistivity_k_m_per_w": 2.5,
+            "grouping_count": 1,
+            "grouping_arrangement": "DUCT_TOUCHING",
+            "cable_construction": "MULTICORE"
+          },
+          "source": "PUIL 2011 / IEC 60364-5-52 reference conditions: ground 20 °C (A.52-15), soil 2.5 K·m/W (A.52-16), one circuit (A.52-19, factor 1, so the arrangement has no effect); Cu and XLPE from the catalogue cable N2XY, multicore; buried in duct (method D); user decision 2026-12-03, D-125"
+        }
+      },
+      "needs_value": [],
+      "guidance": {
+        "text": "Cable and breaker sizing checks each feeder against the cable tables. The example fills the installation with the reference conditions of the tables (buried duct, the reference ground temperature and soil resistivity, one circuit) and the conductor and insulation of the catalogue cable N2XY. Load your table file (cable_tables.json), run M2 first, then press Run.",
+        "source": "Doc 12 X10; CABLE_BREAKER_SIZING_GUIDE §2.2; PUIL 2011 A.52"
       }
     }
   }

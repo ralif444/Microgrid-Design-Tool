@@ -44,6 +44,7 @@ class Cb:
             Settings(feature_cable_sizing=enabled), engine=self.engine, serve_static=False
         )
         self.client = TestClient(app)
+        self.snap = two_bus_snapshot()
 
     def run(self, t: str, body: dict[str, Any]) -> dict[str, Any]:
         r = self.client.post(f"/api/analyses/{t}", json=body)
@@ -52,7 +53,7 @@ class Cb:
 
     def ref(self, t: str, depends_on: dict[str, Any] | None = None) -> dict[str, Any]:
         body = {
-            "project_snapshot": two_bus_snapshot(),
+            "project_snapshot": copy.deepcopy(self.snap),
             "parameters": dict(PARAMETERS[t]),
             "solver_config": dict(SOLVER),
         }
@@ -73,7 +74,7 @@ class Cb:
 
     def cb(self, depends_on: Any = "m2", **params: Any) -> dict[str, Any]:
         body: dict[str, Any] = {
-            "project_snapshot": two_bus_snapshot(),
+            "project_snapshot": copy.deepcopy(self.snap),
             "parameters": {
                 "method_id": "IEC60364_OVERLOAD_PUIL2011",
                 "settings": dict(SETTINGS),
@@ -137,6 +138,12 @@ def test_fr_111_payload_and_warnings(cb: Cb) -> None:
     assert inv["ib_a"] == pytest.approx(10 / (3**0.5 * 0.4))  # D2: 10 kVA at 0.4 kV
     assert inv["device"]["class"] == "MCB"
     assert "FEATURE_EXPERIMENTAL" in {w["code"] for w in r["warnings"]}
+
+
+def test_fr_124_cable_sizing_skips_reactor_lines(cb: Cb) -> None:  # X11, ADR-017
+    cb.snap["lines"][0]["kind"] = "REACTOR"
+    ids = {e["element_id"] for e in cb.cb()["result"]["payload"]["elements"]}
+    assert ids == {"INV1", "INV2"}
 
 
 def test_fr_111_per_element_outcome_does_not_change_status(cb: Cb) -> None:
@@ -217,3 +224,25 @@ def test_fr_111_rerun_reproduces(cb: Cb) -> None:
     r = cb.client.post("/api/run-records/rerun", json={"run_record": rec})
     assert r.status_code == 200, r.text
     assert r.json()["reproduction"]["outcome"] == "REPRODUCED"
+
+
+def test_p8_cb_leaves_the_m2_verdict_untouched(cb: Cb) -> None:
+    # Brief §2 #20: a supporting check never changes the M2 verdict, limiting constraints or margins.
+    ref = cb.m2_ref()
+    before = copy.deepcopy(ref)
+    r = cb.cb(depends_on=ref)["result"]
+    assert ref == before
+    assert r["limiting_constraints"] in (None, [])
+    assert "constraint_margins" not in (r["payload"] or {})
+
+
+def test_p8_no_cable_or_vendor_table_in_the_repo() -> None:
+    # Brief §2 #23: the app carries no PUIL or vendor table; only the FICTITIOUS test file is tracked.
+    import subprocess
+
+    root = Path(__file__).parents[2]
+    files = subprocess.run(
+        ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    tables = [f for f in files if "cable_tables" in f and f.endswith(".json")]
+    assert tables == ["tests/fixtures/FAKE_cable_tables_TEST_ONLY.json"], tables

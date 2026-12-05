@@ -22,7 +22,7 @@ describe("guided example settings guard", () => {
     const s = parseExampleSettings(settingsRaw);
     expect(s).not.toBeNull();
     expect(Object.keys(s!.screens).sort()).toEqual([
-      "constraint-check", "constraints", "envelope", "loads", "network", "power-flow", "report", "scenarios", "sensitivity", "sizing",
+      "cable-sizing", "constraint-check", "constraints", "envelope", "loads", "network", "power-flow", "report", "scenarios", "sensitivity", "sizing",
       "small-signal", "sweep", "transient",
     ]);
     for (const screen of Object.values(s!.screens)) {
@@ -30,14 +30,18 @@ describe("guided example settings guard", () => {
       for (const p of screen.presets) expect(p.source.trim()).not.toBe("");
     }
     expect(s!.screens.sizing.fields.inverter_margin_ratio.value).toBe(0.2);
-    expect(s!.screens.sensitivity.needs_value).toEqual(["step_relative"]);
+    expect(s!.screens.sensitivity.needs_value).toEqual([]); // D-125: every screen prefilled
+    expect(s!.screens.sensitivity.fields.step_relative.value).toBe(0.01);
+    expect(s!.screens.envelope.fields.axis_y.value).toMatchObject({ kind: "SCALE_FACTOR", field: "frequency_droop_hz_per_kw" });
     expect(s!.screens.transient.presets.map((p) => p.id)).toEqual(["SM-01", "SM-02", "DR-01", "DR-02", "TS-01", "TS-02", "TS-03"]); // the seven D2 cases of Doc 13 §5 (D-116)
   });
 
   // FR-102 (D-97 K250): guidance on every screen S-03 – S-16, with a source, and no result numbers.
   // Identifiers that carry digits (D2, INV1, M1, N−1, λ_c) are allowed; a standalone number is not.
-  it("gives every example screen guidance with a source and no standalone number", () => {
-    const s = parseExampleSettings(settingsRaw)!;
+  it.each(["guided-d1", "guided-d2", "guided-d2-lr", "guided-d2-lf", "guided-d2s", "guided-d2h"])("%s: every example screen has guidance with a source and no standalone number", (id) => {
+    const s = parseExampleSettings(file(`${id}.example.json`))!;
+    expect(s.project).toBe(id);
+    expect(s.screens.transient.fields.settling.value).toEqual({ frequency_band_hz: 0.05, voltage_band_kv: 0.0088, window_s: 0.5 }); // D-121
     for (const [name, screen] of Object.entries(s.screens)) {
       expect(screen.guidance, name).not.toBeNull();
       expect(screen.guidance!.source.trim(), name).not.toBe("");

@@ -8,9 +8,9 @@ import type { M4bPayload } from "../../api-types";
 import { LineChart } from "../../components/charts/LineChart";
 import { EmptyState } from "../../components/EmptyState";
 import { ExampleGuide, ExampleNext, ExampleTag, nextReady, NotSet, useExampleForm } from "../../components/ExampleForm";
-import { fixedOr } from "../../components/format";
 import { fmt, InfeasibleNote, OutOfDate, RunButton, tauMissing, useDependentRun } from "../../components/Further";
 import { IndicatorPanel } from "../../components/IndicatorPanel";
+import { useLanguage } from "../../components/Language";
 import { m4bKpis } from "../../components/kpi";
 import { KpiStrip } from "../../components/KpiStrip";
 import { M1BlockedNote, M1FreshnessBadge } from "../../components/M1Freshness";
@@ -41,20 +41,24 @@ const REFS: [Ref, string, string][] = [
   ["V_SETPOINT", "V* voltage set-point, line-to-line", "kV"],
   ["F_SETPOINT", "ω* frequency set-point", "Hz"],
 ];
-const CLASS_WORDS: Record<string, string> = {
-  RECOVERED_STABLE: "Recovered and stable: settled and inside the frequency and voltage bands.",
-  CRITERIA_VIOLATED: "Settled, but the frequency or voltage left its band after the disturbance.",
-  UNSTABLE: "Unstable: not settled, or the network solution was lost.",
-};
 
 function Transient() {
+  const { t } = useLanguage();
   const { design, fresh, busy, resp, stale, error, clearError, run, m2Infeasible } = useDependentRun("M4b");
   // Example mode (Doc 12 X9 FR-103, D-92 K232): the seven D2 cases of Doc 13 §5 (SM, DR, TS; D-116) as presets;
   // the first fills the form on arrival, choosing one refills it, any edit makes the values the user's.
   const { example } = useProject();
   const presets = example?.settings.screens.transient?.presets ?? [];
   const d0 = presets[0]?.fields.disturbance as Record<string, unknown> | undefined;
-  const ex = useExampleForm("transient", {}, { onReset: () => presets[0] && apply(presets[0]) });
+  const ex = useExampleForm("transient", {}, {
+    onReset: () => {
+      if (presets[0]) apply(presets[0]);
+      if (!s0) return;
+      setFBand(s0.frequency_band_hz ?? null);
+      setVBand(s0.voltage_band_kv ?? null);
+      setWin(s0.window_s ?? null);
+    },
+  });
   const [preset, setPreset] = useKept("preset", presets[0]?.id ?? "");
   const [kind, setKindRaw] = useKept<Kind>("kind", (d0?.kind as Kind) ?? "LOAD_STEP");
   const [element, setElementRaw] = useKept("element", (d0?.element_id as string) ?? "");
@@ -89,9 +93,12 @@ function Transient() {
     setPreset(pr.id);
   }
   const chosen = presets.find((x) => x.id === preset);
-  const [fBand, setFBand] = useKept<number | null>("fBand", null);
-  const [vBand, setVBand] = useKept<number | null>("vBand", null);
-  const [win, setWin] = useKept<number | null>("win", null);
+  // D-121: the example's settling bands are the author's declared convention (Doc 13 §6)
+  const st0 = example?.settings.screens.transient?.fields.settling;
+  const s0 = st0?.value as Settling | undefined;
+  const [fBand, setFBand] = useKept<number | null>("fBand", s0?.frequency_band_hz ?? null);
+  const [vBand, setVBand] = useKept<number | null>("vBand", s0?.voltage_band_kv ?? null);
+  const [win, setWin] = useKept<number | null>("win", s0?.window_s ?? null);
 
   const onLoads = kind === "LOAD_STEP" || kind === "LOAD_SCALING";
   const elements = [
@@ -122,11 +129,11 @@ function Transient() {
   const lastT = p?.time_s.length ? p.time_s[p.time_s.length - 1] : null;
   const band = st?.window_s && lastT !== null ? { to: lastT, span: st.window_s } : undefined;
   const note = [
-    startS !== null ? `Dashed vertical line: disturbance start at ${fmt(startS)} s.` : null,
+    startS !== null ? t("Dashed vertical line: disturbance start at {value} s.", { value: fmt(startS) }) : null,
     band
-      ? `Shaded: the final window of ${fmt(st?.window_s)} s of the settling check (bands: frequency ${fmt(st?.frequency_band_hz)} Hz, voltage ${fmt(st?.voltage_band_kv)} kV, judged by the engine around the final value).`
-      : "No settling criteria in this run, so no final window is drawn.",
-    "Focus a chart and use ←/→, Home, End to read exact samples; Escape hides the readout.",
+      ? t("Shaded: the final window of {window} s of the settling check (bands: frequency {f} Hz, voltage {v} kV, judged by the engine around the final value).", { window: fmt(st?.window_s), f: fmt(st?.frequency_band_hz), v: fmt(st?.voltage_band_kv) })
+      : t("No settling criteria in this run, so no final window is drawn."),
+    t("Focus a chart and use ←/→, Home, End to read exact samples; Escape hides the readout."),
   ]
     .filter(Boolean)
     .join(" ");
@@ -134,7 +141,7 @@ function Transient() {
     <>
       <div className={styles.head}>
         <h1>
-          Transient <span className="code-label">(M4b)</span>
+          {t("Transient")} <span className="code-label">(M4b)</span>
         </h1>
         <M1FreshnessBadge f={fresh} />
       </div>
@@ -143,7 +150,7 @@ function Transient() {
       <InfeasibleNote show={m2Infeasible} />
       <div className={styles.study}>
       <form
-        aria-label="Transient settings"
+        aria-label={t("Transient settings")}
         className={styles.form}
         onSubmit={(e) => {
           e.preventDefault();
@@ -151,10 +158,11 @@ function Transient() {
         }}
       >
         {presets.length > 0 && (
-          <p>
-            <label htmlFor="d-preset">Example disturbance</label>{" "}
+          <p className={styles.stack}>
+            <label htmlFor="d-preset">{t("Example disturbance")}</label>{" "}
             <select
               id="d-preset"
+              title={chosen?.label}
               value={preset}
               onChange={(e) => {
                 const pr = presets.find((x) => x.id === e.target.value);
@@ -166,13 +174,13 @@ function Transient() {
                   {x.label}
                 </option>
               ))}
-              <option value="">Your own values</option>
+              <option value="">{t("Your own values")}</option>
             </select>
-            {chosen && <ExampleTag label="Example disturbance" source={chosen.source} />}
+            {chosen && <ExampleTag label={t("Example disturbance")} source={chosen.source} />}
           </p>
         )}
         <p>
-          <label htmlFor="d-kind">Disturbance</label>{" "}
+          <label htmlFor="d-kind">{t("Disturbance")}</label>{" "}
           <select
             id="d-kind"
             value={kind}
@@ -183,13 +191,13 @@ function Transient() {
           >
             {KINDS.map(([k, label]) => (
               <option key={k} value={k}>
-                {label}
+                {t(label)}
               </option>
             ))}
           </select>{" "}
-          <label htmlFor="d-element">Element</label>{" "}
+          <label htmlFor="d-element">{t("Element")}</label>{" "}
           <select id="d-element" value={element} onChange={(e) => setElement(e.target.value)}>
-            <option value="">Choose…</option>
+            <option value="">{t("Choose…")}</option>
             {elements.map((id) => (
               <option key={id}>{id}</option>
             ))}
@@ -197,11 +205,11 @@ function Transient() {
         </p>
         {kind === "REFERENCE_STEP" && (
           <p>
-            <label htmlFor="d-ref">Reference</label>{" "}
+            <label htmlFor="d-ref">{t("Reference")}</label>{" "}
             <select id="d-ref" value={reference} onChange={(e) => setReference(e.target.value as Ref)}>
               {REFS.map(([k, label]) => (
                 <option key={k} value={k}>
-                  {label}
+                  {t(label)}
                 </option>
               ))}
             </select>
@@ -209,34 +217,37 @@ function Transient() {
         )}
         {kind !== "INVERTER_OUTAGE" && (
           <p>
-            <NumberField id="d-mag" label={kind === "LOAD_SCALING" ? "Scaling factor" : "Step size"} unit={magUnit} value={magnitude} onChange={setMagnitude} />
+            <NumberField id="d-mag" label={kind === "LOAD_SCALING" ? t("Scaling factor") : t("Step size")} unit={magUnit} value={magnitude} onChange={setMagnitude} />
           </p>
         )}
         {kind === "LOAD_STEP" && (
           <p>
-            <NumberField id="d-mag-kvar" label="Reactive step, optional" unit="kvar" value={magKvar} onChange={setMagKvar} />
+            <NumberField id="d-mag-kvar" label={t("Reactive step, optional")} unit="kvar" value={magKvar} onChange={setMagKvar} />
           </p>
         )}
         <p>
-          <NumberField id="d-start" label="Start time" unit="s" value={start} onChange={setStart} />
+          <NumberField id="d-start" label={t("Start time")} unit="s" value={start} onChange={setStart} />
         </p>
         <p>
-          <NumberField id="sim-end" label="Simulation end" unit="s" value={end} onChange={setEnd} />
+          <NumberField id="sim-end" label={t("Simulation end")} unit="s" value={end} onChange={setEnd} />
         </p>
         {kind !== "INVERTER_OUTAGE" && (
           <p>
             <label>
-              <input type="checkbox" checked={permanent} onChange={(e) => setPermanent(e.target.checked)} /> Permanent
+              <input type="checkbox" checked={permanent} onChange={(e) => setPermanent(e.target.checked)} /> {t("Permanent")}
             </label>{" "}
-            {!permanent && <NumberField id="d-duration" label="Duration" unit="s" value={duration} onChange={setDuration} />}
+            {!permanent && <NumberField id="d-duration" label={t("Duration")} unit="s" value={duration} onChange={setDuration} />}
           </p>
         )}
         <fieldset className={styles.settling}>
-          <legend>Settling criteria, optional (no defaults; without them no class is set)</legend>
+          <legend>{t("Settling criteria, optional (no defaults; without them no class is set)")}</legend>
           {ex.needs("settling") && fBand === null && vBand === null && win === null && <NotSet />}
-          <NumberField id="st-f" label="Frequency band" unit="Hz" value={fBand} onChange={setFBand} />
-          <NumberField id="st-v" label="Voltage band, line-to-line" unit="kV" value={vBand} onChange={setVBand} />
-          <NumberField id="st-w" label="Final window" unit="s" value={win} onChange={setWin} />
+          {s0 && fBand === s0.frequency_band_hz && vBand === s0.voltage_band_kv && win === s0.window_s && (
+            <ExampleTag label={t("Example settling criteria")} source={st0!.source} />
+          )}
+          <NumberField id="st-f" label={t("Frequency band")} unit="Hz" value={fBand} onChange={setFBand} />
+          <NumberField id="st-v" label={t("Voltage band, line-to-line")} unit="kV" value={vBand} onChange={setVBand} />
+          <NumberField id="st-w" label={t("Final window")} unit="s" value={win} onChange={setWin} />
         </fieldset>
         {presets.length > 0 && ex.resetButton}
         <RunButton
@@ -259,21 +270,13 @@ function Transient() {
       {resp && r && (
         <ResultSheet record={resp.run_record}>
           <StatusBanner type="M4b" result={r} />
-      {p && resp && <KpiStrip label="Transient key figures" kpis={m4bKpis(p)} record={resp.run_record} />}
+      {p && resp && <KpiStrip label={t("Transient key figures")} kpis={m4bKpis(p)} record={resp.run_record} />}
       {p && resp && (
         <>
-          <h2>Class: {p.transient_class ?? "not set"}</h2>
-          <p data-testid="transient-class">
-            {p.transient_class ? CLASS_WORDS[p.transient_class] : `No class: ${p.class_reason ?? "reason not given"}.`}
-          </p>
-          <ul className={styles.facts}>
-            <li>Settled: {p.settled === null || p.settled === undefined ? "not judged" : p.settled ? "yes" : "no"}</li>
-            <li>Largest rate of change of frequency (descriptive): {fixedOr(p.max_rocof_hz_per_s, "Hz/s")} Hz/s</li>
-          </ul>
-          <IndicatorPanel />
+          <IndicatorPanel folded />
           {(
             [
-              ["System frequency", "Hz", [{ name: "system", values: p.system_frequency_hz }]],
+              ["System frequency", "Hz", [{ name: t("system"), values: p.system_frequency_hz }]],
               ["Bus voltage", "kV", p.bus_voltage_kv.map((b) => ({ name: b.bus_id, values: b.values }))],
               ["Inverter active power", "kW", p.inverter_p_kw.map((s) => ({ name: s.inverter_id, values: s.values }))],
               ["Inverter reactive power", "kvar", p.inverter_q_kvar.map((s) => ({ name: s.inverter_id, values: s.values }))],
@@ -281,13 +284,13 @@ function Transient() {
           ).map(([label, unit, series]) => (
             <LineChart
               key={label}
-              title={label}
-              xTitle="time (s)"
-              yTitle={`${label} (${unit})`}
+              title={t(label)}
+              xTitle={t("time (s)")}
+              yTitle={`${t(label)} (${unit})`}
               x={p.time_s}
               series={[...series]}
               crosshair={{ xName: "t", xUnit: "s", unit }}
-              vmarks={startS !== null ? [{ x: startS, label: "start" }] : []}
+              vmarks={startS !== null ? [{ x: startS, label: t("start") }] : []}
               xband={band}
               note={note}
               record={resp.run_record}
@@ -297,7 +300,7 @@ function Transient() {
       )}
         </ResultSheet>
       )}
-      {!resp && <EmptyState title="Not run yet.">Define a disturbance and run M4b to see the time responses and the transient class.</EmptyState>}
+      {!resp && <EmptyState title={t("Not run yet.")}>{t("Define a disturbance and run M4b to see the time responses and the transient class.")}</EmptyState>}
       </div>
       </div>
       <ExampleNext screen="transient" ready={nextReady(r?.status)} />

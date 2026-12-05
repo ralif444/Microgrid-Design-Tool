@@ -20,13 +20,14 @@ def test_fr_61_fr_62_fr_63_panel_and_checklist(server: Callable[[str], str], pag
     _run_m1(page)
     expect(page.get_by_role("table", name="Power sharing")).to_contain_text("INV2")  # FR-81
     panel = page.get_by_role("table", name="Validity indicators")
-    expect(panel).to_contain_text("threshold not yet calibrated")
+    expect(panel).to_contain_text("validity not yet calibrated")
     expect(panel.locator("tbody tr").nth(0)).to_contain_text(
         "not evaluated: run small-signal (M4a)"
     )
 
     step(page, "Small-signal (M4a)")
     page.get_by_role("button", name="Run small-signal analysis").click()
+    page.get_by_text("Validity indicators", exact=True).click()  # folded under the answer (D-126 K395)
     rows = panel.locator("tbody tr")
     expect(rows).to_have_count(4)
     for k, (assumption, value) in enumerate(

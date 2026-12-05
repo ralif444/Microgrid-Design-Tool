@@ -902,6 +902,138 @@
    }
   },
   {
+   "id": "BRK-SE-NSX100B-3P-TM80D",
+   "kind": "BREAKER",
+   "provenance": {
+    "manufacturer": "Schneider Electric",
+    "model": "ComPact NSX100B 3P 3d TM80D (LV429551)",
+    "document": "ComPact NSX & NSXm Catalog 2019 (LVPED217032EN), Schneider Electric",
+    "revision": "Catalog 2019; file supplied by the user 2026-11-19"
+   },
+   "sources": {
+    "in_a": "p. F-17 (PDF p. 273): NSX100B (25 kA at 380/415 V) 3P 3d TM80D = LV429551; p. B-7 (PDF p. 43): TM-D In 80 A at 40 C, thermal tripping between 1.05 and 1.20 Ir, Ir adjustable 0.7-1 x In, IEC 60947-2"
+   },
+   "breaker": {
+    "standard": "IEC 60947-2",
+    "class": "MCCB",
+    "in_a": 80,
+    "curve": null,
+    "poles": 3
+   }
+  },
+  {
+   "id": "BRK-SE-NSX100B-3P-TM100D",
+   "kind": "BREAKER",
+   "provenance": {
+    "manufacturer": "Schneider Electric",
+    "model": "ComPact NSX100B 3P 3d TM100D (LV429550)",
+    "document": "ComPact NSX & NSXm Catalog 2019 (LVPED217032EN), Schneider Electric",
+    "revision": "Catalog 2019; file supplied by the user 2026-11-19"
+   },
+   "sources": {
+    "in_a": "p. F-17 (PDF p. 273): NSX100B (25 kA at 380/415 V) 3P 3d TM100D = LV429550; p. B-7 (PDF p. 43): TM-D In 100 A at 40 C, thermal tripping between 1.05 and 1.20 Ir, Ir adjustable 0.7-1 x In, IEC 60947-2"
+   },
+   "breaker": {
+    "standard": "IEC 60947-2",
+    "class": "MCCB",
+    "in_a": 100,
+    "curve": null,
+    "poles": 3
+   }
+  },
+  {
+   "id": "RCT-BLOCK-LR3-40-4-70",
+   "kind": "REACTOR",
+   "provenance": {
+    "manufacturer": "BLOCK Transformatoren-Elektronik",
+    "model": "LR3 40-4/70 three-phase line reactor",
+    "document": "BLOCK data sheet LR3 40-4/x, 3~ Line Reactor (Doc-Nr 0001211845), BLOCK Transformatoren-Elektronik GmbH",
+    "revision": "11.2025 (printed on sheet 1/8); retrieved from block.eu 2026-11-19"
+   },
+   "sources": {
+    "inductance_mh": "sheet 2/8, table row LR3 40-4/70: inductance L 0.42 mH (typical; L tolerance +/-10 %, sheet 1/8)",
+    "resistance_mohm": "sheet 2/8, table row LR3 40-4/70: typ. winding resistance 5.39 mOhm",
+    "rated_current_a": "sheet 2/8, table row LR3 40-4/70: rated current 70 A",
+    "rated_voltage_v": "sheet 1/8: rated voltage 690 V AC (UL max. 600 V)",
+    "impedance_percent": "sheet 1/8: short circuit voltage 4 % @ 400 V"
+   },
+   "reactor": {
+    "inductance_mh": 0.42,
+    "resistance_mohm": 5.39,
+    "rated_current_a": 70,
+    "rated_voltage_v": 690,
+    "impedance_percent": 4
+   }
+  },
+  {
+   "id": "RCT-BLOCK-LR3-40-4-80",
+   "kind": "REACTOR",
+   "provenance": {
+    "manufacturer": "BLOCK Transformatoren-Elektronik",
+    "model": "LR3 40-4/80 three-phase line reactor",
+    "document": "BLOCK data sheet LR3 40-4/x, 3~ Line Reactor (Doc-Nr 0001211845), BLOCK Transformatoren-Elektronik GmbH",
+    "revision": "11.2025 (printed on sheet 1/8); retrieved from block.eu 2026-11-19"
+   },
+   "sources": {
+    "inductance_mh": "sheet 2/8, table row LR3 40-4/80: inductance L 0.37 mH (typical; L tolerance +/-10 %, sheet 1/8)",
+    "resistance_mohm": "sheet 2/8, table row LR3 40-4/80: typ. winding resistance 2.9 mOhm",
+    "rated_current_a": "sheet 2/8, table row LR3 40-4/80: rated current 80 A",
+    "rated_voltage_v": "sheet 1/8: rated voltage 690 V AC (UL max. 600 V)",
+    "impedance_percent": "sheet 1/8: short circuit voltage 4 % @ 400 V"
+   },
+   "reactor": {
+    "inductance_mh": 0.37,
+    "resistance_mohm": 2.9,
+    "rated_current_a": 80,
+    "rated_voltage_v": 690,
+    "impedance_percent": 4
+   }
+  },
+  {
+   "id": "RCT-BLOCK-LR3-40-4-100",
+   "kind": "REACTOR",
+   "provenance": {
+    "manufacturer": "BLOCK Transformatoren-Elektronik",
+    "model": "LR3 40-4/100 three-phase line reactor",
+    "document": "BLOCK data sheet LR3 40-4/x, 3~ Line Reactor (Doc-Nr 0001211845), BLOCK Transformatoren-Elektronik GmbH",
+    "revision": "11.2025 (printed on sheet 1/8); retrieved from block.eu 2026-11-19"
+   },
+   "sources": {
+    "inductance_mh": "sheet 2/8, table row LR3 40-4/100: inductance L 0.3 mH (typical; L tolerance +/-10 %, sheet 1/8)",
+    "resistance_mohm": "sheet 2/8, table row LR3 40-4/100: typ. winding resistance 1.43 mOhm",
+    "rated_current_a": "sheet 2/8, table row LR3 40-4/100: rated current 100 A",
+    "rated_voltage_v": "sheet 1/8: rated voltage 690 V AC (UL max. 600 V)",
+    "impedance_percent": "sheet 1/8: short circuit voltage 4 % @ 400 V"
+   },
+   "reactor": {
+    "inductance_mh": 0.3,
+    "resistance_mohm": 1.43,
+    "rated_current_a": 100,
+    "rated_voltage_v": 690,
+    "impedance_percent": 4
+   }
+  },
+  {
+   "id": "RCT-SE-VW3A4556",
+   "kind": "REACTOR",
+   "provenance": {
+    "manufacturer": "Schneider Electric",
+    "model": "VW3A4556 line choke 0.3 mH 107 A 3 phases 260 W (Altivar)",
+    "document": "Schneider Electric product datasheet VW3A4556 (Specifications)",
+    "revision": "9 Dec 2025 (printed on each page); retrieved via docs.rs-online.com 2026-11-19"
+   },
+   "sources": {
+    "inductance_mh": "p. 1-2, Value of inductance: 0.3 mH",
+    "resistance_mohm": "not printed; DERIVED upper bound from p. 2 thermal losses 260 W and rated current 107 A: R <= 260/(3*107^2) = 7.57 mOhm per phase (the losses include core loss, so the winding resistance is lower)",
+    "rated_current_a": "p. 2, [In] rated current: 107 A"
+   },
+   "reactor": {
+    "inductance_mh": 0.3,
+    "resistance_mohm": 7.57,
+    "rated_current_a": 107
+   }
+  },
+  {
    "id": "BAT-TESVOLT-TS-HV-70-E",
    "kind": "BATTERY_MODULE",
    "provenance": {

@@ -60,3 +60,14 @@ def test_exceptions_are_still_needed() -> None:
     text = _test_text()
     stale = sorted(i for i in EXCEPTIONS if _named(i, text))
     assert not stale, f"now tested, remove from EXCEPTIONS: {stale}"
+
+
+def test_p5_coverage_matrix_lists_every_requirement() -> None:
+    import sys
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    from coverage_matrix import matrix
+
+    rows = matrix()
+    assert [r[0] for r in rows] == list(_ids())
+    assert all(r[2] or r[3].startswith("exception") for r in rows)

@@ -98,7 +98,7 @@ table { border-collapse: collapse; margin: var(--space-2) 0 var(--space-4); font
 th, td { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-width) solid var(--color-border); text-align: left; vertical-align: middle; }
 th.num, td.num { text-align: right; white-space: nowrap; }
 td { font-variant-numeric: var(--numeric); }
-thead th { background: var(--cds-layer-accent-01); color: var(--color-fg-muted); font-weight: var(--weight-semibold); border-bottom-color: var(--color-border-strong); }
+thead th { background: var(--cds-layer-accent-01); color: var(--color-fg); /* fg-muted was 4.32:1 on the accent fill (design review #1) */ font-weight: var(--weight-semibold); border-bottom-color: var(--color-border-strong); }
 th[scope="row"] { text-align: left; font-weight: var(--weight-medium); }
 tbody tr:hover { background: var(--color-surface-hover); }
 caption { text-align: left; font-weight: var(--weight-semibold); font-size: var(--text-md); padding-bottom: var(--space-1); }

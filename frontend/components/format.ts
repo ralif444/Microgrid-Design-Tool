@@ -1,5 +1,8 @@
+import { displayLang, localize } from "./i18n";
 // K147: 6 significant digits hide unit round-trip noise (49.75000000000001 Hz); display only.
 export const num = (v: number) => Number(v.toPrecision(6));
+/** num() as display text: decimal separator of the display language. */
+export const numText = (v: number) => localize(String(num(v)), displayLang());
 
 // Locale-safe input (plan F1): a dot or a comma is the decimal separator. null = empty, undefined = not a number.
 // shortcut: "1,500" is refused as ambiguous (1.5 or 1500); once the language switch exists, resolve it by locale.
@@ -7,7 +10,9 @@ const NUMBER = /^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/;
 export const parseNumber = (s: string, integer = false): number | null | undefined => {
   const t = s.trim();
   if (t === "") return null;
-  if (!NUMBER.test(t) || /^[+-]?[1-9]\d{0,2},\d{3}$/.test(t)) return undefined;
+  // "1,500" / "1.500": a thousands group in the display language's other separator is ambiguous
+  const group = displayLang() === "id" ? /^[+-]?[1-9]\d{0,2}\.\d{3}$/ : /^[+-]?[1-9]\d{0,2},\d{3}$/;
+  if (!NUMBER.test(t) || group.test(t)) return undefined;
   const n = Number(t.replace(",", "."));
   return integer && !Number.isInteger(n) ? undefined : n;
 };
@@ -23,7 +28,8 @@ const DP: Record<string, number> = {
 // significant digits; one below 10^-(d+2) is shown as a bound ("< 0.000001" p.u.), never in e-notation.
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-export const fixed = (v: number, unit: string) => {
+export const fixed = (v: number, unit: string) => localize(fixedEn(v, unit), displayLang());
+const fixedEn = (v: number, unit: string) => {
   const d = DP[unit];
   if (d === undefined) return String(num(v));
   const a = Math.abs(v);
@@ -34,3 +40,12 @@ export const fixed = (v: number, unit: string) => {
 };
 /** `fixed` for a value that may be missing. */
 export const fixedOr = (v: number | null | undefined, unit: string, missing = "—") => (v === null || v === undefined ? missing : fixed(v, unit));
+
+/** YYYY-MM-DD in the viewer's time zone (a UTC slice shows yesterday before 07:00 in Jakarta) */
+export const localDate = (d: Date | string) => {
+  const x = new Date(d);
+  return new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+
+/** a unit as the UI writes it: the engine's "pu" is shown as "p.u." everywhere */
+export const unitText = (u: string) => (u === "pu" ? "p.u." : u);

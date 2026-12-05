@@ -3,7 +3,7 @@
 // the rows that tooltip, inspector and "View as table" all read. No layout, no store, and no physics:
 // values are copied from the Project or a payload and only rounded for display (`num`, R1, R2).
 import type { BatteryBank, LimitingConstraint, M1Payload, M2Payload, ProjectSnapshot, ValidationIssue } from "../../api-types";
-import { fixed, num } from "../format";
+import { fixed, numText, unitText } from "../format";
 import { KIND_WORDS, nearLimit } from "../M2Results";
 
 export type SldKind = "system" | "bus" | "inverter" | "load" | "line";
@@ -33,6 +33,8 @@ export type SldElement = {
   issues: string[];
   /** Inverter: M1 loading ratio, for the loading bar (W3). */
   loading?: number;
+  /** Line: a coupling reactor (X11, ADR-017), drawn as an inductor on the conductor. */
+  reactor?: boolean;
   /** S-08: the element with the smallest normalised margin among element-level constraints (W3). */
   tightest?: boolean;
 };
@@ -61,7 +63,7 @@ export type SldInput = {
 const NO_M1 = "No current power-flow result";
 const NO_M2 = "No current constraint check";
 
-const fmt = (v: number | null | undefined) => (v === null || v === undefined ? null : String(num(v)));
+const fmt = (v: number | null | undefined) => (v === null || v === undefined ? null : numText(v));
 // result labels on the diagram use the fixed result decimals (plan W1); design-data rows keep `fmt`
 const res = (v: number | null | undefined, unit: string) => (v === null || v === undefined ? "—" : fixed(v, unit));
 const row = (label: string, v: number | null | undefined, unit: string, missing = "not entered"): SldRow =>
@@ -76,12 +78,15 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 function checks(id: string, m2: SldInput["m2"], marginWarn: number | null, extra: SldRow[] = []): { section: SldSection; mark: SldMark | null } {
   if (!m2) return { section: { title: "Checks", rows: [], empty: NO_M2 }, mark: null };
   const own = m2.payload.constraint_margins.filter((c) => c.element_id === id);
-  const rows: SldRow[] = own.map((c) => ({
-    label: KIND_WORDS[c.kind] ?? c.kind,
-    value: fixed(c.value, c.unit),
-    unit: c.unit,
-    note: `${c.margin < 0 ? "violated" : nearLimit(c, marginWarn) ? "near limit" : "satisfied"}; limit ${fixed(c.limit, c.unit)} ${c.unit}, margin ${fixed(c.margin, c.unit)} ${c.unit}`,
-  }));
+  const rows: SldRow[] = own.map((c) => {
+    const u = unitText(c.unit);
+    return {
+      label: KIND_WORDS[c.kind] ?? c.kind,
+      value: fixed(c.value, c.unit),
+      unit: u,
+      note: `${c.margin < 0 ? "violated" : nearLimit(c, marginWarn) ? "near limit" : "satisfied"}; limit ${fixed(c.limit, c.unit)} ${u}, margin ${fixed(c.margin, c.unit)} ${u}`,
+    };
+  });
   for (const n of m2.payload.not_evaluated.filter((x) => x.element_id === id))
     rows.push({ label: KIND_WORDS[n.kind] ?? n.kind, value: "—", note: "not evaluated: no limit set" });
   const mark: SldMark | null = own.some((c) => c.margin < 0)
@@ -145,7 +150,7 @@ export function buildSldModel({ design, m1 = null, m2 = null, issues = [], margi
           rrow("Total load, active", m1.total_load_kw, "kW"),
           rrow("Total load, reactive", m1.total_load_kvar, "kvar"),
           rrow("Total losses", m1.total_losses_kw, "kW"),
-          { ...rrow("Validity indicator ε_X", m1.epsilon_x_ratio, "ratio"), note: "threshold not yet calibrated" },
+          { ...rrow("Validity indicator ε_X", m1.epsilon_x_ratio, "ratio"), note: "validity not yet calibrated" },
         ],
         !!m1,
       ),
@@ -267,13 +272,17 @@ export function buildSldModel({ design, m1 = null, m2 = null, issues = [], margi
         : fmt(projLimit) !== null
           ? { label: "Current limit", value: fmt(projLimit)!, unit: "A", note: "project limit" }
           : { label: "Current limit", value: "—", unit: "A", note: "no limit set" };
+    const reactor = l.kind === "REACTOR";
+    const w = 2 * Math.PI * (design.nominal_frequency_hz ?? 0);
+    const lmh = reactor && w > 0 && typeof l.x_ohm_per_km === "number" && typeof l.length_km === "number" ? (l.x_ohm_per_km * l.length_km * 1000) / w : null;
     return finish(
       {
         kind: "line",
         id: l.id,
         from: l.from_bus_id ?? undefined,
         to: l.to_bus_id ?? undefined,
-        label: `Line ${l.id} from ${l.from_bus_id ?? "—"} to ${l.to_bus_id ?? "—"}`,
+        reactor,
+        label: `${reactor ? "Reactor" : "Line"} ${l.id} from ${l.from_bus_id ?? "—"} to ${l.to_bus_id ?? "—"}`,
         tags: [l.id, ...(r ? [`${res(r.current_a, "A")} A`] : [])],
         mark: c.mark,
       },
@@ -283,6 +292,7 @@ export function buildSldModel({ design, m1 = null, m2 = null, issues = [], margi
           title: "Design data",
           rows: [
             { label: "From → to", value: `${l.from_bus_id ?? "—"} → ${l.to_bus_id ?? "—"}` },
+            ...(reactor ? [{ label: "Type", value: "Coupling reactor" }, row("Inductance", lmh === null ? null : Number(lmh.toPrecision(6)), "mH")] : []),
             row("r", l.r_ohm_per_km, "Ω/km"),
             row("x", l.x_ohm_per_km, "Ω/km"),
             row("Length", l.length_km, "km"),

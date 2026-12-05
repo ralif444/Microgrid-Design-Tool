@@ -46,17 +46,20 @@ def test_fr_64_to_fr_70_catalogue_into_network(server: Callable[[str], str], pag
     _provenance(page)
     page.get_by_label("Rating (kVA)").fill("10")
     expect(page.get_by_text("not used by the model (A2)").first).to_be_visible()
-    expect(entries.locator("tbody tr").filter(has_text="E2")).to_contain_text("Information only")  # sorted: inverters first
+    # sorted: inverters first
+    expect(entries.locator("tbody tr").filter(has_text="E2")).to_contain_text("Information only")
 
     with page.expect_download() as dl:
         page.get_by_role("button", name="Save catalogue").click()
     saved = Path(dl.value.path())
     doc = json.loads(saved.read_text(encoding="utf-8"))
-    assert [e["id"] for e in doc["entries"]] == ["E2", "E1"]  # saved sorted: inverter first and doc["schema_version"] == 1
+    assert [e["id"] for e in doc["entries"]] == ["E2", "E1"]  # saved sorted: inverter first
+    assert doc["schema_version"] == 1
     delete(page, "E2")
     page.get_by_label("Open catalogue file").set_input_files(saved)
     expect(page.get_by_test_id("file-check")).to_contain_text("The Catalogue was opened.")
-    expect(entries.locator("tbody tr")).to_have_count(1)  # O7: nothing replaced before the user agrees
+    # O7: nothing replaced before the user agrees
+    expect(entries.locator("tbody tr")).to_have_count(1)
     page.get_by_role("button", name="Replace").click()
     expect(entries.locator("tbody tr")).to_have_count(2)
 
@@ -178,12 +181,12 @@ def test_base_catalogue_is_read_only_and_copyable(server: Callable[[str], str], 
     page.goto(server("default") + "/catalogue/")
     entries = page.get_by_role("table", name="Catalogue entries")
     rows = entries.locator("tbody tr")
-    expect(rows).to_have_count(38)
+    expect(rows).to_have_count(44)
     expect(rows.first.locator("td").first).to_have_text("inverter")  # sorted by kind
     trumpf = rows.filter(has_text="INV-TRUMPF-AC3025-X2")
     expect(trumpf).to_contain_text("Base")
     expect(trumpf.get_by_role("button", name="Delete INV-TRUMPF-AC3025-X2")).to_have_count(0)
     trumpf.get_by_role("button", name="Copy INV-TRUMPF-AC3025-X2").click()
-    expect(rows).to_have_count(39)
+    expect(rows).to_have_count(45)
     expect(rows.filter(has_text="E1")).to_contain_text("Yours")
     expect(page.get_by_role("form", name="Entry E1")).to_be_visible()
