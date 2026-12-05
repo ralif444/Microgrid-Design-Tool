@@ -22,3 +22,9 @@ data/private/*
 # M5 generated case records and input sheets (docs/PSIM_BUILD_GUIDE.md)
 validation/records/
 validation/out/
+
+# Local, not part of the app: thesis working folder (copyrighted papers, catalogues, old app copy),
+# agent scratch outputs and the desktop app's preview config.
+Skripsi/
+Claude outputs/
+.claude/

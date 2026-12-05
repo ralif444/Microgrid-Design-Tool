@@ -4,7 +4,7 @@
 
 ## Ringkasan
 
-Dokumen ini menjelaskan dasar pemodelan PSIM untuk memvalidasi mesin perhitungan secara luring (M5). PSIM berperan sebagai pembanding, bukan sumber kebenaran: perbandingan antarmodel adalah validasi yang relatif lemah dan galat bersama antara mesin dan model PSIM tetap mungkin. Validasi memakai dua lapis: lapis 1 adalah model rata-rata yang strukturnya setara dengan mesin (menguji galat numerik serta asumsi A1 dan A4), lapis 2 adalah model pensakelaran rinci dengan PWM, filter LCL, kalang dalam, tunda pengukuran, dan pembatas arus (menguji asumsi inverter ideal A2). Sebelas kasus dalam empat keluarga dijalankan pada rancangan acuan dari katalog: D1, D2 apa adanya (D2-AB, tidak stabil sinyal kecil), D2-LR (D2 dengan reaktor kopling, stabil), D2S dan D2H (dibebani di atas D2-LR), serta D2-LF (panjang penyulang acuan). Kasus dinamik dijalankan pada D2-AB sebagai kasus ketidakstabilan dan pada D2-LR sebagai perbandingan numerik penuh. Setiap kasus dibangun dari RunRecord REAL yang sama dengan masukan mesin, tanpa penyetelan parameter bersama; ambang lulus dan kriteria settling dibekukan sebelum PSIM dijalankan.
+Dokumen ini menjelaskan dasar pemodelan PSIM untuk memvalidasi mesin perhitungan secara luring (M5). PSIM berperan sebagai pembanding, bukan sumber kebenaran: perbandingan antarmodel adalah validasi yang relatif lemah dan galat bersama antara mesin dan model PSIM tetap mungkin. Validasi memakai dua lapis: lapis 1 adalah model rata-rata yang strukturnya setara dengan mesin (menguji galat numerik serta asumsi A1 dan A4), lapis 2 adalah model pensakelaran rinci dengan PWM, filter LCL, kalang dalam, tunda pengukuran, dan pembatas arus (menguji asumsi inverter ideal A2). Sebelas kasus dalam empat keluarga dijalankan pada rancangan acuan dari katalog: D1, D2 apa adanya (D2-AB, tidak stabil sinyal kecil), D2-LR (D2 dengan reaktor kopling, stabil), D2S dan D2H (dibebani di atas D2-LR), serta D2-LF (panjang penyulang acuan). Kasus dinamik dijalankan pada D2-AB sebagai kasus ketidakstabilan dan pada D2-LR sebagai perbandingan numerik penuh. Lapis 1 menjalankan semua kasus, sedangkan lapis 2 hanya subset bertingkat yang menguji A2 (D-128, §5) karena simulasi pensakelaran lambat. Setiap kasus dibangun dari RunRecord REAL yang sama dengan masukan mesin, tanpa penyetelan parameter bersama; ambang lulus dan kriteria settling dibekukan sebelum PSIM dijalankan.
 
 ---
 
@@ -28,6 +28,7 @@ Dokumen ini menjelaskan dasar pemodelan PSIM untuk memvalidasi mesin perhitungan
 | Lines and reactors | Series R and L per phase, $L = X/\omega^*$; no shunt. | Same as layer 1. |
 | Loads | Constant PQ (controlled current source or a native constant-power element, declared). | Same as layer 1. |
 | Structural differences that remain | Line-inductor dynamics (engine: algebraic network, A1); reactance follows actual frequency because L is fixed (engine: X fixed, A4). | All of layer 1, plus LCL, PWM, inner loops, delays and limiter (engine: ideal source, A2). |
+| Cases | All eleven (§5). | Tiered subset only (§5, D-128). |
 | Tolerance | Model-difference budget (manuscript Tabel 4.14, layer-1 column), §6. | Three times layer 1 (convention). |
 | Parameter tuning | None: shared parameters are the sheet values. | None for shared parameters; layer-2-only parameters are declared and frozen before the run (§7). |
 
@@ -132,9 +133,22 @@ On D2-AB the TS-02 trip leaves INV1 alone, which has no inverter-to-inverter mod
 
 **D2-LR rules (D-119).** Full numeric comparisons per §6: SM against the M4a mode (ζ_min 0.218, 6.15 Hz) and the M4b ring-down, DR with NRMSE and settling, TS categorical.
 
+**Layer-2 subset (user decision 2026-12-05, D-128).** Layer 2 has one job, the effect of A2 (§2); numerical error, A1 and A4 belong to layer 1, which runs every case. A layer-2 run at 1.25 µs is slow, so layer 2 runs only the tiered subset below, in order, stopping at the tier the time allows. The disturbance stays at $t = 1$ s (the record's instant; the first second also lets the inner-loop start-up die out and shows the flat M1 point). Only the run end is shortened: `python -m m5 sheet REC out/CASE --layer2 --t-end S`, and `series` and `mode` then compare only up to the PSIM end. Run ends are fixed here, before any layer-2 result.
+
+| Tier | Run | Design | Run end | Comparison | What it shows about A2 |
+|---|---|---|---|---|---|
+| A | SS-02 | D2-LR | 1.5 s | `steady` (Eq. 13.5, layer-2 column) | Steady offset of $L_c$, $C_f$ and the inner loops on V, f, P, Q, I, sharing; the inner PI loops have no steady error, so other load levels would repeat it |
+| A | SM-01 | D2-AB | until the first limiter engagement or network loss, at most 1.5 s | `eig` on the growth window; class UNSTABLE vs UNSTABLE as the fallback verdict if the trust rule (§6) fails on the short window | Whether the instability survives a real inverter (σ against +25.3 s⁻¹) |
+| B | DR-01 | D2-LR | 2.5 s | `series` (NRMSE, settling, nadir/peak); `mode` on the ring-down reported beside it | The only level-4 evidence for NRMSE and settling (mode σ ≈ 8.6 s⁻¹: settled about 0.45 s after the step, plus the 0.5 s window) |
+| C | SM-01 | D2-LR | 2.0 s | `mode` against M4a (ζ_min 0.218, 6.15 Hz) | The dominant mode of the stable design; τ_in for $r_{in}$ (§7) |
+| C | SM-01-NLC | D2-AB | as SM-01 D2-AB | `eig`, reported, no verdict | Only if SM-01 D2-AB comes out damped or stable: whether $L_c$ is the cause (§7 decision 1) |
+| D | TS-01 | D2-LR | 5 s (class needs the record's end) | `class` | Optional: the class is set by the final frequency (49.557 Hz vs 49.75 Hz) and the limiter is predicted at 0.63 p.u., so it says little about A2 for its cost |
+
+Not run in layer 2: SS-01, SS-03, SS-04, SS-02 on D2-AB and D2-LF, SM-02, DR-02, TS-02, TS-03, every D1, D2S, D2H and D2-LF case. Reasons: the P* steps repeat the mode or class of the load steps; D2S, D2H and D2-LF ask layer-1 questions (load level, feeder length); TS-02 leaves one inverter, so there is no inter-inverter mode for A2 to change, and it is the hardest build. Tier A to C is about 8 s of simulated time against about 80 s for every case on both designs. This narrows manuscript 4.5.3 ("setiap kasus dibandingkan pada dua lapis PSIM"); the supervisor accepts a subset (user 2026-12-05). If layer 2 is dropped entirely, Tabel 3.4 loses level 4, $r_{in}$ stays "not evaluated" and A2 goes to the limitations.
+
 **Output alignment.** The engine output step is $\tau/20$ = 2.5 ms; the disturbance instant appears twice (before and after the step), and the after-step row is used. PSIM runs at its own time step (§10) and is exported at 0.5 ms or finer, then linearly interpolated onto the engine time grid; series are aligned at the disturbance instant (Eq. 13.6).
 
-## 6. Comparison rules, tolerance policy v1 and settling convention
+## 6. Comparison rules, tolerance policy (v2) and settling convention
 
 Steady quantities, with $a$ the engine value, $p$ the PSIM value and $p_{floor}$ the resolution floor (manuscript Eq. 4.24):
 
@@ -180,11 +194,11 @@ Sources read 2026-11-21 from the PDFs (user's IEEE access); values are computed 
 | Scaling | L, C, R keep their p.u. value on $Z_b = V_{LL}^2/S_n$ (Liserre 2005 Eq. 5–6). Same bandwidths on a plant identical in p.u.: voltage-loop gains × $Z_{b,src}/Z_b$, current-loop gains × $Z_b/Z_{b,src}$ (recomputed, not copied). The LC resonance stays at 613 Hz. | Liserre 2005 p. 1284 |
 | 50 kVA, 440 V (D1, D2 INV2) | $L_f$ 0.362 mH, $C_f$ 186.5 µF, $r_f$ 26.8 mΩ, $L_c$ 0.0939 mH, $r_{Lc}$ 8.04 mΩ, $K_{pv}$ 0.1865, $K_{iv}$ 1454, $K_{pc}$ 2.816, $K_{ic}$ 4290 | DERIVED |
 | 75 kVA, 440 V (D2 INV1) | $L_f$ 0.241 mH, $C_f$ 279.7 µF, $r_f$ 17.9 mΩ, $L_c$ 0.0626 mH, $r_{Lc}$ 5.36 mΩ, $K_{pv}$ 0.2797, $K_{iv}$ 2182, $K_{pc}$ 1.877, $K_{ic}$ 2860 | DERIVED |
-| Delay | Asymmetric regular sampled PWM (sampling at twice the carrier): $T_d = 0.75/f_s$ = 93.75 µs. Current-loop phase margin 37.7° (Holmes Eq. 18 with crossover $K_{pc}/L_f$), below Holmes' 40° target but positive. With single-update sampling ($T_d$ = 1.5 sample periods, Liserre p. 1286) the margin is negative: the PSIM controller must sample twice per carrier. | Holmes et al. 2009 p. 2420, Fig. 4, Eq. 18–21 |
-| Current limiter | Circular saturation of the current reference $\lvert i_{dq}^*\rvert$ at 1.5 p.u. (98.4 A at 50 kVA, 147.6 A at 75 kVA), anti-windup on the voltage-loop integrators. 1.5 p.u. is the TRUMPF 1-min overload (covers the 5 s TS runs). Plain saturation can destabilise a GFM unit after the reference saturates (Paquette 2015 Fig. 6, 14); a virtual-impedance limiter is the documented alternative, not used here because the engine has none. Every case records whether the limiter engaged. | Q39; TRUMPF manual pp. 17–18; Baeckeland 2024 Sec. VIII; Paquette & Divan 2015 |
+| Delay | Asymmetric regular sampled PWM (sampling at twice the carrier): $T_d = 0.75/f_s$ = 93.75 µs. Current-loop phase margin 37.7° (Holmes Eq. 18 with crossover $K_{pc}/L_f$), below Holmes' 40° target but positive. With single-update sampling ($T_d$ = 1.5 sample periods, Liserre p. 1286) the margin is negative: the PSIM controller must sample twice per carrier. Discrete check with the full LCL into 10 Ω (2026-12-02): one sample of computation delay gives 31.0° at 1.54 kHz, two samples are unstable; so the PSIM loop has exactly one sampler (the Unit Delay before the comparators) and no measurement ZOH. | Holmes et al. 2009 p. 2420, Fig. 4, Eq. 18–21 |
+| Current limiter | Circular saturation of the current reference $\lvert i_{dq}^*\rvert$ at 1.5 p.u. (98.4 A at 50 kVA, 147.6 A at 75 kVA), anti-windup on the voltage-loop integrators by conditional integration: both integrators stop while the limit is engaged (flag `LIM_INV1` = 1). PSIM test 2026-12-02 (10 Ω load, limit lowered to 40 A dq at 0.05 s): 0.09–0.1 s averages within 0.6 % of the averaged dq model, $\lvert i_{dq}\rvert$ = 40.0 A. 1.5 p.u. is the TRUMPF 1-min overload (covers the 5 s TS runs). Plain saturation can destabilise a GFM unit after the reference saturates (Paquette 2015 Fig. 6, 14); a virtual-impedance limiter is the documented alternative, not used here because the engine has none. Every case records whether the limiter engaged. | Q39; TRUMPF manual pp. 17–18; Baeckeland 2024 Sec. VIII; Paquette & Divan 2015 |
 | DC side | Ideal DC voltage source (A2 kept on the DC side), $V_{dc}$ = 950 V for every unit. Pogaku gives no value (p. 615: dc bus dynamics neglected); the TRUMPF AC 3025 allows 750–950 V (750 V minimum at 440 V +10 %). The maximum keeps sine-triangle PWM linear with the limiter engaged: m ≤ 0.79 at 1.5 p.u. (750 V would give 1.00). Not scaled with rating. | §2; TRUMPF manual pp. 18–19, Tab. 5; user 2026-11-27 (D-124) |
 | $\tau_{in}$ for $r_{in}$ | $1/(2\pi \cdot 400\ \text{Hz})$ = 0.398 ms, passed as the optional M4a input. | §7 rule, Pogaku text |
-| Freeze | The sheet carries the layer-2 block and its SHA-256 (`layer2_hash`); the policy file is hash-locked (`m5/policy_v1.sha256`). | WP 1.6.2 |
+| Freeze | The sheet carries the layer-2 block and its SHA-256 (`layer2_hash`); the policy file is hash-locked (`m5/policy_v2.sha256`; v1 kept as history, D-123). | WP 1.6.2 |
 
 **Decisions (user 2026-11-21, D-122), frozen before the first layer-2 run.** Rule: layer 2 differs from the engine only in elements of the ideal-inverter assumption A2, each declared and predicted before PSIM runs.
 
@@ -215,7 +229,7 @@ Causes recorded before testing (manuscript 3.8): (1) reactance not updated with 
 | Topic | Note |
 |---|---|
 | Execution | Manual through the PSIM GUI, CSV export plus a metadata sidecar per run. `PsimCmd` is documented in the PSIM 9.0 guide (§6.6); move to scripted runs only once it is confirmed in the installed 9.1.4.400 licence. |
-| Time step | Layer 1: $10^{-5}$ s or smaller. Layer 2: a stated fraction of the switching period, recorded in metadata. |
+| Time step | Layer 1: $10^{-5}$ s or smaller. Layer 2: a stated fraction of the switching period, recorded in metadata. Set: 1.25 µs = carrier period/100, print step 400 (0.5 ms). Halving check on the 10 Ω bench (2026-12-02, 0.45–0.5 s): 0.625 µs and 1.25 µs agree within 0.012 % (P) and 0.003 % ($v_{od}$); 2.5 µs stays within 0.033 % on averages but adds PWM-quantisation noise, so not used. Exported 0.5 ms samples fall on a fixed carrier phase (0.5 ms = 4 carrier periods), so the switching ripple aliases into a slow wave and a +0.13 % offset on P and $v_{od}$ against the full-resolution average; it does not depend on the time step. |
 | Constant-PQ load | PSIM 9.0 has no constant-power load element (build it from a controlled current source, guide §4.8.1); check 9.1.4.400. A controlled current source into an inductive node may need numerical aids: a small shunt C at the load bus, a low-pass on the load's dq voltages, a ramped load step. |
 | Numerical aids (user decision 2026-11-19, D-121) | A case stays layer 1 only if each aid's steady effect is measured below the layer-1 tolerance (§6) and declared in `unmodelled_elements`; otherwise the case is reported under layer 2. |
 | Inverter trip (TS-02) | Opening a switch carrying current produces a voltage spike in an ideal simulator; use a current-zero breaker or a declared snubber. Run TS-02 last. |
@@ -238,6 +252,7 @@ Numbers are kept so that references elsewhere stay valid.
 | 13 | Offline script (sheet, import, compare, matrix pencil, policy lock). | DONE (D-122): `validation/m5`, 9 self-checks on REAL D2-LR records; D-123: initial state and disturbance in the parameter file, TS-02 records, class, mode and eig commands, policy v2, 17 self-checks |
 | 14 | D2-AB cannot hold its equilibrium in PSIM. | DECIDED (D-123): growth and verdict (§5) |
 | 15 | Policy v1 lacked rows of the §6 table. | DECIDED (D-123): policy v2 (§6) |
+| 16 | Layer-2 cost per simulated second. | OPEN (D-128): time a 0.1 s layer-2 run of D2-LR on the laptop, then pick the last tier (§5) that fits |
 | 7 | M4b on D2-AB stopped at the disturbance instant. | DONE (D-121): engine 0.5.0 integrates per output sample; D2-AB grows until the network is lost |
 | 8 | Settling criteria for the M4b classes. | DECIDED (D-121): §6 |
 | 9 | Output alignment; I(t), per-inverter f and angles missing from M4b. | DONE (D-121): outputs added (§3), resampling rule (§5) |
@@ -249,6 +264,8 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | §6 heading and §7 freeze row name policy v2 (stale v1 references). Layer-2 subset in tiers with shortened run ends (D-128, §2, §5); `m5 sheet --t-end`, `series` and `mode` cut to the PSIM end; open point 16. |
+| 2026-12-02 | §7: PSIM layer-2 stages 4, 5, 5b, 6 passed, time step 1.25 µs set (§10 row), on the 10 Ω test bench (current loop, voltage loop, current limit, droop with P/Q after $L_c$: P 19 329 W, f 49.846 Hz); anti-windup method (conditional integration) and the discrete current-loop margin (31.0°, one sampler) recorded. |
 | 2026-11-27 | §7 DC side: $V_{dc}$ = 950 V from the TRUMPF manual (D-124); layer-2 sheets regenerated, new `layer2_hash`. |
 | 2026-11-21 | Build-readiness audit (D-123): angle reference is B1 on every design (§3); D1 row filled; SM-01 network loss 1.595 s; §7 formulas repaired; D2-AB rules revised and SS-02 split (§5); policy v2 (§6); `f_sys` export (§10); step-by-step build guide `docs/PSIM_BUILD_GUIDE.md`; open points 14, 15. |
 | 2026-11-21 | §7 filled from Pogaku 2007, Liserre 2005, Holmes 2009, Paquette 2015 and Baeckeland 2024 (D-122); offline script `validation/m5`; open points 2, 3 closed, 13 added. Decisions on $L_c$, $C_f$ and the limiter frozen with the M1 current check, the engine limiter prediction and case SM-01-NLC (§5, §7). |

@@ -17,7 +17,7 @@ PSIM export names: `Time`, `f_sys` (Hz, mean of the inverters in service), `f_<i
 ```
 cd validation
 ../engine/.venv/Scripts/python -m pytest -p no:cacheprovider tests
-../engine/.venv/Scripts/python -m m5 sheet RECORD.json out/CASE [--layer2]
+../engine/.venv/Scripts/python -m m5 sheet RECORD.json out/CASE [--layer2] [--t-end S]
 ../engine/.venv/Scripts/python -m m5 steady M1_RECORD.json psim.csv 1
 ../engine/.venv/Scripts/python -m m5 series M4B_RECORD.json psim.csv 1
 ../engine/.venv/Scripts/python -m m5 class M4B_RECORD.json psim.csv

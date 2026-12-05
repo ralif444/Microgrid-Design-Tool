@@ -175,7 +175,18 @@ Use layer `2` for layer-2 runs. Every output carries the policy hash; keep it wi
 
 ## 7. Layer 2 (after every layer-1 case passes)
 
-Same schematic, same parameter file made with `--layer2`; replace §4.1 steps 6–7 by the Pogaku inverter (Doc 13 §7):
+Only the tiered subset of Doc 13 §5 (D-128), each with its run end: `$PY -m m5 sheet REC out/CASE --layer2 --t-end S`. Time a 0.1 s run first and stop at the tier that fits. Parameter files in `validation/out/layer2/` (generated 2026-12-05; other layer-2 sheets cleared):
+
+| Folder | Case (tier) | Record | `--t-end` |
+|---|---|---|---|
+| `d2-lr_M1` | SS-02 D2-LR (A) | `d2-lr_M1` | 1.5 |
+| `d2_SM-01` | SM-01 D2-AB (A), also SM-01-NLC (C) | `d2_SM-01` | 1.5 |
+| `d2-lr_DR-01` | DR-01 D2-LR (B) | `d2-lr_DR-01` | 2.5 |
+| `d2-lr_SM-01` | SM-01 D2-LR (C) | `d2-lr_SM-01` | 2.0 |
+| `d2-lr_TS-01` | TS-01 D2-LR (D, optional) | `d2-lr_TS-01` | none (5 s) |
+| `d1_M1` | bench and build folder for the layer-2 schematics; D1 is not a layer-2 case | `d1_M1` | none |
+
+Each schematic must load the `params.txt` of the case it runs, not the one in `d1_M1`. Same schematic, same parameter file made with `--layer2`; replace §4.1 steps 6–7 by the Pogaku inverter (Doc 13 §7):
 
 1. Two-level three-phase bridge from an ideal DC source, switching at `fs_hz_` (8 kHz), filter $L_f$ (`lf_h_`, `rf_ohm_`), $C_f$ (`cf_f_`), then $L_c$ (`lc_h_`, `rlc_ohm_`) inside the inverter. The engine's inverter bus (INV1T, INV2T, or B1/B3 without reactors) is after $L_c$; P and Q are measured there.
 2. dq voltage loop PI (`kpv_`, `kiv_`) on the $C_f$ voltage, current loop PI (`kpc_`, `kic_`) on the $L_f$ current, feed-forward `f_ff_` of the output current, the dq frame on the droop angle $\theta$.

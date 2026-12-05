@@ -40,6 +40,13 @@ def resample(psim: dict[str, np.ndarray], name: str, t_engine: np.ndarray) -> np
     return np.interp(t_engine, t, psim[name])
 
 
+def until(series: dict[str, np.ndarray], t_end: float) -> dict[str, np.ndarray]:
+    """The engine series cut to a shortened PSIM run (Doc 13 §5, D-128): compare only where both
+    exist. The settling window then ends at t_end for both tools alike."""
+    keep = series["time"] <= t_end + 1e-9
+    return {k: v[keep] for k, v in series.items()}
+
+
 def engine_series(payload: dict[str, Any]) -> dict[str, np.ndarray]:
     """M4b payload in the PSIM signal names and SI units of `sheet.SIGNALS`, on `engine_grid`."""
     keep = engine_grid(payload["time_s"])

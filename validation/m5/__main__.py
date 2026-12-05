@@ -1,6 +1,8 @@
 """CLI (Doc 13 §8 steps 5-7).
 
-python -m m5 sheet RECORD.json OUTDIR [--layer2]   input sheet JSON + PSIM parameter file
+python -m m5 sheet RECORD.json OUTDIR [--layer2] [--t-end S]
+                                                   input sheet JSON + PSIM parameter file;
+                                                   --t-end shortens the run (D-128)
 python -m m5 diff RECORD_A.json RECORD_B.json      max abs/rel difference per quantity (P3)
 
 Set M5_ENGINE_COMMIT to the evidence tag's engine commit to refuse records of any other engine (P9).
@@ -37,7 +39,8 @@ def main(argv: list[str]) -> int:
     if cmd == "sheet":
         odir = Path(rest[0])
         odir.mkdir(parents=True, exist_ok=True)
-        s = sheet.input_sheet(rec, with_layer2="--layer2" in rest)
+        t_end = float(rest[rest.index("--t-end") + 1]) if "--t-end" in rest else None
+        s = sheet.input_sheet(rec, with_layer2="--layer2" in rest, t_end_s=t_end)
         (odir / "sheet.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
         (odir / "params.txt").write_text(sheet.psim_params(s), encoding="utf-8")
         return 0
@@ -51,7 +54,7 @@ def main(argv: list[str]) -> int:
     elif cmd == "series":
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         v_nom = rec["snapshot"]["nominal_voltage_kv"] * 1e3
-        eng = psim.engine_series(payload)
+        eng = psim.until(psim.engine_series(payload), data["time"][-1])  # shortened run, D-128
         out["rows"] = compare.series(eng, data, t0, policy, int(rest[1]), v_nom)
     elif cmd == "eig":
         layer, name, t_from, t_to = int(rest[1]), rest[2], float(rest[3]), float(rest[4])
@@ -80,7 +83,7 @@ def main(argv: list[str]) -> int:
         out |= {"engine": eng, "psim": cls, "match": eng == cls}
     elif cmd == "mode":
         layer, name = int(rest[1]), rest[2] if len(rest) > 2 else "f_INV1"
-        eng = psim.engine_series(payload)
+        eng = psim.until(psim.engine_series(payload), data["time"][-1])  # shortened run, D-128
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         until = float(rest[3]) if len(rest) > 3 else float(eng["time"][-1])
         w = (eng["time"] >= t0) & (eng["time"] <= until)

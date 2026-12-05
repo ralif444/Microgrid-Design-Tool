@@ -217,3 +217,30 @@ def test_limiter_prediction_on_d2_lr_sm01() -> None:
     rows = layer2.limiter_prediction(rec("sm01_m4b"))
     assert [r["engages"] for r in rows] == [False, False]
     assert rows[0]["limit_a"] == pytest.approx(147.6, abs=0.1)
+
+
+def test_shortened_run_d128(tmp_path: Path) -> None:
+    """Layer-2 subset (D-128): t_end shortens the PSIM run, the disturbance instant stays, and the
+    comparison stops where PSIM stops."""
+    vals = dict(
+        ln.split(" = ")
+        for ln in sheet.psim_params(sheet.input_sheet(rec("sm01_m4b"), t_end_s=2.0)).splitlines()[1:]
+    )
+    assert float(vals["t_dist"]) == 1.0 and float(vals["t_end"]) == 2.0
+    ss = sheet.input_sheet(rec("m1"), t_end_s=1.5)
+    ss_vals = dict(ln.split(" = ") for ln in sheet.psim_params(ss).splitlines()[1:])
+    assert float(ss_vals["t_end"]) == 1.5 and float(ss_vals["t_dist"]) > 1.5
+    with pytest.raises(sheet.RefusedRecordError):
+        sheet.input_sheet(rec("sm01_m4b"), t_end_s=0.9)
+    eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])
+    fine = np.arange(0.0, 2.0 + 1e-12, 5e-4)
+    write_csv(
+        tmp_path / "short.csv",
+        {"time": fine}
+        | {k: np.interp(fine, eng["time"], v) for k, v in eng.items() if k != "time"},
+    )
+    data = psim.read_psim(tmp_path / "short.csv")
+    cut = psim.until(eng, data["time"][-1])
+    assert cut["time"][-1] <= 2.0 + 1e-9
+    rows = compare.series(cut, data, 1.0, compare.load_policy(), layer=2)
+    assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
