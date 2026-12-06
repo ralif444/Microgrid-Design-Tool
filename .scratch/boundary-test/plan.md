@@ -15,7 +15,7 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 ## Full track (main)
 1. Finish tier D TS-01 D2-LR (aid check, then full run).
 2. Done: λ×k_m has no boundary (D-136); k_X × k_m engine study done (D-137, `validation/parametric/km_kx.json`), critical k_X 0.13–0.53 over k_m 0.25–4.
-3. WP-1: six calibration runs on D2-LR (τ 0.01/0.02/0.10 s, k_R 2/8, k_m 2); r_in from layer-2 SM data via the one-cycle mean.
+3. WP-1: six calibration runs on D2-LR (τ 0.01/0.02/0.10 s, k_R 2/8, k_m 2); r_in from layer-2 SM data via the one-cycle mean. Sheets and predictions ready, r_in done (D-141).
 4. Done (D-138): `validation/predictions/boundary_v1.json` frozen; held-out test `validation/tests/test_boundary_holdout.py`.
 5. Feasibility run at the smallest k_X first (numerical collapse check), then bisection in layer 1 and layer 2 (parallel, about 15 + 5 runs). BT-1 sheet ready (D-139, `validation/RESULTS_BOUNDARY.md`).
 6. Only if the layer-2 shift exceeds the band: one no-$L_c$ copy at the boundary (SM-01-NLC pattern).
@@ -23,7 +23,6 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 8. `validation/RESULTS_BOUNDARY.md`, register entry, WP-4 manuscript.
 
 ## Backup track (if time runs out)
-Steps 1–3 and the 1D sweeps that have grids; WP-3 dropped from the skripsi (one sentence in 4.7 as future work) and kept for the paper.
+Steps 1–3 and the 1D sweeps (done, D-141); WP-3 dropped from the skripsi (one sentence in 4.7 as future work) and kept for the paper.
 
 ## Blocked
-- P7: grids are in manuscript Tabel 4.7 (D-136 K448); only the D2-LR field mapping is open.
