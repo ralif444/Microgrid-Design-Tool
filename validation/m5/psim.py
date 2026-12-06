@@ -40,10 +40,11 @@ def resample(psim: dict[str, np.ndarray], name: str, t_engine: np.ndarray) -> np
     return np.interp(t_engine, t, psim[name])
 
 
-def until(series: dict[str, np.ndarray], t_end: float) -> dict[str, np.ndarray]:
-    """The engine series cut to a shortened PSIM run (Doc 13 §5, D-128): compare only where both
-    exist. The settling window then ends at t_end for both tools alike."""
-    keep = series["time"] <= t_end + 1e-9
+def until(series: dict[str, np.ndarray], t_end: float, t_start: float = 0.0) -> dict[str, np.ndarray]:
+    """The engine series cut to the PSIM run (Doc 13 §5, D-128): compare only where both exist.
+    The settling window then ends at t_end for both tools alike. t_start: SIMVIEW's text export
+    has no t = 0 row, its first sample is one print step (0.5 ms) in (user 2026-12-06)."""
+    keep = (series["time"] >= t_start - 1e-9) & (series["time"] <= t_end + 1e-9)
     return {k: v[keep] for k, v in series.items()}
 
 

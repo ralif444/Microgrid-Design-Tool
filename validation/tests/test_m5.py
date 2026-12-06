@@ -244,3 +244,12 @@ def test_shortened_run_d128(tmp_path: Path) -> None:
     assert cut["time"][-1] <= 2.0 + 1e-9
     rows = compare.series(cut, data, 1.0, compare.load_policy(), layer=2)
     assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
+    # SIMVIEW's text export has no t = 0 row: the engine grid starts at the first PSIM sample
+    late = {k: v[1:] for k, v in data.items()}
+    with pytest.raises(ValueError, match="does not cover"):
+        compare.series(cut, late, 1.0, compare.load_policy(), layer=2)
+    cut = psim.until(eng, late["time"][-1], late["time"][0])
+    assert cut["time"][0] >= late["time"][0]
+    rows = compare.series(cut, late, 1.0, compare.load_policy(), layer=2)
+    assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
+    json.dumps(rows)  # the CLI prints the rows

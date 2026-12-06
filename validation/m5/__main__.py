@@ -54,7 +54,7 @@ def main(argv: list[str]) -> int:
     elif cmd == "series":
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         v_nom = rec["snapshot"]["nominal_voltage_kv"] * 1e3
-        eng = psim.until(psim.engine_series(payload), data["time"][-1])  # shortened run, D-128
+        eng = psim.until(psim.engine_series(payload), data["time"][-1], data["time"][0])  # D-128
         out["rows"] = compare.series(eng, data, t0, policy, int(rest[1]), v_nom)
     elif cmd == "eig":
         layer, name, t_from, t_to = int(rest[1]), rest[2], float(rest[3]), float(rest[4])
@@ -71,6 +71,7 @@ def main(argv: list[str]) -> int:
             print(json.dumps(out, indent=1))
             return 1
         t = np.arange(0.0, min(end, data["time"][-1]) + 1e-12, dt)
+        t = t[t >= data["time"][0] - 1e-12]  # no t = 0 row in the SIMVIEW export
         sig = {"time": t} | {
             k: psim.resample(data, k, t) for k in data if k == "f_sys" or k.startswith("V_")
         }
@@ -83,7 +84,7 @@ def main(argv: list[str]) -> int:
         out |= {"engine": eng, "psim": cls, "match": eng == cls}
     elif cmd == "mode":
         layer, name = int(rest[1]), rest[2] if len(rest) > 2 else "f_INV1"
-        eng = psim.until(psim.engine_series(payload), data["time"][-1])  # shortened run, D-128
+        eng = psim.until(psim.engine_series(payload), data["time"][-1], data["time"][0])  # D-128
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         until = float(rest[3]) if len(rest) > 3 else float(eng["time"][-1])
         w = (eng["time"] >= t0) & (eng["time"] <= until)

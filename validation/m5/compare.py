@@ -124,7 +124,7 @@ def series(
             xp = p[post][np.argmax(np.abs(p[post] - p_pre))]
             tol = rule[f"layer{layer}"] * (v_nom_ll_v if name[0] == "V" else 1.0)
             row |= {"extreme_engine": float(xa), "extreme_psim": float(xp)}
-            row["extreme_pass"] = abs(xa - xp) <= tol
+            row["extreme_pass"] = bool(abs(xa - xp) <= tol)  # np.bool_ is not JSON
         rows.append(row)
     return rows
 
