@@ -148,3 +148,78 @@ def test_bayat_2022_seven_bus_case_1() -> None:
     assert dv <= 10 * 1e-4 and da <= 10 * 1e-4  # last printed digit
     l1 = loads[1]  # constant-impedance L1: 4.6822 kW, 1.5397 kvar
     assert (l1.p_w, l1.q_var) == pytest.approx((4682.2, 1539.7), abs=10 * 0.1)
+
+
+# [22] Hameed et al. 2019, 33-bus system, validation Test 3: lines and loads from its ref. [33]
+# (Baran & Wu 1989, Table 1, 12.66 kV; node k there is bus k+1 here), droop gains from Table II,
+# results from Table IV (PSCAD/EMTDC column). Loads are constant PQ (Table IV load columns stay at
+# their nominal values). The paper prints no power base; Table IV loads in p.u. equal Baran & Wu's
+# kW / 500 kVA, and the line impedances are taken on that same base. Droop (5), (6): Δf/m_p and
+# ΔV/n_q in p.u. with zero nominal powers (Table IV P_G sharing is in the ratio 1/m_p only from
+# zero), f* = V* = 1 p.u. The result is in p.u. of ω_b, so ω_b only scales.
+H22_SB, H22_VB, H22_WB = 500e3, 12.66e3 / math.sqrt(3), 2 * math.pi * 50
+H22_BW = (  # receiving node, sending node, r Ω, x Ω, P_L kW, Q_L kvar
+    (0, 1, 0.0922, 0.0470, 100, 60),
+    (1, 2, 0.4930, 0.2511, 90, 40),
+    (2, 3, 0.3660, 0.1864, 120, 80),
+    (3, 4, 0.3811, 0.1941, 60, 30),
+    (4, 5, 0.8190, 0.7070, 60, 20),
+    (5, 6, 0.1872, 0.6188, 200, 100),
+    (6, 7, 0.7114, 0.2351, 200, 100),
+    (7, 8, 1.0300, 0.7400, 60, 20),
+    (8, 9, 1.0440, 0.7400, 60, 20),
+    (9, 10, 0.1966, 0.0650, 45, 30),
+    (10, 11, 0.3744, 0.1238, 60, 35),
+    (11, 12, 1.4680, 1.1550, 60, 35),
+    (12, 13, 0.5416, 0.7129, 120, 80),
+    (13, 14, 0.5910, 0.5260, 60, 10),
+    (14, 15, 0.7463, 0.5450, 60, 20),
+    (15, 16, 1.2890, 1.7210, 60, 20),
+    (16, 17, 0.7320, 0.5740, 90, 40),
+    (1, 18, 0.1640, 0.1565, 90, 40),
+    (18, 19, 1.5042, 1.3554, 90, 40),
+    (19, 20, 0.4095, 0.4784, 90, 40),
+    (20, 21, 0.7089, 0.9373, 90, 40),
+    (2, 22, 0.4512, 0.3083, 90, 50),
+    (22, 23, 0.8980, 0.7091, 420, 200),
+    (23, 24, 0.8960, 0.7011, 420, 200),
+    (5, 25, 0.2030, 0.1034, 60, 25),
+    (25, 26, 0.2842, 0.1447, 60, 25),
+    (26, 27, 1.0590, 0.9337, 60, 20),
+    (27, 28, 0.8042, 0.7006, 120, 70),
+    (28, 29, 0.5075, 0.2585, 200, 600),
+    (29, 30, 0.9744, 0.9630, 150, 70),
+    (30, 31, 0.3105, 0.3619, 210, 100),
+    (31, 32, 0.3410, 0.5302, 60, 40),
+)
+H22_PSCAD = (  # Table IV, buses 1..33: |V| p.u., angle deg
+    (0.9882, 0.0), (0.9874, 0.0261), (0.9848, 0.1689), (0.9838, 0.2450), (0.9832, 0.3217),
+    (0.9812, 0.4945), (0.9795, 0.4547), (0.9788, 0.5133), (0.9789, 0.6034), (0.9795, 0.7029),
+    (0.9798, 0.7166), (0.9804, 0.7405), (0.9834, 0.9118), (0.9812, 0.8429), (0.9799, 0.8099),
+    (0.9786, 0.7896), (0.9767, 0.7221), (0.9762, 0.7137), (0.9868, 0.0151), (0.9832, -0.0531),
+    (0.9825, -0.0728), (0.9819, -0.0935), (0.9838, 0.2032), (0.9825, 0.2741), (0.9845, 0.3875),
+    (0.9805, 0.5043), (0.9796, 0.5186), (0.9761, 0.5343), (0.9739, 0.5569), (0.9733, 0.5840),
+    (0.9765, 0.4726), (0.9782, 0.4518), (0.9812, 0.4706),
+)  # fmt: skip
+
+
+def test_hameed_2019_33_bus_test_3() -> None:
+    buses = tuple(str(i) for i in range(1, 34))
+    lines = tuple(Line(f"B{s}", str(r + 1), str(s + 1), ro, xo) for r, s, ro, xo, _, _ in H22_BW)
+    loads = tuple(Load(str(s + 1), p * 1e3, q * 1e3) for _, s, _, _, p, q in H22_BW)
+    invs = tuple(
+        Inverter(f"DG{b}", b, mp * H22_WB / H22_SB, nq * H22_VB / H22_SB, H22_WB, H22_VB, H22_SB)
+        for b, mp, nq in (
+            ("1", 0.0010, 0.005),
+            ("6", 0.0010, 0.050),
+            ("13", 0.0010, 0.050),
+            ("25", 0.0010, 0.050),
+            ("33", 0.0015, 0.015),
+        )
+    )
+    res = solve_m1(Network(buses, lines, loads, invs))
+    assert res.status is Status.FEASIBLE and res.omega_rad_s is not None
+    assert res.omega_rad_s / H22_WB == pytest.approx(0.9984, abs=10 * 1e-4)
+    # Paper's own MBFS-versus-PSCAD agreement: 0.0001 p.u. and 0.0006 deg (Table IV).
+    dv, da = errors(res, H22_VB, dict(zip(buses, H22_PSCAD, strict=True)), buses)
+    assert dv <= 10 * 0.0001 and da <= 10 * 0.0006

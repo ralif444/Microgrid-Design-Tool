@@ -227,7 +227,7 @@ Criterion (Tabel 4.15): "Paket PS, M1, M2 berversi untuk masuk 1.4".
 Carried into stage 1.4 (not exit criteria):
 - Contract gaps to settle by Doc 9 entries (G6) before the adapter maps them: unit of `voltage_droop_kv_per_kvar` (line-to-line or phase, D-49 m1.md); `PsPayload.epsilon_x_ratio` not in Doc 3 §6.1 (D-51); undefined `normalised_value` (D-52 K53); relative deltas in M3c (D-52 K55); `damping_pass` output (D-53 K65); M4b settling parameters (D-53 K67); engine codes EQUILIBRIUM_INVALID, MULTIPLE_INVERTERS_ON_BUS and INPUT_INVALID from M4 (D-53).
 - Untested path: `ImplementationError` (λ_c > λ_ub), no legitimate input reaches it.
-- Level 2 (literature cases [20], [22], [45]) not yet run; stage 1.6 validates against PSIM. Update 2026-12-06 (D-130): [20] and [45] run and pass (`engine/tests/test_literature.py`); [22] waits for the 33-bus data of its ref. [33].
+- Level 2 (literature cases [20], [22], [45]) not yet run; stage 1.6 validates against PSIM. Update 2026-12-06 (D-130): [20] and [45] run and pass (`engine/tests/test_literature.py`); [22] run and passes after the user supplied its ref. [33] (Baran and Wu 1989); level 2 complete.
 - Exit 1.2 condition (d), A2 wording, still open.
 
 **Decision: exit gate 1.3 PASS**, confirmed by the user 2026-11-02 (Doc 9 D-53 K72). Package version raised to 0.3.0; PR `tahap-1.3` → `tahap-1.2`.
