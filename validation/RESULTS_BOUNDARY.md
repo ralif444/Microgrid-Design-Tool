@@ -44,6 +44,16 @@ The required layer-2 start bracket (D-138 `layer_2_scope`), run in parallel.
 - **Next (D-138 protocol):** both ends UNSTABLE → widen the upper end ×1.5: BT-3 at k_X 0.5769 (`out/boundary/BT_km1_kx0p5769/params.txt`), engine σ −5.91 s⁻¹, 7.77 Hz, ζ 0.120. **Prediction: STABLE** (σ < −0.1 s⁻¹; a +3 s⁻¹ offset still leaves about −2.9). Same schematic and settings as BT-1.
 - **Cause: open.** Candidates, none tested: (6) the time-step delay (2.5 µs; F2 showed it is real, but a 2.5 µs delay is 0.01° at 10 Hz); A1, the quasi-static network (PSIM integrates the reactor and line currents, the engine does not; the points sit at small reactor L); a sheet or schematic difference at these points.
 
+### BT-2r — BT-2 rerun at 1.25 µs (`BT_km1_kx0p3846_dt1p25us`, diagnostic, no verdict; written 2026-12-07 before the run)
+
+User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6), the time-step delay, as the source of the +3 s⁻¹ offset of D-142. Same schematic and `params.txt` as BT-2 (copied into its own folder so the `.smv` stays apart), time step **1.25 µs**, print step **400** (0.5 ms), 3 s.
+
+- **Reading rule (fixed now):** fit `m5 eig records/BT_km1_kx0p3846_M4a.mgrun.json CSV 1 f_INV1 1.0 3.0`, compare with BT-2 (+0.59 s⁻¹).
+  - σ falls by about half the offset or more (to ≤ −0.9 s⁻¹, offset ≤ +1.3): the time step is the main cause; the frozen protocol's 2.5 µs is then too coarse at this axis and the bisection moves to 1.25 µs (needs a decision).
+  - σ moves by less than 0.5 s⁻¹ (stays ≥ +0.1): the time step is not the cause; A1 (quasi-static network) or a build difference stays open.
+  - In between: reported as partial.
+- **Prediction:** σ moves by less than 0.5 s⁻¹. F2 showed the delay scales with Δt, but a 2.5 µs delay is 0.01° of phase at 9 Hz, too small for a 3 s⁻¹ shift.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
