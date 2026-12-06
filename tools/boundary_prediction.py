@@ -1,6 +1,11 @@
 """Write the frozen boundary-test prediction validation/predictions/boundary_v1.json (D-137, D-138).
 
 Usage: python tools/boundary_prediction.py
+       python tools/boundary_prediction.py --point K_M K_X   (PSIM input for one bisection point)
+
+--point writes the REAL M1, M4a and SM-01 M4b RunRecords of D2-LR at (k_m, k_X) to
+validation/records/BT_km<K_M>_kx<K_X>_*.mgrun.json and the m5 input sheet and PSIM parameter
+file to validation/out/boundary/BT_km<K_M>_kx<K_X>/; nothing is compared (D-139).
 
 Layer 1 (no L_c) is predicted by the engine's critical k_X on D2-LR. Layer 2 is predicted by the
 same engine with each unit's coupling inductor L_c (Doc 13 §7) inserted as a series element
@@ -18,7 +23,7 @@ import sys
 from pathlib import Path
 
 from _common import BACKEND, ROOT, uv
-from km_lambda_sweep import CASE, critical_kx, study, kx_axis
+from km_lambda_sweep import CASE, REACTORS, critical_kx, kx_axis, scaled, study
 
 K_M = [1, 2, 4]  # D-137: layer-2 boundary stays in reach (k_m ≤ 0.5 may fall below k_X 0.05)
 LC = {  # Doc 13 §7 layer-2 units, DERIVED: reactor id → (inverter bus, L_c H, r_Lc Ω)
@@ -113,10 +118,61 @@ def inner() -> int:
     return 0
 
 
+def at_point(snap: dict, k_m: float, k_x: float) -> dict:
+    ids = {r.split("/")[1] for r in REACTORS}
+    lines = [ln | {"x_ohm_per_km": ln["x_ohm_per_km"] * k_x} if ln["id"] in ids else ln for ln in snap["lines"]]
+    return scaled(snap, k_m) | {"lines": lines}
+
+
+def inner_point(k_m: float, k_x: float) -> int:
+    from fastapi.testclient import TestClient
+    from measure_time import snapshot
+
+    from mgapp.config import EngineChoice, Settings
+    from mgapp.main import create_app
+
+    sys.path.insert(0, str(ROOT / "validation"))
+    from m5 import sheet
+
+    pred = json.loads(OUT.read_text(encoding="utf-8"))
+    assert k_m in pred["k_m"] and 0 < k_x <= pred["k_x_cap"], "point outside the frozen protocol (D-138)"
+    c = TestClient(create_app(Settings(engine=EngineChoice.REAL), serve_static=False))
+    snap = at_point(snapshot(CASE), k_m, k_x)
+    ex = json.loads((ROOT / "frontend/public/examples/guided-d2-lr.example.json").read_text(encoding="utf-8"))
+    sm01 = next(p["fields"] for p in ex["screens"]["transient"]["presets"] if p["id"] == "SM-01")
+    settling = {"frequency_band_hz": 0.05, "voltage_band_kv": 0.0088, "window_s": 0.5}  # as make_validation_fixtures
+
+    def post(t: str, **body) -> dict:
+        body = {"project_snapshot": snap, "parameters": {}, "solver_config": {}} | body
+        rec = c.post(f"/api/analyses/{t}", json=body).json()["run_record"]
+        assert rec["engine_kind"] == "REAL" and rec["result"]["status_code"] == "OK", rec["result"]
+        return rec
+
+    m1 = post("M1")
+    ref = {k: m1[k] for k in ("record_id", "snapshot_hash", "result_hash")}
+    ref |= {"analysis_type": "M1", "status": m1["result"]["status"], "result_payload": m1["result"]["payload"]}
+    m4a, m4b = post("M4a", depends_on=ref), post("M4b", depends_on=ref, parameters=sm01 | {"settling": settling})
+    run_id = f"BT_km{k_m:g}_kx{k_x:.4f}".replace(".", "p")
+    rdir, odir = ROOT / "validation" / "records", ROOT / "validation" / "out" / "boundary" / run_id
+    for name, rec in (("M1", m1), ("M4a", m4a), ("SM-01", m4b)):
+        (rdir / f"{run_id}_{name}.mgrun.json").write_text(json.dumps(rec), "utf-8")
+    odir.mkdir(parents=True, exist_ok=True)
+    sh = sheet.input_sheet(m4b)
+    (odir / "sheet.json").write_text(json.dumps(sh, indent=1), encoding="utf-8")
+    (odir / "params.txt").write_text(sheet.psim_params(sh), encoding="utf-8")
+    pay = m4a["result"]["payload"]
+    print(f"{run_id}: M4a zeta_min {pay['zeta_min']:.4f}, M4b class {m4b['result']['payload']['transient_class']}; "
+          f"written {odir.relative_to(ROOT)}")  # fmt: skip
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
+        if argv[1:2] == ["--point"]:
+            return inner_point(float(argv[2]), float(argv[3]))
         return inner()
-    return subprocess.call([uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner"], cwd=BACKEND)
+    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *argv]
+    return subprocess.call(cmd, cwd=BACKEND)
 
 
 if __name__ == "__main__":
