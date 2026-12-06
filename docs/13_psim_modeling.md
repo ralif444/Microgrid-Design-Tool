@@ -133,7 +133,7 @@ On D2-AB the TS-02 trip leaves INV1 alone, which has no inverter-to-inverter mod
 
 **D2-LR rules (D-119).** Full numeric comparisons per §6: SM against the M4a mode (ζ_min 0.218, 6.15 Hz) and the M4b ring-down, DR with NRMSE and settling, TS categorical.
 
-**Layer-2 subset (user decision 2026-12-05, D-128).** Layer 2 has one job, the effect of A2 (§2); numerical error, A1 and A4 belong to layer 1, which runs every case. A layer-2 run at 1.25 µs is slow, so layer 2 runs only the tiered subset below, in order, stopping at the tier the time allows. The disturbance stays at $t = 1$ s (the record's instant; the first second also lets the inner-loop start-up die out and shows the flat M1 point). Only the run end is shortened: `python -m m5 sheet REC out/CASE --layer2 --t-end S`, and `series` and `mode` then compare only up to the PSIM end. Run ends are fixed here, before any layer-2 result.
+**Layer-2 subset (user decision 2026-12-05, D-128).** Layer 2 has one job, the effect of A2 (§2); numerical error, A1 and A4 belong to layer 1, which runs every case. A layer-2 run at 1.25 µs is slow, so layer 2 runs only the tiered subset below, in order, stopping at the tier the time allows. The disturbance stays at $t = 1$ s (the record's instant; the first second also lets the inner-loop start-up die out and shows the flat M1 point). Only the run end is shortened: `python -m m5 sheet REC out/CASE --layer2 --t-end S`, and `series` and `mode` then compare only up to the PSIM end. Layer-2 `series` starts at 0.55 s, after the droop release (D-134 K437). Run ends are fixed here, before any layer-2 result.
 
 | Tier | Run | Design | Run end | Comparison | What it shows about A2 |
 |---|---|---|---|---|---|
@@ -141,7 +141,7 @@ On D2-AB the TS-02 trip leaves INV1 alone, which has no inverter-to-inverter mod
 | A | SM-01 | D2-AB | until the first limiter engagement or network loss, at most 1.5 s | `eig` on the growth window; class UNSTABLE vs UNSTABLE as the fallback verdict if the trust rule (§6) fails on the short window | Whether the instability survives a real inverter (σ against +25.3 s⁻¹) |
 | B | DR-01 | D2-LR | 2.5 s | `series` (NRMSE, settling, nadir/peak); `mode` on the ring-down reported beside it | The only level-4 evidence for NRMSE and settling (mode σ ≈ 8.6 s⁻¹: settled about 0.45 s after the step, plus the 0.5 s window) |
 | C | SM-01 | D2-LR | 2.0 s | `mode` against M4a (ζ_min 0.218, 6.15 Hz) | The dominant mode of the stable design; τ_in for $r_{in}$ (§7) |
-| C | SM-01-NLC | D2-AB | as SM-01 D2-AB | `eig`, reported, no verdict | Only if SM-01 D2-AB comes out damped or stable: whether $L_c$ is the cause (§7 decision 1) |
+| C | SM-01-NLC | D2-AB | as SM-01 D2-AB | `eig`, reported, no verdict | Only if SM-01 D2-AB comes out damped or stable: whether $L_c$ is the cause (§7 decision 1). Run anyway on 2026-12-06 to measure the cause (4) attribution (D-134 K436) |
 | D | TS-01 | D2-LR | 5 s (class needs the record's end) | `class` | Optional: the class is set by the final frequency (49.557 Hz vs 49.75 Hz) and the limiter is predicted at 0.63 p.u., so it says little about A2 for its cost |
 
 Not run in layer 2: SS-01, SS-03, SS-04, SS-02 on D2-AB and D2-LF, SM-02, DR-02, TS-02, TS-03, every D1, D2S, D2H and D2-LF case. Reasons: the P* steps repeat the mode or class of the load steps; D2S, D2H and D2-LF ask layer-1 questions (load level, feeder length); TS-02 leaves one inverter, so there is no inter-inverter mode for A2 to change, and it is the hardest build. Tier A to C is about 8 s of simulated time against about 80 s for every case on both designs. This narrows manuscript 4.5.3 ("setiap kasus dibandingkan pada dua lapis PSIM"); the supervisor accepts a subset (user 2026-12-05). If layer 2 is dropped entirely, Tabel 3.4 loses level 4, $r_{in}$ stays "not evaluated" and A2 goes to the limitations.
@@ -267,6 +267,7 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Layer-2 tiers A–C run in parallel PSIM instances (D-134): SS-02 D2-LR PASS; SM-01 D2-AB FAIL, cause (4) $L_c$, confirmed on σ by SM-01-NLC; DR-01 D2-LR FAIL on V only and the D2-LR `mode` fits FAIL on PWM ripple, cause (3); layer-2 `series` from 0.55 s (§5). Results in `validation/RESULTS_LAYER2.md`. |
 | 2026-12-06 | Policy v3 (D-133): NRMSE resolution floor for layer 2, §6 Eq. 13.6 note; open point 6 decided. |
 | 2026-12-06 | Layer 1 closed: `m5.verify_layer1` 35/35 verdicts as recorded, archive manifest `validation/archive_layer1.json` (K82 closed, D-132 K424–K426); header updated. |
 | 2026-12-06 | F4 check at 1.25 µs: DR-02 D2-LR passes every metric (V_INV1T 0.038, predicted 0.037); F4 reclassified to cause (6), the time-step offset (D-132 K423). |

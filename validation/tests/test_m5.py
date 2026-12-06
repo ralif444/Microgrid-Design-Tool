@@ -301,3 +301,21 @@ def test_series_floor_is_layer_2_only_and_reports_both() -> None:
     r = compare.series(big, {"time": t, "V_B1": big["V_B1"] + 0.01}, 1.0,
                        compare.policy_for_layer(2), 2)[0]  # fmt: skip
     assert not r["floor_active"] and r["nrmse_floored"] == r["nrmse"]
+
+
+def test_layer2_series_starts_after_the_aids(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    from m5.__main__ import main
+
+    r = rec("sm01_m4b")
+    eng = psim.engine_series(r["result"]["payload"])
+    fine = np.arange(5e-4, 2.0 + 1e-12, 5e-4)  # no t = 0 row, as SIMVIEW
+    cols = {k: np.interp(fine, eng["time"], v) for k, v in eng.items() if k != "time"}
+    cols["P_INV1"] = np.where(fine < 0.3, 0.0, cols["P_INV1"])  # start-up: load gated out
+    write_csv(tmp_path / "l2.csv", {"time": fine} | cols)
+    (tmp_path / "rec.json").write_text(json.dumps(r), encoding="utf-8")
+    rows = {}
+    for layer in ("1", "2"):
+        main(["series", str(tmp_path / "rec.json"), str(tmp_path / "l2.csv"), layer])
+        rows[layer] = {x["quantity"]: x for x in json.loads(capsys.readouterr().out)["rows"]}
+    assert not rows["1"]["P_INV1"]["nrmse_pass"]  # layer 1 still compares from the start
+    assert rows["2"]["P_INV1"]["nrmse"] < 1e-6  # layer 2 from 0.55 s (D-134)

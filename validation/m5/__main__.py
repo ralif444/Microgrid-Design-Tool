@@ -10,7 +10,8 @@ python -m m5 steady M1_RECORD.json PSIM.csv LAYER  Eq. 13.5 per quantity
 python -m m5 aid M1_RECORD.json PSIM_A.csv PSIM_B.csv LAYER
                                                    D-121: steady effect of the numerical aid,
                                                    the same case run with two aid sizes
-python -m m5 series M4B_RECORD.json PSIM.csv LAYER NRMSE and settling per signal
+python -m m5 series M4B_RECORD.json PSIM.csv LAYER NRMSE and settling per signal;
+                                                   layer 2 compares from 0.55 s (D-134)
 python -m m5 class M4B_RECORD.json PSIM.csv [LAYER]
                                                    transient class, engine rule on the PSIM run
 
@@ -66,7 +67,10 @@ def main(argv: list[str]) -> int:
     elif cmd == "series":
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         v_nom = rec["snapshot"]["nominal_voltage_kv"] * 1e3
-        eng = psim.until(psim.engine_series(payload), data["time"][-1], data["time"][0])  # D-128
+        start = data["time"][0]
+        if int(rest[1]) == 2:  # D-134: layer-2 aids active until the 0.3 s release (Doc 13 §10)
+            start = max(start, psim.LAYER2_FROM_S)
+        eng = psim.until(psim.engine_series(payload), data["time"][-1], start)  # D-128
         out["rows"] = compare.series(eng, data, t0, policy, int(rest[1]), v_nom)
     elif cmd == "eig":
         layer, name, t_from, t_to = int(rest[1]), rest[2], float(rest[3]), float(rest[4])
