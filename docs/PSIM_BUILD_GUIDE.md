@@ -72,7 +72,7 @@ cd validation
 
 Add `--layer2` for a layer-2 run; the sheet then also carries the scaled Pogaku inverter (Doc 13 §7) and **refuses** a case whose inverter-side current at the M1 point is already at the limit.
 
-The folder gets `sheet.json` (every value with its source and the record hashes) and `params.txt`, the PSIM parameter file. Load `params.txt` with PSIM's **Parameter File** element [check in PSIM] and refer to the names below in every element. Never edit it; a changed record means a new sheet.
+The folder gets `sheet.json` (every value with its source and the record hashes) and `params.txt`, the PSIM parameter file. Load `params.txt` with PSIM's **Parameter File** element (verified in 9.1.4) and refer to the names below in every element. Never edit it; a changed record means a new sheet.
 
 | Name in `params.txt` | Unit | Meaning |
 |---|---|---|
@@ -106,10 +106,10 @@ Doc 13 Eq. 13.1–13.4, layer 1: an ideal three-phase voltage source behind noth
 
 1. **Measure** at the inverter terminal: the three line-to-neutral voltages $v_a, v_b, v_c$ and the three output currents $i_a, i_b, i_c$ (current positive from the inverter into the network).
 2. **Powers**, three-phase totals (Eq. 13.4): $P = v_a i_a + v_b i_b + v_c i_c$, $Q = [(v_b - v_c) i_a + (v_c - v_a) i_b + (v_a - v_b) i_c]/\sqrt3$.
-3. **Filters**: two first-order low-pass blocks $1/(\tau s + 1)$ with `tau_p_s_<inv>`, `tau_q_s_<inv>`, initial outputs `P0_<inv>`, `Q0_<inv>` [check in PSIM: transfer-function block with initial value, or an integrator loop $\dot P_f = (P - P_f)/\tau$ whose integrator takes the initial value].
+3. **Filters**: two first-order low-pass blocks $1/(\tau s + 1)$ with `tau_p_s_<inv>`, `tau_q_s_<inv>`, initial outputs `P0_<inv>`, `Q0_<inv>` (built in 9.1.4 as an integrator loop $\dot P_f = (P - P_f)/\tau$, integrator time constant 1, initial value `P0_<inv>`; `docs/PSIM_STEP3_MODEL_BUILD.md`).
 4. **Droop** (Eq. 13.2): $\omega = $ `w_star_rad_s` $-$ `mp_rad_s_per_w` $\cdot (P_f - $ `p_star_w`$)$; $V = $ `v_star_phase_v` $-$ `nq_v_per_var` $\cdot (Q_f - $ `q_star_var`$)$.
 5. **Angle**: integrator of $\omega$ with initial value `theta0_<inv>`, so $\theta(t) = \theta_0 + \int_0^t \omega\,dt$. Only angle differences matter, so every inverter uses the same convention.
-6. **Source** (Eq. 13.3): three controlled voltage sources [check in PSIM], star-connected with the star point grounded, driven by $\sqrt2 V \sin\theta$, $\sqrt2 V \sin(\theta - 2\pi/3)$, $\sqrt2 V \sin(\theta + 2\pi/3)$.
+6. **Source** (Eq. 13.3): three voltage-controlled voltage sources, gain 1 (verified in 9.1.4), star-connected with the star point grounded, driven by $\sqrt2 V \sin\theta$, $\sqrt2 V \sin(\theta - 2\pi/3)$, $\sqrt2 V \sin(\theta + 2\pi/3)$.
 7. **Outputs**: `f_<inv>` $= \omega/2\pi$ (the commanded frequency, not a PLL), `P_<inv>`, `Q_<inv>` = the unfiltered $P$, $Q$ of step 2 (the engine reports the network injection, not $P_f$).
 
 Checks before the first run: $m_p$ and $n_q$ come from the file (entering $k_Q$ unconverted makes the voltage droop √3 too large); powers are three-phase totals; V is phase RMS inside the droop.
@@ -120,7 +120,7 @@ Per phase a series R (`r_<line>`) and L (`l_<line>`), no shunt. LR1 and LR2 are 
 
 ### 4.3 Constant-PQ load
 
-PSIM 9.0 has no constant-power element (guide §4.8.1); check 9.1.4.400 (Doc 13 open point 4). With controlled current sources [check in PSIM], one per phase, star-connected, consistent with Eq. 13.4:
+PSIM 9.0 has no constant-power element (guide §4.8.1); check 9.1.4.400 (Doc 13 open point 4). With voltage-controlled current sources (verified in 9.1.4; the arrow is the current direction), one per phase, star-connected, consistent with Eq. 13.4:
 
 $$i_x = \frac{P_L\,v_x + Q_L\,v_{x\perp}}{v_a^2 + v_b^2 + v_c^2}, \qquad v_{a\perp} = \frac{v_b - v_c}{\sqrt3},\ v_{b\perp} = \frac{v_c - v_a}{\sqrt3},\ v_{c\perp} = \frac{v_a - v_b}{\sqrt3}$$
 
@@ -150,13 +150,14 @@ S, loading, P sharing and losses are not exported: the script derives them from 
 
 ### 4.6 Simulation control
 
-Time step $10^{-5}$ s or smaller for layer 1; total time `t_end` (5 s for SS); output every 0.5 ms or finer (with a $10^{-5}$ s step, a print step of 50 steps [check in PSIM: the print-step field counts time steps]). Record the solver settings in the metadata.
+Time step $10^{-5}$ s or smaller for layer 1; total time `t_end` (5 s for SS); output every 0.5 ms or finer (with a $10^{-5}$ s step, a print step of 50 steps (verified: the print-step field counts time steps; at 5 µs use 100)). Record the solver settings in the metadata.
 
 ## 5. Step 4: run, export, check the start
 
 1. **Flat start (every topology, before any dynamic case).** Run the SS case of the design. On a stable design the signals settle within about 1 s; `steady` must PASS. If it fails on f or P sharing, recheck $m_p$, the filter initial values and the angle integrator before anything else.
 2. **Run the case** with its own `params.txt`.
-3. **Export** the §4.5 columns from SIMVIEW as a text or CSV file [check in PSIM: File → Save As in SIMVIEW]. The script accepts comma or whitespace separation, a header row with `Time`, and strictly increasing time. Never edit the file by hand.
+3. **Export** the §4.5 columns from SIMVIEW as a text or CSV file (verified in 9.1.4: SIMVIEW File → Save As .txt with every probe in one plot; the export has no t = 0 row, its first sample is one print step in). The script accepts comma or whitespace separation, a header row with `Time`, and strictly increasing time. Never edit the file by hand.
+   Layer-1 exports of 2026-12-06 are kept in `validation/out/results/` (gitignored) with `runlog.txt`, one line per run: preflight, aid, result.
 4. **Metadata sidecar** next to the CSV (`<case>.meta.json`): `record_id`, `snapshot_hash`, `result_hash` and `engine_version` (from `sheet.json`), layer, PSIM version 9.1.4.400, time step, print step, every numerical aid under `unmodelled_elements`, the run date, and for layer 2 the `layer2_hash`. One run id per content; a rerun with any change is a new id.
 
 ## 6. Step 5: compare
