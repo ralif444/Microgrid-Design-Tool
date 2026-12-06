@@ -23,7 +23,11 @@ cd validation
 ../engine/.venv/Scripts/python -m m5 class M4B_RECORD.json psim.csv
 ../engine/.venv/Scripts/python -m m5 mode M4B_RECORD.json psim.csv 1 [SIGNAL] [UNTIL_S]
 ../engine/.venv/Scripts/python -m m5 eig M4A_RECORD.json psim.csv 1 SIGNAL T_FROM T_TO
+../engine/.venv/Scripts/python -m m5.verify_layer1   # layer-1 closing check, 35 comparisons
 ```
+
+Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifest `archive_layer1.json`
+(zip in `out/archive/`, git-ignored). Layer 2: `RESULTS_LAYER2.md`.
 
 Records: `uv run --project backend python tools/make_validation_fixtures.py --records validation/records`
 (every case; git-ignored). Test fixtures and the limiter prediction: the same tool without

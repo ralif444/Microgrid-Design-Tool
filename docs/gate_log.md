@@ -241,7 +241,7 @@ Entry criterion (roadmap): exit 1.2 + versioned engine package + advisor review.
 | 1.4.2 Tests on two adapters | 2026-11-02 | PASS: contract suite C1–C9 on FAKE and REAL; seam 1 (`api` fixture) and seam 3 (verify/rerun, canonical hash) parametrized FAKE/REAL; a test wrapper gives REAL the Fake `call_log` for zero-call checks; Fake-scripted outcome tests stay on the Fake (G5). New `tests/api/test_real_engine.py`: REAL at startup, M1 49.75 Hz / 0.4 kV / 5 kW per inverter, PS 12 kVA / 6 kVA units, M2 INFEASIBLE FREQUENCY_MIN in Hz with (4.18) margin — values derived by hand from the fixture. Fixture of the "every limit set" test gains `balance_tolerance_kw` (K84) | engine 51 passed; Python seams 395 passed; client 12 passed; E2E 15 passed |
 | 1.4.3 Measuring the time budget | 2026-11-02 | MEASURED: worst PS 0.012 s, M1 0.014 s, M2 0.39 s on D1, D2, D2S, D2H (Doc 13 §4), 10 repeats, full HTTP pipeline (`tools/measure_time.py`). User decision 2026-11-02: TIME_BUDGET stays 30 s, revisit when M3/M4 join the Real adapter (D-54 K80, A-01 CLOSED) | `uv run --python 3.13 python tools\measure_time.py` |
 
-**Exit 1.4: not PASS.** Contract suite and seams 1, 3 pass on REAL; TIME_BUDGET measured and kept at 30 s (A-01 CLOSED); K83–K85 confirmed by the user. Open: advisor review (K73), M5 steady archive (K82, stage 1.6). Decision (user 2026-11-02, D-55): proceed to stage 1.5 with these open.
+**Exit 1.4: not PASS.** Contract suite and seams 1, 3 pass on REAL; TIME_BUDGET measured and kept at 30 s (A-01 CLOSED); K83–K85 confirmed by the user. Open: advisor review (K73), M5 steady archive (K82, stage 1.6). Decision (user 2026-11-02, D-55): proceed to stage 1.5 with these open. Update 2026-12-06 (D-132 K425): K82 closed by the M5 layer-1 archive; only the advisor review (K73) remains open for exit 1.4.
 
 ## Stage 1.5 — Fitur lanjutan (2026-11-02)
 Entry: exit 1.4 not PASS (advisor review, M5 archive open); user decision D-55 to proceed. Branch `tahap-1.5`.
@@ -324,3 +324,14 @@ Windows: `tools/gen.py --check` failed when `PYTHONIOENCODING=utf-8` was set —
 | D-112 M3c scenario of another design; E2E race in FR-120 | 2026-11-13 | PASS (user 2026-11-12 "Yes, fix it here"; D-112 K332): stage 1 refuses an M3c scenario whose line ids differ from the base with entity issues `SCENARIO_PATH_INVALID` (was ENGINE_ERROR on REAL, FEASIBLE on FAKE); loads and inverters may differ, so N−1 (FR-80) is unchanged; engine untouched. A first version that also compared inverters broke FR-80 in E2E and was narrowed to lines. `test_fr_120_depletion_chart_show_data_and_report_section` failed about 1 in 3 runs (the file import's navigation to S-02 raced the next click); it now waits for S-02, 8 of 8 runs passed. Golden: 159 responses, 11 differ: the M3c runs that pair the example designs with the two-bus scenarios (now INPUT_INVALID by D-112) and OpenAPI. | check passed; engine 53; Python 592; client 112; E2E 75 Chromium + 75 Chrome |
 
 Note: work after 2026-11-13 is recorded in the register (Doc 9 D-113 to D-121), not in this log. Commits: 2877bde, 7413bba, d20079e, 4913813, 0624e4f, e1a0a6d, 74ad09f, 08d9d69, d0a976b, and the D-121 commit.
+
+## Stage 1.6 — Validasi terhadap PSIM, layer 1 closed (2026-12-06)
+
+| WP | Date | Result | Evidence |
+|---|---|---|---|
+| 1.6.1–1.6.3 Designs, policy, sheets and layer-1 models | 2026-11-21 to 2026-12-06 | DONE: designs D1, D2-AB, D2-LR, D2-LF, D2S, D2H; policy v2 hash-locked (D-123); sheets from REAL records; schematics D1, D2, D2LR, D2_TS02, D2LR_TS02 (user) | Doc 13; `validation/m5`; D-121–D-123, D-128 |
+| 1.6.4 Steady validation M1/M2, layer 1 | 2026-12-06 | PASS with findings: SS-01, SS-02 D2-LR, SS-03, SS-04 PASS; SS-02 D2-AB reported only (D-123); SS-02 D2-LF FAIL, F1 (predicted growing mode, eig PASS); aid checks 6/6 PASS (D-121) | `validation/RESULTS_LAYER1.md` §1–§3 |
+| 1.6.5 Dynamic validation M4, layer 1 | 2026-12-06 | PASS with findings: SM-01/02, DR-01/02, TS-01/03 PASS on both designs (DR on D2-LR after the time-step retests, F2 and F4 cause (6)); TS-02 D2-LR PASS; TS-02 D2-AB FAIL, F3 (pre-step state) | `validation/RESULTS_LAYER1.md`; D-131, D-132 |
+| Layer-1 closing check and archive | 2026-12-06 | PASS: `python -m m5.verify_layer1` 35/35 verdicts as recorded, one policy hash; 32 exports match their sidecars and RunRecords; archive manifest and zip (K82 closed) | `validation/archive_layer1.json`; D-132 K424–K425 |
+
+**Layer 1 closed:** 20 case–design verdicts, 17 PASS, 1 reported only, 2 FAIL (F1, F3), each attributed under Doc 13 §9 by the user. Open for stage 1.6: layer 2 (tiered subset, D-128), the NRMSE resolution floor (Doc 13 open point 6), report WP 1.6.6.

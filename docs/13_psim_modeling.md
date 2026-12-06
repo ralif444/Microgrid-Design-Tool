@@ -1,6 +1,6 @@
 # 13 — PSIM modelling basis for offline validation (M5)
 
-> Doc 13 of the doc set (added 2026-11-01, streamlined 2026-11-19, D-121). Inputs: final seminar-proposal manuscript (`Seminar.pdf`; Tabel 3.4, subbab 3.8, 4.5.3, Tabel 4.13–4.14, Gambar C.7a–C.7b, work packages 1.6.1–1.6.6), Doc 8 §7, sources in `docs/CASE_DATA_SOURCES.md` §2 and §4. The manuscript wins on any conflict. No PSIM run has been executed yet; the user builds and runs the PSIM models. Equations are allowed (user decision 2026-11-01).
+> Doc 13 of the doc set (added 2026-11-01, streamlined 2026-11-19, D-121). Inputs: final seminar-proposal manuscript (`Seminar.pdf`; Tabel 3.4, subbab 3.8, 4.5.3, Tabel 4.13–4.14, Gambar C.7a–C.7b, work packages 1.6.1–1.6.6), Doc 8 §7, sources in `docs/CASE_DATA_SOURCES.md` §2 and §4. The manuscript wins on any conflict. The user builds and runs the PSIM models. Layer 1 is closed (2026-12-06, D-131, D-132): results in `validation/RESULTS_LAYER1.md`, archive `validation/archive_layer1.json`; layer 2 runs the D-128 subset. Equations are allowed (user decision 2026-11-01).
 
 ## Ringkasan
 
@@ -267,6 +267,8 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Layer 1 closed: `m5.verify_layer1` 35/35 verdicts as recorded, archive manifest `validation/archive_layer1.json` (K82 closed, D-132 K424–K426); header updated. |
+| 2026-12-06 | F4 check at 1.25 µs: DR-02 D2-LR passes every metric (V_INV1T 0.038, predicted 0.037); F4 reclassified to cause (6), the time-step offset (D-132 K423). |
 | 2026-12-06 | §10 time-step row: the layer-1 delay offset and its scaling with Δt (F2 test). F2 retest at 2.5 µs: DR-01 D2-LR passes; DR-02 D2-LR fails V_INV1T only (anomaly F4, D-131 K422). |
 | 2026-12-06 | Layer-1 runs complete (all eleven cases on their designs, D-131): verdicts, declared aids and §9 findings F1–F3 in `validation/RESULTS_LAYER1.md`; D-121 aid reruns all PASS (every case stays layer 1); F2 attributed to cause (6), the PSIM one-step delay (5 µs test: every steady error halves); `m5 aid` command. |
 | 2026-12-05 | §10: layer-2 start-up aids (load gate, denominator guard, droop freeze until 0.3 s), 1 Ω on the load-bus aid for every layer-2 file, limiter flag export; D2-LR layer-2 build check after release inside tolerance; open point 16 measured. |
