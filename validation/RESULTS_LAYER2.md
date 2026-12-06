@@ -68,9 +68,19 @@ Trigger changed by user decision 2026-12-06: run although SM-01 D2-AB stayed uns
   - In between: $L_c$ explains part of the gap; reported with the share.
 - **Risk:** without $L_c$, $C_f$ (279.7 / 186.5 µF) sits on B1/B3 and meets the 50 µF + 1 Ω aid at B2 through the lines only. If a high-frequency oscillation shows before 0.3 s, it is that resonance, not the droop mode; reported, not fitted.
 
+### Tier D — TS-01, D2-LR (`d2-lr_TS-01`, 5 s, load +81.51 kW / +32.61 kvar at 1 s; written 2026-12-06 before any tier-D run)
+
+`m5 class records/d2-lr_TS-01.mgrun.json CSV 2` is the verdict (Doc 13 §5, categorical); `m5 series … CSV 2` and the §2b one-cycle diagnostic are reported beside it, no verdict.
+
+- **Load aid 200 µF + 1 Ω** per phase at B2 (as layer-1 TS-01; 50 µF + 1 Ω oscillated at this load in layer 1, Doc 13 §10), cancellation terms `200e-6` and `4e-8` (C²R = (200 µF)² × 1 Ω). Layer 1 measured the aid effect 200 → 400 µF at this load point: P_INV1 −19.8 W, V ≤ 0.006 V (D-121).
+- **Aid check first** (`d2-lr_TS-01_aidchk`, same file Saved As, 1.2 s, run beside the full run). Pass rule fixed now: LIM_INV1 = LIM_INV2 = 0; every V within 0.9–1.1 p.u. (396–484 V) from 1.01 s; P_INV1 peak-to-peak over 20 ms not growing from 1.05–1.10 s to 1.15–1.20 s. One spike sample at the step through the aid is allowed (layer 1: 514 V at 1.0005 s). Fail → stop the full run; fallback 400 µF + 1 Ω (`400e-6`, `1.6e-7`), new run ids.
+- **Engine:** CRITERIA_VIOLATED. Final f_sys 49.557 Hz (limit 49.75, 0.19 Hz below); V_B1/B2/B3 417.38/410.14/415.72 V (limit 0.95 p.u. = 418 V); P 66.46/44.31 kW, Q 27.99/20.07 kvar, loading about 0.96/0.97.
+- **Prediction: class CRITERIA_VIOLATED in PSIM, PASS.** The margins (0.19 Hz, about 8 V on B2) are far above the layer-2 offsets seen so far (f 0.00002 Hz, V −0.5 to −0.8 V). LIM = 0 (engine peak 92.1/62.1 A against 147.6/98.4 A). Settles inside the class bands (±0.05 Hz, ±8.8 V) by 4.5 s.
+- Risks: the post-step point is near rating, so the PWM bridge runs at a higher modulation (still linear at 950 V, D-124); an aid resonance at this load shows in the aid check.
+
 ### Not predicted yet
 
-TS-01 D2-LR (tier D, needs the load-aid check at 108.7 kW first).
+Nothing else in the D-128 subset.
 
 ## 2. Parallel-run pilot (Doc 13 §11 #16; nothing verified yet)
 
@@ -86,7 +96,38 @@ DR-01 V rows (NRMSE, nadir/peak) and the D2-LR `mode` fits (DR-01, SM-01) fail o
 
 - **(3) measurement chain, recorded.** The compared PSIM V is the instantaneous $\sqrt{v_a^2+v_b^2+v_c^2}$ at 0.5 ms with no declared averaging (Doc 13 §10 "Signals exported" allows one), so it carries PWM harmonics; harmonics are out of scope (Doc 02 out-of-scope list) and the engine predicts the fundamental only. On the same runs the fundamental agrees: SS-02 0.5 s means V −0.50 V inside ±2.6 V; DR-01 f, P, Q, I pass and V settling passes; the f_INV1 ring-down tracks the engine within 0.03 mHz until it sinks into the ripple (about 1.3 s), which is why the `mode` fit takes a ripple term.
 - **(4) A2, the physical source, not taken as primary.** The ripple comes from the PWM bridge the ideal-inverter assumption leaves out, but recording (4) would report as an engine-model miss a quantity the engine does not claim to predict. The A2 effects inside scope are measured where they show: SS-02 steady offset, SM-01 D2-AB growth rate (cause (4), confirmed by SM-01-NLC).
-- **Consequence.** No layer-2 evidence on the D2-LR ring-down mode (σ, f, ζ) or on the V transient beyond settling; layer 1 holds that evidence (DR-01 and SM-01 D2-LR mode PASS). A declared one-cycle mean would resolve it in a later run; not applied here (user decision 2026-12-06: attribute as found).
+- **Consequence.** No layer-2 evidence on the D2-LR ring-down mode (σ, f, ζ) or on the V transient beyond settling; layer 1 holds that evidence (DR-01 and SM-01 D2-LR mode PASS). A declared one-cycle mean would resolve it in a later run; not applied here (user decision 2026-12-06: attribute as found). Superseded in part by §2b: with the one-cycle mean the D2-LR mode passes in layer 2 (diagnostic, the §3 verdicts stand); from 2026-12-07 the one-cycle mean is the declared averaging window for later layer-2 `mode` comparisons (D-135).
+
+## 2b. One-cycle mean diagnostic (rule and prediction written 2026-12-06 before it was run)
+
+User decision 2026-12-06 ("yes, run it here"): the declared averaging window of Doc 13 §10 ("Signals exported") applied to the existing DR-01 and SM-01 D2-LR exports. **Diagnostic, no verdict: the §3 verdicts stand** (as F2 in layer 1). Script `validation/diagnostics/layer2_onecycle.py`.
+
+- **Filter:** a 20 ms moving mean (40 samples at 0.5 ms, exactly one 50 Hz cycle), time-stamped at the window centre. The engine series is interpolated onto the same 0.5 ms grid and filtered by the same operator, so both tools see the same 2 % loss at 6 Hz and no relative lag.
+- **Compare:** `compare.series` and `compare.mode` of m5 on the engine grid, policy v3 layer 2, from 0.55 s (D-134 K437); the last 10 ms (filter edge) cut.
+- **Prediction:**
+  - f rows unchanged within 0.001 (f is already smooth): PASS.
+  - P, Q, I: NRMSE lower than unfiltered: PASS.
+  - V_INV1T, V_INV2T: PASS (steady offset −0.004/−0.017 V in SS-02).
+  - V_B1–B3: **FAIL**, NRMSE about 0.19–0.20. With the ripple gone the steady offset of SS-02 (−0.50 V, inside the steady band) is left over the whole window; the engine V move (0.54 V) is below the floor (2.6 V), so NRMSE ≈ 0.5/2.6. This is the steady A2 offset, not a dynamic miss.
+  - V nadir/peak: PASS (offset 0.5 V against 2.64 V).
+  - `mode` on f_INV1 (DR-01 1–2.49 s, SM-01 1–1.99 s): trusted and inside the pass region (σ −15.3 to −5.9 s⁻¹, f 5.1–7.4 Hz, ζ 0.14–0.32), near layer 1 (σ −8.5, 6.3 Hz, ζ 0.21).
+
+**Outcome (2026-12-06): every row as predicted.**
+
+| Row (NRMSE limit 0.15) | DR-01 | SM-01 | Unfiltered (DR-01) |
+|---|---|---|---|
+| f_sys, f_INV1, f_INV2 | 0.0014, nadir 49.8799 Hz both: PASS | 0.0013: PASS | 0.0014–0.0021 |
+| P_INV1 / P_INV2 | 0.022 / 0.025 PASS | 0.055 / 0.060 PASS | 0.077 / 0.105 |
+| Q_INV1 / Q_INV2 | 0.060 / 0.026 PASS | 0.100 / 0.041 PASS | 0.143 / 0.130 |
+| I_LN1/LR1, I_LN2/LR2 | 0.027 / 0.023 PASS | 0.068 / 0.048 PASS | 0.074 / 0.097 |
+| V_INV1T / V_INV2T | 0.021 / 0.024 PASS | 0.010 / 0.013 PASS | 0.28 / 0.24 |
+| V_B1–B3 | 0.213–0.219 FAIL (floor active) | 0.197–0.203 FAIL (floor active) | 0.25–0.26 |
+| V nadir/peak | PASS (0.66–0.78 V off, tolerance 2.64 V) | PASS | FAIL |
+| `mode` f_INV1 | PSIM σ −7.20 s⁻¹, 5.81 Hz, ζ 0.193 (R² 1.0, SNR 496) vs engine −7.88, 6.14 Hz, 0.200: PASS | PSIM −9.39, 6.20 Hz, 0.234 (R² 0.99999, SNR 284) vs engine −7.87, 6.14 Hz, 0.200: PASS | ripple term, FAIL |
+
+- With the ripple removed, the D2-LR ring-down mode agrees within the layer-2 band in both runs, and every f, P, Q, I and inverter-terminal V row passes. This is the layer-2 evidence on the D2-LR dynamics that §2a said was missing.
+- V_B1–B3 still fail, as predicted, on the steady A2 offset (about −0.5 to −0.8 V, the SS-02 offset that passes the steady rule), divided by the floor because the engine V move (0.54 V on DR-01) is smaller than the floor.
+- The filter changes both tools' fitted modes alike (engine σ −9.19 → −7.88 s⁻¹ on DR-01: the step smeared over 20 ms enters the fit); compare filtered to filtered only.
 
 ## 3. Verdicts
 
@@ -99,4 +140,5 @@ Policy v3 (D-133, sha256 `35ae6d31…076b`, NRMSE floor for layer 2) is in force
 | A | SM-01 | D2-AB | `d2_SM-01` | FAIL, cause (4) | Unstable as predicted, but slower and lower than M4a. Fit 0.5–0.85 s (window logged before the fit; first LIM_INV2 = 1 at 0.8545 s, before the 1 s step): f_INV1 σ +13.54 s⁻¹, 9.54 Hz, ζ −0.220 (R² 0.99997, SNR 196); P_INV1 +13.46, 9.56 Hz, −0.219 (R² 0.9998, SNR 65). Engine +25.31, 11.30 Hz, −0.336; all three outside the layer-2 band. Attributed to cause (4), $L_c$ coupling (user decision 2026-12-06): the direction was predicted before the run, the magnitude was not. Still unstable, so SM-01-NLC is not triggered. |
 | B | DR-01 | D2-LR | `d2-lr_DR-01` | FAIL on V only, cause (3) | After D-134 (layer-2 `series` compares from 0.55 s, after the aids; user decision 2026-12-06): f rows PASS (floored NRMSE 0.0014–0.0021, nadir 49.8799 Hz in both, settling PASS); P 0.077/0.105, Q 0.143/0.130, I 0.074/0.097 PASS (limit 0.15). V_B1–B3 and V_INV1T/INV2T NRMSE 0.24–0.28 and V nadir/peak FAIL: PWM ripple in the instantaneous V (std 0.7 V) against an engine V move of 0.54 V; the extremes pick ripple peaks (PSIM 428.7–438.7 V). V settling PASS. `mode` fit picks a 200 Hz ripple term. LIM 0. Before D-134 the window held the start-up (P, Q, I also failed). |
 | C | SM-01 | D2-LR | `d2-lr_SM-01` | FAIL, cause (3) | `mode` f_INV1 1–2 s: the PSIM fit (order 134) picks a 1.5 Hz, ζ 0.996 term. The step moves f by 3.3 mHz; the ring-down sinks into the 0.015 mHz rms ripple by about 1.3 s, so most of the window is ripple. On DR-01 the PSIM f_INV1 tracks the engine within 0.03 mHz for 0.25 s after the step. LIM 0. |
+| D | TS-01 | D2-LR | `d2-lr_TS-01` | pending | aid check `d2-lr_TS-01_aidchk` first |
 | C | SM-01-NLC | D2-AB, no $L_c$ | `d2_SM-01_NLC` | diagnostic: cause (4) confirmed on σ | Fit 0.375–0.53 s (logged before the fit; first LIM_INV2 = 1 at 0.534 s): f_INV1 σ +30.88 s⁻¹, 9.82 Hz, ζ −0.447 (R² 0.99995, SNR 146). σ and f inside the M4a region (reading rule met); σ goes from +13.5 to +30.9 against +25.3, f only from 9.54 to 9.82 Hz against 11.30 (band edge 9.8). P_INV1 fit untrusted. No resonance before 0.3 s. |
