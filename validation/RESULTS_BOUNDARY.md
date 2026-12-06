@@ -33,11 +33,23 @@ The required layer-2 start bracket (D-138 `layer_2_scope`), run in parallel.
 - **Reading:** BT-L2b stable rejects the plain engine's verdict at that point and supports the $L_c$ attribution (cause (4)); both unstable says $L_c$ does not account for the shift.
 - **Risk:** σ ≈ ±0.9 s⁻¹ moves the amplitude by about 2.5 × over 1 s, near the PWM ripple level seen in tier C (0.015 mHz rms on f). An untrusted fit is reported as undetermined (D-138).
 
+### BT-1, BT-2 outcome (exports `out/results_layer2/BT_km1_kx0p2564.txt`, `…0p3846.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both runs reach 3.0 s, every column finite, no collapse: the test continues. BT-1 fails the pre-step rule (f_INV1 42 mHz off f0 at 0.9–1.0 s) because the mode grows from the start-up, ×1.84 per 0.1 s from 0.2 s, and settles into a bounded oscillation of about 5 Hz peak-to-peak from 1.6 s (no limiter in layer 1). The prediction's fallback applies: the fit window moves to the clear growth, 0.2–1.2 s.
+- **BT-1** (`m5 eig … f_INV1 0.2 1.2`): σ **+6.11 s⁻¹**, 9.88 Hz, ζ −0.098, R² 0.9999, SNR 99, trusted. Engine +2.84, 9.80 Hz. **Verdict UNSTABLE, as predicted.** The 1.5–3.0 s window of the prediction fits the bounded oscillation (σ ≈ 0, 7.4 Hz) and is not used.
+- **BT-2** (`m5 eig … f_INV1 1.0 3.0`): σ **+0.59 s⁻¹**, 9.11 Hz, ζ −0.010, R² 0.999998, SNR 661, trusted; the same σ on 1.2–3.0 s and before the step (0.1–0.95 s, +0.59). Engine −2.16, 8.90 Hz. **Verdict UNSTABLE, predicted STABLE: mismatch.** The step was not needed: the mode grows from the start-up through the whole run.
+- **Pattern:** the PSIM σ sits about **+3.0 s⁻¹** above the engine at both points (+3.27, +2.75); the frequency agrees within 0.2 Hz. A straight line through the two PSIM σ puts the PSIM crossing near k_X 0.40 against the engine 0.3205 (about +24 %, pass width ±4.0 %); estimate only, the bisection decides.
+- **Direction:** the engine is optimistic here: PSIM needs the larger reactor. This is the case the D-135 grill flagged as dangerous for a design tool.
+- **Indicators at the points:** r_τ 1.08 / 1.61, κ 3.32 / 4.52, ε_X 0.002, all below the D2-LR reference (4.20 / 8.30) at which layer 1 passed `mode`.
+- **Next (D-138 protocol):** both ends UNSTABLE → widen the upper end ×1.5: BT-3 at k_X 0.5769 (`out/boundary/BT_km1_kx0p5769/params.txt`), engine σ −5.91 s⁻¹, 7.77 Hz, ζ 0.120. **Prediction: STABLE** (σ < −0.1 s⁻¹; a +3 s⁻¹ offset still leaves about −2.9). Same schematic and settings as BT-1.
+- **Cause: open.** Candidates, none tested: (6) the time-step delay (2.5 µs; F2 showed it is real, but a 2.5 µs delay is 0.01° at 10 Hz); A1, the quasi-static network (PSIM integrates the reactor and line currents, the engine does not; the points sit at small reactor L); a sheet or schematic difference at these points.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
 |---|---|---|---|---|---|---|
-| BT-1 | 1 | 1 | 0.2564 | UNSTABLE (+2.84, 9.80) | pending | pending |
-| BT-2 | 1 | 1 | 0.3846 | STABLE (−2.16, 8.90) | pending | pending |
+| BT-1 | 1 | 1 | 0.2564 | UNSTABLE (+2.84, 9.80) | +6.11, 9.88 (0.2–1.2 s) | UNSTABLE, as predicted |
+| BT-2 | 1 | 1 | 0.3846 | STABLE (−2.16, 8.90) | +0.59, 9.11 (1.0–3.0 s) | UNSTABLE, mismatch |
+| BT-3 | 1 | 1 | 0.5769 | STABLE (−5.91, 7.77) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |
