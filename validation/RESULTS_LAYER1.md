@@ -16,9 +16,9 @@ Basis: Doc 13 (cases §5, tolerance policy v2 §6, error causes §9, aids §10).
 | SM-01 | D2-AB | `d2_SM-01` | PASS | eig on the growth window (D-123), as SS-02 D2-AB |
 | SM-02 | D2-LR | `d2-lr_SM-02` | PASS | f_INV1 and P_INV1: σ −7.98 vs −8.64 s⁻¹, 6.30 vs 6.15 Hz |
 | SM-02 | D2-AB | `d2_SM-02` | PASS | same fit window and data as SM-01 D2-AB, not an independent check of the step |
-| DR-01 | D2-LR | `d2-lr_DR-01` | FAIL (NRMSE), §9 finding F2 | class RECOVERED_STABLE match, mode PASS; NRMSE FAIL Q_INV1 0.086, Q_INV2 0.063, V_INV1T 0.080, V_INV2T 0.075 |
+| DR-01 | D2-LR | `d2-lr_DR-01` | FAIL (NRMSE), §9 finding F2, cause (6) | class RECOVERED_STABLE match, mode PASS; NRMSE FAIL Q_INV1 0.086, Q_INV2 0.063, V_INV1T 0.080, V_INV2T 0.075 |
 | DR-01 | D2-AB | `d2_DR-01` | PASS | class UNSTABLE = UNSTABLE |
-| DR-02 | D2-LR | `d2-lr_DR-02` | FAIL (NRMSE), §9 finding F2 | class and mode PASS; NRMSE FAIL Q_INV1 0.127, Q_INV2 0.061, V_INV1T 0.221, V_INV2T 0.148 |
+| DR-02 | D2-LR | `d2-lr_DR-02` | FAIL (NRMSE), §9 finding F2, cause (6) | class and mode PASS; NRMSE FAIL Q_INV1 0.127, Q_INV2 0.061, V_INV1T 0.221, V_INV2T 0.148 |
 | DR-02 | D2-AB | `d2_DR-02` | PASS | class UNSTABLE = UNSTABLE |
 | TS-01 | D2-LR | `d2-lr_TS-01` | PASS | class CRITERIA_VIOLATED match; aid 200 µF + 1 Ω (post-step load as D2H); all NRMSE ≤ 0.023 (reported) |
 | TS-01 | D2-AB | `d2_TS-01` | PASS | class UNSTABLE = UNSTABLE |
@@ -39,16 +39,16 @@ Settling time is 0.0 s in both tools on every D2-LR DR and TS case where it was 
 
 50 µF + 1 Ω on D2S at 65.2 kW gave a kV-level oscillation (run kept as `d2s_M1_50uF_unstable`, not an engine result); 200 µF + 1 Ω was stable on D2S and D2H. No aid is active in the engine.
 
-**Aid steady-effect check (D-121), pending.** Each case stays layer 1 only if the aid's steady effect is below the layer-1 tolerance. Measured by rerunning the steady case with a second aid size and `python -m m5 aid M1_RECORD.json RUN_A RUN_B 1`:
+**Aid steady-effect check (D-121): all six PASS (2026-12-06); every layer-1 case stays layer 1.** Each case stays layer 1 only if the aid's steady effect is below the layer-1 tolerance. Measured by rerunning the steady case with a second aid size and `python -m m5 aid M1_RECORD.json RUN_A RUN_B 1`:
 
 | Run pair | Covers | Result |
 |---|---|---|
-| `d1_M1` 50 µF vs 100 µF | SS-01 | pending |
-| `d2-lr_M1` 50 µF vs 100 µF (+ 1 Ω) | SS-02, SM, DR, TS-02, TS-03 on D2-LR | pending |
-| `d2s_M1` 200 µF vs 400 µF (+ 1 Ω) | SS-03 | pending |
-| `d2h_M1` 200 µF vs 400 µF (+ 1 Ω) | SS-04; d2-lr_TS-01 post-step point | pending |
-| `d2_M1` 50 µF vs 100 µF, growth fit 0.05–0.3 s | SM, DR, TS on D2-AB | pending |
-| `d2-lf_M1` 50 µF vs 100 µF, growth fit 1–5 s | SS-02 D2-LF | pending |
+| `d1_M1` 50 µF vs 100 µF | SS-01 | PASS: largest shift P_INV1 −9.2 W, Q_INV1 −0.02 VAR, I_LN1 −0.011 A; the Q_INV1 +62.5 VAR residual does not change with C |
+| `d2-lr_M1` 50 µF vs 100 µF (+ 1 Ω) | SS-02, SM, DR, TS-02, TS-03 on D2-LR | PASS: largest shift P_INV1 −5.6 W, Q −0.3 VAR, V ≤ 0.001 V; Q_INV1 residual +50.4 → +50.1 VAR, does not follow C (first export was a copy of `d2-lr_TS-03`, rejected) |
+| `d2s_M1` 200 µF vs 400 µF (+ 1 Ω) | SS-03 | PASS: largest shift P_INV1 −20.8 W (tolerance about 207 W), Q_INV1 −4.6 VAR, V ≤ 0.006 V; Q_INV1 residual +115 → +110 VAR |
+| `d2h_M1` 200 µF vs 400 µF (+ 1 Ω) | SS-04; d2-lr_TS-01 post-step point | PASS: largest shift P_INV1 −19.8 W (tolerance about 342 W), Q_INV1 −4.9 VAR, V ≤ 0.006 V; Q_INV1 residual +176 → +171 VAR |
+| `d2_M1` 50 µF vs 100 µF, growth fit 0.05–0.3 s | SM, DR, TS on D2-AB | PASS: σ +26.20 → +26.44 s⁻¹ (tolerance 3.1), 11.230 → 11.232 Hz, ζ −0.348 → −0.351 (P_INV1); the 100 µF fit also passes against M4a |
+| `d2-lf_M1` 50 µF vs 100 µF, growth fit 1–5 s | SS-02 D2-LF | PASS: σ +1.098 → +1.097 s⁻¹, 3.7549 → 3.7548 Hz; `m5 aid` on copies cut at 1.0 s: largest shift P_INV2 −5.9 W, Q ±1.8 VAR; Q_INV1 residual +52.7 → +54.5 VAR, does not follow C |
 
 ## 3. Findings under Doc 13 §9
 
@@ -56,14 +56,29 @@ Causes as recorded before testing (Doc 13 §9): (1) reactance at nominal ω (A4)
 
 **F1 — SS-02 on D2-LF: steady FAIL from the predicted growing mode (user decision 2026-12-06).** D2-LF is slowly unstable in the engine (M4a +1.030 s⁻¹, 3.762 Hz, ζ −0.0435). PSIM grows from its start-up transient at the same mode: P_INV1 swing 0.3 kW peak to peak at 0.5 s, 1.2 kW at 2 s, 10 kW at 4 s, 37 kW at 4.9 s; matrix pencil on 1–5 s gives +1.098 s⁻¹, 3.755 Hz, ζ −0.0465 (PASS, trusted, r² 0.9999995). The final-window mean therefore misses the M1 point (P_INV1 +1.35 kW, I_LN1 +8.9 A, Q_INV2 +119 VAR) and the full-file steady verdict stays FAIL; no window was cut for the verdict. Attribution: not an error of the operating point; the model predicts the instability that prevents PSIM from holding it (Doc 13 §5 D2-LF rule). Diagnostic only: on a copy ending at 1.0 s every steady row passes (Q_INV1 +52.7 of 55.2 VAR).
 
-**F2 — DR-01 and DR-02 on D2-LR: NRMSE FAIL on Q and inverter-terminal voltage (user decision 2026-12-06).** Frequency, P, I and B1–B3 voltages pass (NRMSE ≤ 0.037), class and mode pass. Q_INV1, Q_INV2, V_INV1T and V_INV2T fail the 0.05 limit (DR-01 0.063–0.086; DR-02 0.061–0.221). Before the step PSIM sits at a small steady offset from M1 that passes SS-02 (Q_INV1 +50 VAR, V_INV1T −0.03 V); Eq. 13.6 divides it by the step's own excursion, which is small on these signals (DR-01: Q_INV1 673 VAR, V_INV1T 0.39 V; DR-02: Q_INV1 423 VAR, V_INV1T 0.13 V, V_INV2T 0.20 V). With the pre-step offset removed every DR-01 NRMSE is ≤ 0.027 and DR-02 is ≤ 0.044 except V_INV1T 0.062 on its 0.13 V move. Attribution: cause (6), the declared load-bus aid, which shifts Q and terminal voltage by a fixed amount; no policy change. The D-121 rerun of `d2-lr_M1` at 100 µF tests this attribution: the offset should change with the capacitance.
+**F2 — DR-01 and DR-02 on D2-LR: NRMSE FAIL on Q and inverter-terminal voltage (user decision 2026-12-06).** Frequency, P, I and B1–B3 voltages pass (NRMSE ≤ 0.037), class and mode pass. Q_INV1, Q_INV2, V_INV1T and V_INV2T fail the 0.05 limit (DR-01 0.063–0.086; DR-02 0.061–0.221). Before the step PSIM sits at a small steady offset from M1 that passes SS-02 (Q_INV1 +50 VAR, V_INV1T −0.03 V); Eq. 13.6 divides it by the step's own excursion, which is small on these signals (DR-01: Q_INV1 673 VAR, V_INV1T 0.39 V; DR-02: Q_INV1 423 VAR, V_INV1T 0.13 V, V_INV2T 0.20 V). With the pre-step offset removed every DR-01 NRMSE is ≤ 0.027 and DR-02 is ≤ 0.044 except V_INV1T 0.062 on its 0.13 V move. Attribution: **cause (6), PSIM set-up: the one-step control-to-power delay of the PSIM time step** (user decision 2026-12-06, after the time-step test below); verdicts stand, no policy change. History: first recorded as cause (6) via the declared load-bus aid; the D-121 reruns refuted the aid as the source, and F2 was held as an anomaly with the cause open until the time-step test. The aid reruns: doubling the capacitor leaves the offset in place on D2-LR (Q_INV1 +50.38 → +50.08 VAR, Q_INV2 +33.90 → +33.61 VAR, V_INV1T −0.0296 → −0.0294 V), D1 (Q_INV1 +62.5 VAR in both) and D2-LF (Q_INV1 +52.7 → +54.5 VAR, cut at 1.0 s). The time-step test below identifies the source.
+
+*F2 test, recorded before the run (2026-12-06).* Hypothesis: the load command is computed from the bus voltage of the previous time step (PSIM control-to-power delay), so the load current lags by ω·Δt and the load draws extra reactive power ΔQ ≈ P_load·ω·Δt (cause (6), a PSIM set-up effect, not the aid). The existing 10 µs runs already fit it: summed inverter Q offset D1 +62.6 VAR vs P·ω·Δt +62.6; D2-LR +84.3 vs +85.2; D2S +192.3 vs +203.8; D2H +295.1 vs +338.5 (the two 200 µF + 1 Ω runs fit less well). Test: rerun `d1_M1` (50 µF) and `d2-lr_M1` (50 µF + 1 Ω) at Δt = 5 µs, print step 100 (0.5 ms kept), same parameter files; runs `d1_M1_dt5us`, `d2-lr_M1_dt5us`. Prediction: the summed Q offset falls to 0.4–0.6 of its 10 µs value (D1 about +31 VAR, D2-LR about +43 VAR). Above 0.8 refutes the hypothesis; between 0.6 and 0.8 is inconclusive. P offsets are not predicted.
+
+*F2 test result (2026-12-06): prediction confirmed on both runs.* Error against the engine at 10 µs → 5 µs (steady, layer 1 all PASS at 5 µs):
+
+| Quantity | `d1_M1` 10 → 5 µs | ratio | `d2-lr_M1` 10 → 5 µs | ratio |
+|---|---|---|---|---|
+| Summed inverter Q | +62.55 → +31.28 VAR | 0.500 | +84.29 → +41.88 VAR | 0.497 |
+| Q_INV1 / Q_INV2 | — | — | +50.38 → +25.02 / +33.90 → +16.86 VAR | 0.497 / 0.497 |
+| P_INV1 | −34.31 → −17.13 W | 0.499 | −26.08 → −13.02 W | 0.499 |
+| V_INV1T / V_INV2T | — | — | −0.0296 → −0.0147 / −0.0299 → −0.0149 V | 0.497 / 0.498 |
+| Bus voltages | −0.054 → −0.027 V (V_B1) | 0.50 | V_B1–B3 | 0.45–0.46 |
+| Line currents | −0.0079 → −0.0039 A | 0.50 | I_LN1, I_LN2 | 0.52 |
+
+Every steady error halves with the time step, P included (not predicted), so the pre-step offset behind the F2 NRMSE failures is the PSIM one-step control-to-power delay, a property of the PSIM set-up (cause (6)), not the declared aid and not the engine. Verdicts unchanged; F2 reclassified to cause (6) by the user on 2026-12-06. Runs `d1_M1_dt5us`, `d2-lr_M1_dt5us` in `validation/out/results` with sidecars.
 
 **F3 — TS-02 on D2-AB: class mismatch from the pre-step state (user decision 2026-12-06).** Engine RECOVERED_STABLE, PSIM CRITERIA_VIOLATED. The engine starts exactly on the M1 point and, unexcited, stays there until the trip at 1 s, although the point is unstable (+25.3 s⁻¹). PSIM is excited by its start-up transient and enters the trip in the large oscillation of D-123 (at 1.0 s: f_sys 30.4 Hz, V_B2 231 V, P_INV2 3.1 MW). After the trip PSIM recovers (INV2 current zero by about 1.1 s) to the engine's final state (f_sys 49.8178 vs 49.817 Hz, V_B2 430.69 vs 430.74 V, P_INV1 27 333 vs 27 376 W, settled over the last 0.5 s), but the recovery from the oscillation leaves the design limits (f_sys 1.0–1.25 s, V_B1–B3 1.0–1.14 s), which sets CRITERIA_VIOLATED. Attribution: the initial state at the disturbance differs between the tools (D-123), not the response to the trip; no single cause (1)–(6) applies, so it is reported as an anomaly of the D2-AB case set-up. Before 1 s the run differs from `d2_TS-01` by up to 659 V: the breaker changes the circuit slightly and the growing oscillation amplifies the difference.
 
 ## 4. Other observations (no verdict)
 
 - Start-up is never flat: the B2 capacitors start at 0 V, so every run shows a transient of about 2–10 ms (D2-AB and D2-LF: the seed of the growth).
-- The steady Q residual rises with load: Q_INV1 +50 (D2-LR), +115 (D2S), +176 VAR (D2H); all inside tolerance. The D-121 reruns show how much of it is the aid.
+- The steady Q residual rises with load: Q_INV1 +50 (D2-LR), +115 (D2S), +176 VAR (D2H); all inside tolerance. It does not change with the aid capacitance and halves with the time step (F2): the PSIM one-step delay.
 - `d2-lr_TS-01`: one 514 V sample on V_B1 and V_B2 at 1.0005 s (the load step through the 200 µF aid), absent in the engine; it does not change the class.
 - `d2-lr_SM-01`: a mode fit on P_INV1 catches a 200 Hz term (the 2 ms network transient after the load step, A1); the verdict signal is f_INV1.
 - `d2-lr_TS-02`: m5 reports f_INV2 NRMSE 0.170 because the engine has no f_INV2 after the trip, so only 0–0.9975 s is compared (PSIM span 1.1 mHz); not applicable.

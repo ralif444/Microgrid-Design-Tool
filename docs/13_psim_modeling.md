@@ -267,7 +267,7 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
-| 2026-12-06 | Layer-1 runs complete (all eleven cases on their designs, D-131): verdicts, declared aids and §9 findings F1–F3 in `validation/RESULTS_LAYER1.md`; D-121 aid reruns pending; `m5 aid` command. |
+| 2026-12-06 | Layer-1 runs complete (all eleven cases on their designs, D-131): verdicts, declared aids and §9 findings F1–F3 in `validation/RESULTS_LAYER1.md`; D-121 aid reruns all PASS (every case stays layer 1); F2 attributed to cause (6), the PSIM one-step delay (5 µs test: every steady error halves); `m5 aid` command. |
 | 2026-12-05 | §10: layer-2 start-up aids (load gate, denominator guard, droop freeze until 0.3 s), 1 Ω on the load-bus aid for every layer-2 file, limiter flag export; D2-LR layer-2 build check after release inside tolerance; open point 16 measured. |
 | 2026-12-05 | §6 heading and §7 freeze row name policy v2 (stale v1 references). Layer-2 subset in tiers with shortened run ends (D-128, §2, §5); `m5 sheet --t-end`, `series` and `mode` cut to the PSIM end; open point 16. |
 | 2026-12-02 | §7: PSIM layer-2 stages 4, 5, 5b, 6 passed, time step 1.25 µs set (§10 row), on the 10 Ω test bench (current loop, voltage loop, current limit, droop with P/Q after $L_c$: P 19 329 W, f 49.846 Hz); anti-windup method (conditional integration) and the discrete current-loop margin (31.0°, one sampler) recorded. |
