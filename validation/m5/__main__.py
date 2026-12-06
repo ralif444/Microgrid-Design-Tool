@@ -7,6 +7,9 @@ python -m m5 diff RECORD_A.json RECORD_B.json      max abs/rel difference per qu
 
 Set M5_ENGINE_COMMIT to the evidence tag's engine commit to refuse records of any other engine (P9).
 python -m m5 steady M1_RECORD.json PSIM.csv LAYER  Eq. 13.5 per quantity
+python -m m5 aid M1_RECORD.json PSIM_A.csv PSIM_B.csv LAYER
+                                                   D-121: steady effect of the numerical aid,
+                                                   the same case run with two aid sizes
 python -m m5 series M4B_RECORD.json PSIM.csv LAYER NRMSE and settling per signal
 python -m m5 class M4B_RECORD.json PSIM.csv        transient class, engine rule on the PSIM run
 python -m m5 mode M4B_RECORD.json PSIM.csv LAYER [SIGNAL] [UNTIL_S]
@@ -51,6 +54,10 @@ def main(argv: list[str]) -> int:
     if cmd == "steady":
         data = psim.add_derived(data, rec["snapshot"])
         out["rows"] = compare.steady(psim.m1_values(payload), data, policy, int(rest[1]))
+    elif cmd == "aid":
+        snap = rec["snapshot"]
+        a, b = psim.add_derived(data, snap), psim.add_derived(psim.read_psim(rest[1]), snap)
+        out["rows"] = compare.aid_effect(a, b, list(psim.m1_values(payload)), policy, int(rest[2]))
     elif cmd == "series":
         t0 = rec["parameters"]["disturbance"]["start_time_s"]
         v_nom = rec["snapshot"]["nominal_voltage_kv"] * 1e3

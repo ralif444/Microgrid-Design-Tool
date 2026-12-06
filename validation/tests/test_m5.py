@@ -98,6 +98,18 @@ def test_steady_chain_passes_on_identical_data(tmp_path: Path) -> None:
     assert len(rows) == 1 + 2 * 6 + 5 * 2 + 4 * 2 + 1
 
 
+def test_aid_effect_d121() -> None:
+    policy, snap = compare.load_policy(), rec("m1")["snapshot"]
+    eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])
+    a = psim.add_derived({k: v[eng["time"] < 1.0] for k, v in eng.items()}, snap)
+    names = list(psim.m1_values(rec("m1")["result"]["payload"]))
+    rows = compare.aid_effect(a, a, names, policy, layer=1)
+    assert {r["verdict"] for r in rows} <= {"PASS", "REPORTED"}
+    b = psim.add_derived(a | {"Q_INV1": a["Q_INV1"] + 200.0}, snap)  # > 20 VAR + 1 % of 6.3 kvar
+    bad = {r["quantity"] for r in compare.aid_effect(a, b, names, policy, 1) if r["verdict"] == "FAIL"}
+    assert "Q_INV1" in bad
+
+
 def test_series_chain_and_resampling(tmp_path: Path) -> None:
     policy = compare.load_policy()
     eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])

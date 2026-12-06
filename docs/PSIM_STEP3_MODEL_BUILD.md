@@ -307,9 +307,81 @@ Every row should read PASS (angles REPORTED). Send me the output if anything fai
 
 Change only the Parameter File path (and the total time if it is typed), run, export, compare with the command of guide §6. Folder names in `validation\out\layer1\` match the records: `d2-lr_M1` for SS-02 on D2-LR, `d2-lr_SM-01`, `d2_TS-02`, and so on. Order (Doc 13 §10): SS-01 → SS-04, then SM, DR, TS-01, TS-03, TS-02 last. On D2-AB expect the oscillation to grow even before 1 s (Doc 13 §5, D-123): that is the expected behaviour, not a build error.
 
+## 13. Layer 2 (switching model)
+
+Layer 2 replaces each ideal source of §4 by one subcircuit (PWM bridge, LCL, inner loops, limiter; Doc 13 §7) and runs only the D-128 subset (Doc 13 §5). Everything not named here is as layer 1.
+
+### 13.1 Files
+
+All in `validation\out\layer2\` (gitignored: back it up by hand).
+
+| File | Folder | Role |
+|---|---|---|
+| `INV_L2.psimsch`, `INV2_L2.psimsch` | `d1_M1\` | Inverter subcircuits (`_INV1` / `_INV2` names). **Do not move or rename**: every case file links to them there. |
+| `D2_L2.psimsch`, `D2LR_L2.psimsch` | `d1_M1\` | Masters; edit these, then Save As the case files again |
+| `D2LR_L2_SS02`, `D2LR_L2_DR01`, `D2LR_L2_SM01`, `D2_L2_SM01` | the case's folder | One file per run: own Parameter File and total time |
+| `D1_L2.psimsch`, `INV_L2_test`, `INV_L2_sub_test` | `d1_M1\` | Build history only (D1 is not run in layer 2) |
+
+### 13.2 Inverter subcircuit
+
+1. **Ports (9, placed by hand).** `Ta Tb Tc` (power, after $L_c$), then outputs `P Q f V vcd LIM`. Do not use automatic subcircuit creation: it makes a port for every label.
+2. **Bridge.** Two DC sources `v_dc_INVx/2` in series; their midpoint to ground through **1 MΩ** (`Rmid`), not a hard ground, so no zero-sequence current flows through the grounded load aid. Six IGBTs, each driven by an On-Off controller; upper switches from the comparator, lower from a NOT gate.
+3. **PWM.** Carrier: triangular, `fs_hz_INVx`, peak-to-peak 2, offset −1 (±1). Modulating signal = source voltage × `2/v_dc` (P block, 0.0021053 at 950 V: change it if $V_{dc}$ changes). **One Unit Delay at 16 000 Hz (2·fs) before each comparator, and no ZOH anywhere else**: one sample gives 31.0° margin, two are unstable (Doc 13 §7).
+4. **LCL.** `rf`+`lf` per phase, `cf` in star (floating star point), `rlc`+`lc` to the port. Sensors: `Ilf` (inverter-side current), `vca/vcb/vcc` (capacitor), `Io` (output current, after $C_f$).
+5. **dq transform** (power-invariant, sin-aligned, angle = `Angle` output): d = `0.8164965809*(x1*sin(x4)+x2*sin(x4-2.094395102)+x3*sin(x4+2.094395102))`, q the same with `cos`.
+6. **Current loop.** Error `ild*−ild` → **Integrator (gain 1, initial 0)** → `MF_vid = -w_star*lf_h*x3+kpc*(x1-x2)+kic*x4` (q: `+w_star*lf_h*x3`). A bare `x1-x2` without the integrator was the stage-4 instability.
+7. **Voltage loop.** `vod_ref = sqrt(3)*x1` (from V), `voq_ref = 0`; error → anti-windup gate → Integrator → `MF_ildref = f_ff*x1-w_star*cf_f*x2+kpv*x3+kiv*x4` (q: `+w_star*cf_f*x2`).
+8. **Limiter.** `imag = sqrt(x1*x1+x2*x2)`, `Llim = sqrt(3)*i_limit_a_rms_INVx`, comparator `COMP4` (imag vs Llim) = `LIM`; scaling of each reference `x1*(1+x3/(x2+1e-9)-abs(1-x3/(x2+1e-9)))/2`; anti-windup `x1*(1-x2)` on both voltage-loop integrator inputs.
+9. **Power and droop.** P, Q at the port (§4.2 formulas, `Io` currents). Filters with the **freeze**: Step `u_rel` 0→1 at 0.3 s inside the subcircuit, filter input `(x1-x2)*x3/tau_p_s_INVx` (Q: `tau_q_s_INVx`), integrators initial `P0_`/`Q0_`. Droop, angle (`theta0_`) and `f` as §4.4–4.7.
+
+### 13.3 Main sheet changes against layer 1
+
+1. Each inverter = the subcircuit, power ports on its bus (D2-AB: B1, B3; D2-LR: INV1T, INV2T). Output labels `P_INVx Q_INVx f_INVx V_INVx vcd_INVx LIM_INVx`; labels with the same name join, so INV2's pins must carry `_INV2`.
+2. `w_INV1 = x1*6.283185307` from `f_INV1` (load x5).
+3. **Load** (§6) with three changes: a Step `u_on` 0→1 at **0.1 s** multiplying each load current (`x1*x2` blocks before the controlled sources); denominator `+1`; aid **1 Ω in series with each 50 µF**, load formula (phase a; b and c rotate x1–x3):
+
+```
+((p_L1+dp_L1*x4)*x1+(q_L1+dq_L1*x4)*(x2-x3)/sqrt(3))/(x1*x1+x2*x2+x3*x3+1)+(x5*50e-6*(x2-x3)/sqrt(3)-x5*x5*2.5e-9*x1)/(1+x5*x5*2.5e-9)
+```
+
+4. Probes: the §9 row plus `LIM_INV1 LIM_INV2`.
+5. Simulation control: time step **1.25E-6**, print step **400** (0.5 ms), total time per case (§13.5).
+
+### 13.4 Rules learnt in 9.1.4 (check every netlist)
+
+- A math formula is cut at its first space: **no spaces**.
+- Simulate → Generate Netlist File after every edit. A node that appears only once is floating; `.SUB` lines list 9 ports; `.FILE` and `.TIME` are the first two lines.
+- After Save As, regenerate the netlist once: S1/S2 must appear expanded (`S1.Vdc_pn …`).
+- Read averages only in windows after the release (≥ 0.55 s), never from 0.
+
+### 13.5 Runs (D-128 order)
+
+From `validation\`, CSV in `C:\Users\Rifky Alif\Documents\PSIM\output\`, a metadata sidecar per run (guide §5 step 4; aids: load gate, denominator guard, droop freeze, 1 Ω + 50 µF; time step 1.25 µs).
+
+| Tier | File | Total time | Compare |
+|---|---|---|---|
+| A | `D2LR_L2_SS02` | 1.5 s | `python -m m5 steady records\d2-lr_M1.mgrun.json CSV 2` |
+| A | `D2_L2_SM01` | until `LIM` first = 1 or collapse, ≤ 1.5 s | `python -m m5 eig records\d2_M4a.mgrun.json CSV 2 SIGNAL T_FROM T_TO` on the growth window; class UNSTABLE vs UNSTABLE if the trust rule fails |
+| B | `D2LR_L2_DR01` | 2.5 s | `series records\d2-lr_DR-01.mgrun.json CSV 2`, then `mode` beside it |
+| C | `D2LR_L2_SM01` | 2.0 s | `mode records\d2-lr_SM-01.mgrun.json CSV 2` |
+| C | SM-01-NLC (D2-AB, no $L_c$) | as SM-01 | only if SM-01 D2-AB comes out damped or stable |
+| D | TS-01 D2-LR | 5 s | optional; check the load aid at 108.7 kW first (Doc 13 §10) |
+
+Write `..\engine\.venv\Scripts\python` for `python`. Expect D2-AB to grow from the 0.3 s release (+25.3 s⁻¹), before the 1 s step (D-123).
+
+### 13.6 Build checks passed
+
+| Check | Result |
+|---|---|
+| Test bench 10 Ω, stages 4–6 (2026-12-02) | Current loop, voltage loop, limiter, droop; P 19 329 W, f 49.846 Hz |
+| D1_L2, 0.9–1 s (2026-12-03, before the freeze) | f 49.83999 Hz, P 20 108 W, Q 8 013 VAR, V_B1 432.16 V, I_LN1 28.92 A: inside the layer-2 tolerances |
+| D2_L2 on `d2-lf_M1`, 0.25–0.3 s (frozen) | Q, V inside; P split +302/−290 W (expected while frozen, Doc 13 §10); after release the D2-LF mode grows, as predicted |
+| D2LR_L2 on `d2-lr_M1`, 0.55–0.6 s | f +0.00003 Hz, P +16/+10 W, Q +24/+1 VAR, V B1–B3 −0.47 V, V INV1T +0.03 V: inside |
+
 ## Log
 
 | Date | Change |
 |---|---|
 | 2026-11-22 | Created; parameter files now define every disturbance name (zero when unused) so one schematic per topology runs every case. |
 | 2026-11-26 | Corrections verified while building D1 in 9.1.4: math-block path and rules (no `pi`, all inputs wired, `zero` constant), typed total time, VCVS/VCCS and sensor gains, integrator fields, load arrow, 50 µF load-bus aid with current cancellation, expected Q delay residual, SIMVIEW refresh. Added staged build and D2/D2LR recipes (§10.1–10.3). |
+| 2026-12-06 | §13 layer 2: subcircuit (9 ports, Rmid, one Unit Delay, integrators, limiter, LIM flag, droop freeze), main-sheet changes (load gate, denominator guard, 1 Ω aid), 9.1.4 rules, case files and D-128 runs, build checks. |

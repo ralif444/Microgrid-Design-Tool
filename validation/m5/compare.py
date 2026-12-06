@@ -58,6 +58,17 @@ def steady(
     return rows
 
 
+def aid_effect(
+    a: dict[str, np.ndarray], b: dict[str, np.ndarray], names: list[str], policy: dict[str, Any],
+    layer: int,
+) -> list[dict[str, Any]]:
+    """D-121 (Doc 13 §10): one steady case run with two aid sizes. The aid's steady effect is the
+    difference of their final values, judged by Eq. 13.5 with run `b` as reference; in the rows
+    "engine" holds run `a`."""
+    w = policy["steady_window_s"]
+    return steady({k: final_value(a["time"], a[k], w) for k in names if k in a}, b, policy, layer)
+
+
 def nrmse(a: np.ndarray, p: np.ndarray, p_pre: float) -> float:
     """Eq. 13.6. Infinite when PSIM does not move (no excursion to normalise by)."""
     span = float(np.max(np.abs(p - p_pre)))
