@@ -112,6 +112,20 @@ def inner() -> int:
     return 0
 
 
+def critical_kx(c, base: dict, k_ms: list = K_M, lo: float = 0.05, hi: float = 2.0, n: int = 40) -> tuple[list, list, list]:
+    """Coarse k_X grid per k_m, then a 21-point grid inside each ζ_min sign-change bracket."""
+    coarse, recs = study(c, base, kx_axis(lo, hi, n), "k_x", k_ms)
+    fine, crit = [], []
+    for b in brackets(coarse, by="k_m", along="k_x"):
+        for a0, a1 in b["zeta_min_sign_change_k_x"]:
+            pts, r = study(c, base, kx_axis(a0, a1, 21), "k_x", [b["k_m"]])
+            fine += pts
+            recs += r
+            a = brackets(pts, by="k_m", along="k_x")[0]["zeta_min_sign_change_k_x"][0]
+            crit.append({"k_m": b["k_m"], "k_x_bracket": a, "resolution": round((a1 - a0) / 20, 10)})
+    return coarse + fine, recs, crit
+
+
 def inner_kx() -> int:
     from fastapi.testclient import TestClient
     from measure_time import snapshot
@@ -123,20 +137,8 @@ def inner_kx() -> int:
     engine = c.get("/api/meta").json()["engine"]
     base = snapshot(CASE)
 
-    def run() -> tuple[list, list, list]:
-        coarse, recs = study(c, base, kx_axis(0.05, 2.0, 40), "k_x")
-        fine, crit = [], []
-        for b in brackets(coarse, by="k_m", along="k_x"):
-            for lo, hi in b["zeta_min_sign_change_k_x"]:
-                pts, r = study(c, base, kx_axis(lo, hi, 21), "k_x", [b["k_m"]])
-                fine += pts
-                recs += r
-                a = brackets(pts, by="k_m", along="k_x")[0]["zeta_min_sign_change_k_x"][0]
-                crit.append({"k_m": b["k_m"], "k_x_bracket": a, "resolution": round((hi - lo) / 20, 10)})
-        return coarse + fine, recs, crit
-
-    points, records, crit = run()
-    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in run()[1]], "result hashes differ on repeat"
+    points, records, crit = critical_kx(c, base)
+    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in critical_kx(c, base)[1]], "result hashes differ on repeat"
     x0 = {r: next(ln for ln in base["lines"] if ln["id"] == r.split("/")[1]) for r in REACTORS}
     w = 2 * 3.141592653589793 * base["nominal_frequency_hz"]
     for cr in crit:  # reactor inductance at the bracket ends, for the PSIM sheets
