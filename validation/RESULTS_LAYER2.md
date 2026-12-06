@@ -1,6 +1,6 @@
 # M5 layer-2 results (PSIM switching model)
 
-Basis: Doc 13 (layer-2 subset §5, D-128; tolerance policy v2 layer-2 column §6; parameters and decisions §7, D-122; causes §9; aids §10). Engine 0.5.0 records in `validation/records`, case folders `validation/out/layer2/<case>` (`layer2_hash` `be08c043…9b3b4e79`), PSIM 9.1.4.400 exports in `validation/out/results_layer2` (not tracked; per-run log `runlog.txt` there). Time step 1.25 µs, print step 400 (0.5 ms); no t = 0 row in the export (D-131 K415). Policy v2 sha256 `4455808075cf3857d8f0e7e0a68dbfbc742fad715fb303040d54a3d9d0d38764`.
+Basis: Doc 13 (layer-2 subset §5, D-128; tolerance policy v3 (= v2 layer-2 column plus the NRMSE resolution floor, D-133; sha256 `35ae6d31…0093076b`) §6; parameters and decisions §7, D-122; causes §9; aids §10). Engine 0.5.0 records in `validation/records`, case folders `validation/out/layer2/<case>` (`layer2_hash` `be08c043…9b3b4e79`), PSIM 9.1.4.400 exports in `validation/out/results_layer2` (not tracked; per-run log `runlog.txt` there). Time step 1.25 µs, print step 400 (0.5 ms); no t = 0 row in the export (D-131 K415). Policy v3 sha256 `35ae6d316fef3d8cf7d595a01ea5738d19cef7125403455cdbb36bd10093076b` (locked 2026-12-06 before any layer-2 export was opened; its steady, mode and settling rows are v2's, so the bands below are unchanged).
 
 ## 1. Predictions (written 2026-12-06, before any layer-2 run)
 
@@ -55,9 +55,22 @@ Prediction: **PASS on every row**; LIM_INV1 = LIM_INV2 = 0 from the release on.
 
 `m5 mode records/d2-lr_SM-01.mgrun.json CSV 2` (f_INV1, window 1–2 s): engine σ −9.18 s⁻¹, 6.15 Hz, ζ 0.231 (layer 1 PSIM: −8.51, 6.29 Hz, 0.211). Pass region σ −15.3 to −5.9 s⁻¹, f 5.1–7.4 Hz, ζ 0.14–0.32. $L_c$ adds about a quarter to the LR reactor coupling (0.063/0.094 mH against 0.30 mH), so a slightly lower frequency or more damping is the expected direction; magnitude not predicted. P_INV1 is diagnostic only (layer 1: the 2 ms network transient after the step took the fit). LIM = 0.
 
+### Tier C — SM-01-NLC, D2-AB without $L_c$ (`d2_SM-01`, file `D2_L2_SM01_NLC`, 1.0 s; written 2026-12-06 after the SM-01 D2-AB run, before this run)
+
+Trigger changed by user decision 2026-12-06: run although SM-01 D2-AB stayed unstable, to measure the cause (4) attribution instead of arguing it. Diagnostic, reported beside SM-01, no verdict (Doc 13 §5).
+
+- **Build:** copies `INV_L2_NLC` / `INV2_L2_NLC` of the two subcircuits with `rlc`+`lc` removed in each phase, $C_f$ node wired straight to `Ta Tb Tc` (the voltage loop then holds the terminal voltage); everything else, the main sheet and `d2_SM-01\params.txt` as SM-01 D2-AB. `lc_h_`/`rlc_ohm_` stay in the parameter file, unused.
+- **Run end:** 1.0 s. The fit window ends at the first LIM = 1, which came at 0.8545 s with $L_c$ and should come earlier without it; the 1 s step is outside the window.
+- **Fit:** `m5 eig records/d2_M4a.mgrun.json CSV 2 f_INV1 T_FROM T_TO`, P_INV1 beside it; window read from the export and logged before the fit, same rules as SM-01.
+- **Reading rule (fixed before the run):**
+  - σ and f inside the M4a layer-2 pass region (σ 18.3–38.3 s⁻¹, f 9.8–13.1 Hz): $L_c$ accounts for the SM-01 gap; cause (4) confirmed.
+  - σ and f within the SM-01 layer-2 result's own band (about σ 13.5, 9.5 Hz): $L_c$ is not the cause; the attribution is reopened (anomaly).
+  - In between: $L_c$ explains part of the gap; reported with the share.
+- **Risk:** without $L_c$, $C_f$ (279.7 / 186.5 µF) sits on B1/B3 and meets the 50 µF + 1 Ω aid at B2 through the lines only. If a high-frequency oscillation shows before 0.3 s, it is that resonance, not the droop mode; reported, not fitted.
+
 ### Not predicted yet
 
-SM-01-NLC (only if SM-01 D2-AB is damped or stable) and TS-01 D2-LR (tier D, needs the load-aid check at 108.7 kW first).
+TS-01 D2-LR (tier D, needs the load-aid check at 108.7 kW first).
 
 ## 2. Parallel-run pilot (Doc 13 §11 #16; nothing verified yet)
 
@@ -71,7 +84,8 @@ Pass: each parallel export is byte-identical (sha256) to its solo export, and th
 
 | Tier | Case | Design | Run | Verdict | Note |
 |---|---|---|---|---|---|
-| A | SS-02 | D2-LR | `d2-lr_M1` | pending | |
-| A | SM-01 | D2-AB | `d2_SM-01` | pending | |
+| A | SS-02 | D2-LR | `d2-lr_M1` | PASS | 27 PASS, 5 angles reported, 0 FAIL (1.0–1.5 s). PSIM − engine: f +0.00002 Hz, P +15.0/+10.7 W, Q +23.5/−2.0 VAR, V B1–B3 −0.50 to −0.52 V, V INV1T/INV2T −0.004/−0.017 V, I_LN1 +0.031 A, share 60.00/40.00 %, loss_total +0.28 W; LIM 0 throughout. Matches the D2LR_L2 build check (P +16/+10 W, Q +24/+1 VAR, V −0.47 V), as predicted. |
+| A | SM-01 | D2-AB | `d2_SM-01` | FAIL, cause (4) | Unstable as predicted, but slower and lower than M4a. Fit 0.5–0.85 s (window logged before the fit; first LIM_INV2 = 1 at 0.8545 s, before the 1 s step): f_INV1 σ +13.54 s⁻¹, 9.54 Hz, ζ −0.220 (R² 0.99997, SNR 196); P_INV1 +13.46, 9.56 Hz, −0.219 (R² 0.9998, SNR 65). Engine +25.31, 11.30 Hz, −0.336; all three outside the layer-2 band. Attributed to cause (4), $L_c$ coupling (user decision 2026-12-06): the direction was predicted before the run, the magnitude was not. Still unstable, so SM-01-NLC is not triggered. |
 | B | DR-01 | D2-LR | `d2-lr_DR-01` | pending | |
 | C | SM-01 | D2-LR | `d2-lr_SM-01` | pending | |
+| C | SM-01-NLC | D2-AB, no $L_c$ | `d2_SM-01_NLC` | pending (diagnostic, no verdict) | |

@@ -11,7 +11,10 @@ python -m m5 aid M1_RECORD.json PSIM_A.csv PSIM_B.csv LAYER
                                                    D-121: steady effect of the numerical aid,
                                                    the same case run with two aid sizes
 python -m m5 series M4B_RECORD.json PSIM.csv LAYER NRMSE and settling per signal
-python -m m5 class M4B_RECORD.json PSIM.csv        transient class, engine rule on the PSIM run
+python -m m5 class M4B_RECORD.json PSIM.csv [LAYER]
+                                                   transient class, engine rule on the PSIM run
+
+Policy in force: v2 for layer 1, v3 (NRMSE resolution floor, D-133) for layer 2.
 python -m m5 mode M4B_RECORD.json PSIM.csv LAYER [SIGNAL] [UNTIL_S]
                                                    dominant mode after the step (SM cases);
                                                    UNTIL_S ends the fit window (D2-AB: first
@@ -48,7 +51,9 @@ def main(argv: list[str]) -> int:
         (odir / "params.txt").write_text(sheet.psim_params(s), encoding="utf-8")
         return 0
     sheet.input_sheet(rec)  # same refusal rules (REAL, OK) before any comparison
-    data, policy = psim.read_psim(rest[0]), compare.load_policy()
+    layer_arg = {"steady": 1, "series": 1, "eig": 1, "mode": 1, "aid": 2, "class": 1}.get(cmd, 1)
+    layer = int(rest[layer_arg]) if len(rest) > layer_arg else 1  # class: optional LAYER
+    data, policy = psim.read_psim(rest[0]), compare.policy_for_layer(layer)
     payload = rec["result"]["payload"]
     out: dict[str, object] = {"policy_sha256": policy["sha256"]}
     if cmd == "steady":

@@ -265,3 +265,39 @@ def test_shortened_run_d128(tmp_path: Path) -> None:
     rows = compare.series(cut, late, 1.0, compare.load_policy(), layer=2)
     assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
     json.dumps(rows)  # the CLI prints the rows
+
+
+def test_policy_v3_adds_only_the_nrmse_floor() -> None:
+    v2, v3 = compare.load_policy(2), compare.load_policy(3)
+    assert v3["policy_version"] == 3 and v3["sha256"] != v2["sha256"]
+    added = set(v3) - set(v2)
+    assert added == {"nrmse_floor"} and v3["nrmse_floor"]["layers"] == [2]
+    assert all(v3[k] == v2[k] for k in v2 if k not in ("policy_version", "source", "sha256"))
+    assert compare.policy_for_layer(1)["sha256"] == v2["sha256"]  # layer 1 stays on v2 (D-132)
+    assert compare.policy_for_layer(2)["sha256"] == v3["sha256"]
+
+
+def test_nrmse_floor_clamps_only_small_excursions() -> None:
+    p = np.array([0.0, 1.0, 1.0])
+    a = p + 0.01
+    assert compare.nrmse(a, p, 0.0, floor=0.5) == compare.nrmse(a, p, 0.0)  # move ≥ floor
+    assert compare.nrmse(a, p, 0.0, floor=2.0) == pytest.approx(0.01 / 2.0)
+    assert compare.nrmse(a, np.zeros(3), 0.0) == math.inf  # no move, no floor
+    # F4 at 2.5 µs: 8 mV RMS on a 0.133 V move; layer-1 V tolerance 0.002 × 436.2 V
+    assert 0.008 / 0.133 > 0.05 and 0.008 / (0.002 * 436.2) < 0.01
+
+
+def test_series_floor_is_layer_2_only_and_reports_both() -> None:
+    t = np.arange(0.0, 2.0 + 1e-9, 0.01)
+    eng = {"time": t, "V_B1": 400.0 + 0.1 * (t >= 1.0)}  # a 0.1 V move
+    ps = {"time": t, "V_B1": eng["V_B1"] + 0.01}  # 10 mV offset: raw NRMSE 0.1
+    l1 = compare.series(eng, ps, 1.0, compare.policy_for_layer(1), 1)[0]
+    assert "nrmse_floored" not in l1 and not l1["nrmse_pass"]  # v2 unchanged
+    l2 = compare.series(eng, ps, 1.0, compare.policy_for_layer(2), 2)[0]
+    assert l2["nrmse"] == pytest.approx(0.1) and l2["floor_active"]
+    assert l2["floor"] == pytest.approx(0.006 * 400.01)
+    assert l2["nrmse_floored"] == pytest.approx(0.01 / (0.006 * 400.01)) and l2["nrmse_pass"]
+    big = {"time": t, "V_B1": 400.0 + 50.0 * (t >= 1.0)}  # a 50 V move: floor inactive
+    r = compare.series(big, {"time": t, "V_B1": big["V_B1"] + 0.01}, 1.0,
+                       compare.policy_for_layer(2), 2)[0]  # fmt: skip
+    assert not r["floor_active"] and r["nrmse_floored"] == r["nrmse"]

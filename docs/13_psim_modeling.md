@@ -158,7 +158,7 @@ Angle errors are reported as absolute only, referred to the first bus (§3). Tim
 
 $$\mathrm{RMSE} = \sqrt{\frac1K\sum_{k=1}^K (a_k - p_k)^2}, \qquad \mathrm{NRMSE} = \frac{\mathrm{RMSE}}{\max_k |p_k - p_{pre}|} \tag{13.6}$$
 
-with $K$ samples and $p_{pre}$ the pre-disturbance PSIM value. Dominant modes come from the matrix-pencil method [85] and are trusted only when $R^2 \ge 0.99$ and the signal-to-noise ratio is at least 10, because $R^2 = 0.9997$ has accompanied a 28 % damping miss.
+with $K$ samples and $p_{pre}$ the pre-disturbance PSIM value. **Policy v3, layer 2 only (D-133, Doc 14 D23 KONFLIK):** the excursion is clamped from below by the resolution floor, $\mathrm{NRMSE}_{v3} = \mathrm{RMSE} / \max(\max_k |p_k - p_{pre}|,\ p_{floor})$ with $p_{floor} = \epsilon_{abs} + \epsilon_{rel}|p_{pre}|$ of the same quantity in the layer-2 steady column; it changes only signals whose whole move is smaller than the steady tolerance. The raw Eq. 13.6 value is reported beside it; settling and nadir/peak are unchanged; layer-1 verdicts stay under v2. Dominant modes come from the matrix-pencil method [85] and are trusted only when $R^2 \ge 0.99$ and the signal-to-noise ratio is at least 10, because $R^2 = 0.9997$ has accompanied a 28 % damping miss.
 
 | Quantity | Metric | Layer 1 ($\epsilon_{abs}$; $\epsilon_{rel}$) | Layer 2 | Basis |
 |---|---|---|---|---|
@@ -251,7 +251,7 @@ Numbers are kept so that references elsewhere stay valid.
 | 3 | Current-limit type in layer 2. | DONE (D-122): circular reference saturation at 1.5 p.u. with anti-windup (§7) |
 | 4 | Native constant-power load element in PSIM 9.1.4.400. | VERIFY in PSIM (user) |
 | 5 | `PsimCmd` in the installed licence. | VERIFY in PSIM (user) |
-| 6 | Resolution floor $p_{floor}$ per quantity, measured from PSIM output. | Work package 1.6.2 (policy v1 locked without it; add in v2 after the first PSIM runs) |
+| 6 | Resolution floor $p_{floor}$ per quantity, measured from PSIM output. | DECIDED 2026-12-06 (D-133): not measured; the floor is the frozen steady tolerance at $p_{pre}$, used to clamp the NRMSE denominator, layer 2 only; policy v3 locked before any layer-2 export was opened |
 | 13 | Offline script (sheet, import, compare, matrix pencil, policy lock). | DONE (D-122): `validation/m5`, 9 self-checks on REAL D2-LR records; D-123: initial state and disturbance in the parameter file, TS-02 records, class, mode and eig commands, policy v2, 17 self-checks |
 | 14 | D2-AB cannot hold its equilibrium in PSIM. | DECIDED (D-123): growth and verdict (§5) |
 | 15 | Policy v1 lacked rows of the §6 table. | DECIDED (D-123): policy v2 (§6) |
@@ -267,6 +267,7 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-12-06 | Policy v3 (D-133): NRMSE resolution floor for layer 2, §6 Eq. 13.6 note; open point 6 decided. |
 | 2026-12-06 | Layer 1 closed: `m5.verify_layer1` 35/35 verdicts as recorded, archive manifest `validation/archive_layer1.json` (K82 closed, D-132 K424–K426); header updated. |
 | 2026-12-06 | F4 check at 1.25 µs: DR-02 D2-LR passes every metric (V_INV1T 0.038, predicted 0.037); F4 reclassified to cause (6), the time-step offset (D-132 K423). |
 | 2026-12-06 | §10 time-step row: the layer-1 delay offset and its scaling with Δt (F2 test). F2 retest at 2.5 µs: DR-01 D2-LR passes; DR-02 D2-LR fails V_INV1T only (anomaly F4, D-131 K422). |

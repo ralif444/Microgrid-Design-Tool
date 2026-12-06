@@ -100,7 +100,7 @@ Manuscript references used by this part (numbers as in the manuscript): [6] rete
 
 ## 8. Open before the chapter is final
 
-1. **Done 2026-12-06:** F2 retest at 2.5 µs (DR-01 PASS, DR-02 F4); F4 check at 1.25 µs (DR-02 PASS, F4 reclassified to cause (6)). Optional: the NRMSE resolution floor (Doc 13 open point 6).
+1. **Done 2026-12-06:** F2 retest at 2.5 µs (DR-01 PASS, DR-02 F4); F4 check at 1.25 µs (DR-02 PASS, F4 reclassified to cause (6)). NRMSE resolution floor decided as policy v3 for layer 2 only (D-133); Bab 4 must state it as a deviation from Eq. 4.25 (Doc 14 D23); layer-1 numbers in this note stay under v2.
 2. **Done 2026-12-06:** level 2, all three literature cases [20], [22], [45] pass (D-130).
    **Done 2026-12-06:** layer-1 closing check, 35/35 verdicts reproduced; archive `validation/archive_layer1.json` (D-132 K424–K425).
 3. **Layer 2** (level 4): tiered subset, D-128; Doc 13 §5 and `docs/PSIM_BUILD_GUIDE.md` §7.

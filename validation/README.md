@@ -26,6 +26,7 @@ cd validation
 ../engine/.venv/Scripts/python -m m5.verify_layer1   # layer-1 closing check, 35 comparisons
 ```
 
+Policy in force: v2 for layer 1, v3 for layer 2 (v2 plus the NRMSE resolution floor, D-133).
 Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifest `archive_layer1.json`
 (zip in `out/archive/`, git-ignored). Layer 2: `RESULTS_LAYER2.md`.
 
