@@ -23,9 +23,21 @@ The other end of the start bracket, run beside BT-1 (both ends are always run, D
 - **Prediction: STABLE.** `python -m m5 eig records/BT_km1_kx0p3846_M4a.mgrun.json CSV 1 f_INV1 1.0 3.0` gives a trusted fit with σ < −0.1 s⁻¹, near −2.16 s⁻¹ and 8.9 Hz.
 - **Risk:** the mode sits about three decades under the step response, so the fit may pick the faster step-response mode or fail the trust rule. Untrusted → the D-138 rerun at 5 s does not help a decaying mode; the window is cut to 1.0–2.5 s once and reported, and the point stays "undetermined" if that fails too.
 
+### BT-L2a, BT-L2b — layer 2, k_m 1, k_X 0.102 and 0.153 (0.8 and 1.2 × the engine-with-$L_c$ critical; `BTL2_km1_kx0p1020`, `BTL2_km1_kx0p1530`, written 2026-12-07)
+
+The required layer-2 start bracket (D-138 `layer_2_scope`), run in parallel.
+
+- **PSIM:** Save As the layer-2 `d2-lr_SM-01` schematic (tier C), `.FILE` → `out/boundary/BTL2_km1_kx0p1020/params.txt` (resp. `…0p1530`). Against tier C only `l_LR1`, `l_LR2` (0.0306 / 0.04284 mH, resp. 0.0459 / 0.06426 mH), the start values and `t_end` (3 s) change. Time step 1.25 µs, print step 400 (0.5 ms), start-up aids as tier C.
+- **Engine without $L_c$** (the records): UNSTABLE at both points, σ +13.70 s⁻¹, 10.72 Hz (k_X 0.102) and +9.43 s⁻¹, 10.48 Hz (k_X 0.153). The sheets needed a longer M4b budget (offline tool, 900 s): the growth runs to network loss.
+- **Prediction (engine with $L_c$, `predictions/boundary_v1.json`):** BT-L2a UNSTABLE, σ +0.93 s⁻¹; BT-L2b STABLE, σ −0.82 s⁻¹. `m5 eig … CSV 2 f_INV1` on the one-cycle mean (D-135 K444), from 1.0 s (BT-L2b) or from where the growth stands clear (BT-L2a), until the first LIM.
+- **Reading:** BT-L2b stable rejects the plain engine's verdict at that point and supports the $L_c$ attribution (cause (4)); both unstable says $L_c$ does not account for the shift.
+- **Risk:** σ ≈ ±0.9 s⁻¹ moves the amplitude by about 2.5 × over 1 s, near the PWM ripple level seen in tier C (0.015 mHz rms on f). An untrusted fit is reported as undetermined (D-138).
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
 |---|---|---|---|---|---|---|
 | BT-1 | 1 | 1 | 0.2564 | UNSTABLE (+2.84, 9.80) | pending | pending |
 | BT-2 | 1 | 1 | 0.3846 | STABLE (−2.16, 8.90) | pending | pending |
+| BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
+| BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |

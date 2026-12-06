@@ -1,7 +1,8 @@
 """Write the frozen boundary-test prediction validation/predictions/boundary_v1.json (D-137, D-138).
 
 Usage: python tools/boundary_prediction.py
-       python tools/boundary_prediction.py --point K_M K_X   (PSIM input for one bisection point)
+       python tools/boundary_prediction.py --point K_M K_X [--layer2]   (PSIM input for one bisection point)
+       python tools/boundary_prediction.py --calib   (WP-1: the six calibration cases, out/calibration/)
 
 --point writes the REAL M1, M4a and SM-01 M4b RunRecords of D2-LR at (k_m, k_X) to
 validation/records/BT_km<K_M>_kx<K_X>_*.mgrun.json and the m5 input sheet and PSIM parameter
@@ -124,20 +125,11 @@ def at_point(snap: dict, k_m: float, k_x: float) -> dict:
     return scaled(snap, k_m) | {"lines": lines}
 
 
-def inner_point(k_m: float, k_x: float) -> int:
-    from fastapi.testclient import TestClient
-    from measure_time import snapshot
-
-    from mgapp.config import EngineChoice, Settings
-    from mgapp.main import create_app
-
+def make_point(c, snap: dict, run_id: str, out: str, layer2: bool = False) -> dict:
+    """REAL M1, M4a, SM-01 M4b records and the m5 sheet for one snapshot; returns the M4a payload."""
     sys.path.insert(0, str(ROOT / "validation"))
     from m5 import sheet
 
-    pred = json.loads(OUT.read_text(encoding="utf-8"))
-    assert k_m in pred["k_m"] and 0 < k_x <= pred["k_x_cap"], "point outside the frozen protocol (D-138)"
-    c = TestClient(create_app(Settings(engine=EngineChoice.REAL), serve_static=False))
-    snap = at_point(snapshot(CASE), k_m, k_x)
     ex = json.loads((ROOT / "frontend/public/examples/guided-d2-lr.example.json").read_text(encoding="utf-8"))
     sm01 = next(p["fields"] for p in ex["screens"]["transient"]["presets"] if p["id"] == "SM-01")
     settling = {"frequency_band_hz": 0.05, "voltage_band_kv": 0.0088, "window_s": 0.5}  # as make_validation_fixtures
@@ -152,24 +144,69 @@ def inner_point(k_m: float, k_x: float) -> int:
     ref = {k: m1[k] for k in ("record_id", "snapshot_hash", "result_hash")}
     ref |= {"analysis_type": "M1", "status": m1["result"]["status"], "result_payload": m1["result"]["payload"]}
     m4a, m4b = post("M4a", depends_on=ref), post("M4b", depends_on=ref, parameters=sm01 | {"settling": settling})
-    run_id = f"BT_km{k_m:g}_kx{k_x:.4f}".replace(".", "p")
-    rdir, odir = ROOT / "validation" / "records", ROOT / "validation" / "out" / "boundary" / run_id
+    rdir, odir = ROOT / "validation" / "records", ROOT / "validation" / "out" / out / run_id
     for name, rec in (("M1", m1), ("M4a", m4a), ("SM-01", m4b)):
         (rdir / f"{run_id}_{name}.mgrun.json").write_text(json.dumps(rec), "utf-8")
     odir.mkdir(parents=True, exist_ok=True)
-    sh = sheet.input_sheet(m4b)
+    sh = sheet.input_sheet(m4b, with_layer2=layer2)
     (odir / "sheet.json").write_text(json.dumps(sh, indent=1), encoding="utf-8")
     (odir / "params.txt").write_text(sheet.psim_params(sh), encoding="utf-8")
     pay = m4a["result"]["payload"]
-    print(f"{run_id}: M4a zeta_min {pay['zeta_min']:.4f}, M4b class {m4b['result']['payload']['transient_class']}; "
-          f"written {odir.relative_to(ROOT)}")  # fmt: skip
+    dom = pay["dominant_modes"][0]
+    ev = pay["eigenvalues"][dom["eigenvalue_index"]]
+    print(f"{run_id}: sigma {ev[0] if isinstance(ev, list) else ev}, {dom['frequency_hz']:.3f} Hz, zeta {dom['damping_ratio']:.4f}, "
+          f"M4b {m4b['result']['payload']['transient_class']}; indicators {pay['indicators']}; written {odir.relative_to(ROOT)}")  # fmt: skip
+    return pay
+
+
+def client():
+    from fastapi.testclient import TestClient
+
+    from mgapp.config import EngineChoice, Settings
+    from mgapp.main import create_app
+
+    # offline tool: an unstable M4b integrates to network loss and can pass the app's 30 s budget
+    return TestClient(create_app(Settings(engine=EngineChoice.REAL, time_budget_s_override=900), serve_static=False))
+
+
+def inner_point(k_m: float, k_x: float, layer2: bool) -> int:
+    from measure_time import snapshot
+
+    pred = json.loads(OUT.read_text(encoding="utf-8"))
+    assert k_m in pred["k_m"] and 0 < k_x <= pred["k_x_cap"], "point outside the frozen protocol (D-138)"
+    run_id = f"BT{'L2' if layer2 else ''}_km{k_m:g}_kx{k_x:.4f}".replace(".", "p")
+    make_point(client(), at_point(snapshot(CASE), k_m, k_x), run_id, "boundary", layer2)
+    return 0
+
+
+def calibration_cases(snap: dict) -> dict[str, dict]:
+    """WP-1, manuscript 3.10.4: six layer-1 SM-01 cases on D2-LR beside the 11 of Doc 13 §5."""
+    def tau(t: float) -> dict:
+        return snap | {"inverters": [i | {"tau_p_s": t, "tau_q_s": t} for i in snap["inverters"]]}
+
+    def k_r(k: float) -> dict:  # cable R only, reactors fixed (D-141)
+        return snap | {"lines": [ln | {"r_ohm_per_km": ln["r_ohm_per_km"] * k} if ln.get("kind") != "REACTOR" else ln
+                                 for ln in snap["lines"]]}  # fmt: skip
+
+    return {"CAL_tau0p01": tau(0.01), "CAL_tau0p02": tau(0.02), "CAL_tau0p10": tau(0.10),
+            "CAL_kR2": k_r(2), "CAL_kR8": k_r(8), "CAL_km2": scaled(snap, 2)}  # fmt: skip
+
+
+def inner_calib() -> int:
+    from measure_time import snapshot
+
+    c = client()
+    for run_id, snap in calibration_cases(snapshot(CASE)).items():
+        make_point(c, snap, run_id, "calibration")
     return 0
 
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         if argv[1:2] == ["--point"]:
-            return inner_point(float(argv[2]), float(argv[3]))
+            return inner_point(float(argv[2]), float(argv[3]), "--layer2" in argv)
+        if argv[1:2] == ["--calib"]:
+            return inner_calib()
         return inner()
     cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *argv]
     return subprocess.call(cmd, cwd=BACKEND)
