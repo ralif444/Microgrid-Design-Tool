@@ -16,9 +16,9 @@ Basis: Doc 13 (cases §5, tolerance policy v2 §6, error causes §9, aids §10).
 | SM-01 | D2-AB | `d2_SM-01` | PASS | eig on the growth window (D-123), as SS-02 D2-AB |
 | SM-02 | D2-LR | `d2-lr_SM-02` | PASS | f_INV1 and P_INV1: σ −7.98 vs −8.64 s⁻¹, 6.30 vs 6.15 Hz |
 | SM-02 | D2-AB | `d2_SM-02` | PASS | same fit window and data as SM-01 D2-AB, not an independent check of the step |
-| DR-01 | D2-LR | `d2-lr_DR-01` | FAIL (NRMSE), §9 finding F2, cause (6) | class RECOVERED_STABLE match, mode PASS; NRMSE FAIL Q_INV1 0.086, Q_INV2 0.063, V_INV1T 0.080, V_INV2T 0.075 |
+| DR-01 | D2-LR | `d2-lr_DR-01`, retest `d2-lr_DR-01_dt2p5us` | PASS after the F2 retest (manuscript 3.8) | 10 µs: NRMSE FAIL Q_INV1 0.086, Q_INV2 0.063, V_INV1T 0.080, V_INV2T 0.075 (F2, cause (6)); 2.5 µs: every NRMSE ≤ 0.038, class and mode PASS |
 | DR-01 | D2-AB | `d2_DR-01` | PASS | class UNSTABLE = UNSTABLE |
-| DR-02 | D2-LR | `d2-lr_DR-02` | FAIL (NRMSE), §9 finding F2, cause (6) | class and mode PASS; NRMSE FAIL Q_INV1 0.127, Q_INV2 0.061, V_INV1T 0.221, V_INV2T 0.148 |
+| DR-02 | D2-LR | `d2-lr_DR-02`, retest `d2-lr_DR-02_dt2p5us` | FAIL (NRMSE V_INV1T), §9 anomaly F4 | 10 µs: NRMSE FAIL Q_INV1 0.127, Q_INV2 0.061, V_INV1T 0.221, V_INV2T 0.148 (F2, cause (6)); 2.5 µs: V_INV1T 0.059 FAIL, rest ≤ 0.048, class and mode PASS |
 | DR-02 | D2-AB | `d2_DR-02` | PASS | class UNSTABLE = UNSTABLE |
 | TS-01 | D2-LR | `d2-lr_TS-01` | PASS | class CRITERIA_VIOLATED match; aid 200 µF + 1 Ω (post-step load as D2H); all NRMSE ≤ 0.023 (reported) |
 | TS-01 | D2-AB | `d2_TS-01` | PASS | class UNSTABLE = UNSTABLE |
@@ -72,6 +72,23 @@ Causes as recorded before testing (Doc 13 §9): (1) reactance at nominal ω (A4)
 | Line currents | −0.0079 → −0.0039 A | 0.50 | I_LN1, I_LN2 | 0.52 |
 
 Every steady error halves with the time step, P included (not predicted), so the pre-step offset behind the F2 NRMSE failures is the PSIM one-step control-to-power delay, a property of the PSIM set-up (cause (6)), not the declared aid and not the engine. Verdicts unchanged; F2 reclassified to cause (6) by the user on 2026-12-06. Runs `d1_M1_dt5us`, `d2-lr_M1_dt5us` in `validation/out/results` with sidecars.
+
+*F2 retest after the fix (manuscript 3.8; Eq. 4.26), prediction recorded before the runs (2026-12-06).* DR-01 and DR-02 on D2-LR rerun at a smaller time step, same schematic, aid and parameter files; ρ = NRMSE_new / NRMSE_10µs per signal. Prediction: the 10 µs DR exports shifted by the measured steady shift of `d2-lr_M1` (5 µs minus 10 µs, scaled by Δt; e.g. Q_INV1 −25.4 VAR, V_INV1T +0.0149 V at 5 µs), then `m5 series`. This assumes the offset is the same before and after the step.
+
+| Signal (limit 0.05) | DR-01 10 µs | DR-01 pred. 5 µs | DR-01 pred. 2.5 µs | DR-02 10 µs | DR-02 pred. 5 µs | DR-02 pred. 2.5 µs | DR-02 offset fully removed |
+|---|---|---|---|---|---|---|---|
+| Q_INV1 | 0.086 | 0.052 FAIL | 0.039 | 0.127 | 0.074 FAIL | 0.053 FAIL | 0.044 |
+| Q_INV2 | 0.063 | 0.044 | 0.037 | 0.061 | 0.043 | 0.037 | 0.034 |
+| V_INV1T | 0.080 | 0.045 | 0.029 | 0.221 | 0.118 FAIL | 0.076 FAIL | 0.062 FAIL |
+| V_INV2T | 0.075 | 0.041 | 0.025 | 0.148 | 0.079 FAIL | 0.049 | 0.038 |
+
+Chosen run: 2.5 µs (print step 200), runs `d2-lr_DR-01_dt2p5us`, `d2-lr_DR-02_dt2p5us`. Expected: DR-01 passes every NRMSE; DR-02 still fails V_INV1T (and Q_INV1 near the limit) because a residual of about 0.06 remains on V_INV1T's 0.13 V move even with no offset, which the time step does not explain. A result far from these predictions (more than about ±0.01) means the constant-shift assumption is wrong.
+
+*Retest result, DR-01 (2026-12-06): PASS on every metric.* `d2-lr_DR-01_dt2p5us`, NRMSE 10 µs → 2.5 µs (ρ, Eq. 4.26): Q_INV1 0.086 → 0.033 (0.38), Q_INV2 0.063 → 0.038 (0.60), V_INV1T 0.080 → 0.020 (0.25), V_INV2T 0.075 → 0.019 (0.25); also f 0.019 → 0.009, P 0.037 → 0.025, I 0.032 → 0.025, V_B1–B3 unchanged 0.025. Within 0.01 of the prediction (V_INV1T 0.020 vs 0.029 the largest gap). Settling and nadir/peak PASS, class RECOVERED_STABLE match, mode PASS (σ −8.47 vs −9.18 s⁻¹, 6.28 vs 6.15 Hz, ζ 0.210 vs 0.231).
+
+*Retest result, DR-02 (2026-12-06): FAIL on V_INV1T only.* `d2-lr_DR-02_dt2p5us`, NRMSE 10 µs → 2.5 µs (ρ): Q_INV1 0.127 → 0.048 (0.38) PASS, Q_INV2 0.061 → 0.047 (0.77) PASS, V_INV2T 0.148 → 0.044 (0.30) PASS, **V_INV1T 0.221 → 0.059 (0.27) FAIL** (limit 0.05); f 0.029 → 0.010, P 0.024 → 0.011, I 0.028 → 0.014, V_B1–B3 unchanged 0.025. Against the prediction: Q_INV2 0.010 worse, V_INV1T 0.017 better (outside the ±0.01 band), the rest within 0.005. Settling and nadir/peak PASS, class match, mode PASS (σ −7.99 vs −8.64 s⁻¹, 6.30 vs 6.15 Hz, ζ 0.198 vs 0.218). The remaining V_INV1T error is not the time-step offset: it equals the offset-free estimate (0.062), and the P* step moves V_INV1T by only 0.133 V (0.03 % of 436.2 V), so NRMSE 0.059 is an RMS difference of about 8 mV. Its cause is not yet attributed.
+
+**F4 — DR-02 on D2-LR after the retest: NRMSE FAIL on V_INV1T (user decision 2026-12-06: "Report as §9 anomaly").** At 2.5 µs V_INV1T NRMSE is 0.059 against 0.05; every other DR-02 metric passes. The P* step moves V_INV1T by only 0.133 V (0.03 % of 436.2 V), so 0.059 is an RMS difference of about 8 mV, far below the steady voltage tolerance (0.2 %, about 0.87 V); Eq. 13.6 has no resolution floor. The residual is not the time-step offset (F2): it equals the estimate with that offset fully removed (0.062). No recorded cause (1)–(6) has been shown to produce it; line-inductor dynamics behind LR1 (A1) is plausible and untested. Attribution: **anomaly, cause open**; verdict stands, no policy change.
 
 **F3 — TS-02 on D2-AB: class mismatch from the pre-step state (user decision 2026-12-06).** Engine RECOVERED_STABLE, PSIM CRITERIA_VIOLATED. The engine starts exactly on the M1 point and, unexcited, stays there until the trip at 1 s, although the point is unstable (+25.3 s⁻¹). PSIM is excited by its start-up transient and enters the trip in the large oscillation of D-123 (at 1.0 s: f_sys 30.4 Hz, V_B2 231 V, P_INV2 3.1 MW). After the trip PSIM recovers (INV2 current zero by about 1.1 s) to the engine's final state (f_sys 49.8178 vs 49.817 Hz, V_B2 430.69 vs 430.74 V, P_INV1 27 333 vs 27 376 W, settled over the last 0.5 s), but the recovery from the oscillation leaves the design limits (f_sys 1.0–1.25 s, V_B1–B3 1.0–1.14 s), which sets CRITERIA_VIOLATED. Attribution: the initial state at the disturbance differs between the tools (D-123), not the response to the trip; no single cause (1)–(6) applies, so it is reported as an anomaly of the D2-AB case set-up. Before 1 s the run differs from `d2_TS-01` by up to 659 V: the breaker changes the circuit slightly and the growing oscillation amplifies the difference.
 

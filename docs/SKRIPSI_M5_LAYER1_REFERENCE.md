@@ -37,11 +37,11 @@ Source of truth: `validation/RESULTS_LAYER1.md` §1 (verdicts), §2 (aids), §3 
 |---|---|---|
 | Tunak | SS-01 D1; SS-02 D2-LR, D2-LF, D2-AB; SS-03 D2S; SS-04 D2H | PASS on D1, D2-LR, D2S, D2H; D2-LF FAIL (F1); D2-AB reported only (equilibrium not held, first 10 % exit 0.336 s) |
 | Sinyal kecil | SM-01, SM-02 on D2-LR and D2-AB | All PASS. D2-LR f_INV1: σ −8.51 vs −9.18 s⁻¹, 6.29 vs 6.15 Hz (SM-01). D2-AB growth: σ +26.2 vs +25.3 s⁻¹, 11.23 vs 11.30 Hz |
-| Respons dinamik | DR-01, DR-02 on D2-LR and D2-AB | D2-AB class match (PASS). D2-LR class and mode PASS, NRMSE FAIL on Q and terminal voltage (F2) |
+| Respons dinamik | DR-01, DR-02 on D2-LR and D2-AB | D2-AB class match (PASS). D2-LR at 10 µs: NRMSE FAIL on Q and terminal voltage (F2, time-step delay); retest at 2.5 µs: DR-01 PASS, DR-02 FAIL on V_INV1T only (F4) |
 | Transien | TS-01, TS-02, TS-03 on D2-LR and D2-AB | All class match except TS-02 D2-AB (F3) |
 | Aid check (D-121) | Six reruns at double capacitance | All PASS: no case leaves layer 1 |
 
-Count: 20 case–design verdicts; 15 PASS, 1 reported only, 4 FAIL under three §9 findings (F2 covers DR-01 and DR-02).
+Count: 20 case–design verdicts after the F2 retest; 16 PASS, 1 reported only, 3 FAIL (F1, F3, F4). F2 is a finding with a measured cause and a retest, not an open FAIL.
 
 ## 4. Findings (manuscript 3.8 causes)
 
@@ -50,7 +50,8 @@ Causes recorded before testing (manuscript 3.8; Doc 13 §9): (1) X not updated w
 | Finding | What fails | Attribution | Write it as |
 |---|---|---|---|
 | F1 | SS-02 on D2-LF, steady FAIL | Growth of the mode the engine predicts (PSIM +1.098 s⁻¹, 3.755 Hz vs M4a +1.030 s⁻¹, 3.762 Hz, PASS) | The engine predicts the instability that stops PSIM holding the operating point; the operating point itself passes on a copy cut at 1.0 s (diagnostic only) |
-| F2 | DR-01, DR-02 on D2-LR, NRMSE on Q_INV1, Q_INV2, V_INV1T, V_INV2T | Cause (6): PSIM's one-step control-to-power delay leaves a steady offset (Q about P_load·ω·Δt) that Eq. 4.25 divides by small excursions | Hypothesis and prediction recorded before the test; at half the time step every steady error halved (ρ = 0.500 on D1, 0.497 on D2-LR) |
+| F2 | DR-01, DR-02 on D2-LR at 10 µs, NRMSE on Q_INV1, Q_INV2, V_INV1T, V_INV2T | Cause (6): PSIM's one-step control-to-power delay leaves a steady offset (Q about P_load·ω·Δt) that Eq. 4.25 divides by small excursions | Hypothesis and prediction recorded before the test; at half the time step every steady error halved (ρ = 0.500 on D1, 0.497 on D2-LR); retest at 2.5 µs per manuscript 3.8: DR-01 passes (ρ 0.25–0.60 on the failed NRMSE) |
+| F4 | DR-02 on D2-LR at 2.5 µs, NRMSE V_INV1T 0.059 | Anomaly, cause open; not the time step (equals the offset-free estimate) | The P* step moves V_INV1T by 0.133 V, so the miss is about 8 mV RMS, far below the steady tolerance; Eq. 4.25 has no resolution floor |
 | F3 | TS-02 on D2-AB, class mismatch | Initial state at the trip differs: the engine sits unexcited on the unstable point, PSIM is already oscillating; final state matches | A limit of comparing an unstable design in time domain, not of the trip response |
 
 ## 5. Figures and tables worth making
@@ -65,6 +66,7 @@ Data for each is in `validation/out/results/` (the PSIM exports) and the engine 
 | Figure: D2-AB growth | P_INV1 or f_INV1 over 0–0.4 s with the fitted growing envelope | `d2_M1.txt`, window 0.05–0.3 s |
 | Figure: D2-LF growth | P_INV1 over 0–5 s, swing growing from 0.3 kW to 37 kW | `d2-lf_M1.txt` |
 | Figure: DR-01 D2-LR overlay | f, P, Q engine vs PSIM around the step, showing the Q offset before it | `d2-lr_DR-01.txt` + record |
+| Table: F2 retest | NRMSE at 10 µs and 2.5 µs with ρ per signal, DR-01 and DR-02 | `RESULTS_LAYER1.md` F2 retest paragraphs |
 | Figure: delay offset | Summed inverter Q offset vs P_load (D1, D2-LR, D2S, D2H) against the line P·ω·Δt; plus the 5 µs points | `RESULTS_LAYER1.md` F2 tables |
 | Table: aid check | Largest steady shift per aid rerun against tolerance | `RESULTS_LAYER1.md` §2 |
 
@@ -98,6 +100,6 @@ Manuscript references used by this part (numbers as in the manuscript): [6] rete
 
 ## 8. Open before the chapter is final
 
-1. **Retest after the F2 fix (manuscript 3.8).** The cause is known and fixed by a smaller time step, but DR-01 and DR-02 on D2-LR were not rerun. Rerunning them at 5 µs (or 2.5 µs) gives ρ (Eq. 4.26) on the NRMSE that actually failed. Not predicted here whether they then pass: DR-02 V_INV1T was 0.062 even with the offset removed.
+1. **Done 2026-12-06:** F2 retest at 2.5 µs (DR-01 PASS, DR-02 F4). Optional: whether F4 shrinks at 1.25 µs; the NRMSE resolution floor (Doc 13 open point 6).
 2. **Level 2, [22]** (Tabel 3.4) is not run: its 33-bus data is in its own ref. [33] (D-130 K414).
 3. **Layer 2** (level 4): tiered subset, D-128; Doc 13 §5 and `docs/PSIM_BUILD_GUIDE.md` §7.
