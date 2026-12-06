@@ -13,7 +13,7 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 
 ## Full track (main)
 1. Finish tier D TS-01 D2-LR (aid check, then full run).
-2. Engine λ×k_m sweep (729 points, D2-LR, REAL, local API); extract critical k_m per λ. No P7 dependency.
+2. Done (D-136): engine λ×k_m sweep, 729 points. **No boundary**: ζ_min ≥ 0.092 everywhere. Probes: only reactor X (k_X ≈ 0.32 at k_m 1) crosses. WP-3 axis must change: open decision.
 3. WP-1: six calibration runs on D2-LR (τ 0.01/0.02/0.10 s, k_R 2/8, k_m 2); r_in from layer-2 SM data via the one-cycle mean.
 4. Freeze `validation/predictions/boundary_v1.json` in a dated commit: 2–3 λ ≤ 0.95 λ_ub, engine critical k_m, predicted verdict per bisection point, stability criterion, bisection protocol (bracket ±20 %, halve to about 5 %, expand if PSIM falls outside), step.
 5. Feasibility run at 0.95 λ_ub first, then bisection in layer 1 and layer 2 (parallel, about 15 + 5 runs).
@@ -25,4 +25,5 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 Steps 1–3 and the 1D sweeps that have grids; WP-3 dropped from the skripsi (one sentence in 4.7 as future work) and kept for the paper.
 
 ## Blocked
-- P7: k_R, V*, k_S grids and contract mapping (draft v2 §3.11 gives point counts 6, 8, 11 only; K405).
+- P7: grids are in manuscript Tabel 4.7 (D-136 K448); only the D2-LR field mapping is open.
+- WP-3 axis: k_X × k_m (reactor X, outside Tabel 4.7) or another; needs the author.
