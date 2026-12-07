@@ -1,0 +1,22 @@
+% fig_bt_critical_km.m: Bab 4.x.5, critical reactor factor k_X against droop factor k_m:
+% engine (M4a bracket mid) against the PSIM layer-1 bisection brackets; k_m 4 closed at the cap 0.9.
+% Data: validation/figdata/critical_kx.csv (tools/validation_figdata.py).
+here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
+addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+C = readtable(fullfile(root, 'figdata', 'critical_kx.csv'));
+P = C(~isnan(C.psim_lo), :);
+f = figStyle('word', 'half', 0.85);
+ax = gca; hold(ax, 'on');
+plot(ax, C.k_m, (C.engine_lo + C.engine_hi)/2, '-o', 'Color', [0 114 178]/255, 'MarkerSize', 3.5, 'MarkerFaceColor', [0 114 178]/255);
+mid = (P.psim_lo + P.psim_hi)/2;
+errorbar(ax, P.k_m, mid, mid - P.psim_lo, P.psim_hi - mid, 's', 'Color', [0 0 0], 'MarkerFaceColor', 'w', 'MarkerSize', 5, 'LineStyle', 'none', 'CapSize', 4);
+cap = lower(string(P.psim_at_cap)) == "true";
+plot(ax, P.k_m(cap), mid(cap) + 0.035, '^', 'Color', [0 0 0], 'MarkerFaceColor', [0 0 0], 'MarkerSize', 4, 'HandleVisibility', 'off');
+yline(ax, 0.9, ':', 'LineWidth', 0.8, 'HandleVisibility', 'off');
+text(ax, 0.27, 0.88, 'batas k_X = 0,9', 'VerticalAlignment', 'top');
+set(ax, 'XScale', 'log'); xlim(ax, [0.2 5]); ylim(ax, [0 1]);
+ax.XTick = [0.25 0.5 1 2 4]; ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
+ax.YTick = 0:0.2:1; ax.YTickLabel = strrep(compose('%g', ax.YTick), '.', ',');
+xlabel(ax, 'Faktor droop k_m (–)'); ylabel(ax, 'k_X kritis (–)');
+legend(ax, 'Engine (M4a)', 'PSIM lapis 1', 'NumColumns', 2);
+exportFig(f, fullfile(root, 'figures', 'bt-critical-km.png'));
