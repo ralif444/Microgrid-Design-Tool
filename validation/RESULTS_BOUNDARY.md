@@ -98,6 +98,15 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-L2e: UNSTABLE**, σ near +0.45 s⁻¹ (offset interpolated +4.5).
   - **Prediction BT-L2f: STABLE**, σ near −0.3 s⁻¹ (offset interpolated +4.25). Both near the ±0.1 deadband; MARGINAL is possible and counts as the boundary.
 
+### BT-6, BT-7 outcome (exports `out/results_layer2/BT_km1_kx0p4087.txt`, `…0p3966.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both reach 3.0 s, every column finite.
+- **BT-6** k_X 0.40865 (`m5 eig … f_INV1 1.0 3.0`): σ **−0.207 s⁻¹**, 8.96 Hz, R² 0.999997, SNR 603, trusted; 1.2–3.0 s −0.209, 0.1–0.95 s −0.205. Engine −2.82. **Verdict STABLE, as predicted** (σ near −0.2).
+- **BT-7** k_X 0.39663: σ **+0.183 s⁻¹**, 9.04 Hz, R² 0.999997, SNR 598, trusted; 1.2–3.0 s +0.182, 0.1–0.95 s +0.185. Engine −2.50. **Verdict UNSTABLE, as predicted** (σ near +0.2). Both outside the ±0.1 deadband: no MARGINAL.
+- **A1 out-of-sample check** (§3, `predictions/a1_diagnostic_v1_predictions.json`): A1A4 −0.206 / 8.965 Hz and +0.184 / 9.038 Hz against PSIM −0.207 / 8.96 and +0.183 / 9.04: |Δσ| ≤ 0.002 s⁻¹, |Δf| ≤ 0.003 Hz, inside the ±0.5 s⁻¹ band, verdicts equal. **Check met.** Per D-146 K486 this decides the formal attribution of the layer-1 shift to A1 (quasi-static network).
+- **Bisection closed (D-138):** bracket [0.39663, 0.40865], (hi − lo)/mid 2.99 % ≤ 5 %. **PSIM critical k_X 0.4026** (bracket mid) against the predicted 0.3205 (bracket [0.320, 0.321]): shift **+25.6 %**, pass half-width ±4.0 % → **layer 1, k_m 1: FAIL** (engine optimistic; cause A1).
+- **Next (D-135 K445):** the two final bracket ends rerun once at 1.25 µs, print 400, 3 s: `out/boundary/BT_km1_kx0p3966_dt1p25us`, `…0p4087_dt1p25us` (params and sheet copied unchanged). **Prediction:** σ moves by less than 0.01 s⁻¹ and both verdicts stay (BT-2r moved < 0.001 at 1.25 µs), so the critical k_X stays 0.4026.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -108,8 +117,10 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 | BT-2r | 1 (1.25 µs) | 1 | 0.3846 | σ moves < 0.5 | +0.59, 9.11 (1.0–3.0 s) | diagnostic: time step not the cause |
 | BT-4 | 1 | 1 | 0.4808 | STABLE (−4.42, 8.30) | −2.30, 8.55 (1.0–3.0 s) | STABLE, as predicted |
 | BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | −0.94, 8.82 (1.0–3.0 s) | STABLE, as predicted |
-| BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2; A1 diagnostic −0.21, 8.97, §3) | pending | pending |
-| BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | pending | pending |
+| BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2; A1 diagnostic −0.21, 8.97, §3) | −0.207, 8.96 (1.0–3.0 s) | STABLE, as predicted; A1 check met |
+| BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted; A1 check met |
+| BT-6r | 1 (1.25 µs) | 1 | 0.40865 | STABLE, σ within 0.01 of BT-6 | pending | pending |
+| BT-7r | 1 (1.25 µs) | 1 | 0.39663 | UNSTABLE, σ within 0.01 of BT-7 | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | +7.48, 9.02 (0.55–1.25 s, to first LIM) | UNSTABLE, as predicted |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
 | BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | +2.12, 8.55 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
