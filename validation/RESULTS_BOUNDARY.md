@@ -185,7 +185,7 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - Other windows agree within 0.002 s⁻¹ (BT2-4 and BT2-6 1.0–2.5 s; BT2-5 and BT2-7 1.2–3.0 s).
 - **A1A4:** within 0.004 s⁻¹ and 0.01 Hz at all four points; every point ran on the expected path, so all four count.
 - **Bisection closed (D-138):** bracket [0.594544, 0.610613], (hi − lo)/mid 2.67 % ≤ 5 %. **PSIM critical k_X 0.6026** (bracket mid) against the predicted 0.4285 (bracket [0.428, 0.429]): shift **+40.6 %**, pass half-width ±3.4 % → **layer 1, k_m 2: FAIL** (engine optimistic; cause A1).
-- **Open (D-138, D-135 K445):** the final bracket ends are to be rerun once at 1.25 µs, as BT-6r and BT-7r at k_m 1.
+- **Next (D-135 K445):** the two final bracket ends rerun once at 1.25 µs, print 400, 3 s: `out/boundary/BT_km2_kx0p5945_dt1p25us`, `…0p6106_dt1p25us` (params and sheet copied unchanged; user request 2026-12-07). **Prediction (written before the runs):** σ moves by less than 0.01 s⁻¹ and both verdicts stay (BT-6r/7r moved < 0.001 at k_m 1), so the critical k_X stays 0.6026. BT2-6r (−0.134) is the closer one to the −0.1 deadband: a move of +0.034 would make it MARGINAL and shift the bracket mid down by at most half the bracket width.
 
 ## 2. Verdicts
 
@@ -201,6 +201,8 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 | BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted; A1 check met |
 | BT-6r | 1 (1.25 µs) | 1 | 0.40865 | STABLE, σ within 0.01 of BT-6 | −0.207, 8.96 (1.0–3.0 s) | STABLE, as predicted (Δσ 0.0003) |
 | BT-7r | 1 (1.25 µs) | 1 | 0.39663 | UNSTABLE, σ within 0.01 of BT-7 | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted (Δσ 0.0001) |
+| BT2-7r | 1 (1.25 µs) | 2 | 0.594544 | UNSTABLE, σ within 0.01 of BT2-7 (+0.283) | pending | pending |
+| BT2-6r | 1 (1.25 µs) | 2 | 0.610613 | STABLE, σ within 0.01 of BT2-6 (−0.134) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | +7.48, 9.02 (0.55–1.25 s, to first LIM) | UNSTABLE, as predicted |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
 | BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | +2.12, 8.55 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
