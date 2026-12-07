@@ -499,7 +499,10 @@
    "file": "records/13d73ee2a7544579976f48a1b062994e.mgrun.json.gz",
    "source_file": "records/CAL_tau0p02_SM-01.mgrun.json",
    "cited_by": [
-    "results_calibration/CAL_tau0p02.txt"
+    "RESULTS_CALIBRATION.md: CAL_tau0p02",
+    "RESULTS_CALIBRATION.md: CAL_tau0p02_dt1p25us",
+    "results_calibration/CAL_tau0p02.txt",
+    "results_calibration/CAL_tau0p02_dt1p25us.txt"
    ]
   },
   {
@@ -1240,7 +1243,10 @@
    "file": "records/2ceae5a7bdc047a8a1170b8f57a075d0.mgrun.json.gz",
    "source_file": "records/CAL_tau0p02_M4a.mgrun.json",
    "cited_by": [
-    "results_calibration/CAL_tau0p02.txt"
+    "RESULTS_CALIBRATION.md: CAL_tau0p02",
+    "RESULTS_CALIBRATION.md: CAL_tau0p02_dt1p25us",
+    "results_calibration/CAL_tau0p02.txt",
+    "results_calibration/CAL_tau0p02_dt1p25us.txt"
    ]
   },
   {
@@ -2299,7 +2305,10 @@
    "file": "records/4ef11bc2e6b147a1b274a5812623ea2b.mgrun.json.gz",
    "source_file": "records/CAL_tau0p02_M1.mgrun.json",
    "cited_by": [
-    "results_calibration/CAL_tau0p02.txt"
+    "RESULTS_CALIBRATION.md: CAL_tau0p02",
+    "RESULTS_CALIBRATION.md: CAL_tau0p02_dt1p25us",
+    "results_calibration/CAL_tau0p02.txt",
+    "results_calibration/CAL_tau0p02_dt1p25us.txt"
    ]
   },
   {

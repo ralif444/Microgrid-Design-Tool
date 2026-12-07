@@ -345,4 +345,4 @@ Note: work after 2026-11-13 is recorded in the register (Doc 9 D-113 to D-121), 
 | Boundary test (council (b)) | 2026-12-07 | CLOSED, all four cases FAIL, engine optimistic; layer-1 shift attributed to A1 by the pre-registered out-of-sample check | `validation/RESULTS_BOUNDARY.md` §0, D-138–D-158 |
 | WP-1 indicator calibration | 2026-12-07 | RUN: 2 PASS, 4 FAIL; neither r_τ nor κ alone separates them, no threshold follows | `validation/RESULTS_CALIBRATION.md`, D-159 |
 
-Open for stage 1.6: the BTL2NLC run, the CAL_tau0p02 gap (cause open), and the offline validation report (WP 1.6.6 = Bab 4; map in `.scratch/writing/structure.md`).
+Open for stage 1.6: the BTL2NLC run (the CAL_tau0p02 gap is reported as unexplained, D-161), and the offline validation report (WP 1.6.6 = Bab 4; map in `.scratch/writing/structure.md`).

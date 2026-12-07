@@ -42,7 +42,7 @@ One table or figure per block, in the order of the evidence chain. Each block: r
 - Cause: A1. Report both verdicts: in-sample "not attributed" (fit bias disclosed), pre-registered out-of-sample BT-6/BT-7 met.
 
 **4.x.6 Indicator calibration WP-1** (ready)
-- Six cases: 2 PASS, 4 FAIL; figure |Δσ| against r_τ and κ. Neither separates PASS from FAIL: no threshold. A1A4 explains the slow-mode gaps; CAL_tau0p02 gap open.
+- Six cases: 2 PASS, 4 FAIL; figure |Δσ| against r_τ and κ. Neither separates PASS from FAIL: no threshold. A1A4 explains the slow-mode gaps; CAL_tau0p02 gap unexplained (time step ruled out, D-161).
 - r_in 0.008 at one value (layer 2; rule after the data, disclosed).
 
 **4.x.7 Parametric study (RM5)** (ready)

@@ -34,7 +34,7 @@ Source map for the post-council validation (manuscript 3.10.3, 3.10.4, Bab 4). S
 - **WP-1 (six cases, D-159).**
   - Verdicts: 2 PASS (CAL_tau0p10, CAL_kR8) and 4 FAIL (CAL_tau0p01, CAL_tau0p02, CAL_kR2, CAL_km2).
   - Predictions: the original §1 and the A1A4 §1b each scored 4 of 6, on different cases.
-  - A1A4 match: within 0.5 s⁻¹ at the slow-mode cases (CAL_tau0p10, CAL_kR8, CAL_km2; CAL_kR2 0.52), not at the τ cases. CAL_tau0p02 keeps a +2.8 s⁻¹ gap, cause open; CAL_tau0p01 is fit-limited.
+  - A1A4 match: within 0.5 s⁻¹ at the slow-mode cases (CAL_tau0p10, CAL_kR8, CAL_km2; CAL_kR2 0.52), not at the τ cases. CAL_tau0p02 keeps a +2.8 s⁻¹ gap (the time step is ruled out by a 1.25 µs rerun, D-161; unexplained, cause (5), and of the same size as the spread between two fit orders); CAL_tau0p01 is fit-limited.
   - Threshold: neither r_τ nor κ alone separates PASS from FAIL (D2-LR κ 8.30 PASS, CAL_kR2 κ 7.45 FAIL), so **no validity threshold follows**. What decides is the size of the A1 error against the mode tolerance 0.5 + 0.1|σ|, which is tight on lightly damped slow modes.
 - **r_in:** 0.00796, validated at this one value in layer 2. The rule (one-cycle mean) was fixed after the data were seen; disclose it.
 
@@ -68,5 +68,5 @@ Source map for the post-council validation (manuscript 3.10.3, 3.10.4, Bab 4). S
 ## 7. Open before the chapter is final
 
 1. **PSIM run:** BTL2NLC, the no-$L_c$ copy at the layer-2 boundary (sheet and prediction in RESULTS_BOUNDARY §1).
-2. **Decide:** whether to test the CAL_tau0p02 gap (e.g. a 1.25 µs rerun) or report it as open.
+2. **Done (D-161):** CAL_tau0p02 at 1.25 µs unchanged; the gap is reported as unexplained.
 3. **Backup:** back up `validation/out/results_boundary/`, `results_calibration/`, `boundary/` and `calibration/` by hand (gitignored).

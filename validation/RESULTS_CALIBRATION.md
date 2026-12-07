@@ -56,7 +56,7 @@ Count: **2 PASS, 4 FAIL**. In every FAIL the engine is more damped than PSIM exc
 - **Predictions.** §1 and §1b each got 4 of 6 right, on different cases. §1 caught the two τ failures and missed k_R 2 and k_m 2; A1A4 caught k_R 2 and k_m 2 and missed the τ cases.
 - **A1A4 value check** (PSIM within 0.5 s⁻¹ and 0.2 Hz of A1A4): met at CAL_tau0p10 (Δσ 0.12), CAL_kR8 (0.03) and CAL_km2 (0.24, Δf 0.02); just missed at CAL_kR2 (Δσ 0.52, Δf 0.03); not met at the τ cases. Where the droop mode is slow (σ −3.5 to −6), the A1 network dynamics explain the engine–PSIM gap, as in the boundary test.
 - **CAL_tau0p01, fit sensitivity.** The mode lasts about 0.1 s (σ ≈ −50, ζ ≈ 0.5, barely one cycle). The PSIM fit (order 5) moves with the window start: 1.0–1.3/1.5/2.0 s give −60.5, 13.41 Hz; 1.002–1.4 s gives −47.6, 12.65 Hz, equal to A1A4 (−48.02, 12.64) and within the band of M4a (−48.09, 12.07). The verdict stays FAIL under the fixed window; the mode is not resolved well enough for a sharp claim either way.
-- **CAL_tau0p02, a real gap.** The fit is stable over every window (1.0–1.3 to 1.0–2.0 s and 1.002–1.4 s: −19.7 to −19.8, 10.45–10.67 Hz). Against A1A4 (−22.61, 9.70) the gap is about +2.8 s⁻¹ and +0.8 Hz: A1 alone does not explain it. Cause open (cause (5) unknown under Doc 13 §9 until tested).
+- **CAL_tau0p02, a real gap.** The fit is stable over every window (1.0–1.3 to 1.0–2.0 s and 1.002–1.4 s: −19.7 to −19.8, 10.45–10.67 Hz). Against A1A4 (−22.61, 9.70) the gap is about +2.8 s⁻¹ and +0.8 Hz: A1 alone does not explain it. Cause open: the 1.25 µs rerun (§2b) rules out the time step; reported as cause (5), unexplained.
 - **Indicators.** Neither r_τ nor κ alone separates PASS from FAIL: r_τ 4.20 occurs in two PASS (CAL_kR8, D2-LR) and two FAIL cases; κ 8.30 (D2-LR) passes while κ 7.45 (CAL_kR2) fails. What separates them is the size of the A1 error against the mode tolerance 0.5 + 0.1|σ|: the tolerance is tight on lightly damped slow modes. No validity threshold on r_τ or κ follows from these six cases.
 
 ### 2b. CAL_tau0p02r — rerun at 1.25 µs (`CAL_tau0p02_dt1p25us`, diagnostic, no verdict; written 2026-12-08 before the run)
@@ -71,6 +71,13 @@ User request 2026-12-08 (test the CAL_tau0p02 gap if it is quick). Tests cause (
   - σ moves by < 0.5 s⁻¹: the time step is not the cause. The gap is reported as unexplained, cause (5) under Doc 13 §9.
   - In between: partial.
   - The `mode` verdict of §2 stays FAIL either way.
+
+**Outcome** (export `out/results_calibration/CAL_tau0p02_dt1p25us.txt`, fitted 2026-12-08):
+- **`eig`, 1.0–2.0 s:** σ −19.765 s⁻¹, 10.449 Hz, ζ 0.288 (R² 0.9999978, SNR 675), against −19.773, 10.445, 0.289 at 2.5 µs. So Δσ is +0.008 s⁻¹, away from A1A4, and Δf is +0.004 Hz. The 1.0–1.3, 1.0–1.5 and 1.0–3.0 windows move by ≤ 0.03 s⁻¹.
+- **`mode`:** −17.466 s⁻¹, 10.869 Hz, FAIL, against −17.459 at 2.5 µs.
+- **As predicted (|Δσ| < 0.05).** The time step is not the cause.
+- **Gap to A1A4:** stays at +2.84 s⁻¹ and +0.75 Hz. It is reported as unexplained, cause (5) under Doc 13 §9.
+- **Fit note:** the order-3 `mode` fit and the order-4 `eig` fit differ by 2.3 s⁻¹ on the same data, at both time steps. That spread is the same size as the gap, so the gap rests on the fit as well as on the model.
 
 ### 2a. Series (reported, no verdict)
 
