@@ -26,7 +26,7 @@ One table or figure per block, in the order of the evidence chain. Each block: r
 **4.x.1 Application verification** (ready)
 - Test suite per seam, coverage matrix (145 requirements, 140 tested, 5 recorded exceptions). Recount at the evidence tag.
 - Injection catalogue I1–I8: table of case → expected → result (7 of 7 through the app; I3 at engine level).
-- Reproducibility: 935 archived records replayed, all REPRODUCED under the limit they were made with; 563 cited records in the evidence manifest (`docs/regression/2026-12-07/`). Cross-machine replay: limitation unless run.
+- Reproducibility: 935 archived records replayed, all REPRODUCED under the limit they were made with; 563 cited records in the evidence manifest, all REPRODUCED on replay (`docs/regression/2026-12-07/replay_evidence_563.json`). Cross-machine replay: limitation unless run.
 
 **4.x.2 Engine verification** (ready)
 - Hand checks and sanity tests (D-63, D-129).
