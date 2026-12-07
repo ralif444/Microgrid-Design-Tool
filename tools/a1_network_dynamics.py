@@ -10,7 +10,14 @@ the droop loop and constant-PQ loads are the engine's (manuscript 2.1, 2.7, 4.5;
 Phasors are phase RMS in a frame rotating at the equilibrium frequency w_c:
     L dI/dt = V_from - V_to - (R + j w_c L) I,     dtheta_i/dt = w_i - w_c.
 Variants: QS (L dI/dt = 0, quasi-static, must reproduce M4a), A1 (L = X / w_c: steady state equals
-M1, network dynamics only), A1A4 (L = X / w_nom fixed, reactance follows frequency, as PSIM builds it).
+M1, network dynamics only), A1A4 (L = X / w_nom fixed, reactance follows frequency, as PSIM builds it),
+A1A4_C100 (A1A4 with the aid capacitor doubled, the D-121 aid check).
+The A1 variants carry PSIM's declared load-bus aid (PSIM_STEP3_MODEL_BUILD.md §6, D2LR form): per phase
+C in series with R_a from each load bus to ground, C dU/dt = (V - U)/R_a - j w_c C U, and the load
+command cancels the RC branch's steady current at INV1's droop frequency w_1:
+    i_load = conj(S / 3V) - (j w_1 C + w_1^2 C^2 R_a) V / (1 + w_1^2 C^2 R_a^2).
+Without the aid a constant-PQ load behind pure inductors diverges (negative incremental resistance),
+in this model and in PSIM (guide §6 step 3). QS has no aid, as the engine.
 """
 
 from __future__ import annotations
@@ -23,7 +30,8 @@ if "--inner" in sys.argv:  # the outer call only re-launches under the backend v
     import numpy as np
     from scipy.optimize import fsolve
 
-VARIANTS = ("QS", "A1", "A1A4")
+VARIANTS = ("QS", "A1", "A1A4", "A1A4_C100")
+AID = {"A1": (50e-6, 1.0), "A1A4": (50e-6, 1.0), "A1A4_C100": (100e-6, 1.0)}  # C (F), R_a (ohm)
 DROOP_BAND_HZ = 25.0  # droop-loop modes of D2-LR sit at 5-12 Hz; network modes near 50 Hz
 
 
@@ -34,12 +42,15 @@ class Model:
         self.net, self.variant = net, variant
         self.bi = {b: k for k, b in enumerate(net.buses)}
         inv = net.inverters
-        self.N, self.L, self.nb = len(inv), len(net.lines), len(net.buses)
+        self.nb = len(net.buses)
         self.inv_bus = [self.bi[i.bus] for i in inv]
-        self.load_bus = [k for k in range(self.nb) if k not in set(self.inv_bus)]
         self.s_load = np.zeros(self.nb, dtype=complex)
         for ld in net.loads:
             self.s_load[self.bi[ld.bus]] += complex(ld.p_w, ld.q_var)
+        br = self.branches(net)
+        self.N, self.L = len(inv), len(br)
+        used = {k for b in br for k in b[:2]}
+        self.load_bus = [k for k in range(self.nb) if k in used and k not in set(self.inv_bus)]
         self.m = np.array([i.m_p_rad_s_per_w for i in inv])
         self.nq = np.array([i.n_q_v_per_var for i in inv])
         self.w_set = np.array([i.omega_set_rad_s for i in inv])
@@ -48,38 +59,61 @@ class Model:
         self.q_set = np.array([i.q_set_var for i in inv])
         self.tau_p = np.array([float(i.tau_p_s) for i in inv])
         self.tau_q = np.array([float(i.tau_q_s) for i in inv])
-        self.R = np.array([ln.r_ohm for ln in net.lines])
-        self.X = np.array([ln.x_ohm for ln in net.lines])
-        self.fr = [self.bi[ln.from_bus] for ln in net.lines]
-        self.to = [self.bi[ln.to_bus] for ln in net.lines]
+        self.fr, self.to = [b[0] for b in br], [b[1] for b in br]
+        self.R, self.X = np.array([b[2] for b in br]), np.array([b[3] for b in br])
         self.m1 = solve_m1(net)
         self.w_c = float(self.m1.omega_rad_s)
-        self.Lh = self.X / (omega_nom if variant == "A1A4" else self.w_c)
+        self.Lh = self.X / (omega_nom if variant.startswith("A1A4") else self.w_c)
+        self.aid_c, self.aid_r = AID.get(variant, (0.0, 1.0))
+        self.na = len(self.load_bus) if self.aid_c else 0
 
-    # z = [theta(N), Pf(N), Qf(N), Re I(L), Im I(L), Re V_load, Im V_load]
+    def branches(self, net):
+        """RL branches; a bus with no inverter, no load and two branches joins them in series
+        (one current through both, exact; KCL there would leave an index-2 DAE)."""
+        br = [[self.bi[ln.from_bus], self.bi[ln.to_bus], ln.r_ohm, ln.x_ohm] for ln in net.lines]
+        free = [k for k in range(self.nb) if k not in self.inv_bus and self.s_load[k] == 0]
+        for k in free:
+            at = [b for b in br if k in b[:2]]
+            if len(at) != 2:
+                raise ValueError(f"bus {net.buses[k]}: no load, no inverter, {len(at)} branches")
+            a = at[0][0] if at[0][1] == k else at[0][1]
+            c = at[1][1] if at[1][0] == k else at[1][0]
+            br = [b for b in br if b not in at] + [[a, c, at[0][2] + at[1][2], at[0][3] + at[1][3]]]
+        return br
+
+    # z = [theta(N), Pf(N), Qf(N), I(L), U(na), V_load(nl)], complex parts as (re..., im...)
     def unpack(self, z):
-        N, L, nl = self.N, self.L, len(self.load_bus)
+        N, L, na, nl = self.N, self.L, self.na, len(self.load_bus)
         th, pf, qf = z[:N], z[N : 2 * N], z[2 * N : 3 * N]
-        i_l = z[3 * N : 3 * N + L] + 1j * z[3 * N + L : 3 * N + 2 * L]
-        v_l = z[3 * N + 2 * L : 3 * N + 2 * L + nl] + 1j * z[3 * N + 2 * L + nl :]
-        return th, pf, qf, i_l, v_l
+        k = 3 * N
+        out = []
+        for n in (L, na, nl):
+            out.append(z[k : k + n] + 1j * z[k + n : k + 2 * n])
+            k += 2 * n
+        return (th, pf, qf, *out)
 
     def rhs(self, z, w_c: float):
-        """[dtheta, dPf, dQf, L dI/dt (re, im), load-bus balance (re, im)]."""
-        th, pf, qf, i_l, v_l = self.unpack(z)
+        """[dtheta, dPf, dQf, L dI/dt, C dU/dt, load-bus current balance], complex as (re, im)."""
+        th, pf, qf, i_l, u, v_l = self.unpack(z)
         V = np.zeros(self.nb, dtype=complex)
         V[self.inv_bus] = (self.v_set - self.nq * (qf - self.q_set)) * np.exp(1j * th)
         V[self.load_bus] = v_l
         i_net = np.zeros(self.nb, dtype=complex)  # current leaving each bus into the lines
         np.add.at(i_net, self.fr, i_l)
         np.add.at(i_net, self.to, -i_l)
-        s_bus = 3.0 * V * np.conj(i_net) + self.s_load  # inverter output at inverter buses
+        s_inv = 3.0 * V[self.inv_bus] * np.conj(i_net[self.inv_bus]) + self.s_load[self.inv_bus]
         w = self.w_set - self.m * (pf - self.p_set)
-        s_inv = s_bus[self.inv_bus]
         dl = V[self.fr] - V[self.to] - (self.R + 1j * w_c * self.Lh) * i_l
-        bal = s_bus[self.load_bus]
+        lb = self.load_bus
+        i_load = np.conj(self.s_load[lb] / (3.0 * v_l))
+        du = np.zeros(0, dtype=complex)
+        if self.na:
+            c, r, w1 = self.aid_c, self.aid_r, w[0]
+            i_load = i_load + (v_l - u) / r - (1j * w1 * c + w1**2 * c**2 * r) * v_l / (1 + (w1 * c * r) ** 2)
+            du = (v_l - u) / r - 1j * w_c * c * u
+        bal = i_net[lb] + i_load
         return np.concatenate((w - w_c, (s_inv.real - pf) / self.tau_p, (s_inv.imag - qf) / self.tau_q,
-                               dl.real, dl.imag, bal.real, bal.imag))  # fmt: skip
+                               dl.real, dl.imag, du.real, du.imag, bal.real, bal.imag))  # fmt: skip
 
     def m1_point(self):
         """z at the M1 operating point (angles in the M1 reference, currents from Ohm's law at X)."""
@@ -89,7 +123,8 @@ class Model:
         pf = self.p_set + (self.w_set - self.w_c) / self.m
         qf = self.q_set + (self.v_set - np.abs(V[self.inv_bus])) / self.nq
         v_l = V[self.load_bus]
-        return np.concatenate((th, pf, qf, i_l.real, i_l.imag, v_l.real, v_l.imag))
+        u = v_l / (1 + 1j * self.w_c * self.aid_c * self.aid_r) if self.na else np.zeros(0, dtype=complex)
+        return np.concatenate((th, pf, qf, i_l.real, i_l.imag, u.real, u.imag, v_l.real, v_l.imag))
 
     def equilibrium(self):
         """Solve rhs = 0 with theta_1 fixed and w_c unknown; A1 and QS start and end at M1."""
@@ -109,16 +144,16 @@ class Model:
 
         z, w_c = self.equilibrium()
         J = fd_jacobian(lambda v: self.rhs(v, w_c), z)
-        N, L = self.N, self.L
-        nx = 3 * N + (0 if self.variant == "QS" else 2 * L)
-        perm = list(range(3 * N))
-        alg = list(range(3 * N + 2 * L, z.size))
-        dyn_l = list(range(3 * N, 3 * N + 2 * L))
-        order = perm + (alg + dyn_l if self.variant == "QS" else dyn_l + alg)
+        N, L, na = self.N, self.L, self.na
+        dyn = list(range(3 * N, 3 * N + 2 * L + 2 * na))  # line currents, aid voltages
+        alg = list(range(3 * N + 2 * L + 2 * na, z.size))
+        qs = self.variant == "QS"
+        nx = 3 * N + (0 if qs else len(dyn))
+        order = list(range(3 * N)) + (alg + dyn if qs else dyn + alg)
         J = J[np.ix_(order, order)]
         scale = np.ones(z.size)
-        if self.variant != "QS":
-            scale[3 * N : nx] = 1.0 / np.concatenate((self.Lh, self.Lh))  # L dI/dt rows -> dI/dt
+        if not qs:  # L dI/dt and C dU/dt rows -> derivatives
+            scale[3 * N : nx] = 1.0 / np.concatenate((self.Lh, self.Lh, [self.aid_c] * 2 * na))
         J = J * scale[:, None]
         A = J[:nx, :nx] - J[:nx, nx:] @ np.linalg.solve(J[nx:, nx:], J[nx:, :nx])
         eig = np.linalg.eigvals(A)
@@ -150,7 +185,7 @@ def check(path: Path) -> None:
     a1 = Model(net, w_nom, "A1")
     z, w_c = a1.equilibrium()
     assert abs(w_c - a1.w_c) < 1e-9 and np.allclose(z, a1.m1_point(), atol=1e-6), "A1 equilibrium != M1"
-    print(f"ok  {path.name}: QS = M4a ({eng.size} eigenvalues), A1 equilibrium = M1")
+    print(f"ok  {path.name}: QS = M4a ({eng.size} eigenvalues), A1 + aid equilibrium = M1")
 
 
 def inner(argv: list[str]) -> int:

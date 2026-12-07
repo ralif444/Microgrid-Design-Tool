@@ -6,14 +6,61 @@
   "deciding_variant": "A1A4 (L = X / w_nom fixed, as PSIM layer 1); A1 reported beside it, no verdict",
   "mode": "least-damped oscillatory mode below 25 Hz (droop mode) against the PSIM f_INV1 mode fit",
   "in_sample": [
-    {"point": "d2-lr nominal", "record": "d2-lr_M1.mgrun.json", "k_x": 1.0, "psim_sigma_per_s": -8.51, "psim_freq_hz": 6.29, "engine_sigma_per_s": -9.18, "source": "RESULTS_LAYER1.md SM-01 D2-LR"},
-    {"point": "BT-1", "record": "BT_km1_kx0p2564_M1.mgrun.json", "k_x": 0.2564, "psim_sigma_per_s": 6.11, "psim_freq_hz": 9.88, "engine_sigma_per_s": 2.84, "flag": "fit window in the start-up growth (D-142 K467)"},
-    {"point": "BT-2", "record": "BT_km1_kx0p3846_M1.mgrun.json", "k_x": 0.3846, "psim_sigma_per_s": 0.59, "psim_freq_hz": 9.11, "engine_sigma_per_s": -2.16},
-    {"point": "BT-5", "record": "BT_km1_kx0p4327_M1.mgrun.json", "k_x": 0.4327, "psim_sigma_per_s": -0.94, "psim_freq_hz": 8.82, "engine_sigma_per_s": -3.41},
-    {"point": "BT-4", "record": "BT_km1_kx0p4808_M1.mgrun.json", "k_x": 0.4808, "psim_sigma_per_s": -2.30, "psim_freq_hz": 8.55, "engine_sigma_per_s": -4.42},
-    {"point": "BT-3", "record": "BT_km1_kx0p5769_M1.mgrun.json", "k_x": 0.5769, "psim_sigma_per_s": -4.42, "psim_freq_hz": 8.05, "engine_sigma_per_s": -5.91}
+    {
+      "point": "d2-lr nominal",
+      "record": "d2-lr_M1.mgrun.json",
+      "k_x": 1.0,
+      "psim_sigma_per_s": -8.51,
+      "psim_freq_hz": 6.29,
+      "engine_sigma_per_s": -9.18,
+      "source": "RESULTS_LAYER1.md SM-01 D2-LR"
+    },
+    {
+      "point": "BT-1",
+      "record": "BT_km1_kx0p2564_M1.mgrun.json",
+      "k_x": 0.2564,
+      "psim_sigma_per_s": 6.11,
+      "psim_freq_hz": 9.88,
+      "engine_sigma_per_s": 2.84,
+      "flag": "fit window in the start-up growth (D-142 K467)"
+    },
+    {
+      "point": "BT-2",
+      "record": "BT_km1_kx0p3846_M1.mgrun.json",
+      "k_x": 0.3846,
+      "psim_sigma_per_s": 0.59,
+      "psim_freq_hz": 9.11,
+      "engine_sigma_per_s": -2.16
+    },
+    {
+      "point": "BT-5",
+      "record": "BT_km1_kx0p4327_M1.mgrun.json",
+      "k_x": 0.4327,
+      "psim_sigma_per_s": -0.94,
+      "psim_freq_hz": 8.82,
+      "engine_sigma_per_s": -3.41
+    },
+    {
+      "point": "BT-4",
+      "record": "BT_km1_kx0p4808_M1.mgrun.json",
+      "k_x": 0.4808,
+      "psim_sigma_per_s": -2.3,
+      "psim_freq_hz": 8.55,
+      "engine_sigma_per_s": -4.42
+    },
+    {
+      "point": "BT-3",
+      "record": "BT_km1_kx0p5769_M1.mgrun.json",
+      "k_x": 0.5769,
+      "psim_sigma_per_s": -4.42,
+      "psim_freq_hz": 8.05,
+      "engine_sigma_per_s": -5.91
+    }
   ],
-  "psim_bracket_k_x": [0.3846, 0.4327],
+  "psim_bracket_k_x": [
+    0.3846,
+    0.4327
+  ],
   "rule": {
     "attributed": "|sigma_A1A4 - sigma_PSIM| <= 0.5 1/s and |f_A1A4 - f_PSIM| <= 0.5 Hz at all six points, and the A1A4 critical k_X inside the PSIM bracket",
     "partly_attributed": "|sigma_A1A4 - sigma_PSIM| <= 0.5 * |sigma_engine - sigma_PSIM| at every point",
@@ -21,9 +68,18 @@
   },
   "out_of_sample": {
     "points": [
-      {"point": "BT-6", "record": "BT_km1_kx0p4087_M1.mgrun.json", "k_x": 0.40865},
-      {"point": "BT-7", "record": "BT_km1_kx0p3966_M1.mgrun.json", "k_x": 0.39663}
+      {
+        "point": "BT-6",
+        "record": "BT_km1_kx0p4087_M1.mgrun.json",
+        "k_x": 0.40865
+      },
+      {
+        "point": "BT-7",
+        "record": "BT_km1_kx0p3966_M1.mgrun.json",
+        "k_x": 0.39663
+      }
     ],
     "rule": "A1A4 sigma for both is written into a1_diagnostic_v1_predictions.json before the PSIM runs; judged with the same 0.5 1/s band"
-  }
+  },
+  "amendment_before_run": "2026-12-07, before any droop-mode value was seen: the first A1/A1A4 build left out PSIM's declared load-bus aid and diverged structurally (real eigenvalue 6e4-1.3e5 1/s at every point: constant-PQ load behind pure inductors). 'As PSIM layer 1' includes the aid, so A1 and A1A4 now carry it exactly as built (50 uF + 1 ohm per phase at B2, steady RC current cancelled at w_INV1; PSIM_STEP3_MODEL_BUILD.md §6). A1A4_C100 (100 uF) is reported as the aid sensitivity, no verdict. Rule unchanged."
 }
