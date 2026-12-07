@@ -195,6 +195,14 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **BT2-7r** k_X 0.594544: σ **+0.2825 s⁻¹**, 11.102 Hz, R² 0.999999, SNR 956, trusted (BT2-7 +0.2825); 1.2–3.0 s +0.2820, 0.1–0.95 s +0.2842. **UNSTABLE.**
 - As predicted: σ moved by less than 0.0002 s⁻¹, both verdicts stay. **Final k_m 2 bracket [0.594544, 0.610613] unchanged; PSIM critical k_X 0.6026, +40.6 %, FAIL.**
 
+### BT-L2e, BT-L2f outcome (exports `out/results_layer2/BTL2_km1_kx0p2869.txt`, `…0p3156.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both reach 3.0 s, every column finite. LIM_INV1 = LIM_INV2 = 0 throughout, the start-up sample included. Fits on the one-cycle mean, same script as BT-L2a–d.
+- **BT-L2e** k_X 0.286875: the mode grows slowly from the step to the end (one-cycle peak-to-peak 0.14 → 0.17 → 0.18 mHz at 1.5, 2.0, 2.5 s; about four times the PWM ripple floor seen at BT-L2d/f). 1.05–2.90 s: σ **+0.229 s⁻¹**, 8.29 Hz, R² 0.99964, SNR 52, trusted. Every other trusted window positive: 1.05–2.0 s +0.200, 1.05–1.5 s +0.161, 1.05–2.5 s +0.279, 1.1–2.9 s +0.256, 1.2–2.9 s +0.256, 1.5–2.9 s +0.282. Engine with $L_c$ −4.04. **Verdict UNSTABLE, as predicted** (σ near +0.45).
+- **BT-L2f** k_X 0.315563: the step response decays to the ripple floor (one-cycle peak-to-peak 0.17 mHz at 0.9–1.0 s, 0.057 at 1.2–1.3 s, then 0.03–0.04 mHz to the end, the pre-step level). 1.05–2.90 s: σ **−0.517 s⁻¹**, 8.28 Hz, R² 0.99961, SNR 51, trusted. Trusted windows −0.29 to −1.75 (1.05–1.5 s −0.291, 1.05–2.0 s −1.746, 1.05–2.5 s −0.780, 1.1–2.9 s −0.468), all below −0.1; windows from 1.2 s on sit on the floor and fail the trust rule. Engine with $L_c$ −4.54. **Verdict STABLE, as predicted** (σ near −0.3). As at BT-L2d, the σ value rests on the first 0.2–0.3 s after the step and is not resolved better than the sign.
+- **Offset** PSIM − engine with $L_c$: +4.27 and +4.02 s⁻¹, on the falling trend of BT-L2a–d (+6.55, +5.95, +4.98, +4.00).
+- **Bisection closed (D-138):** bracket [0.286875, 0.315563], (hi − lo)/mid 9.52 % ≤ 10 %. **Layer-2 PSIM critical k_X 0.3012** (bracket mid) against the engine-with-$L_c$ prediction 0.1275 (bracket [0.127, 0.128]): shift **+136 %**, pass half-width ±34 % → **layer 2, k_m 1: FAIL** (engine optimistic). The layer-2 boundary lies below the layer-1 one (0.4026), the predicted direction of $L_c$.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -216,8 +224,8 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
 | BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | +2.12, 8.55 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
 | BT-L2d | 2 | 1 | 0.34425 | STABLE (engine with $L_c$ −4.99; PSIM σ near −1.5) | −0.99, 8.17 (1.05–2.90 s; LIM only at the start-up sample) | STABLE, as predicted |
-| BT-L2e | 2 | 1 | 0.286875 | UNSTABLE (engine with $L_c$ −4.04; PSIM σ near +0.45) | pending | pending |
-| BT-L2f | 2 | 1 | 0.315563 | STABLE (engine with $L_c$ −4.54; PSIM σ near −0.3) | pending | pending |
+| BT-L2e | 2 | 1 | 0.286875 | UNSTABLE (engine with $L_c$ −4.04; PSIM σ near +0.45) | +0.229, 8.29 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
+| BT-L2f | 2 | 1 | 0.315563 | STABLE (engine with $L_c$ −4.54; PSIM σ near −0.3) | −0.517, 8.28 (1.05–2.90 s, no LIM) | STABLE, as predicted |
 
 ## 3. Cause of the layer-1 shift: offline A1 diagnostic (D-146)
 
