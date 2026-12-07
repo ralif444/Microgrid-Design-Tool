@@ -1,0 +1,26 @@
+{
+  "engine": {
+    "engine_kind": "REAL",
+    "engine_version": "0.5.0",
+    "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9"
+  },
+  "time_budget_s": 900.0,
+  "rows": [
+    {
+      "file": "BTL2_km1_kx0p1020_SM-01.mgrun.json",
+      "record_id": "d23aa132ad3d41ee9df21398533bd476",
+      "stored_engine": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+      "outcome": "REPRODUCED",
+      "differences": 0,
+      "new_record_id": "5e7e7d9ed4bb4dfb9f8e5587d3aa3653"
+    },
+    {
+      "file": "BTL2_km1_kx0p1530_SM-01.mgrun.json",
+      "record_id": "a7cb5d8bba3849f390a33052cec99c3c",
+      "stored_engine": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+      "outcome": "REPRODUCED",
+      "differences": 0,
+      "new_record_id": "31870c6a0bbf4266a5952fcef2c97f3e"
+    }
+  ]
+}
