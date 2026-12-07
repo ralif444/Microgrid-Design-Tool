@@ -171,6 +171,22 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **A1A4 out of its checked range:** within 0.07 s⁻¹ and 0.01 Hz at all three points; the engine is 6.5–13 s⁻¹ off. The A1 attribution holds at k_m 4 as well.
 - **Bisection closed (D-138):** start ends both UNSTABLE, so the upper side was widened once to the cap (0.9531 > k_x_cap 0.9); the cap point is MARGINAL, which counts as the boundary. **PSIM critical k_X at the cap, 0.9** (σ slightly positive, so the true crossing is at or just above it), against the predicted 0.5295 (bracket [0.529, 0.530]): shift **≥ +70 %**, pass half-width ±2.9 % → **layer 1, k_m 4: FAIL** (engine optimistic; cause A1). No halving runs are needed at k_m 4.
 
+### k_m 2 halving outcome (exports `out/results_layer2/BT_km2_kx0p6428.txt`, `…0p5785`, `…0p6106`, `…0p5945`, fitted 2026-12-07)
+
+- **Feasibility:** all four reach 3.0 s, every column finite, no saturation; windows from the step to the end (1.0–3.0 s).
+
+| Run | k_X | PSIM σ, f (R², SNR) | Engine σ | A1A4 σ (written before) | Verdict |
+|---|---|---|---|---|---|
+| BT2-4 | 0.64275 | −0.911, 10.82 (0.999999, 998) | −4.91 | −0.91 | STABLE, as predicted |
+| BT2-5 | 0.578475 | +0.720, 11.20 (0.999999, 1247) | −3.84 | +0.72 | UNSTABLE, as predicted by A1A4; engine predicted STABLE: mismatch |
+| BT2-6 | 0.610613 | −0.134, 11.01 (0.999999, 944) | −4.41 | −0.13 | STABLE (just outside the −0.1 deadband), as predicted |
+| BT2-7 | 0.594544 | +0.283, 11.10 (0.999999, 950) | −4.13 | +0.28 | UNSTABLE, as predicted by A1A4; engine predicted STABLE: mismatch |
+
+- Other windows agree within 0.002 s⁻¹ (BT2-4 and BT2-6 1.0–2.5 s; BT2-5 and BT2-7 1.2–3.0 s).
+- **A1A4:** within 0.004 s⁻¹ and 0.01 Hz at all four points; every point ran on the expected path, so all four count.
+- **Bisection closed (D-138):** bracket [0.594544, 0.610613], (hi − lo)/mid 2.67 % ≤ 5 %. **PSIM critical k_X 0.6026** (bracket mid) against the predicted 0.4285 (bracket [0.428, 0.429]): shift **+40.6 %**, pass half-width ±3.4 % → **layer 1, k_m 2: FAIL** (engine optimistic; cause A1).
+- **Open (D-138, D-135 K445):** the final bracket ends are to be rerun once at 1.25 µs, as BT-6r and BT-7r at k_m 1.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
