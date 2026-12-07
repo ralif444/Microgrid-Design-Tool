@@ -132,6 +132,31 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **Expected outcome:** k_m 2: PSIM boundary in [0.5142, 0.7713], A1A4 crossing about 0.66 (linear between the two A1A4 values), against the predicted 0.4285: shift about +50 %, FAIL. k_m 4: PSIM boundary at or above the cap; a MARGINAL or UNSTABLE BT4-3 reports "critical k_X at or above the cap 0.9" (D-138), FAIL. The engine's optimism grows with k_m (quasi-static error larger at the faster droop modes, 12–16 Hz).
 - **Risk:** the A1A4 values at k_m 2 and 4 are outside the range where the diagnostic was checked (k_m 1, 6–10 Hz); BT2-1 had a solver warning. The engine verdicts stay the frozen D-138 reference.
 
+### k_m 2 start and widening outcome (exports `out/results_layer2/BT_km2_kx0p3428.txt`, `…0p5142`, `…0p7713`, `…0p9000`, fitted 2026-12-07)
+
+- **Feasibility:** all four reach 3.0 s, every column finite. BT2-1 grows from the start-up and saturates into a bounded oscillation from about 0.9 s (8.3 Hz peak-to-peak, as BT-1), so its window is the clear growth 0.1–0.6 s (prediction's fallback, as BT-1).
+
+| Run | k_X | Window | PSIM σ, f (R², SNR) | Engine σ | A1A4 σ (written before) | Verdict |
+|---|---|---|---|---|---|---|
+| BT2-1 | 0.3428 | 0.1–0.6 s | +10.01, 12.61 (0.999998, 653) | +3.49 | +10.0 | UNSTABLE, as predicted |
+| BT2-2 | 0.5142 | 1.0–3.0 s | +2.69, 11.59 (0.99998, 228) | −2.47 | +2.69 | UNSTABLE, as predicted by A1A4; engine predicted STABLE: mismatch |
+| BT2-3 | 0.7713 | 1.0–3.0 s | −3.43, 10.14 (0.999999, 1249) | −6.43 | −3.36 | STABLE, as predicted |
+| BT2-spare | 0.9000 | 1.0–3.0 s | −5.22, 9.52 (1.0, 1544) | −7.42 | −5.04 | STABLE (not needed by the protocol; run by the user) |
+
+- Other windows agree within 0.07 s⁻¹ (BT2-1 0.2–0.7 s +9.97; BT2-2 1.2–3.0 s +2.69, 0.1–0.95 s +2.70; BT2-3 1.0–2.5 s −3.43, 0.1–0.95 s −3.36; spare 1.0–2.0 s −5.23).
+- **A1A4 out of its checked range:** within 0.07 s⁻¹ at three points and 0.18 at 0.9; the engine is 3.0–6.2 s⁻¹ off. The A1 attribution holds at k_m 2 as well.
+- **Bracket:** [0.5142, 0.7713], 40 %, above the predicted 0.4285 ± 3.4 %: **layer 1 at k_m 2 FAILS** whatever the halving gives.
+- **Next (D-138 halving to 5 %, four steps):** the A1A4 values at the candidate mids (written now, before any run) give the expected path, so the four mids run in parallel:
+
+| Run | k_X | Step | Engine σ | A1A4 σ, f | Predicted |
+|---|---|---|---|---|---|
+| BT2-4 | 0.64275 | mid of [0.5142, 0.7713] | −4.91 | −0.91, 10.82 | STABLE |
+| BT2-5 | 0.578475 | mid of [0.5142, 0.64275] | −3.84 | +0.72, 11.20 | UNSTABLE |
+| BT2-6 | 0.610613 | mid of [0.578475, 0.64275] | −4.41 | −0.13, 11.01 | STABLE (near the −0.1 deadband; MARGINAL possible) |
+| BT2-7 | 0.594544 | mid of [0.578475, 0.610613] | −4.13 | +0.28, 11.11 | UNSTABLE |
+
+  Folders `out/boundary/BT_km2_kx0p6428`, `…0p5785`, `…0p6106`, `…0p5945` (spare `…0p6267`, A1A4 −0.53, for a deviating path). Each run counts only if the halving reaches it; a verdict off the expected path drops the later points and a new mid is made. Expected end: bracket [0.5945, 0.6106] (2.7 %), **PSIM critical k_X about 0.603, shift about +41 %**.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
