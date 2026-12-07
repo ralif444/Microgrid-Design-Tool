@@ -59,6 +59,19 @@ Count: **2 PASS, 4 FAIL**. In every FAIL the engine is more damped than PSIM exc
 - **CAL_tau0p02, a real gap.** The fit is stable over every window (1.0–1.3 to 1.0–2.0 s and 1.002–1.4 s: −19.7 to −19.8, 10.45–10.67 Hz). Against A1A4 (−22.61, 9.70) the gap is about +2.8 s⁻¹ and +0.8 Hz: A1 alone does not explain it. Cause open (cause (5) unknown under Doc 13 §9 until tested).
 - **Indicators.** Neither r_τ nor κ alone separates PASS from FAIL: r_τ 4.20 occurs in two PASS (CAL_kR8, D2-LR) and two FAIL cases; κ 8.30 (D2-LR) passes while κ 7.45 (CAL_kR2) fails. What separates them is the size of the A1 error against the mode tolerance 0.5 + 0.1|σ|: the tolerance is tight on lightly damped slow modes. No validity threshold on r_τ or κ follows from these six cases.
 
+### 2b. CAL_tau0p02r — rerun at 1.25 µs (`CAL_tau0p02_dt1p25us`, diagnostic, no verdict; written 2026-12-08 before the run)
+
+User request 2026-12-08 (test the CAL_tau0p02 gap if it is quick). Tests cause (6), the PSIM time step, as the source of the +2.8 s⁻¹ gap to A1A4.
+
+- **PSIM:** Save As the `CAL_tau0p02` schematic into `out/calibration/CAL_tau0p02_dt1p25us/` (the folder holds a copy of the unchanged `params.txt` and `sheet.json`); point `.FILE` at the new `params.txt`. Set the time step to **1.25 µs** and the print step to **400** (0.5 ms), with 3 s. Export to `out/results_calibration/CAL_tau0p02_dt1p25us.txt`.
+- **Quantity:** `m5 eig records/CAL_tau0p02_M4a.mgrun.json CSV 1 f_INV1 1.0 2.0` (order 4). At 2.5 µs it gives σ −19.77 s⁻¹, 10.45 Hz, stable over every window from 1.0–1.3 to 1.0–3.0. The `mode` command (order 3) gives −17.46 s⁻¹ on the same data; it is reported beside it.
+- **Prediction: unchanged**, |Δσ| < 0.05 s⁻¹. Every earlier 1.25 µs rerun moved σ by ≤ 0.0003 s⁻¹ (BT-2r, BT-6r/7r, BT2-6r/7r, BT4-3r). The gap to A1A4 (−22.61 s⁻¹) should stay at about +2.8.
+- **Reading rule (fixed now):**
+  - σ moves toward A1A4 by ≥ 1.4 s⁻¹ (half the gap): the time step is the main cause.
+  - σ moves by < 0.5 s⁻¹: the time step is not the cause. The gap is reported as unexplained, cause (5) under Doc 13 §9.
+  - In between: partial.
+  - The `mode` verdict of §2 stays FAIL either way.
+
 ### 2a. Series (reported, no verdict)
 
 Every settling and nadir/peak check passes in all six. NRMSE fails only on Q_INV1/2 and V_INV1T/2T (0.047–0.082) and, in CAL_tau0p02, f (0.064): the F2/F4 pattern of `RESULTS_LAYER1.md` §3 (small step excursion in the Eq. 13.6 denominator plus the PSIM time-step offset, cause (6); DR-02 D2-LR passed only at 1.25 µs). Not retested here. The base SM-01 D2-LR at 10 µs had Q_INV1 0.151, V_INV1T 0.254.
