@@ -36,10 +36,11 @@ One table or figure per block, in the order of the evidence chain. Each block: r
 
 **4.x.4 PSIM layer 2** (ready): tiers A–D under policy v3 — SS-02 PASS, SM-01 D2-AB FAIL cause (4) $L_c$, DR-01/SM-01 D2-LR FAIL cause (3) PWM ripple, TS-01 PASS; one-cycle-mean diagnostic (`RESULTS_LAYER2.md`).
 
-**4.x.5 Boundary test** (ready; BTL2NLC run open)
+**4.x.5 Boundary test** (ready)
 - Figure: σ against k_X at k_m 1, engine, A1A4 and PSIM; brackets and predicted critical values marked.
 - Table: the four cases, predicted against PSIM critical k_X, shift, pass width, verdict: all FAIL, engine optimistic (+25.6 %, +40.6 %, ≥ +70 %, +136 %).
 - Cause: A1. Report both verdicts: in-sample "not attributed" (fit bias disclosed), pre-registered out-of-sample BT-6/BT-7 met.
+- Layer 2 without $L_c$ (D-163): $L_c$ stabilizes by about 8 s⁻¹, the rest of layer 2 destabilizes by about 4 s⁻¹; the layer-2 boundary is the net.
 
 **4.x.6 Indicator calibration WP-1** (ready)
 - Six cases: 2 PASS, 4 FAIL; figure |Δσ| against r_τ and κ. Neither separates PASS from FAIL: no threshold. A1A4 explains the slow-mode gaps; CAL_tau0p02 gap unexplained (time step ruled out, D-161).
@@ -52,7 +53,7 @@ One table or figure per block, in the order of the evidence chain. Each block: r
 
 ## C. 4.7 Limitations (one sentence each)
 
-1. A1: near weakly damped stability boundaries the engine is optimistic (2–13 s⁻¹ in σ), so a design near its limit needs margin; deep in the unstable region (D2-AB) the error has the other sign.
+1. A1: near weakly damped stability boundaries the engine is optimistic (1.5–13 s⁻¹ in σ), so a design near its limit needs margin; deep in the unstable region (D2-AB) the error has the other sign.
 2. The validity indicators r_τ, κ get no threshold from six cases; the app keeps "validity not yet calibrated".
 3. Layer 2: PWM ripple and $L_c$ put V and some `mode` rows outside the band; layer 2 is a subset.
 4. Common-mode error: PSIM layer 1 shares A2–A6 with the engine.
@@ -63,6 +64,6 @@ One table or figure per block, in the order of the evidence chain. Each block: r
 ## D. Order of writing
 
 1. Part A (no data needed).
-2. Bab 4, all blocks (4.x.1–4.x.7); add the BTL2NLC line to 4.x.5 when it runs.
+2. Bab 4, all blocks (4.x.1–4.x.7); BTL2NLC result (D-163) goes in 4.x.5. Figure data: `validation/figdata/`.
 3. 4.7 limitations.
 4. Recount the §5 numbers at the evidence tag (B14).
