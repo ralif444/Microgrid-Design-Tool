@@ -76,6 +76,17 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-6: STABLE**, σ near −0.2 s⁻¹ (offset interpolated +2.61). Close to the −0.1 deadband: MARGINAL is possible and counts as the boundary.
   - **Prediction BT-7: UNSTABLE**, σ near +0.2 s⁻¹ (offset interpolated +2.68). Close to the +0.1 deadband: MARGINAL is possible.
 
+### BT-L2a, BT-L2b outcome (exports `out/results_layer2/BTL2_km1_kx0p1020.txt`, `…0p1530.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both reach 3.0 s, every column finite; run time about 2 h 10 min each (two in parallel). The one-cycle mean of f_INV1 grows from the 0.3 s aid release: peak-to-peak 0.30 → 14 → 332 mHz over 0.3–0.4, 0.8–0.9, 1.2–1.3 s (L2a); 0.10 → 1.5 → 11.5 mHz (L2b). First LIM at **1.28 s** (L2a) and **1.91 s** (L2b), so both points are out of scope for STABLE; the growth window ends at the first LIM (D-138).
+- **Fit:** one-cycle mean (D-135 K444), 2.5 ms grid, matrix pencil, policy v3 layer 2; a scratch script calls `layer2_onecycle.one_cycle` and `m5.compare.eig`, since `m5 eig` itself does not filter.
+  - **BT-L2a** k_X 0.102, 0.55–1.25 s: σ **+7.48 s⁻¹**, 9.02 Hz, R² 0.99990, SNR 103, trusted; 0.55–0.95 s +7.58. Engine with $L_c$ +0.93. **Verdict UNSTABLE, as predicted.**
+  - **BT-L2b** k_X 0.153, 0.55–1.85 s: σ **+5.13 s⁻¹**, 8.86 Hz, R² 0.9992, SNR 35, trusted; 0.55–0.95 s +5.30, 1.05–1.85 s +5.13. Engine with $L_c$ −0.82. **Verdict UNSTABLE, predicted STABLE: mismatch.**
+- **Offset** PSIM − engine with $L_c$: +6.55 and +5.95 s⁻¹, about twice the layer-1 offset at nearby k_X; frequency agrees within 0.2 Hz. Same direction as layer 1: the engine is optimistic.
+- **Next (D-138):** both ends UNSTABLE → widen the upper end ×1.5: **BT-L2c** at k_X 0.2295 (`out/boundary/BTL2_km1_kx0p2295`), engine with $L_c$ σ −2.86 s⁻¹. Run in parallel with **BT-L2d** at k_X 0.34425 (`…0p3443`, engine with $L_c$ σ −4.99 s⁻¹), the second widening if BT-L2c is UNSTABLE; if BT-L2c is STABLE, BT-L2d is not used for the bracket. Cap 0.9 not reached. Layer-2 sheets, 1.25 µs, print 400, 3 s, as BT-L2a.
+  - **Prediction BT-L2c: UNSTABLE**, σ near +2 s⁻¹ (offset shrinking with k_X as in layer 1, about +5 here).
+  - **Prediction BT-L2d: STABLE**, σ near −1.5 s⁻¹ (offset about +3.5), below the layer-1 PSIM bracket [0.3846, 0.4327] as the predicted direction (layer-2 critical below layer 1) requires.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -88,8 +99,10 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 | BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | −0.94, 8.82 (1.0–3.0 s) | STABLE, as predicted |
 | BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2; A1 diagnostic −0.21, 8.97, §3) | pending | pending |
 | BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | pending | pending |
-| BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
-| BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |
+| BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | +7.48, 9.02 (0.55–1.25 s, to first LIM) | UNSTABLE, as predicted |
+| BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
+| BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | pending | pending |
+| BT-L2d | 2 | 1 | 0.34425 | STABLE (engine with $L_c$ −4.99; PSIM σ near −1.5) | pending | pending |
 
 ## 3. Cause of the layer-1 shift: offline A1 diagnostic (D-146)
 
