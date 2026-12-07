@@ -11,7 +11,7 @@ import sys
 
 from _common import BACKEND, ENGINE, FRONTEND, ROOT, node_env, npm, run, uv
 
-PY_SEAMS = ["static", "contract", "api", "reproducibility", "project_file", "e2e"]
+PY_SEAMS = ["static", "contract", "api", "reproducibility", "project_file", "injection", "e2e"]
 
 
 def main(argv: list[str]) -> int:
