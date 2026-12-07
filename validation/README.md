@@ -46,7 +46,7 @@ Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifes
 | Suite sheets, PSIM schematics | `out/layer1/`, `out/layer2/` | no |
 | Suite PSIM exports | `out/results/` (layer 1), `out/results_layer2/` (layer 2) | no |
 | Boundary sheets / exports | `out/boundary/<run_id>/`, `out/results_boundary/<run_id>.txt` | no |
-| Calibration sheets | `out/calibration/` | no |
+| Calibration sheets / exports | `out/calibration/<case>/`, `out/results_calibration/<case>.txt` | no |
 | Layer-1 archive zip | `out/archive/` | no |
 
 The engine-side tools live in `../tools/` (`boundary_prediction.py`, `a1_network_dynamics.py`, `km_lambda_sweep.py`). The commands above also run as `uv run --project ../backend python -m m5 …` from this folder.
