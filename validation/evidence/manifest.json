@@ -136,6 +136,20 @@
    ]
   },
   {
+   "record_id": "04770755f8c046ddb8f562745a63812f",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "c905bed3abd68da198430326968616a3b64fb4596172853055a7a2af99026436",
+   "file": "records/04770755f8c046ddb8f562745a63812f.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4087_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4087.txt",
+    "results_boundary/BT_km1_kx0p4087_dt1p25us.txt"
+   ]
+  },
+  {
    "record_id": "04a57cc4e43a44e3ad9184d152aa4479",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -227,6 +241,32 @@
    ]
   },
   {
+   "record_id": "07008acc4e304aedb9031b7f31bda3f9",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "3d8e5f0882f570c4b753731d6fbf2dc7dd467fd6531c62a49e5b109fd7b0afaa",
+   "file": "records/07008acc4e304aedb9031b7f31bda3f9.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2869_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2869.txt"
+   ]
+  },
+  {
+   "record_id": "07290c3289004244860c880074a38c22",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "950c97544b59db693943850830c97b082c4567f42915cf831d78c428037cbcc4",
+   "file": "records/07290c3289004244860c880074a38c22.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p4236_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p4236.txt"
+   ]
+  },
+  {
    "record_id": "0774b0f97f4443ddad44c941cfa3205c",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -253,6 +293,20 @@
    ]
   },
   {
+   "record_id": "07cd4a2e579c46c19f8b34cca1b11232",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "e991c197cf606961d2210a50c27a4ecb589e879b26fb53fdd56accd40fc9b028",
+   "file": "records/07cd4a2e579c46c19f8b34cca1b11232.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p9000_SM-01.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BT_km2_kx0p9000",
+    "results_boundary/BT_km2_kx0p9000.txt"
+   ]
+  },
+  {
    "record_id": "084c96b488ce48ccaaf47b3af1f2fd0c",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -263,6 +317,46 @@
    "source_file": "records/parametric/084c96b488ce48ccaaf47b3af1f2fd0c.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "0853ce2fd3b44c99ba49c292d82b2d49",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "fa33054af434c342013d86e3de504b69eb327f076208310d682760e07f52e1db",
+   "file": "records/0853ce2fd3b44c99ba49c292d82b2d49.mgrun.json.gz",
+   "source_file": "records/CAL_kR2_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR2.txt"
+   ]
+  },
+  {
+   "record_id": "09bac7a5f8c3455dacd49fa03d2832ee",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "6a7a8c6e1a0ec56c3c303e407e1f7b721d4f0e36c7d0261d17f380446b24ac4a",
+   "file": "records/09bac7a5f8c3455dacd49fa03d2832ee.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5142_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5142.txt"
+   ]
+  },
+  {
+   "record_id": "0a41a9d36049475dbdbb0053ec1392bd",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "17f5785a30dd785cec350c465b508df7e78617905f9dfb24cfa6836a2aa43e0e",
+   "file": "records/0a41a9d36049475dbdbb0053ec1392bd.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p9000_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p9000.txt",
+    "results_boundary/BT_km4_kx0p9000_dt1p25us.txt"
    ]
   },
   {
@@ -318,6 +412,19 @@
    ]
   },
   {
+   "record_id": "0e65cd68ddcf434db9833372eef5682d",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "7707a9b415cd624ce199371745930d8968ea68a1aefd14c059b6e0f91e8120eb",
+   "file": "records/0e65cd68ddcf434db9833372eef5682d.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5785_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5785.txt"
+   ]
+  },
+  {
    "record_id": "0e7e617c5155402a9d51b919ab1c2c92",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -328,6 +435,19 @@
    "source_file": "records/parametric/0e7e617c5155402a9d51b919ab1c2c92.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "0ebc6257df1d42d0a3a4cafccc6b893e",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "6f0726aefb73c230202b53443657f2329412b44fd350b4f2bda73606f3a3449b",
+   "file": "records/0ebc6257df1d42d0a3a4cafccc6b893e.mgrun.json.gz",
+   "source_file": "records/CAL_kR8_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR8.txt"
    ]
   },
   {
@@ -370,6 +490,19 @@
    ]
   },
   {
+   "record_id": "13d73ee2a7544579976f48a1b062994e",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f367299d2329c763a76ba02ce782b55a3e649cec9d955ddc7f13c29437bd8215",
+   "file": "records/13d73ee2a7544579976f48a1b062994e.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p02_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p02.txt"
+   ]
+  },
+  {
    "record_id": "13fc82b755e546d5ac988647edc2de1f",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -393,6 +526,19 @@
    "source_file": "records/parametric/13fcf89c7277467ab0711506d629e099.mgrun.json",
    "cited_by": [
     "parametric/km_kx.json"
+   ]
+  },
+  {
+   "record_id": "141eb0517e354cea9b6672f6e885a1af",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f4484426ea1721776997650722dd9f5302f8c66adc2725fbc94884376f5c3087",
+   "file": "records/141eb0517e354cea9b6672f6e885a1af.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p3428_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p3428.txt"
    ]
   },
   {
@@ -471,6 +617,19 @@
    "source_file": "records/parametric/17f92b66ae4f42cd93ec3051de05d913.mgrun.json",
    "cited_by": [
     "parametric/km_kx.json"
+   ]
+  },
+  {
+   "record_id": "180accf786164dbc9ba343b54423ea3a",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "62cc208f70ab8895dc760330607930dd615398c852a81db5cb18404a543a13bf",
+   "file": "records/180accf786164dbc9ba343b54423ea3a.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3443_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p3443.txt"
    ]
   },
   {
@@ -705,6 +864,19 @@
    "source_file": "records/parametric/1f1c96404d0a4e8c8699536278bdbd60.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "1f53de6ef9654099829c41d8756d1f0b",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "1eec5e18d9016564632107da99727bab7afa6d00a5c401d8e75632d274e44058",
+   "file": "records/1f53de6ef9654099829c41d8756d1f0b.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3443_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p3443.txt"
    ]
   },
   {
@@ -1059,6 +1231,19 @@
    ]
   },
   {
+   "record_id": "2ceae5a7bdc047a8a1170b8f57a075d0",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "e02330c3dcf69802d6f15548c40eff2266d70cf30bb51370946e7446c1a1d77e",
+   "file": "records/2ceae5a7bdc047a8a1170b8f57a075d0.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p02_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p02.txt"
+   ]
+  },
+  {
    "record_id": "2d0472beae584940a6d617528140c8ba",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -1189,6 +1374,33 @@
    ]
   },
   {
+   "record_id": "319a0386165b499d972ba0bab52e8e41",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "26088fa6c35d238754b78d4ccda7514ae1cbe1282280d16851984619a8bbc726",
+   "file": "records/319a0386165b499d972ba0bab52e8e41.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3966_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p3966.txt",
+    "results_boundary/BT_km1_kx0p3966_dt1p25us.txt"
+   ]
+  },
+  {
+   "record_id": "323be8ddf65b405b8d2e6ba7755c9888",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "a5511b85f8c05659de5aa52b7f3f8b8d8c03ec991e89db2790d12ac46dbbf03d",
+   "file": "records/323be8ddf65b405b8d2e6ba7755c9888.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5785_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5785.txt"
+   ]
+  },
+  {
    "record_id": "3258f035fcc04e36bf973a61d8c47434",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -1238,6 +1450,19 @@
    "source_file": "records/parametric/32f0fc63dc144cc5b3fbfff8c34409be.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "32fdd5cb54814fe0bc7c2a37766bf7d9",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f06c3701193d54f66c21d262d720d24721519b5fd54c09787fdca58b407813b9",
+   "file": "records/32fdd5cb54814fe0bc7c2a37766bf7d9.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4808_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4808.txt"
    ]
   },
   {
@@ -1318,6 +1543,19 @@
    "source_file": "records/parametric/35328ca454fc485ea0519f8620464b3b.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "3618d2099c1148089625745fab22fc76",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "d9b26b691f93ce2a4d0feac2ecc5ef43f6153f954296625f2f9d3518f3865aae",
+   "file": "records/3618d2099c1148089625745fab22fc76.mgrun.json.gz",
+   "source_file": "records/CAL_kR2_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR2.txt"
    ]
   },
   {
@@ -1422,6 +1660,19 @@
    "source_file": "records/parametric/3a558a0a9bd644aca4d26fc4f8c08797.mgrun.json",
    "cited_by": [
     "parametric/km_kx.json"
+   ]
+  },
+  {
+   "record_id": "3ad58773ae994b9da409356a94cb1e67",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "9ca03475fc7a460ad5d9427ec75b6b4729f625a7c731884c4b581bca2fe849ee",
+   "file": "records/3ad58773ae994b9da409356a94cb1e67.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2295_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2295.txt"
    ]
   },
   {
@@ -1609,6 +1860,33 @@
    ]
   },
   {
+   "record_id": "406425ccb469473787ff4b47b9752fc8",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "07249accdb046304f67472fbe119954cf79e0619cf8ff27b8c9d4223fac0ef73",
+   "file": "records/406425ccb469473787ff4b47b9752fc8.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p4236_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p4236.txt"
+   ]
+  },
+  {
+   "record_id": "4079da939c454e91947d973b52af35ca",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "c039ae6ef1ae82791bbd684c79f71a502faf92dbd8703f1132d35f7049c7943a",
+   "file": "records/4079da939c454e91947d973b52af35ca.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6106_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6106.txt",
+    "results_boundary/BT_km2_kx0p6106_dt1p25us.txt"
+   ]
+  },
+  {
    "record_id": "4281b7966f1b449faa3b66d63fd27736",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -1658,6 +1936,19 @@
    "source_file": "records/parametric/4371fb8f6e664be985397f2dc41494fb.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "43aa2d301f6649648c21fa09e29ae5d3",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "aff7370bf1cb2da652781da6f0fce1837455c92b10067f16e6106b571bd2e160",
+   "file": "records/43aa2d301f6649648c21fa09e29ae5d3.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p3428_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p3428.txt"
    ]
   },
   {
@@ -1726,6 +2017,19 @@
    ]
   },
   {
+   "record_id": "4555f0ba2cb24ba3ad8c799cf33751d2",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "85cb7dfc57d4820178337f2c28630eceab55ad830448562e581aa8fa31354db1",
+   "file": "records/4555f0ba2cb24ba3ad8c799cf33751d2.mgrun.json.gz",
+   "source_file": "records/CAL_kR8_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR8.txt"
+   ]
+  },
+  {
    "record_id": "45b2e602c8844390bdadb9258511b523",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -1749,6 +2053,19 @@
    "source_file": "records/parametric/4612bdc313cf461d95949a3ca4a86536.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "46f3f8b7a1e54523a7b8d4298d1f5f2a",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "bbc6312159fa9751ad1a2644cf2b032f0e3bf6a0a0257e8375a0659dcda88534",
+   "file": "records/46f3f8b7a1e54523a7b8d4298d1f5f2a.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6428_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6428.txt"
    ]
   },
   {
@@ -1817,6 +2134,19 @@
    ]
   },
   {
+   "record_id": "490089f1b8424b49b14edd06f3c4b582",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "1f5e7d737f2d79823b88888ff4b3a00c8dce48f445495537e558ce35eae6c124",
+   "file": "records/490089f1b8424b49b14edd06f3c4b582.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p5769_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p5769.txt"
+   ]
+  },
+  {
    "record_id": "4ad6120e4e604c5b9868c2ac1d2fc921",
    "analysis_type": "M3b",
    "engine_kind": "REAL",
@@ -1856,6 +2186,19 @@
    ]
   },
   {
+   "record_id": "4b623a68cc9842bbbf253a647e7f6158",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "66755bb5b8ba3d0238c476b0c5e6e533024befbd819a6b5f70c8dade49ad6262",
+   "file": "records/4b623a68cc9842bbbf253a647e7f6158.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5785_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5785.txt"
+   ]
+  },
+  {
    "record_id": "4b8b26c985b2430b8d740b0def18c465",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -1866,6 +2209,19 @@
    "source_file": "records/parametric/4b8b26c985b2430b8d740b0def18c465.mgrun.json",
    "cited_by": [
     "parametric/km_kx.json"
+   ]
+  },
+  {
+   "record_id": "4b9614b58bd04339af9284d0601184e0",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f9b8f160590e65dc77398104f5d8c77ac8e2eb56026be4951c1f001799f04d75",
+   "file": "records/4b9614b58bd04339af9284d0601184e0.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p7713_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p7713.txt"
    ]
   },
   {
@@ -1934,6 +2290,32 @@
    ]
   },
   {
+   "record_id": "4ef11bc2e6b147a1b274a5812623ea2b",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0",
+   "file": "records/4ef11bc2e6b147a1b274a5812623ea2b.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p02_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p02.txt"
+   ]
+  },
+  {
+   "record_id": "4ef44aaafaec492ca4e01595d5792d43",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "c67bbd5bdfd7ddaaa79146d626cf763b185e7e9093f73d109e121bd93069e643",
+   "file": "records/4ef44aaafaec492ca4e01595d5792d43.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4327_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4327.txt"
+   ]
+  },
+  {
    "record_id": "4f7bf1717a704e558460000c8303ca88",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -1970,6 +2352,45 @@
    "source_file": "records/parametric/502adfae05de4631821a8caa9dd2ead5.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "502e452ea34b40d7bfd19d703c94dd56",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "9a337cfd756d66e53707741f5edb2cb9294e5fc71c2beb08826d840ccdc16dee",
+   "file": "records/502e452ea34b40d7bfd19d703c94dd56.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5142_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5142.txt"
+   ]
+  },
+  {
+   "record_id": "504bf5b1a2b3416aa644c5d567e95367",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "6f02c70b17eb013d7d19511265d614edf6484b945a06158d68b0993a235d56c1",
+   "file": "records/504bf5b1a2b3416aa644c5d567e95367.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p6354_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p6354.txt"
+   ]
+  },
+  {
+   "record_id": "50a31c7bd41f4bd7996c63d9f6880a77",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "2d5c2f91d73da577ea481f5fbaea6aa8ae9ecf4af549a907dd3bc3680e85b9c9",
+   "file": "records/50a31c7bd41f4bd7996c63d9f6880a77.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2295_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2295.txt"
    ]
   },
   {
@@ -2035,6 +2456,19 @@
    "source_file": "records/parametric/5316b8e33ca544e2896d4ea535a33302.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "531af52e6c0949fe8c6a6ab13768e615",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "670662d66715d984b4a8030cb893e61bb0be80fadb5142751c62e0e245920bd8",
+   "file": "records/531af52e6c0949fe8c6a6ab13768e615.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2869_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2869.txt"
    ]
   },
   {
@@ -2105,6 +2539,19 @@
    ]
   },
   {
+   "record_id": "57386237ffb147b79bfb2ef328152add",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "785197fe0a841794d4a817101486b8ba41432b8e423a7036185bdd903db6ede3",
+   "file": "records/57386237ffb147b79bfb2ef328152add.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4327_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4327.txt"
+   ]
+  },
+  {
    "record_id": "588d4459909f40a19950e6f39fabd780",
    "analysis_type": "M4b",
    "engine_kind": "REAL",
@@ -2144,6 +2591,19 @@
    ]
   },
   {
+   "record_id": "59421fcbbcee401ea1dc0334e9e58405",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "2de9a01a9366fb0a9bc2ad2886f03c69081e541c37fed899057426c971ef8819",
+   "file": "records/59421fcbbcee401ea1dc0334e9e58405.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p5769_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p5769.txt"
+   ]
+  },
+  {
    "record_id": "5950d23f2c07415abd55e65bb2195d56",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -2157,6 +2617,19 @@
    ]
   },
   {
+   "record_id": "5a5b84c80eea473aa15bd6e2ddbb7796",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "d527a50f02cdb5588c363fb92657dfdfdf25c1b51ede7c81d86d89808f0d5024",
+   "file": "records/5a5b84c80eea473aa15bd6e2ddbb7796.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p6354_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p6354.txt"
+   ]
+  },
+  {
    "record_id": "5ad760dc75d74702b8ec2de6fb1e8fc2",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -2167,6 +2640,19 @@
    "source_file": "records/parametric/5ad760dc75d74702b8ec2de6fb1e8fc2.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "5afc6bbf40ca43b4a4168b55f714b15b",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "edc870381ef047ac28262e4b1e4a9a2258b6d82c5d096e9c10e22b4eac5e8cd8",
+   "file": "records/5afc6bbf40ca43b4a4168b55f714b15b.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2869_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2869.txt"
    ]
   },
   {
@@ -2261,6 +2747,19 @@
    ]
   },
   {
+   "record_id": "5f69f49a4ee24f84bace75f76577c355",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0",
+   "file": "records/5f69f49a4ee24f84bace75f76577c355.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p01_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p01.txt"
+   ]
+  },
+  {
    "record_id": "5fb5336ff90c4da9af249a9e8a54ceb3",
    "analysis_type": "M3b",
    "engine_kind": "REAL",
@@ -2271,6 +2770,20 @@
    "source_file": "records/parametric/5fb5336ff90c4da9af249a9e8a54ceb3.mgrun.json",
    "cited_by": [
     "parametric/km_lambda.json"
+   ]
+  },
+  {
+   "record_id": "6009f0b1455c40a391b4fd4542c93216",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "50ec329e26a506b45b32d773793eabf91f2f4de712b630664c6357bfa6e76e85",
+   "file": "records/6009f0b1455c40a391b4fd4542c93216.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3156_M1.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p3156",
+    "results_boundary/BTL2_km1_kx0p3156.txt"
    ]
   },
   {
@@ -2413,7 +2926,8 @@
    "file": "records/65e43d2f3f8b4368a07556cf8a48f77a.mgrun.json.gz",
    "source_file": "records/BT_km1_kx0p2564_SM-01.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564",
+    "results_boundary/BT_km1_kx0p2564.txt"
    ]
   },
   {
@@ -2443,6 +2957,19 @@
    ]
   },
   {
+   "record_id": "67831431e11942ffb2739c4b2cb70d20",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "094fac98e58944cf2757035cf5224b6b69f5ab079e664a50a80d64717f61c7a6",
+   "file": "records/67831431e11942ffb2739c4b2cb70d20.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5142_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5142.txt"
+   ]
+  },
+  {
    "record_id": "681460c74e3e434ba417d54fe59be7e9",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -2465,7 +2992,22 @@
    "file": "records/6816bb3cb36a40619dfbce9b209d2c14.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1020_M4a.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020",
+    "results_boundary/BTL2_km1_kx0p1020.txt"
+   ]
+  },
+  {
+   "record_id": "687deb040ec845279f0e091ee9dc25d4",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "ec7d1f0aeca11296c1bfd54d2e92dace71707d15fa316541177cab2511eb4b78",
+   "file": "records/687deb040ec845279f0e091ee9dc25d4.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3966_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p3966.txt",
+    "results_boundary/BT_km1_kx0p3966_dt1p25us.txt"
    ]
   },
   {
@@ -2518,6 +3060,19 @@
    "source_file": "records/parametric/6a9e356b6c2342e48e015b357bd87d7c.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "6ae84d0c9e004a7884152a1864caa3e2",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f82f2863c86eedb2cfbd2f3ca8fef28d990136f89b5d488e2e957ac47466b710",
+   "file": "records/6ae84d0c9e004a7884152a1864caa3e2.mgrun.json.gz",
+   "source_file": "records/CAL_km2_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_km2.txt"
    ]
   },
   {
@@ -2794,6 +3349,19 @@
    ]
   },
   {
+   "record_id": "76455f9f454f48d796163c499197c392",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "e7ec1504207fb3742b7eff3cfc7ac1d3fb458c26103bce855dfe6a8bbc2ef1d6",
+   "file": "records/76455f9f454f48d796163c499197c392.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p01_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p01.txt"
+   ]
+  },
+  {
    "record_id": "768ccb4a77e24b53849fa5e8bc86bd5f",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -2817,6 +3385,20 @@
    "source_file": "records/parametric/76b29122f87147608e38a35abb3a270d.mgrun.json",
    "cited_by": [
     "parametric/km_kx.json"
+   ]
+  },
+  {
+   "record_id": "76cb19d2a32442228695e2b2d9053b10",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "7073645a28ec9d7def88c527c7a60f3e0aa9e4c62b26287a12db19807178a1b8",
+   "file": "records/76cb19d2a32442228695e2b2d9053b10.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5945_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5945.txt",
+    "results_boundary/BT_km2_kx0p5945_dt1p25us.txt"
    ]
   },
   {
@@ -2869,6 +3451,33 @@
    "source_file": "records/parametric/78dd47de87524e6c97c57e0b815c1d28.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "7912928b61594183a417be83a16bf24b",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "26165abf073f3cce6818e18193722786c970eabf0c8e1f046ad3fe2bb5266df5",
+   "file": "records/7912928b61594183a417be83a16bf24b.mgrun.json.gz",
+   "source_file": "records/CAL_kR8_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR8.txt"
+   ]
+  },
+  {
+   "record_id": "79533285744b42e2ab65f5aa4003603e",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "42d3679afedd462a7b985e16093872bb8bc4b45f9e96e7fcadcb15d83d87d5d3",
+   "file": "records/79533285744b42e2ab65f5aa4003603e.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3156_M1.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2NLC_km1_kx0p3156",
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3156"
    ]
   },
   {
@@ -2937,6 +3546,19 @@
    ]
   },
   {
+   "record_id": "7d223aad4d2745349db65ac566cc8a2b",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "4e4d1f939c291219d3896615ef1b58bd2111896e09de429e27667eb5c710de51",
+   "file": "records/7d223aad4d2745349db65ac566cc8a2b.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p10_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p10.txt"
+   ]
+  },
+  {
    "record_id": "7d42501e2c344cc38e48b95ed3103a59",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -2947,6 +3569,20 @@
    "source_file": "records/parametric/7d42501e2c344cc38e48b95ed3103a59.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "7e972c8d16d64712a0ebf2cf85c82460",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "075002ef76aea2a105f09d1ddc380c050b69b9cfc53256584864a7b542060868",
+   "file": "records/7e972c8d16d64712a0ebf2cf85c82460.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p9000_M1.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BT_km2_kx0p9000",
+    "results_boundary/BT_km2_kx0p9000.txt"
    ]
   },
   {
@@ -2999,6 +3635,20 @@
    "source_file": "records/d2h_M1.mgrun.json",
    "cited_by": [
     "RESULTS_LAYER1.md: d2h_M1"
+   ]
+  },
+  {
+   "record_id": "8295fa8480394f34ba9015467eb7e5eb",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "20917ffbdfc9bc8670081e2e2a4bf57eed19fce7ba22657ffd28e3fa469eeb85",
+   "file": "records/8295fa8480394f34ba9015467eb7e5eb.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4087_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4087.txt",
+    "results_boundary/BT_km1_kx0p4087_dt1p25us.txt"
    ]
   },
   {
@@ -3093,6 +3743,19 @@
    ]
   },
   {
+   "record_id": "868477933c64452ea610db044f35d00f",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "3474af640313bbe7b1ee06e3bf07266a20ad5c742b61a0e87bac64d487bfa1d6",
+   "file": "records/868477933c64452ea610db044f35d00f.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p7713_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p7713.txt"
+   ]
+  },
+  {
    "record_id": "872dfb3676214f2bb5f7c0a446924e4c",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -3103,6 +3766,19 @@
    "source_file": "records/parametric/872dfb3676214f2bb5f7c0a446924e4c.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "876355ea830e4a41999eb9893996ed3a",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "b0f85333709d66cb79e0b50f70f6707ac8d9b8f836858a80f27b01e57214e2ea",
+   "file": "records/876355ea830e4a41999eb9893996ed3a.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4808_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4808.txt"
    ]
   },
   {
@@ -3525,6 +4201,19 @@
    ]
   },
   {
+   "record_id": "98832d4eaee24f039a505fdf479db10a",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "2d2af9184ab8c03288cbdb621f576f87884801699140408c55e30c35d44ae9cb",
+   "file": "records/98832d4eaee24f039a505fdf479db10a.mgrun.json.gz",
+   "source_file": "records/CAL_km2_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_km2.txt"
+   ]
+  },
+  {
    "record_id": "98b00082a3f6452f9af493152dac5867",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -3603,6 +4292,19 @@
    ]
   },
   {
+   "record_id": "9b815314c2bf4b47aa8869fd02fa203a",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "419017b780c3ab56a0bbd82d299b26603c296ab14998c6f113841c7a1411f398",
+   "file": "records/9b815314c2bf4b47aa8869fd02fa203a.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p10_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p10.txt"
+   ]
+  },
+  {
    "record_id": "9b8be163f26b49bfa2bc6efd8507a97c",
    "analysis_type": "M3b",
    "engine_kind": "REAL",
@@ -3640,6 +4342,19 @@
    "cited_by": [
     "RESULTS_LAYER1.md: d2s_M1",
     "RESULTS_LAYER1.md: d2s_M1_50uF_unstable"
+   ]
+  },
+  {
+   "record_id": "9c75f62794ce43239b506cec6836caaf",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "96ec385e62a96de4859df8d481770495c8e4a3bdf825f6b5907ecb017c020d80",
+   "file": "records/9c75f62794ce43239b506cec6836caaf.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p5769_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p5769.txt"
    ]
   },
   {
@@ -3721,6 +4436,33 @@
    ]
   },
   {
+   "record_id": "9ffafd8a532e4a839d5f4f609de8c457",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "bc491118662a8cd15e3a2344b0bb71317c33b1933e6a55e9bcc57299002182de",
+   "file": "records/9ffafd8a532e4a839d5f4f609de8c457.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6106_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6106.txt",
+    "results_boundary/BT_km2_kx0p6106_dt1p25us.txt"
+   ]
+  },
+  {
+   "record_id": "a0460abc5d57453ab938802ffe475c36",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "f1cff3fe6b8866ed82f4344864c99c4972bb8be3d20ec9b138fdc22dea3948de",
+   "file": "records/a0460abc5d57453ab938802ffe475c36.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6428_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6428.txt"
+   ]
+  },
+  {
    "record_id": "a04a917a0f8143ae93ae0ad566d5cd5d",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -3760,6 +4502,20 @@
    ]
   },
   {
+   "record_id": "a1f1e1d225774106840c6ba3a0b0c668",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "725fa6242f4c7d0cc82b97df4bcc1bf444aa4659c0dd485d198b3d8380ce7e28",
+   "file": "records/a1f1e1d225774106840c6ba3a0b0c668.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p9000_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p9000.txt",
+    "results_boundary/BT_km4_kx0p9000_dt1p25us.txt"
+   ]
+  },
+  {
    "record_id": "a208b4e2be944a978d61b5f87bdfb727",
    "analysis_type": "M3b",
    "engine_kind": "REAL",
@@ -3783,6 +4539,33 @@
    "source_file": "records/parametric/a284b0a9a33649a2b9d90b2d742f6bfa.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "a2e35fe3de7d47178e9902c677b1cec8",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "7955f85bd3e6fe70a5fd2d5bb5e8ef0d1fc9e1cbd9f74950740e18d9a9c01a81",
+   "file": "records/a2e35fe3de7d47178e9902c677b1cec8.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p9000_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p9000.txt",
+    "results_boundary/BT_km4_kx0p9000_dt1p25us.txt"
+   ]
+  },
+  {
+   "record_id": "a34ae10776ca4738a9848237f451314d",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "0f1d437d58a729933ba146d865cecf1fd815bf472937d69534177e3a04209e04",
+   "file": "records/a34ae10776ca4738a9848237f451314d.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6428_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6428.txt"
    ]
   },
   {
@@ -3838,6 +4621,19 @@
    ]
   },
   {
+   "record_id": "a4b60350b79c48729b55c72786f1c288",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "93a66cb8d463697081a1c2f0c88065ce64b5c9d0cad8a6a1cbc8369f9211e996",
+   "file": "records/a4b60350b79c48729b55c72786f1c288.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4808_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4808.txt"
+   ]
+  },
+  {
    "record_id": "a4b64413fe61415cb7e3e32127f416f6",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -3848,6 +4644,20 @@
    "source_file": "records/parametric/a4b64413fe61415cb7e3e32127f416f6.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "a4f9f3ede6f14d79a8b220e86711bd59",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "86162aab062ed85519956aa5b51093e81a30d1cce8ffee43fd404bed129a1e28",
+   "file": "records/a4f9f3ede6f14d79a8b220e86711bd59.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3156_M4a.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p3156",
+    "results_boundary/BTL2_km1_kx0p3156.txt"
    ]
   },
   {
@@ -3951,7 +4761,8 @@
    "file": "records/a7cb5d8bba3849f390a33052cec99c3c.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1530_SM-01.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530",
+    "results_boundary/BTL2_km1_kx0p1530.txt"
    ]
   },
   {
@@ -3964,7 +4775,8 @@
    "file": "records/a812dfd7e7f64f008e4e7fd0c832e619.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1530_M4a.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530",
+    "results_boundary/BTL2_km1_kx0p1530.txt"
    ]
   },
   {
@@ -3978,7 +4790,9 @@
    "source_file": "records/BT_km1_kx0p3846_M1.mgrun.json",
    "cited_by": [
     "RESULTS_BOUNDARY.md: BT_km1_kx0p3846",
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us",
+    "results_boundary/BT_km1_kx0p3846.txt",
+    "results_boundary/BT_km1_kx0p3846_dt1p25us.txt"
    ]
   },
   {
@@ -4008,6 +4822,19 @@
    ]
   },
   {
+   "record_id": "aa240709a4ae494fb69a113aad0a8153",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "e4310d5257b680e2e08facfa85e3632e50b0b6a2267950bc27740eb6c8a67525",
+   "file": "records/aa240709a4ae494fb69a113aad0a8153.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4327_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4327.txt"
+   ]
+  },
+  {
    "record_id": "aa94ea0321ce4ad287f9c99889db8d18",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -4030,7 +4857,8 @@
    "file": "records/ab540bd99a374319879ce325a073af39.mgrun.json.gz",
    "source_file": "records/BT_km1_kx0p2564_M4a.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564",
+    "results_boundary/BT_km1_kx0p2564.txt"
    ]
   },
   {
@@ -4057,6 +4885,20 @@
    "source_file": "records/parametric/ac6cdfd50d874f63a26ae297ffc6fda4.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "ac933a8b455548b1822fc38d7932ef18",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "6ce099103463a9d9e891016d33be602a3220f2f605a0e51c53baec7fb7b82cd7",
+   "file": "records/ac933a8b455548b1822fc38d7932ef18.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5945_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5945.txt",
+    "results_boundary/BT_km2_kx0p5945_dt1p25us.txt"
    ]
   },
   {
@@ -4205,6 +5047,19 @@
    ]
   },
   {
+   "record_id": "b21beb601207428fbc4e320202165643",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "482d69406b5b571b8ef247f462b0f36f4f02defb48579a590eb10e027f35dc03",
+   "file": "records/b21beb601207428fbc4e320202165643.mgrun.json.gz",
+   "source_file": "records/CAL_km2_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_km2.txt"
+   ]
+  },
+  {
    "record_id": "b245fa998df041efb825e8f480e83960",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -4215,6 +5070,20 @@
    "source_file": "records/parametric/b245fa998df041efb825e8f480e83960.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "b26de399ed3b414b9b78b8758c87edf3",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "5c8e5f40ba7f8531c8464a53abeff1dc0b645f7e4b40f0d260f047e8b3d7b320",
+   "file": "records/b26de399ed3b414b9b78b8758c87edf3.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3966_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p3966.txt",
+    "results_boundary/BT_km1_kx0p3966_dt1p25us.txt"
    ]
   },
   {
@@ -4241,6 +5110,19 @@
    "source_file": "records/parametric/b2baa7d38a90426b9ae13763b3974a8e.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "b2e9646a70884fb687aec7d1fb38ef74",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0",
+   "file": "records/b2e9646a70884fb687aec7d1fb38ef74.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p10_M1.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p10.txt"
    ]
   },
   {
@@ -4383,7 +5265,8 @@
    "file": "records/b841f5cfe38e450b82ec05f0c5ce1ab4.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1530_M1.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1530",
+    "results_boundary/BTL2_km1_kx0p1530.txt"
    ]
   },
   {
@@ -4552,7 +5435,8 @@
    "file": "records/be377b0ba7684255b892112b40f2d883.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1020_M1.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020",
+    "results_boundary/BTL2_km1_kx0p1020.txt"
    ]
   },
   {
@@ -4605,6 +5489,20 @@
    "source_file": "records/parametric/c067a9d2878e4e3a91fac08b5803f2c9.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "c19eb5aef96b43d382439a2598279d1c",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "4123724d4f61b8117969c4c65ae68fba68d73affd0b550f4d67edb84b9dca13b",
+   "file": "records/c19eb5aef96b43d382439a2598279d1c.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p9000_M4a.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BT_km2_kx0p9000",
+    "results_boundary/BT_km2_kx0p9000.txt"
    ]
   },
   {
@@ -4683,6 +5581,20 @@
    "source_file": "records/parametric/c31b443841d54b0097b3e1d00737437e.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "c31fa19f80bb41b88acadad1a74acad4",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "aaf60b65f9731761acf46eea8c8140af29cd896e997a50cb785360355ac03131",
+   "file": "records/c31fa19f80bb41b88acadad1a74acad4.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3156_SM-01.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2NLC_km1_kx0p3156",
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3156"
    ]
   },
   {
@@ -5063,6 +5975,19 @@
    ]
   },
   {
+   "record_id": "ccc12f5f58bc4646aa79c7e3c5e539a3",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "aa3ad4177f96a0271699eaae8f17e83b1037d105eb0ec73bce7198abe54cbdac",
+   "file": "records/ccc12f5f58bc4646aa79c7e3c5e539a3.mgrun.json.gz",
+   "source_file": "records/CAL_kR2_SM-01.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_kR2.txt"
+   ]
+  },
+  {
    "record_id": "cccecb24f5324f79a14b38de540c5cf5",
    "analysis_type": "M3b",
    "engine_kind": "REAL",
@@ -5193,6 +6118,19 @@
    ]
   },
   {
+   "record_id": "cfb2cbb3ccf94265a223175de964ddea",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "ab6bdb3dfe28db6045b3fdd6e53072f1f1ab677d3c3241ad478b29101f6f05be",
+   "file": "records/cfb2cbb3ccf94265a223175de964ddea.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p6354_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p6354.txt"
+   ]
+  },
+  {
    "record_id": "d1176ad1cd7746c08d5423d4920c1302",
    "analysis_type": "M4b",
    "engine_kind": "REAL",
@@ -5257,7 +6195,8 @@
    "file": "records/d23aa132ad3d41ee9df21398533bd476.mgrun.json.gz",
    "source_file": "records/BTL2_km1_kx0p1020_SM-01.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020"
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p1020",
+    "results_boundary/BTL2_km1_kx0p1020.txt"
    ]
   },
   {
@@ -5362,6 +6301,19 @@
    "source_file": "records/parametric/d706014626354e5fbf77204fe17ad267.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "d789cce8270b48cdb81c3437b683a127",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "cbf2b8e8f9c9b83aafb11e1d3274c9f95e9338e4a1adc314d2903abc0439a570",
+   "file": "records/d789cce8270b48cdb81c3437b683a127.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p2295_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p2295.txt"
    ]
   },
   {
@@ -5573,6 +6525,19 @@
    ]
   },
   {
+   "record_id": "df0016eadff04d518256b982f5f0b959",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "23bc60c2bcd1063aaa9ea8cb8fb45ee306d31fec098827f84d380062bf80fb42",
+   "file": "records/df0016eadff04d518256b982f5f0b959.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p7713_SM-01.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p7713.txt"
+   ]
+  },
+  {
    "record_id": "df8d6fcea530429fb382d21f6fe94918",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -5651,6 +6616,20 @@
    ]
   },
   {
+   "record_id": "e1d090373de74d3f98e6388cc54122a5",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "8a04eb966ca343d64bfedb8a2337ec0414d3c63841e025739c2960d03303d3a8",
+   "file": "records/e1d090373de74d3f98e6388cc54122a5.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p6106_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p6106.txt",
+    "results_boundary/BT_km2_kx0p6106_dt1p25us.txt"
+   ]
+  },
+  {
    "record_id": "e21dc4e8022e48b9869cf3da64997297",
    "analysis_type": "M2",
    "engine_kind": "REAL",
@@ -5687,6 +6666,19 @@
    "source_file": "records/parametric/e3264a214a854d6fa394dedb857d13fc.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "e363f55a5c57468b96d74e2a61c74bb0",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "149fcaace4634ca901860c7c48185e7145e6cb7b7ee16b466ec64cb561bb70fa",
+   "file": "records/e363f55a5c57468b96d74e2a61c74bb0.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3443_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BTL2_km1_kx0p3443.txt"
    ]
   },
   {
@@ -5777,7 +6769,8 @@
    "file": "records/e5826ac4e7c04e2285a2a6673647edc0.mgrun.json.gz",
    "source_file": "records/BT_km1_kx0p2564_M1.mgrun.json",
    "cited_by": [
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p2564",
+    "results_boundary/BT_km1_kx0p2564.txt"
    ]
   },
   {
@@ -5791,6 +6784,20 @@
    "source_file": "records/parametric/e622ac8069704539a09e755131544e96.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "e653b75ba5e048a6ac0b63da0de49079",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "80a40f4ac33558616a91d088193f4991ee375e4535f72080242844c539d5d179",
+   "file": "records/e653b75ba5e048a6ac0b63da0de49079.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p4087_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km1_kx0p4087.txt",
+    "results_boundary/BT_km1_kx0p4087_dt1p25us.txt"
    ]
   },
   {
@@ -5999,7 +7006,9 @@
    "source_file": "records/BT_km1_kx0p3846_M4a.mgrun.json",
    "cited_by": [
     "RESULTS_BOUNDARY.md: BT_km1_kx0p3846",
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us",
+    "results_boundary/BT_km1_kx0p3846.txt",
+    "results_boundary/BT_km1_kx0p3846_dt1p25us.txt"
    ]
   },
   {
@@ -6042,6 +7051,19 @@
    ]
   },
   {
+   "record_id": "f0faa3a96b314192bca2317714437da7",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "9babf5b693d6f4edbb232130276d33895d1d4570250eb2d0cc5caf229bc9e8ea",
+   "file": "records/f0faa3a96b314192bca2317714437da7.mgrun.json.gz",
+   "source_file": "records/CAL_tau0p01_M4a.mgrun.json",
+   "cited_by": [
+    "results_calibration/CAL_tau0p01.txt"
+   ]
+  },
+  {
    "record_id": "f12500844d2a4e3b8dd2bf87b3367cb7",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -6068,6 +7090,19 @@
    ]
   },
   {
+   "record_id": "f2b88687c32e4f15b4f8c6d725c46303",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "ec022c0a529aa996ebb12be75163c84f370352085e9dd674c676caa88fc4287b",
+   "file": "records/f2b88687c32e4f15b4f8c6d725c46303.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p3428_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p3428.txt"
+   ]
+  },
+  {
    "record_id": "f30cf40f680d48b1b5281fafff6c24d3",
    "analysis_type": "M4a",
    "engine_kind": "REAL",
@@ -6091,7 +7126,23 @@
    "source_file": "records/BT_km1_kx0p3846_SM-01.mgrun.json",
    "cited_by": [
     "RESULTS_BOUNDARY.md: BT_km1_kx0p3846",
-    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us"
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3846_dt1p25us",
+    "results_boundary/BT_km1_kx0p3846.txt",
+    "results_boundary/BT_km1_kx0p3846_dt1p25us.txt"
+   ]
+  },
+  {
+   "record_id": "f3b5bd373257437295a941b8851300d5",
+   "analysis_type": "M4b",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "4c0eb7c803828db79d2ea9c64c7924d25d4cd938b1be1971e7ca79451c695168",
+   "file": "records/f3b5bd373257437295a941b8851300d5.mgrun.json.gz",
+   "source_file": "records/BTL2_km1_kx0p3156_SM-01.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2_km1_kx0p3156",
+    "results_boundary/BTL2_km1_kx0p3156.txt"
    ]
   },
   {
@@ -6131,6 +7182,19 @@
    "source_file": "records/parametric/f559f54fe1d9493184863deeb986f3d0.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "f6a485819ab74709813d0a0502449f15",
+   "analysis_type": "M1",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "a55a6d164958016246cae702b102117eca5cc5dfaa72532b7d46280d4250d79a",
+   "file": "records/f6a485819ab74709813d0a0502449f15.mgrun.json.gz",
+   "source_file": "records/BT_km4_kx0p4236_M1.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km4_kx0p4236.txt"
    ]
   },
   {
@@ -6212,6 +7276,20 @@
    ]
   },
   {
+   "record_id": "facd2ba250044b3f8d0c26719e16e2e0",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "528dff92d8dc80d08b3f42b913c47cbaf649323ead621dd9d47e3144dff25014",
+   "file": "records/facd2ba250044b3f8d0c26719e16e2e0.mgrun.json.gz",
+   "source_file": "records/BT_km2_kx0p5945_M4a.mgrun.json",
+   "cited_by": [
+    "results_boundary/BT_km2_kx0p5945.txt",
+    "results_boundary/BT_km2_kx0p5945_dt1p25us.txt"
+   ]
+  },
+  {
    "record_id": "fb1d1f352289446083813199aec7dc49",
    "analysis_type": "M1",
    "engine_kind": "REAL",
@@ -6248,6 +7326,20 @@
    "source_file": "records/parametric/fb56c3f574e44fab83bc986913fcee87.mgrun.json",
    "cited_by": [
     "parametric/oned.json"
+   ]
+  },
+  {
+   "record_id": "fc7dca459b1b4d139e58ff8b0ce94260",
+   "analysis_type": "M4a",
+   "engine_kind": "REAL",
+   "engine_version": "0.5.0",
+   "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9",
+   "result_hash": "83805899eb4e439bb447fff7e9952ded0c32d8ec21d71560851daa94095b8c55",
+   "file": "records/fc7dca459b1b4d139e58ff8b0ce94260.mgrun.json.gz",
+   "source_file": "records/BT_km1_kx0p3156_M4a.mgrun.json",
+   "cited_by": [
+    "RESULTS_BOUNDARY.md: BTL2NLC_km1_kx0p3156",
+    "RESULTS_BOUNDARY.md: BT_km1_kx0p3156"
    ]
   },
   {

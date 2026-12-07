@@ -54,7 +54,7 @@ Limiter: never engaged on D2-LR, as predicted; on D2-AB only through the growing
 - Layer 2 is a subset (D-128), run in full (tiers A–D).
 - The D2-LR ring-down mode passes at layer 2 only with the declared one-cycle mean (diagnostic, decided after the raw result was seen); the raw verdicts stay FAIL, cause (3).
 - The steady A2 offset on the bus voltages grows with load (−0.5 V at M1, about −2.3 V at the TS-01 post-step point), inside the steady band.
-- One data point for the conservative direction of A2 on an unstable design; designs near the stability boundary not tested.
+- The direction of the engine error depends on the region. Deep in the unstable region (D2-AB) the engine is conservative (faster growth than PSIM). Near the stability boundary (D2-LR, small reactors; boundary test, `docs/SKRIPSI_M5_BOUNDARY_REFERENCE.md`) it is optimistic in both layers: layer-2 critical k_X 0.3012 against the engine-with-$L_c$ 0.1275. State both; do not write "conservative" without the region.
 - Parallel runs accepted without the solo byte-identity check.
 - The 0.55 s series start was decided after the first DR-01 result was seen (D-134 K437).
 
@@ -71,4 +71,4 @@ Limiter: never engaged on D2-LR, as predicted; on D2-AB only through the growing
 ## 8. Open before the chapter is final
 
 - Back up `validation/out/results_layer2/` and `validation/out/layer2/` by hand (gitignored).
-- Policy v3 (D-133) and the 0.55 s series start go to the supervisor at the K73 review.
+- Policy v3 accepted by the supervisor (D-135 K443). The 0.55 s series start (D-134 K437) is disclosed as decided after the first DR-01 result.

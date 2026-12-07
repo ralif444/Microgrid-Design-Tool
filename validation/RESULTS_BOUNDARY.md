@@ -57,7 +57,7 @@ The required layer-2 start bracket (D-138 `layer_2_scope`), run in parallel.
 - **Direction:** the engine is optimistic here: PSIM needs the larger reactor. This is the case the D-135 grill flagged as dangerous for a design tool.
 - **Indicators at the points:** r_τ 1.08 / 1.61, κ 3.32 / 4.52, ε_X 0.002, all below the D2-LR reference (4.20 / 8.30) at which layer 1 passed `mode`.
 - **Next (D-138 protocol):** both ends UNSTABLE → widen the upper end ×1.5: BT-3 at k_X 0.5769 (`out/boundary/BT_km1_kx0p5769/params.txt`), engine σ −5.91 s⁻¹, 7.77 Hz, ζ 0.120. **Prediction: STABLE** (σ < −0.1 s⁻¹; a +3 s⁻¹ offset still leaves about −2.9). Same schematic and settings as BT-1.
-- **Cause: open.** Candidates, none tested: (6) the time-step delay (2.5 µs; F2 showed it is real, but a 2.5 µs delay is 0.01° at 10 Hz); A1, the quasi-static network (PSIM integrates the reactor and line currents, the engine does not; the points sit at small reactor L); a sheet or schematic difference at these points.
+- **Cause: open at this point (closed later: A1, §3 and D-149).** Candidates, none tested: (6) the time-step delay (2.5 µs; F2 showed it is real, but a 2.5 µs delay is 0.01° at 10 Hz); A1, the quasi-static network (PSIM integrates the reactor and line currents, the engine does not; the points sit at small reactor L); a sheet or schematic difference at these points.
 
 ### BT-2r — BT-2 rerun at 1.25 µs (`BT_km1_kx0p3846_dt1p25us`, diagnostic, no verdict; written 2026-12-07 before the run)
 
@@ -288,10 +288,10 @@ Plan step 6 (D-138 `layer_2_scope`, triggered by D-156: layer-2 shift +136 % aga
 
 A1A4 crosses σ = 0 between k_X 0.3966 (+0.18) and 0.4087 (−0.21), about 0.402, inside the PSIM bracket [0.3846, 0.4327]. A1 alone gives the same values within 0.03 s⁻¹ (A4 is negligible here); A1A4_C100 equals A1A4 (the aid does not move the mode). Results `parametric/a1_diagnostic.json`.
 
-**Verdict under the frozen rule: NOT ATTRIBUTED.** Only the nominal point fails: 0.55 against the 0.5 band, and against 0.34 for "partly". Every boundary point is within 0.23 s⁻¹ and 0.04 Hz.
+**Verdict under the frozen in-sample rule: NOT ATTRIBUTED** (superseded by the out-of-sample check below). Only the nominal point fails: 0.55 against the 0.5 band, and against 0.34 for "partly". Every boundary point is within 0.23 s⁻¹ and 0.04 Hz.
 
 **Disclosed, found after the run (no effect on the verdict).** At the nominal point the engine's own M4b fit (−9.18) differs from its own M4a eigenvalue (−8.64) by 0.54 s⁻¹: fitting the well-damped ring-down (ζ ≈ 0.21) shifts σ by about −0.5. The rule compared a PSIM fit with a diagnostic eigenvalue; with the same fit bias the nominal diagnostic value would be about −8.50 against −8.51. This is a post-hoc reading, reported as such.
 
-**Out-of-sample check (pre-registered, `predictions/a1_diagnostic_v1_predictions.json`, `7e4c7ca`).** BT-6 k_X 0.40865: σ −0.21 s⁻¹, 8.97 Hz, STABLE; BT-7 k_X 0.39663: σ +0.18 s⁻¹, 9.04 Hz, UNSTABLE; band ±0.5 s⁻¹. These decide the formal attribution to A1 (user decision 2026-12-07).
+**Out-of-sample check (pre-registered, `predictions/a1_diagnostic_v1_predictions.json`, `7e4c7ca`).** BT-6 k_X 0.40865: σ −0.21 s⁻¹, 8.97 Hz, STABLE; BT-7 k_X 0.39663: σ +0.18 s⁻¹, 9.04 Hz, UNSTABLE; band ±0.5 s⁻¹. These decide the formal attribution to A1 (user decision 2026-12-07). **Outcome (D-149 K495): met.** PSIM BT-6 −0.207 s⁻¹, 8.96 Hz; BT-7 +0.183 s⁻¹, 9.04 Hz; |Δσ| ≤ 0.002, |Δf| ≤ 0.003 Hz. The layer-1 shift is formally attributed to A1. The verdict above stays as recorded for the in-sample rule; the thesis reports both. A1A4 later also matched every k_m 2 and k_m 4 point written before its run (D-152–D-154) and the calibration case CAL_km2 (RESULTS_CALIBRATION §2).
 
 **Link to WP-1.** The engine's quasi-static error is 2.6–3.3 s⁻¹ at the boundary points against 0.7 at nominal, where r_τ falls to 1.08–1.61: supporting evidence for the r_τ threshold; the threshold itself still comes from the six WP-1 runs.

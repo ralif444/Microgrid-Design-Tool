@@ -120,7 +120,7 @@ Per phase a series R (`r_<line>`) and L (`l_<line>`), no shunt. LR1 and LR2 are 
 
 ### 4.3 Constant-PQ load
 
-PSIM 9.0 has no constant-power element (guide §4.8.1); check 9.1.4.400 (Doc 13 open point 4). With voltage-controlled current sources (verified in 9.1.4; the arrow is the current direction), one per phase, star-connected, consistent with Eq. 13.4:
+PSIM 9.0 has no constant-power element (guide §4.8.1); check 9.1.4.400 (Doc 13 open point 4, closed: not needed). With voltage-controlled current sources (verified in 9.1.4; the arrow is the current direction), one per phase, star-connected, consistent with Eq. 13.4:
 
 $$i_x = \frac{P_L\,v_x + Q_L\,v_{x\perp}}{v_a^2 + v_b^2 + v_c^2}, \qquad v_{a\perp} = \frac{v_b - v_c}{\sqrt3},\ v_{b\perp} = \frac{v_c - v_a}{\sqrt3},\ v_{c\perp} = \frac{v_a - v_b}{\sqrt3}$$
 

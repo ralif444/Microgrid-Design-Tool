@@ -28,7 +28,7 @@ cd validation
 
 Policy in force: v2 for layer 1, v3 for layer 2 (v2 plus the NRMSE resolution floor, D-133).
 Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifest `archive_layer1.json`
-(zip in `out/archive/`, git-ignored). Layer 2: `RESULTS_LAYER2.md`. Boundary test closed 2026-12-07: `RESULTS_BOUNDARY.md`.
+(zip in `out/archive/`, git-ignored). Layer 2 complete (tiers A–D, 2026-12-07): `RESULTS_LAYER2.md`. Boundary test closed 2026-12-07: `RESULTS_BOUNDARY.md` (one diagnostic run open, BTL2NLC). WP-1 calibration run, 2 PASS / 4 FAIL, no threshold (D-159): `RESULTS_CALIBRATION.md`. Writing references: `../docs/SKRIPSI_M5_*_REFERENCE.md`. After every new result: `uv run --project engine python tools/evidence_manifest.py` from the repo root.
 
 ## Where things are
 

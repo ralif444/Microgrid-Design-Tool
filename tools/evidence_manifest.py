@@ -1,7 +1,8 @@
 """P2(a): evidence manifest, every cited validation result linked to its REAL RunRecord (D-145).
 
 Usage: python tools/evidence_manifest.py
-Sources: the run ids cited in validation/RESULTS_*.md and the record lists of
+Sources: the run ids cited in validation/RESULTS_*.md, every PSIM export in
+validation/out/results_boundary/ and results_calibration/, and the record lists of
 validation/parametric/*.json. A run id resolves through its PSIM meta file
 (validation/out/**/<id>.meta.json, field record_id) or, for boundary and calibration runs, to the
 records named <id>_<analysis>.mgrun.json. Cited records are copied, gzipped, to
@@ -63,6 +64,12 @@ def main() -> int:
     for run, files in cited_runs().items():
         for rid in resolve(run, metas):
             cites.setdefault(rid, set()).update(f"{f}: {run}" for f in files)
+    # every boundary and calibration export has a verdict, even where the results file
+    # abbreviates its run id (`…0p3846.txt`)
+    for folder in ("results_boundary", "results_calibration"):
+        for exp in sorted((VAL / "out" / folder).glob("*.txt")):
+            for rid in resolve(exp.stem, metas):
+                cites.setdefault(rid, set()).add(f"{folder}/{exp.name}")
     for f in sorted((VAL / "parametric").glob("*.json")):
         for r in json.loads(f.read_text(encoding="utf-8")).get("records", []):  # summaries only
             cites.setdefault(r["record_id"], set()).add(f"parametric/{f.name}")
