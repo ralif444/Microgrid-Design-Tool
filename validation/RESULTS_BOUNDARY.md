@@ -157,6 +157,20 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 
   Folders `out/boundary/BT_km2_kx0p6428`, `…0p5785`, `…0p6106`, `…0p5945` (spare `…0p6267`, A1A4 −0.53, for a deviating path). Each run counts only if the halving reaches it; a verdict off the expected path drops the later points and a new mid is made. Expected end: bracket [0.5945, 0.6106] (2.7 %), **PSIM critical k_X about 0.603, shift about +41 %**.
 
+### k_m 4 start and widening outcome (exports `out/results_layer2/BT_km4_kx0p4236.txt`, `…0p6354`, `…0p9000`, fitted 2026-12-07)
+
+- **Feasibility:** all three reach 3.0 s, every column finite. BT4-1 grows from the start-up and saturates into a bounded oscillation from about 0.5 s; BT4-2 grows from the start-up and saturates from about 1.25 s. Their windows are the clear growth before saturation (prediction's fallback, as BT-1 and BT2-1). BT4-3 stays at the 1–2 mHz peak-to-peak level after the step.
+
+| Run | k_X | Window | PSIM σ, f (R², SNR) | Engine σ | A1A4 σ (written before) | Verdict |
+|---|---|---|---|---|---|---|
+| BT4-1 | 0.4236 | 0.1–0.4 s | +17.17, 16.34 (0.99999, 352) | +4.15 | +17.1 | UNSTABLE, as predicted |
+| BT4-2 | 0.6354 | 0.1–0.95 s | +7.47, 15.11 (0.99996, 167) | −2.77 | +7.47 | UNSTABLE, as predicted by A1A4; engine predicted STABLE: mismatch |
+| BT4-3 | 0.9000 | 1.0–3.0 s | +0.072, 13.52 (1.0, 1606) | −6.47 | +0.07 | MARGINAL, as predicted |
+
+- Other windows: BT4-2 0.3–0.9 s +7.47, 15.11; BT4-3 1.0–2.0 s +0.071 and 0.1–0.95 s +0.071, both 13.52 Hz. BT4-1 windows reaching into the saturation (0.1–0.6 s, 0.2–0.7 s) fit the limit cycle, not the mode, and are not used. BT4-2 over 1.0–3.0 s fits the saturated cycle (σ 0.005, 10.6 Hz, order 29) and is not used.
+- **A1A4 out of its checked range:** within 0.07 s⁻¹ and 0.01 Hz at all three points; the engine is 6.5–13 s⁻¹ off. The A1 attribution holds at k_m 4 as well.
+- **Bisection closed (D-138):** start ends both UNSTABLE, so the upper side was widened once to the cap (0.9531 > k_x_cap 0.9); the cap point is MARGINAL, which counts as the boundary. **PSIM critical k_X at the cap, 0.9** (σ slightly positive, so the true crossing is at or just above it), against the predicted 0.5295 (bracket [0.529, 0.530]): shift **≥ +70 %**, pass half-width ±2.9 % → **layer 1, k_m 4: FAIL** (engine optimistic; cause A1). No halving runs are needed at k_m 4.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
