@@ -38,16 +38,39 @@ The predictions above were written before the boundary test. The boundary test t
 - **Risks.** CAL_kR2 sits within A1A4's own error (0.55 s⁻¹ at nominal D2-LR) of the tolerance edge: either verdict is possible. CAL_tau0p01: A1A4 has a second mode at σ −33.8 (absent in the engine) less damped than the droop mode; the fit may pick it, and with decay rates of 34–48 s⁻¹ the step response is gone within about 0.15 s, so the fit may fail the trust rule (then: undetermined, window cut once, as D-138).
 - **Exports:** `out/results_calibration/<case>.txt`.
 
-## 2. Verdicts
+## 2. Verdicts (exports `out/results_calibration/<case>.txt`, fitted 2026-12-07)
 
-| Case | Mode (PSIM vs engine) | Series | Verdict |
-|---|---|---|---|
-| CAL_tau0p01 | pending | pending | pending |
-| CAL_tau0p02 | pending | pending | pending |
-| CAL_tau0p10 | pending | pending | pending |
-| CAL_kR2 | pending | pending | pending |
-| CAL_kR8 | pending | pending | pending |
-| CAL_km2 | pending | pending | pending |
+All six reach 3.0 s, 6000 samples, every column finite. Verdict = `m5 mode` on f_INV1 (1.0–3.0 s, engine M4b fit against PSIM fit, policy v2 layer 1), as SM-01 D2-LR in `RESULTS_LAYER1.md`; `series` is reported (§2a).
+
+| Case | r_τ | κ | Engine (M4b fit) σ, f, ζ | PSIM σ, f, ζ (R², SNR) | Checks σ / f / ζ | Verdict | §1 | A1A4 (§1b) |
+|---|---|---|---|---|---|---|---|---|
+| CAL_tau0p01 | 20.98 | 18.83 | −44.14, 11.55, 0.520 | −54.78, 13.10, 0.554 (0.999999, 872) | ✗ / ✗ / ✗ | FAIL (fit window-sensitive, see below) | FAIL ✓ | PASS ✗ |
+| CAL_tau0p02 | 10.49 | 13.26 | −23.90, 9.06, 0.387 | −17.46, 10.87, 0.248 (0.999997, 577) | ✗ / ✗ / ✗ | FAIL | FAIL ✓ | PASS ✗ |
+| CAL_tau0p10 | 2.10 | 5.81 | −4.12, 4.39, 0.148 | −3.61, 4.45, 0.128 (1.0, 3247) | ✓ / ✓ / ✓ | PASS | PASS ✓ | PASS ✓ |
+| CAL_kR2 | 4.20 | 7.45 | −7.09, 5.59, 0.198 | −5.84, 5.71, 0.161 (0.999999, 878) | ✗ / ✓ / ✗ | FAIL | PASS ✗ | FAIL (edge) ✓ |
+| CAL_kR8 | 4.20 | 3.61 | −4.74, 2.60, 0.279 | −4.51, 2.61, 0.265 (0.999999, 1322) | ✓ / ✓ / ✓ | PASS | PASS ✓ | PASS ✓ |
+| CAL_km2 | 4.20 | 11.63 | −8.24, 8.77, 0.148 | −6.21, 9.09, 0.108 (1.0, 1768) | ✗ / ✓ / ✗ | FAIL | PASS ✗ | FAIL ✓ |
+
+Count: **2 PASS, 4 FAIL**. In every FAIL the engine is more damped than PSIM except CAL_tau0p01 (PSIM more damped, a fit effect). Reference D2-LR (r_τ 4.20, κ 8.30) PASS.
+
+- **Predictions.** §1 and §1b each got 4 of 6 right, on different cases. §1 caught the two τ failures and missed k_R 2 and k_m 2; A1A4 caught k_R 2 and k_m 2 and missed the τ cases.
+- **A1A4 value check** (PSIM within 0.5 s⁻¹ and 0.2 Hz of A1A4): met at CAL_tau0p10 (Δσ 0.12), CAL_kR8 (0.03) and CAL_km2 (0.24, Δf 0.02); just missed at CAL_kR2 (Δσ 0.52, Δf 0.03); not met at the τ cases. Where the droop mode is slow (σ −3.5 to −6), the A1 network dynamics explain the engine–PSIM gap, as in the boundary test.
+- **CAL_tau0p01, fit sensitivity.** The mode lasts about 0.1 s (σ ≈ −50, ζ ≈ 0.5, barely one cycle). The PSIM fit (order 5) moves with the window start: 1.0–1.3/1.5/2.0 s give −60.5, 13.41 Hz; 1.002–1.4 s gives −47.6, 12.65 Hz, equal to A1A4 (−48.02, 12.64) and within the band of M4a (−48.09, 12.07). The verdict stays FAIL under the fixed window; the mode is not resolved well enough for a sharp claim either way.
+- **CAL_tau0p02, a real gap.** The fit is stable over every window (1.0–1.3 to 1.0–2.0 s and 1.002–1.4 s: −19.7 to −19.8, 10.45–10.67 Hz). Against A1A4 (−22.61, 9.70) the gap is about +2.8 s⁻¹ and +0.8 Hz: A1 alone does not explain it. Cause open (cause (5) unknown under Doc 13 §9 until tested).
+- **Indicators.** Neither r_τ nor κ alone separates PASS from FAIL: r_τ 4.20 occurs in two PASS (CAL_kR8, D2-LR) and two FAIL cases; κ 8.30 (D2-LR) passes while κ 7.45 (CAL_kR2) fails. What separates them is the size of the A1 error against the mode tolerance 0.5 + 0.1|σ|: the tolerance is tight on lightly damped slow modes. No validity threshold on r_τ or κ follows from these six cases.
+
+### 2a. Series (reported, no verdict)
+
+Every settling and nadir/peak check passes in all six. NRMSE fails only on Q_INV1/2 and V_INV1T/2T (0.047–0.082) and, in CAL_tau0p02, f (0.064): the F2/F4 pattern of `RESULTS_LAYER1.md` §3 (small step excursion in the Eq. 13.6 denominator plus the PSIM time-step offset, cause (6); DR-02 D2-LR passed only at 1.25 µs). Not retested here. The base SM-01 D2-LR at 10 µs had Q_INV1 0.151, V_INV1T 0.254.
+
+| Case | f_INV1 | P_INV1 | Q_INV1 | Q_INV2 | V_B2 | V_INV1T | V_INV2T | I_LN1 |
+|---|---|---|---|---|---|---|---|---|
+| CAL_tau0p01 | 0.046 | 0.018 | 0.020 | 0.021 | 0.014 | 0.072 | 0.069 | 0.019 |
+| CAL_tau0p02 | 0.064 | 0.019 | 0.020 | 0.020 | 0.024 | 0.082 | 0.066 | 0.023 |
+| CAL_tau0p10 | 0.026 | 0.044 | 0.069 | 0.059 | 0.045 | 0.062 | 0.058 | 0.042 |
+| CAL_kR2 | 0.032 | 0.037 | 0.074 | 0.057 | 0.029 | 0.066 | 0.057 | 0.033 |
+| CAL_kR8 | 0.027 | 0.031 | 0.078 | 0.059 | 0.029 | 0.076 | 0.051 | 0.029 |
+| CAL_km2 | 0.032 | 0.038 | 0.062 | 0.047 | 0.029 | 0.063 | 0.057 | 0.035 |
 
 ## 3. r_in (layer 2, 2026-12-07)
 
