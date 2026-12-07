@@ -1,7 +1,7 @@
 """P2(c): replay archived RunRecords on this computer's REAL engine (alignment P2, Doc 9 A-25).
 
 Usage: python tools/replay_archive.py [--time-budget S] DIR [OUT.json]
-Every `*.mgrun.json` / `*.runrecord.json` in DIR and its subfolders goes through
+Every `*.mgrun.json` / `*.runrecord.json` / `*.mgrun.json.gz` in DIR and its subfolders goes through
 `POST /api/run-records/rerun` (same pipeline as the app, exact comparison). Prints REPRODUCED /
 DIFFERS per record and writes the report (default DIR/replay_<date>_<engine commit>.json). Run it
 after an engine change and on a second computer; for DIFFERS, `python -m m5 diff` gives the size of
@@ -13,6 +13,7 @@ records the limit used.
 from __future__ import annotations
 
 import datetime
+import gzip
 import json
 import subprocess
 import sys
@@ -35,8 +36,10 @@ def inner(folder: Path, out: Path | None, budget: float | None) -> int:
     meta = c.get("/api/meta").json()
     engine, limit = meta["engine"], meta["limits"]["time_budget_s"]
     rows = []
-    for p in sorted([*folder.rglob("*.mgrun.json"), *folder.rglob("*.runrecord.json")]):
-        rec = json.loads(p.read_text(encoding="utf-8"))
+    pats = ("*.mgrun.json", "*.runrecord.json", "*.mgrun.json.gz")  # .gz: validation/evidence
+    for p in sorted(f for pat in pats for f in folder.rglob(pat)):
+        raw = p.read_bytes()
+        rec = json.loads(gzip.decompress(raw) if p.suffix == ".gz" else raw)
         r = c.post("/api/run-records/rerun", json={"run_record": rec}).json()
         rep = r.get("reproduction") or {}
         outcome = (
