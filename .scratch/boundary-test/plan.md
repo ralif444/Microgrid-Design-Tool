@@ -17,8 +17,8 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 2. Done: λ×k_m has no boundary (D-136); k_X × k_m engine study done (D-137, `validation/parametric/km_kx.json`), critical k_X 0.13–0.53 over k_m 0.25–4.
 3. WP-1: six calibration runs on D2-LR (τ 0.01/0.02/0.10 s, k_R 2/8, k_m 2); r_in from layer-2 SM data via the one-cycle mean. Sheets and predictions ready, r_in done (D-141).
 4. Done (D-138): `validation/predictions/boundary_v1.json` frozen; held-out test `validation/tests/test_boundary_holdout.py`.
-5. Feasibility run at the smallest k_X first (numerical collapse check), then bisection in layer 1 and layer 2 (parallel, about 15 + 5 runs). BT-1 sheet ready (D-139, `validation/RESULTS_BOUNDARY.md`).
-6. Only if the layer-2 shift exceeds the band: one no-$L_c$ copy at the boundary (SM-01-NLC pattern).
+5. Done (D-139–D-157): bisection closed in layer 1 at k_m 1, 2, 4 and in layer 2 at k_m 1; all FAIL, engine optimistic; layer-1 cause A1 (D-146, D-149). Summary `validation/RESULTS_BOUNDARY.md` §0.
+6. Triggered (layer-2 shift +136 % against ±34 %, D-156): one no-$L_c$ copy at the boundary (SM-01-NLC pattern).
 7. Test: no boundary point within the bracket of any WP-1 calibration point (distance, not identity).
 8. `validation/RESULTS_BOUNDARY.md`, register entry, WP-4 manuscript.
 

@@ -2,6 +2,21 @@
 
 Basis: frozen prediction `predictions/boundary_v1.json` (D-138; verdict rule, bisection, pass width, time steps), axis D-137, plan `.scratch/boundary-test/plan.md`. Points are made by `python tools/boundary_prediction.py --point K_M K_X` (records `records/BT_*`, sheet and parameter file `out/boundary/BT_*/`, D-139).
 
+
+## 0. Status and summary (closed 2026-12-07)
+
+All D-138 brackets are closed; every layer-1 bracket end was confirmed at 1.25 µs. The engine is optimistic in every case: it calls points STABLE that PSIM shows UNSTABLE, so the true critical k_X lies above the predicted one and every case FAILS the pass test.
+
+| Layer | k_m | Predicted critical k_X (engine) | PSIM bracket | PSIM critical k_X | Shift | Pass width | Verdict | Register |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 0.3205 | [0.39663, 0.40865] | 0.4026 | +25.6 % | ±4.0 % | FAIL | D-149, D-150 |
+| 1 | 2 | 0.4285 | [0.594544, 0.610613] | 0.6026 | +40.6 % | ±3.4 % | FAIL | D-154, D-155 |
+| 1 | 4 | 0.5295 | MARGINAL at the cap 0.9 | 0.9 (at the cap) | ≥ +70 % | ±2.9 % | FAIL | D-153, D-157 |
+| 2 (with $L_c$) | 1 | 0.1275 | [0.286875, 0.315563] | 0.3012 | +136 % | ±34 % | FAIL | D-156 |
+
+- **Cause (layer 1):** the quasi-static network (A1). The offline A1A4 model (§3, `tools/a1_network_dynamics.py`) reproduced every layer-1 boundary point at k_m 1, 2 and 4 within 0.23 s⁻¹ (boundary points within 0.07), against 2–13 s⁻¹ for the engine.
+- **Layer 2:** the PSIM boundary lies below the layer-1 one (0.301 against 0.403), the predicted direction of $L_c$, but $L_c$ moves it by about half of what the engine predicts (−0.10 against −0.19 in k_X).
+- **Files:** sheets and parameter files `out/boundary/<run_id>/`; PSIM exports `out/results_boundary/<run_id>.txt` (moved there from `out/results_layer2/` on 2026-12-07; register rows before D-158 cite the old folder); records `records/<run_id>_*.mgrun.json`; all git-ignored. Fits: layer 1 `python -m m5 eig records/<run_id>_M4a.mgrun.json out/results_boundary/<run_id>.txt 1 f_INV1 LO HI`; layer 2 `python diagnostics/boundary_l2_fit.py <run_id> [LO-HI ...]` (one-cycle mean, LIM check). Both from `validation/` with `uv run --project ../backend`.
 ## 1. Run log (each prediction written before its run)
 
 ### BT-1 — layer 1, k_m 1, k_X 0.2564 (0.8 × critical; `BT_km1_kx0p2564`, written 2026-12-07)
@@ -33,7 +48,7 @@ The required layer-2 start bracket (D-138 `layer_2_scope`), run in parallel.
 - **Reading:** BT-L2b stable rejects the plain engine's verdict at that point and supports the $L_c$ attribution (cause (4)); both unstable says $L_c$ does not account for the shift.
 - **Risk:** σ ≈ ±0.9 s⁻¹ moves the amplitude by about 2.5 × over 1 s, near the PWM ripple level seen in tier C (0.015 mHz rms on f). An untrusted fit is reported as undetermined (D-138).
 
-### BT-1, BT-2 outcome (exports `out/results_layer2/BT_km1_kx0p2564.txt`, `…0p3846.txt`, fitted 2026-12-07)
+### BT-1, BT-2 outcome (exports `out/results_boundary/BT_km1_kx0p2564.txt`, `…0p3846.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both runs reach 3.0 s, every column finite, no collapse: the test continues. BT-1 fails the pre-step rule (f_INV1 42 mHz off f0 at 0.9–1.0 s) because the mode grows from the start-up, ×1.84 per 0.1 s from 0.2 s, and settles into a bounded oscillation of about 5 Hz peak-to-peak from 1.6 s (no limiter in layer 1). The prediction's fallback applies: the fit window moves to the clear growth, 0.2–1.2 s.
 - **BT-1** (`m5 eig … f_INV1 0.2 1.2`): σ **+6.11 s⁻¹**, 9.88 Hz, ζ −0.098, R² 0.9999, SNR 99, trusted. Engine +2.84, 9.80 Hz. **Verdict UNSTABLE, as predicted.** The 1.5–3.0 s window of the prediction fits the bounded oscillation (σ ≈ 0, 7.4 Hz) and is not used.
@@ -54,7 +69,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - In between: reported as partial.
 - **Prediction:** σ moves by less than 0.5 s⁻¹. F2 showed the delay scales with Δt, but a 2.5 µs delay is 0.01° of phase at 9 Hz, too small for a 3 s⁻¹ shift.
 
-### BT-3, BT-2r outcome (exports `out/results_layer2/BT_km1_kx0p5769.txt`, `…0p3846_dt1p25us.txt`, fitted 2026-12-07)
+### BT-3, BT-2r outcome (exports `out/results_boundary/BT_km1_kx0p5769.txt`, `…0p3846_dt1p25us.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both runs reach 3.0 s, every column finite. BT-2r is a separate run (own `.smv`, 12 min at 1.25 µs; the export differs from BT-2's from line 2).
 - **BT-2r** (`m5 eig … f_INV1 1.0 3.0`): σ **+0.590 s⁻¹**, 9.11 Hz, R² 0.999998, SNR 664, trusted; 1.2–3.0 s +0.589, 0.1–0.95 s +0.593. BT-2 gave +0.59: σ moves by less than 0.001 s⁻¹. **Reading rule: the time step is not the cause**, as predicted. The bisection stays at 2.5 µs; the protocol's 1.25 µs rerun of the final bracket stays as planned.
@@ -65,7 +80,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-4: STABLE** (σ near −2.3 s⁻¹ with the offset interpolated at +2.1).
   - **Prediction BT-5: STABLE** (σ near −1.0 s⁻¹ with the offset interpolated at +2.4).
 
-### BT-4, BT-5 outcome (exports `out/results_layer2/BT_km1_kx0p4808.txt`, `…0p4327.txt`, fitted 2026-12-07)
+### BT-4, BT-5 outcome (exports `out/results_boundary/BT_km1_kx0p4808.txt`, `…0p4327.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both reach 3.0 s, every column finite; pre-step f_INV1 peak-to-peak 0.024 and 0.083 mHz (0.9–1.0 s).
 - **BT-4** k_X 0.4808 (`m5 eig … f_INV1 1.0 3.0`): σ **−2.30 s⁻¹**, 8.55 Hz, R² 0.999998, SNR 725, trusted; 1.2–3.0 s −2.22, 0.1–0.95 s −2.22. Engine −4.42. **Verdict STABLE, as predicted** (predicted σ near −2.3).
@@ -76,7 +91,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-6: STABLE**, σ near −0.2 s⁻¹ (offset interpolated +2.61). Close to the −0.1 deadband: MARGINAL is possible and counts as the boundary.
   - **Prediction BT-7: UNSTABLE**, σ near +0.2 s⁻¹ (offset interpolated +2.68). Close to the +0.1 deadband: MARGINAL is possible.
 
-### BT-L2a, BT-L2b outcome (exports `out/results_layer2/BTL2_km1_kx0p1020.txt`, `…0p1530.txt`, fitted 2026-12-07)
+### BT-L2a, BT-L2b outcome (exports `out/results_boundary/BTL2_km1_kx0p1020.txt`, `…0p1530.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both reach 3.0 s, every column finite; run time about 2 h 10 min each (two in parallel). The one-cycle mean of f_INV1 grows from the 0.3 s aid release: peak-to-peak 0.30 → 14 → 332 mHz over 0.3–0.4, 0.8–0.9, 1.2–1.3 s (L2a); 0.10 → 1.5 → 11.5 mHz (L2b). First LIM at **1.28 s** (L2a) and **1.91 s** (L2b), so both points are out of scope for STABLE; the growth window ends at the first LIM (D-138).
 - **Fit:** one-cycle mean (D-135 K444), 2.5 ms grid, matrix pencil, policy v3 layer 2; a scratch script calls `layer2_onecycle.one_cycle` and `m5.compare.eig`, since `m5 eig` itself does not filter.
@@ -87,7 +102,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-L2c: UNSTABLE**, σ near +2 s⁻¹ (offset shrinking with k_X as in layer 1, about +5 here).
   - **Prediction BT-L2d: STABLE**, σ near −1.5 s⁻¹ (offset about +3.5), below the layer-1 PSIM bracket [0.3846, 0.4327] as the predicted direction (layer-2 critical below layer 1) requires.
 
-### BT-L2c, BT-L2d outcome (exports `out/results_layer2/BTL2_km1_kx0p2295.txt`, `…0p3443.txt`, fitted 2026-12-07)
+### BT-L2c, BT-L2d outcome (exports `out/results_boundary/BTL2_km1_kx0p2295.txt`, `…0p3443.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both reach 3.0 s, every column finite, about 2 h each (in parallel). LIM_INV1 = 1 only at the 0.5 ms start-up sample in both (as TS-01, `RESULTS_LAYER2.md` tier D, accepted there), none after; LIM_INV2 = 0 throughout. Fits on the one-cycle mean, same script as BT-L2a/b.
 - **BT-L2c** k_X 0.2295: the mode grows from the step to the end (one-cycle peak-to-peak 0.23 → 1.6 → 4.3 mHz over 1.2–1.3, 2.0–2.1, 2.5–2.6 s), no LIM. 1.05–2.90 s: σ **+2.12 s⁻¹**, 8.55 Hz, R² 0.99999, SNR 260, trusted; 1.05–2.0 s +2.14. Engine with $L_c$ −2.86. **Verdict UNSTABLE, as predicted** (σ near +2).
@@ -98,7 +113,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-L2e: UNSTABLE**, σ near +0.45 s⁻¹ (offset interpolated +4.5).
   - **Prediction BT-L2f: STABLE**, σ near −0.3 s⁻¹ (offset interpolated +4.25). Both near the ±0.1 deadband; MARGINAL is possible and counts as the boundary.
 
-### BT-6, BT-7 outcome (exports `out/results_layer2/BT_km1_kx0p4087.txt`, `…0p3966.txt`, fitted 2026-12-07)
+### BT-6, BT-7 outcome (exports `out/results_boundary/BT_km1_kx0p4087.txt`, `…0p3966.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both reach 3.0 s, every column finite.
 - **BT-6** k_X 0.40865 (`m5 eig … f_INV1 1.0 3.0`): σ **−0.207 s⁻¹**, 8.96 Hz, R² 0.999997, SNR 603, trusted; 1.2–3.0 s −0.209, 0.1–0.95 s −0.205. Engine −2.82. **Verdict STABLE, as predicted** (σ near −0.2).
@@ -107,7 +122,7 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 - **Bisection closed (D-138):** bracket [0.39663, 0.40865], (hi − lo)/mid 2.99 % ≤ 5 %. **PSIM critical k_X 0.4026** (bracket mid) against the predicted 0.3205 (bracket [0.320, 0.321]): shift **+25.6 %**, pass half-width ±4.0 % → **layer 1, k_m 1: FAIL** (engine optimistic; cause A1).
 - **Next (D-135 K445):** the two final bracket ends rerun once at 1.25 µs, print 400, 3 s: `out/boundary/BT_km1_kx0p3966_dt1p25us`, `…0p4087_dt1p25us` (params and sheet copied unchanged). **Prediction:** σ moves by less than 0.01 s⁻¹ and both verdicts stay (BT-2r moved < 0.001 at 1.25 µs), so the critical k_X stays 0.4026.
 
-### BT-6r, BT-7r outcome — final bracket ends at 1.25 µs (exports `out/results_layer2/BT_km1_kx0p4087_dt1p25us.txt`, `…0p3966_dt1p25us.txt`, fitted 2026-12-07)
+### BT-6r, BT-7r outcome — final bracket ends at 1.25 µs (exports `out/results_boundary/BT_km1_kx0p4087_dt1p25us.txt`, `…0p3966_dt1p25us.txt`, fitted 2026-12-07)
 
 - **Feasibility:** both reach 3.0 s, every column finite; separate runs (exports differ from BT-6 and BT-7).
 - **BT-6r** k_X 0.40865: σ **−0.2068 s⁻¹**, 8.963 Hz, R² 0.999997, SNR 602, trusted (BT-6 −0.2066); 1.2–3.0 s −0.2088, 0.1–0.95 s −0.2055. **STABLE.**
@@ -132,7 +147,7 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **Expected outcome:** k_m 2: PSIM boundary in [0.5142, 0.7713], A1A4 crossing about 0.66 (linear between the two A1A4 values), against the predicted 0.4285: shift about +50 %, FAIL. k_m 4: PSIM boundary at or above the cap; a MARGINAL or UNSTABLE BT4-3 reports "critical k_X at or above the cap 0.9" (D-138), FAIL. The engine's optimism grows with k_m (quasi-static error larger at the faster droop modes, 12–16 Hz).
 - **Risk:** the A1A4 values at k_m 2 and 4 are outside the range where the diagnostic was checked (k_m 1, 6–10 Hz); BT2-1 had a solver warning. The engine verdicts stay the frozen D-138 reference.
 
-### k_m 2 start and widening outcome (exports `out/results_layer2/BT_km2_kx0p3428.txt`, `…0p5142`, `…0p7713`, `…0p9000`, fitted 2026-12-07)
+### k_m 2 start and widening outcome (exports `out/results_boundary/BT_km2_kx0p3428.txt`, `…0p5142`, `…0p7713`, `…0p9000`, fitted 2026-12-07)
 
 - **Feasibility:** all four reach 3.0 s, every column finite. BT2-1 grows from the start-up and saturates into a bounded oscillation from about 0.9 s (8.3 Hz peak-to-peak, as BT-1), so its window is the clear growth 0.1–0.6 s (prediction's fallback, as BT-1).
 
@@ -155,9 +170,9 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 | BT2-6 | 0.610613 | mid of [0.578475, 0.64275] | −4.41 | −0.13, 11.01 | STABLE (near the −0.1 deadband; MARGINAL possible) |
 | BT2-7 | 0.594544 | mid of [0.578475, 0.610613] | −4.13 | +0.28, 11.11 | UNSTABLE |
 
-  Folders `out/boundary/BT_km2_kx0p6428`, `…0p5785`, `…0p6106`, `…0p5945` (spare `…0p6267`, A1A4 −0.53, for a deviating path). Each run counts only if the halving reaches it; a verdict off the expected path drops the later points and a new mid is made. Expected end: bracket [0.5945, 0.6106] (2.7 %), **PSIM critical k_X about 0.603, shift about +41 %**.
+  Folders `out/boundary/BT_km2_kx0p6428`, `…0p5785`, `…0p6106`, `…0p5945` (spare `…0p6267`, A1A4 −0.53, for a deviating path; not needed, never run, sheet removed 2026-12-07). Each run counts only if the halving reaches it; a verdict off the expected path drops the later points and a new mid is made. Expected end: bracket [0.5945, 0.6106] (2.7 %), **PSIM critical k_X about 0.603, shift about +41 %**.
 
-### k_m 4 start and widening outcome (exports `out/results_layer2/BT_km4_kx0p4236.txt`, `…0p6354`, `…0p9000`, fitted 2026-12-07)
+### k_m 4 start and widening outcome (exports `out/results_boundary/BT_km4_kx0p4236.txt`, `…0p6354`, `…0p9000`, fitted 2026-12-07)
 
 - **Feasibility:** all three reach 3.0 s, every column finite. BT4-1 grows from the start-up and saturates into a bounded oscillation from about 0.5 s; BT4-2 grows from the start-up and saturates from about 1.25 s. Their windows are the clear growth before saturation (prediction's fallback, as BT-1 and BT2-1). BT4-3 stays at the 1–2 mHz peak-to-peak level after the step.
 
@@ -172,7 +187,7 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **Bisection closed (D-138):** start ends both UNSTABLE, so the upper side was widened once to the cap (0.9531 > k_x_cap 0.9); the cap point is MARGINAL, which counts as the boundary. **PSIM critical k_X at the cap, 0.9** (σ slightly positive, so the true crossing is at or just above it), against the predicted 0.5295 (bracket [0.529, 0.530]): shift **≥ +70 %**, pass half-width ±2.9 % → **layer 1, k_m 4: FAIL** (engine optimistic; cause A1). No halving runs are needed at k_m 4.
 - **Next (D-135 K445, user request 2026-12-07):** the cap point reruns once at 1.25 µs, print 400, 3 s: `out/boundary/BT_km4_kx0p9000_dt1p25us` (params and sheet copied unchanged). **Prediction (written before the run):** σ moves by less than 0.01 s⁻¹ (k_m 1 and k_m 2 reruns moved < 0.001) and stays in the ±0.1 deadband (BT4-3 +0.072), so BT4-3r is MARGINAL and the k_m 4 result (critical k_X at the cap 0.9, FAIL) stands. A move above +0.1 would make it UNSTABLE: then "critical k_X above the cap" (D-138), still FAIL.
 
-### k_m 2 halving outcome (exports `out/results_layer2/BT_km2_kx0p6428.txt`, `…0p5785`, `…0p6106`, `…0p5945`, fitted 2026-12-07)
+### k_m 2 halving outcome (exports `out/results_boundary/BT_km2_kx0p6428.txt`, `…0p5785`, `…0p6106`, `…0p5945`, fitted 2026-12-07)
 
 - **Feasibility:** all four reach 3.0 s, every column finite, no saturation; windows from the step to the end (1.0–3.0 s).
 
@@ -188,22 +203,22 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **Bisection closed (D-138):** bracket [0.594544, 0.610613], (hi − lo)/mid 2.67 % ≤ 5 %. **PSIM critical k_X 0.6026** (bracket mid) against the predicted 0.4285 (bracket [0.428, 0.429]): shift **+40.6 %**, pass half-width ±3.4 % → **layer 1, k_m 2: FAIL** (engine optimistic; cause A1).
 - **Next (D-135 K445):** the two final bracket ends rerun once at 1.25 µs, print 400, 3 s: `out/boundary/BT_km2_kx0p5945_dt1p25us`, `…0p6106_dt1p25us` (params and sheet copied unchanged; user request 2026-12-07). **Prediction (written before the runs):** σ moves by less than 0.01 s⁻¹ and both verdicts stay (BT-6r/7r moved < 0.001 at k_m 1), so the critical k_X stays 0.6026. BT2-6r (−0.134) is the closer one to the −0.1 deadband: a move of +0.034 would make it MARGINAL, which counts as the boundary: critical k_X 0.6106 (+1.3 %), the k_m 2 verdict unchanged (FAIL).
 
-### BT2-6r, BT2-7r outcome — k_m 2 final bracket ends at 1.25 µs (exports `out/results_layer2/BT_km2_kx0p6106_dt1p25us.txt`, `…0p5945_dt1p25us.txt`, fitted 2026-12-07)
+### BT2-6r, BT2-7r outcome — k_m 2 final bracket ends at 1.25 µs (exports `out/results_boundary/BT_km2_kx0p6106_dt1p25us.txt`, `…0p5945_dt1p25us.txt`, fitted 2026-12-07)
 
 - Both reach 3.0 s, 6000 samples, every column finite.
 - **BT2-6r** k_X 0.610613: σ **−0.1337 s⁻¹**, 11.007 Hz, R² 0.999999, SNR 940, trusted (BT2-6 −0.1338); 1.2–3.0 s −0.1352, 0.1–0.95 s −0.1331. **STABLE.**
 - **BT2-7r** k_X 0.594544: σ **+0.2825 s⁻¹**, 11.102 Hz, R² 0.999999, SNR 956, trusted (BT2-7 +0.2825); 1.2–3.0 s +0.2820, 0.1–0.95 s +0.2842. **UNSTABLE.**
 - As predicted: σ moved by less than 0.0002 s⁻¹, both verdicts stay. **Final k_m 2 bracket [0.594544, 0.610613] unchanged; PSIM critical k_X 0.6026, +40.6 %, FAIL.**
 
-### BT-L2e, BT-L2f outcome (exports `out/results_layer2/BTL2_km1_kx0p2869.txt`, `…0p3156.txt`, fitted 2026-12-07)
+### BT-L2e, BT-L2f outcome (exports `out/results_boundary/BTL2_km1_kx0p2869.txt`, `…0p3156.txt`, fitted 2026-12-07)
 
-- **Feasibility:** both reach 3.0 s, every column finite. LIM_INV1 = LIM_INV2 = 0 throughout, the start-up sample included. Fits on the one-cycle mean, same script as BT-L2a–d.
+- **Feasibility:** both reach 3.0 s, every column finite. LIM_INV1 = LIM_INV2 = 0 throughout, the start-up sample included. Fits on the one-cycle mean, same script as BT-L2a–d (now `diagnostics/boundary_l2_fit.py`).
 - **BT-L2e** k_X 0.286875: the mode grows slowly from the step to the end (one-cycle peak-to-peak 0.14 → 0.17 → 0.18 mHz at 1.5, 2.0, 2.5 s; about four times the PWM ripple floor seen at BT-L2d/f). 1.05–2.90 s: σ **+0.229 s⁻¹**, 8.29 Hz, R² 0.99964, SNR 52, trusted. Every other trusted window positive: 1.05–2.0 s +0.200, 1.05–1.5 s +0.161, 1.05–2.5 s +0.279, 1.1–2.9 s +0.256, 1.2–2.9 s +0.256, 1.5–2.9 s +0.282. Engine with $L_c$ −4.04. **Verdict UNSTABLE, as predicted** (σ near +0.45).
 - **BT-L2f** k_X 0.315563: the step response decays to the ripple floor (one-cycle peak-to-peak 0.17 mHz at 0.9–1.0 s, 0.057 at 1.2–1.3 s, then 0.03–0.04 mHz to the end, the pre-step level). 1.05–2.90 s: σ **−0.517 s⁻¹**, 8.28 Hz, R² 0.99961, SNR 51, trusted. Trusted windows −0.29 to −1.75 (1.05–1.5 s −0.291, 1.05–2.0 s −1.746, 1.05–2.5 s −0.780, 1.1–2.9 s −0.468), all below −0.1; windows from 1.2 s on sit on the floor and fail the trust rule. Engine with $L_c$ −4.54. **Verdict STABLE, as predicted** (σ near −0.3). As at BT-L2d, the σ value rests on the first 0.2–0.3 s after the step and is not resolved better than the sign.
 - **Offset** PSIM − engine with $L_c$: +4.27 and +4.02 s⁻¹, on the falling trend of BT-L2a–d (+6.55, +5.95, +4.98, +4.00).
 - **Bisection closed (D-138):** bracket [0.286875, 0.315563], (hi − lo)/mid 9.52 % ≤ 10 %. **Layer-2 PSIM critical k_X 0.3012** (bracket mid) against the engine-with-$L_c$ prediction 0.1275 (bracket [0.127, 0.128]): shift **+136 %**, pass half-width ±34 % → **layer 2, k_m 1: FAIL** (engine optimistic). The layer-2 boundary lies below the layer-1 one (0.4026), the predicted direction of $L_c$.
 
-### BT4-3r outcome — k_m 4 cap point at 1.25 µs (export `out/results_layer2/BT_km4_kx0p9000_dt1p25us.txt`, fitted 2026-12-07)
+### BT4-3r outcome — k_m 4 cap point at 1.25 µs (export `out/results_boundary/BT_km4_kx0p9000_dt1p25us.txt`, fitted 2026-12-07)
 
 - Reaches 3.0 s, 6000 samples, every column finite.
 - k_X 0.9: σ **+0.0718 s⁻¹**, 13.519 Hz, R² 1.0, SNR 1574, trusted (BT4-3 +0.0718); 1.0–2.0 s +0.0707, 1.2–3.0 s +0.0722, 0.1–0.95 s +0.0709. **MARGINAL**, as predicted (Δσ < 0.0001). The k_m 4 result stands: critical k_X at the cap 0.9, FAIL.
@@ -222,6 +237,17 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 | BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted; A1 check met |
 | BT-6r | 1 (1.25 µs) | 1 | 0.40865 | STABLE, σ within 0.01 of BT-6 | −0.207, 8.96 (1.0–3.0 s) | STABLE, as predicted (Δσ 0.0003) |
 | BT-7r | 1 (1.25 µs) | 1 | 0.39663 | UNSTABLE, σ within 0.01 of BT-7 | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted (Δσ 0.0001) |
+| BT2-1 | 1 | 2 | 0.3428 | UNSTABLE (engine +3.49; A1A4 +10.0) | +10.01, 12.61 (0.1–0.6 s) | UNSTABLE, as predicted |
+| BT2-2 | 1 | 2 | 0.5142 | engine STABLE (−2.47); A1A4 UNSTABLE (+2.69) | +2.69, 11.59 (1.0–3.0 s) | UNSTABLE, engine mismatch |
+| BT2-3 | 1 | 2 | 0.7713 | STABLE (engine −6.43; A1A4 −3.36) | −3.43, 10.14 (1.0–3.0 s) | STABLE, as predicted |
+| BT2-spare | 1 | 2 | 0.9000 | STABLE (engine −7.42; A1A4 −5.04) | −5.22, 9.52 (1.0–3.0 s) | STABLE (not needed by the protocol) |
+| BT2-4 | 1 | 2 | 0.64275 | STABLE (engine −4.91; A1A4 −0.91) | −0.911, 10.82 (1.0–3.0 s) | STABLE, as predicted |
+| BT2-5 | 1 | 2 | 0.578475 | engine STABLE (−3.84); A1A4 UNSTABLE (+0.72) | +0.720, 11.20 (1.0–3.0 s) | UNSTABLE, engine mismatch |
+| BT2-6 | 1 | 2 | 0.610613 | STABLE (engine −4.41; A1A4 −0.13) | −0.134, 11.01 (1.0–3.0 s) | STABLE, as predicted |
+| BT2-7 | 1 | 2 | 0.594544 | engine STABLE (−4.13); A1A4 UNSTABLE (+0.28) | +0.283, 11.10 (1.0–3.0 s) | UNSTABLE, engine mismatch |
+| BT4-1 | 1 | 4 | 0.4236 | UNSTABLE (engine +4.15; A1A4 +17.1) | +17.17, 16.34 (0.1–0.4 s) | UNSTABLE, as predicted |
+| BT4-2 | 1 | 4 | 0.6354 | engine STABLE (−2.77); A1A4 UNSTABLE (+7.47) | +7.47, 15.11 (0.1–0.95 s) | UNSTABLE, engine mismatch |
+| BT4-3 | 1 | 4 | 0.9000 | engine STABLE (−6.47); A1A4 MARGINAL (+0.07) | +0.072, 13.52 (1.0–3.0 s) | MARGINAL, engine mismatch |
 | BT2-7r | 1 (1.25 µs) | 2 | 0.594544 | UNSTABLE, σ within 0.01 of BT2-7 (+0.283) | +0.283, 11.10 (1.0–3.0 s) | UNSTABLE, as predicted (Δσ < 0.0001) |
 | BT2-6r | 1 (1.25 µs) | 2 | 0.610613 | STABLE, σ within 0.01 of BT2-6 (−0.134) | −0.134, 11.01 (1.0–3.0 s) | STABLE, as predicted (Δσ 0.0001) |
 | BT4-3r | 1 (1.25 µs) | 4 | 0.9000 | MARGINAL, σ within 0.01 of BT4-3 (+0.072) | +0.072, 13.52 (1.0–3.0 s) | MARGINAL, as predicted (Δσ < 0.0001) |
