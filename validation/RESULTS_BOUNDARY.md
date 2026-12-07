@@ -87,6 +87,17 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-L2c: UNSTABLE**, σ near +2 s⁻¹ (offset shrinking with k_X as in layer 1, about +5 here).
   - **Prediction BT-L2d: STABLE**, σ near −1.5 s⁻¹ (offset about +3.5), below the layer-1 PSIM bracket [0.3846, 0.4327] as the predicted direction (layer-2 critical below layer 1) requires.
 
+### BT-L2c, BT-L2d outcome (exports `out/results_layer2/BTL2_km1_kx0p2295.txt`, `…0p3443.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both reach 3.0 s, every column finite, about 2 h each (in parallel). LIM_INV1 = 1 only at the 0.5 ms start-up sample in both (as TS-01, `RESULTS_LAYER2.md` tier D, accepted there), none after; LIM_INV2 = 0 throughout. Fits on the one-cycle mean, same script as BT-L2a/b.
+- **BT-L2c** k_X 0.2295: the mode grows from the step to the end (one-cycle peak-to-peak 0.23 → 1.6 → 4.3 mHz over 1.2–1.3, 2.0–2.1, 2.5–2.6 s), no LIM. 1.05–2.90 s: σ **+2.12 s⁻¹**, 8.55 Hz, R² 0.99999, SNR 260, trusted; 1.05–2.0 s +2.14. Engine with $L_c$ −2.86. **Verdict UNSTABLE, as predicted** (σ near +2).
+- **BT-L2d** k_X 0.34425: the step response decays to the PWM ripple floor (detrended peak-to-peak 0.70 mHz at 1.05–1.30 s, then 0.02–0.04 mHz to the end, no growth). 1.05–2.90 s: σ **−0.99 s⁻¹**, 8.17 Hz, R² 0.99967, SNR 55, trusted; 1.10–2.90 s −1.14 (SNR 20); 1.05–2.50 s −0.80 (SNR 60). Windows starting at 1.2 s or later sit on the ripple floor and fail the trust rule. Engine with $L_c$ −4.99. **Verdict STABLE, as predicted** (σ near −1.5); the σ value rests on the first 0.25 s after the step.
+- **Offset** PSIM − engine with $L_c$: +6.55, +5.95, +4.98, +4.00 s⁻¹ at k_X 0.102, 0.153, 0.2295, 0.34425: falling with k_X, as in layer 1, about 1.7–2.7 × the layer-1 offset.
+- **Bracket:** [0.2295, 0.34425], (hi − lo)/mid 40 % > 10 %. The layer-2 PSIM boundary lies below the layer-1 PSIM bracket [0.3846, 0.4327], the predicted direction, but far above the engine-with-$L_c$ prediction [0.127, 0.128] (pass width ±34 %): **layer 2 at k_m 1 FAILS** the D-138 pass test whatever the halving gives (engine optimistic). Linear interpolation puts σ = 0 near k_X 0.308.
+- **Next (D-138 halving, stop at 10 %):** BT-L2e at the mid k_X 0.286875 (`out/boundary/BTL2_km1_kx0p2869`, engine with $L_c$ σ −4.04 s⁻¹), in parallel with BT-L2f at k_X 0.315563 (`…0p3156`, engine with $L_c$ σ −4.54 s⁻¹), the next mid if BT-L2e is UNSTABLE; if BT-L2e is STABLE, BT-L2f is dropped and the next point is 0.258188. With BT-L2e UNSTABLE and BT-L2f either way the bracket reaches 9.5 % and the halving stops; the third case needs one more run.
+  - **Prediction BT-L2e: UNSTABLE**, σ near +0.45 s⁻¹ (offset interpolated +4.5).
+  - **Prediction BT-L2f: STABLE**, σ near −0.3 s⁻¹ (offset interpolated +4.25). Both near the ±0.1 deadband; MARGINAL is possible and counts as the boundary.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -101,8 +112,10 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 | BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | +7.48, 9.02 (0.55–1.25 s, to first LIM) | UNSTABLE, as predicted |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
-| BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | pending | pending |
-| BT-L2d | 2 | 1 | 0.34425 | STABLE (engine with $L_c$ −4.99; PSIM σ near −1.5) | pending | pending |
+| BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | +2.12, 8.55 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
+| BT-L2d | 2 | 1 | 0.34425 | STABLE (engine with $L_c$ −4.99; PSIM σ near −1.5) | −0.99, 8.17 (1.05–2.90 s; LIM only at the start-up sample) | STABLE, as predicted |
+| BT-L2e | 2 | 1 | 0.286875 | UNSTABLE (engine with $L_c$ −4.04; PSIM σ near +0.45) | pending | pending |
+| BT-L2f | 2 | 1 | 0.315563 | STABLE (engine with $L_c$ −4.54; PSIM σ near −0.3) | pending | pending |
 
 ## 3. Cause of the layer-1 shift: offline A1 diagnostic (D-146)
 
