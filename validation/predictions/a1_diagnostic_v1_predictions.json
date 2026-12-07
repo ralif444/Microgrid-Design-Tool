@@ -1,0 +1,25 @@
+{
+  "frozen": "2026-12-07, before the BT-6 and BT-7 PSIM runs (rule: a1_diagnostic_v1.json out_of_sample)",
+  "tool_commit": "a24f00a plus the equilibrium residual test",
+  "variant": "A1A4",
+  "predictions": [
+    {
+      "point": "BT-6",
+      "record": "BT_km1_kx0p4087_M1.mgrun.json",
+      "k_x": 0.40865,
+      "sigma_per_s": -0.206,
+      "freq_hz": 8.965,
+      "verdict": "STABLE",
+      "band_per_s": 0.5
+    },
+    {
+      "point": "BT-7",
+      "record": "BT_km1_kx0p3966_M1.mgrun.json",
+      "k_x": 0.39663,
+      "sigma_per_s": 0.184,
+      "freq_hz": 9.038,
+      "verdict": "UNSTABLE",
+      "band_per_s": 0.5
+    }
+  ]
+}

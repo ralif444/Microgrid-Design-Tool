@@ -134,9 +134,10 @@ class Model:
             z = np.concatenate((z0[:1], u[:-1]))
             return self.rhs(z, u[-1])
 
-        u, info, ok, msg = fsolve(fun, np.concatenate((z0[1:], [self.w_c])), full_output=True, xtol=1e-13)
-        if ok != 1:
-            raise RuntimeError(msg)
+        u = fsolve(fun, np.concatenate((z0[1:], [self.w_c])), xtol=1e-13)
+        res = float(np.max(np.abs(fun(u))))
+        if not res < 1e-6:  # W, VAR, V and A rows: far below any compared quantity
+            raise RuntimeError(f"no equilibrium: residual {res:.3g}")
         return np.concatenate((z0[:1], u[:-1])), float(u[-1])
 
     def eigenvalues(self):
