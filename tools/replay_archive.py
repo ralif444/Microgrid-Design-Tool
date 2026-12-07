@@ -52,7 +52,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     args = [str(Path(a).resolve()) for a in argv]
-    return subprocess.call([uv(), "run", "--project", str(BACKEND), "python", __file__, "--inner", *args], cwd=BACKEND)
+    return subprocess.call([uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *args], cwd=BACKEND)
 
 
 if __name__ == "__main__":

@@ -15,6 +15,7 @@ import json
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from _common import BACKEND, ROOT, uv
 
@@ -90,7 +91,7 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner(int(argv[1]))
     repeats = argv[0] if argv else "10"
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", __file__, "--inner", repeats]
+    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", repeats]
     return subprocess.call(cmd, cwd=BACKEND)
 
 
