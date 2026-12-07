@@ -65,6 +65,17 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - **Prediction BT-4: STABLE** (σ near −2.3 s⁻¹ with the offset interpolated at +2.1).
   - **Prediction BT-5: STABLE** (σ near −1.0 s⁻¹ with the offset interpolated at +2.4).
 
+### BT-4, BT-5 outcome (exports `out/results_layer2/BT_km1_kx0p4808.txt`, `…0p4327.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both reach 3.0 s, every column finite; pre-step f_INV1 peak-to-peak 0.024 and 0.083 mHz (0.9–1.0 s).
+- **BT-4** k_X 0.4808 (`m5 eig … f_INV1 1.0 3.0`): σ **−2.30 s⁻¹**, 8.55 Hz, R² 0.999998, SNR 725, trusted; 1.2–3.0 s −2.22, 0.1–0.95 s −2.22. Engine −4.42. **Verdict STABLE, as predicted** (predicted σ near −2.3).
+- **BT-5** k_X 0.4327: σ **−0.94 s⁻¹**, 8.82 Hz, R² 0.999998, SNR 638, trusted; 1.2–3.0 s −0.94, 0.1–0.95 s −0.94. Engine −3.41. **Verdict STABLE, as predicted** (predicted σ near −1.0).
+- **Offset** PSIM − engine: +3.27, +2.75, +2.47, +2.11, +1.49 s⁻¹ at k_X 0.2564, 0.3846, 0.4327, 0.4808, 0.5769, falling steadily with k_X.
+- **Bracket:** [0.3846, 0.4327], (hi − lo)/mid 11.8 % > 5 %: two more halvings. Linear interpolation of σ between BT-2 and BT-5 puts σ = 0 near k_X 0.403.
+- **Next:** BT-6 at the mid k_X 0.40865 (`out/boundary/BT_km1_kx0p4087`, engine σ −2.82 s⁻¹, 8.75 Hz), in parallel with BT-7 at k_X 0.39663 (`…0p3966`, engine σ −2.50 s⁻¹, 8.82 Hz), the next mid if BT-6 is STABLE; if BT-6 is UNSTABLE, BT-7 is dropped and the next point is 0.42068. Either way the bracket then reaches 2.9–3.0 % and the bisection stops; the two final bracket ends are rerun once at 1.25 µs (D-135 K445).
+  - **Prediction BT-6: STABLE**, σ near −0.2 s⁻¹ (offset interpolated +2.61). Close to the −0.1 deadband: MARGINAL is possible and counts as the boundary.
+  - **Prediction BT-7: UNSTABLE**, σ near +0.2 s⁻¹ (offset interpolated +2.68). Close to the +0.1 deadband: MARGINAL is possible.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -73,7 +84,9 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 | BT-2 | 1 | 1 | 0.3846 | STABLE (−2.16, 8.90) | +0.59, 9.11 (1.0–3.0 s) | UNSTABLE, mismatch |
 | BT-3 | 1 | 1 | 0.5769 | STABLE (−5.91, 7.77) | −4.42, 8.05 (1.0–3.0 s) | STABLE, as predicted |
 | BT-2r | 1 (1.25 µs) | 1 | 0.3846 | σ moves < 0.5 | +0.59, 9.11 (1.0–3.0 s) | diagnostic: time step not the cause |
-| BT-4 | 1 | 1 | 0.4808 | STABLE (−4.42, 8.30) | pending | pending |
-| BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | pending | pending |
+| BT-4 | 1 | 1 | 0.4808 | STABLE (−4.42, 8.30) | −2.30, 8.55 (1.0–3.0 s) | STABLE, as predicted |
+| BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | −0.94, 8.82 (1.0–3.0 s) | STABLE, as predicted |
+| BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2) | pending | pending |
+| BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |
