@@ -89,6 +89,7 @@ const FIELD_RULES: Record<string, Record<string, Check>> = {
   "power-flow": {},
   scenarios: {},
   report: {},
+  battery: {},
 };
 
 const DISTURBANCE_KINDS = ["LOAD_STEP", "LOAD_SCALING", "REFERENCE_STEP", "INVERTER_OUTAGE"];

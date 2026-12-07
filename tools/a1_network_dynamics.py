@@ -109,7 +109,11 @@ class Model:
         du = np.zeros(0, dtype=complex)
         if self.na:
             c, r, w1 = self.aid_c, self.aid_r, w[0]
-            i_load = i_load + (v_l - u) / r - (1j * w1 * c + w1**2 * c**2 * r) * v_l / (1 + (w1 * c * r) ** 2)
+            i_load = (
+                i_load
+                + (v_l - u) / r
+                - (1j * w1 * c + w1**2 * c**2 * r) * v_l / (1 + (w1 * c * r) ** 2)
+            )
             du = (v_l - u) / r - 1j * w_c * c * u
         bal = i_net[lb] + i_load
         return np.concatenate((w - w_c, (s_inv.real - pf) / self.tau_p, (s_inv.imag - qf) / self.tau_q,
@@ -123,7 +127,11 @@ class Model:
         pf = self.p_set + (self.w_set - self.w_c) / self.m
         qf = self.q_set + (self.v_set - np.abs(V[self.inv_bus])) / self.nq
         v_l = V[self.load_bus]
-        u = v_l / (1 + 1j * self.w_c * self.aid_c * self.aid_r) if self.na else np.zeros(0, dtype=complex)
+        u = (
+            v_l / (1 + 1j * self.w_c * self.aid_c * self.aid_r)
+            if self.na
+            else np.zeros(0, dtype=complex)
+        )
         return np.concatenate((th, pf, qf, i_l.real, i_l.imag, u.real, u.imag, v_l.real, v_l.imag))
 
     def equilibrium(self):
@@ -185,7 +193,9 @@ def check(path: Path) -> None:
     assert eng.size == qs.size and np.allclose(qs, eng, rtol=1e-5, atol=1e-6), (eng, qs)
     a1 = Model(net, w_nom, "A1")
     z, w_c = a1.equilibrium()
-    assert abs(w_c - a1.w_c) < 1e-9 and np.allclose(z, a1.m1_point(), atol=1e-6), "A1 equilibrium != M1"
+    assert abs(w_c - a1.w_c) < 1e-9 and np.allclose(z, a1.m1_point(), atol=1e-6), (
+        "A1 equilibrium != M1"
+    )
     print(f"ok  {path.name}: QS = M4a ({eng.size} eigenvalues), A1 + aid equilibrium = M1")
 
 
@@ -217,7 +227,16 @@ def main(argv: list[str]) -> int:
     from _common import BACKEND, uv
 
     args = [a if a.startswith("--") else str(Path(a).resolve()) for a in argv]
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *args]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+        *args,
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

@@ -45,7 +45,9 @@ def run(case: str, t_end: float) -> dict:
     ef = filtered(eng, grid)
     stop = pf["time"][-1] - 0.01  # filter edge
     e_grid = psim.until(eng, stop, psim.LAYER2_FROM_S)["time"]
-    ef_on = {"time": e_grid} | {k: np.interp(e_grid, ef["time"], v) for k, v in ef.items() if k != "time"}
+    ef_on = {"time": e_grid} | {
+        k: np.interp(e_grid, ef["time"], v) for k, v in ef.items() if k != "time"
+    }
     pol = compare.policy_for_layer(2)
     rows = compare.series(ef_on, pf, t0, pol, 2, rec["snapshot"]["nominal_voltage_kv"] * 1e3)
     w = e_grid >= t0

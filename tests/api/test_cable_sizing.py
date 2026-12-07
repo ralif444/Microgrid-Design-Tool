@@ -227,7 +227,8 @@ def test_fr_111_rerun_reproduces(cb: Cb) -> None:
 
 
 def test_p8_cb_leaves_the_m2_verdict_untouched(cb: Cb) -> None:
-    # Brief §2 #20: a supporting check never changes the M2 verdict, limiting constraints or margins.
+    # Brief §2 #20: a supporting check never changes the M2 verdict,
+    # limiting constraints or margins.
     ref = cb.m2_ref()
     before = copy.deepcopy(ref)
     r = cb.cb(depends_on=ref)["result"]
@@ -237,7 +238,8 @@ def test_p8_cb_leaves_the_m2_verdict_untouched(cb: Cb) -> None:
 
 
 def test_p8_no_cable_or_vendor_table_in_the_repo() -> None:
-    # Brief §2 #23: the app carries no PUIL or vendor table; only the FICTITIOUS test file is tracked.
+    # Brief §2 #23: the app carries no PUIL or vendor table;
+    # only the FICTITIOUS test file is tracked.
     import subprocess
 
     root = Path(__file__).parents[2]

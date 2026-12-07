@@ -64,7 +64,10 @@ def steady(
 
 
 def aid_effect(
-    a: dict[str, np.ndarray], b: dict[str, np.ndarray], names: list[str], policy: dict[str, Any],
+    a: dict[str, np.ndarray],
+    b: dict[str, np.ndarray],
+    names: list[str],
+    policy: dict[str, Any],
     layer: int,
 ) -> list[dict[str, Any]]:
     """D-121 (Doc 13 §10): one steady case run with two aid sizes. The aid's steady effect is the

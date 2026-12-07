@@ -16,6 +16,7 @@ bracket per λ: validation/parametric/km_lambda.json. No interpolation (manuscri
 
 from __future__ import annotations
 
+import itertools
 import json
 import subprocess
 import sys
@@ -38,7 +39,10 @@ def kx_axis(lo: float, hi: float, n: int) -> dict:
 
 
 def scaled(snap: dict, k: float) -> dict:
-    invs = [inv | {"frequency_droop_hz_per_kw": inv["frequency_droop_hz_per_kw"] * k} for inv in snap["inverters"]]
+    invs = [
+        inv | {"frequency_droop_hz_per_kw": inv["frequency_droop_hz_per_kw"] * k}
+        for inv in snap["inverters"]
+    ]
     return snap | {"inverters": invs}
 
 
@@ -48,12 +52,14 @@ def brackets(points: list[dict], by: str = "lambda", along: str = "k_m") -> list
     for v in sorted({p[by] for p in points}):
         row = sorted((p for p in points if p[by] == v), key=lambda p: p[along])
         z = [(p[along], p["zeta_min"]) for p in row if p["zeta_min"] is not None]
-        sign = [[a[0], b[0]] for a, b in zip(z, z[1:]) if (a[1] > 0) != (b[1] > 0)]
+        sign = [[a[0], b[0]] for a, b in itertools.pairwise(z) if (a[1] > 0) != (b[1] > 0)]
         out.append({by: v, f"zeta_min_sign_change_{along}": sign, "points_with_zeta": len(z)})
     return out
 
 
-def study(c, base_snap: dict, axis: dict = AXIS, key: str = "lambda", k_ms: list = K_M) -> tuple[list[dict], list[dict]]:
+def study(
+    c, base_snap: dict, axis: dict = AXIS, key: str = "lambda", k_ms: list = K_M
+) -> tuple[list[dict], list[dict]]:
     points, records = [], []
     for k in k_ms:
         snap = scaled(base_snap, k)
@@ -65,7 +71,9 @@ def study(c, base_snap: dict, axis: dict = AXIS, key: str = "lambda", k_ms: list
             "result_hash": rec["result_hash"], "result_payload": rec["result"]["payload"],
         }  # fmt: skip
         prm = {"axis": axis, "point_metrics": METRICS, "include_eigenvalues": False}
-        r = c.post("/api/analyses/M3b", json={**body, "parameters": prm, "depends_on": ref}).json()["run_record"]
+        r = c.post("/api/analyses/M3b", json={**body, "parameters": prm, "depends_on": ref}).json()[
+            "run_record"
+        ]
         assert r["result"]["status"] != "INPUT_INVALID", r["result"]["diagnostics"]
         records += [rec, r]
         for p in r["result"]["payload"]["points"]:
@@ -95,11 +103,15 @@ def inner() -> int:
     points, records = study(c, base)
     again = study(c, base)[1]
     assert len(points) == len(K_M) * AXIS["step_count"] == 729, len(points)
-    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in again], "result hashes differ on repeat"
+    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in again], (
+        "result hashes differ on repeat"
+    )
 
     RECORDS.mkdir(parents=True, exist_ok=True)
     for r in records:
-        (RECORDS / f"{r['record_id']}.mgrun.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+        (RECORDS / f"{r['record_id']}.mgrun.json").write_text(
+            json.dumps(r, indent=1), encoding="utf-8"
+        )
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps({
         "case": CASE, "engine": engine, "k_m": K_M, "axis": AXIS, "source": "manuscript Tabel 4.7; D-135",
@@ -108,11 +120,15 @@ def inner() -> int:
     }, indent=1), encoding="utf-8")  # fmt: skip
     print(f"engine {engine}: 729 points, hashes repeat; written {SUMMARY.relative_to(ROOT)}")
     for b in brackets(points)[::8]:
-        print(f"lambda {b['lambda']:.2f}: zeta_min sign change between k_m {b['zeta_min_sign_change_k_m']}")
+        print(
+            f"lambda {b['lambda']:.2f}: zeta_min sign change between k_m {b['zeta_min_sign_change_k_m']}"
+        )
     return 0
 
 
-def critical_kx(c, base: dict, k_ms: list = K_M, lo: float = 0.05, hi: float = 2.0, n: int = 40) -> tuple[list, list, list]:
+def critical_kx(
+    c, base: dict, k_ms: list = K_M, lo: float = 0.05, hi: float = 2.0, n: int = 40
+) -> tuple[list, list, list]:
     """Coarse k_X grid per k_m, then a 21-point grid inside each ζ_min sign-change bracket."""
     coarse, recs = study(c, base, kx_axis(lo, hi, n), "k_x", k_ms)
     fine, crit = [], []
@@ -122,7 +138,9 @@ def critical_kx(c, base: dict, k_ms: list = K_M, lo: float = 0.05, hi: float = 2
             fine += pts
             recs += r
             a = brackets(pts, by="k_m", along="k_x")[0]["zeta_min_sign_change_k_x"][0]
-            crit.append({"k_m": b["k_m"], "k_x_bracket": a, "resolution": round((a1 - a0) / 20, 10)})
+            crit.append(
+                {"k_m": b["k_m"], "k_x_bracket": a, "resolution": round((a1 - a0) / 20, 10)}
+            )
     return coarse + fine, recs, crit
 
 
@@ -138,7 +156,9 @@ def inner_kx() -> int:
     base = snapshot(CASE)
 
     points, records, crit = critical_kx(c, base)
-    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in critical_kx(c, base)[1]], "result hashes differ on repeat"
+    assert [r["result_hash"] for r in records] == [
+        r["result_hash"] for r in critical_kx(c, base)[1]
+    ], "result hashes differ on repeat"
     x0 = {r: next(ln for ln in base["lines"] if ln["id"] == r.split("/")[1]) for r in REACTORS}
     w = 2 * 3.141592653589793 * base["nominal_frequency_hz"]
     for cr in crit:  # reactor inductance at the bracket ends, for the PSIM sheets
@@ -147,7 +167,9 @@ def inner_kx() -> int:
 
     RECORDS.mkdir(parents=True, exist_ok=True)
     for r in records:
-        (RECORDS / f"{r['record_id']}.mgrun.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+        (RECORDS / f"{r['record_id']}.mgrun.json").write_text(
+            json.dumps(r, indent=1), encoding="utf-8"
+        )
     out = SUMMARY.with_name("km_kx.json")
     out.write_text(json.dumps({
         "case": CASE, "engine": engine, "k_m": K_M, "lambda": 1.0, "reactors": REACTORS,
@@ -157,14 +179,25 @@ def inner_kx() -> int:
     }, indent=1), encoding="utf-8")  # fmt: skip
     print(f"engine {engine}: {len(points)} points, hashes repeat; written {out.relative_to(ROOT)}")
     for cr in crit:
-        print(f"k_m {cr['k_m']}: zeta_min = 0 for k_X in {cr['k_x_bracket']} (res {cr['resolution']}), L mH {cr['l_mh']}")
+        print(
+            f"k_m {cr['k_m']}: zeta_min = 0 for k_X in {cr['k_x_bracket']} (res {cr['resolution']}), L mH {cr['l_mh']}"
+        )
     return 0
 
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner_kx() if argv[1:] == ["--kx"] else inner()
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *argv]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+        *argv,
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

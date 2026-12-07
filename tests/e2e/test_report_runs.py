@@ -120,7 +120,9 @@ def test_fr_85_example_opens_as_copy(server: Callable[[str], str], page: Page) -
     base = server("default")
     page.goto(base + "/")
     page.get_by_role("button", name="Open example D2:").click()
-    expect(page.get_by_test_id("project-name")).to_have_text(re.compile(r"^Guided example D2\s*\*unsaved"))
+    expect(page.get_by_test_id("project-name")).to_have_text(
+        re.compile(r"^Guided example D2\s*\*unsaved")
+    )
     step(page, "Network")
     page.get_by_role("tab", name="Inverters").click()
     expect(page.get_by_label("Rating (kVA) of INV2")).to_have_value("50")

@@ -30,7 +30,9 @@ def test_fr_33_fr_34_stability_screens(server: Callable[[str], str], page: Page)
     page.get_by_role("button", name="Run small-signal analysis").click()
     _status(page, "FEASIBLE")
     expect(page.get_by_test_id("stability-class")).to_contain_text("Stable")
-    page.get_by_text("Validity indicators", exact=True).click()  # folded under the answer (D-126 K395)
+    page.get_by_text(
+        "Validity indicators", exact=True
+    ).click()  # folded under the answer (D-126 K395)
     expect(page.get_by_role("table", name="Validity indicators")).to_be_visible()
 
     step(page, "Transient (M4b)")

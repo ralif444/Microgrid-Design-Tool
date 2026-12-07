@@ -120,6 +120,8 @@ export const ID_SHELL: Record<string, string> = {
   "Steady state on realistic feeder lengths; shows that length alone does not stabilise the design (Doc 13 §4)": "Keadaan tunak pada panjang penyulang realistis; menunjukkan bahwa panjang saja tidak menstabilkan desain (Doc 13 §4)",
   "D2S: D2-LR stressed, 2.4 × load, 65.22 kW + 26.09 kvar": "D2S: D2-LR terbebani, 2,4 × load, 65,22 kW + 26,09 kvar",
   "D2H: D2-LR near the limit, 4.0 × load, 108.7 kW + 43.48 kvar": "D2H: D2-LR mendekati batas, 4,0 × load, 108,7 kW + 43,48 kvar",
+  "D2-LR with battery: Indonesian village daily profile, one Deye BOS-A160 rack per inverter": "D2-LR dengan baterai: profil harian desa di Indonesia, satu rak Deye BOS-A160 per inverter",
+  "Battery adequacy (advice only, not a validation case): profile from Blum et al. 2013, Table B.1": "Kecukupan baterai (hanya saran, bukan kasus validasi): profil dari Blum dkk. 2013, Tabel B.1",
   "SS-01 steady state: V, f, P, Q, losses": "SS-01 keadaan tunak: V, f, P, Q, rugi-rugi",
   "SS-02 steady state: P shared in proportion to rating": "SS-02 keadaan tunak: P terbagi sebanding dengan rating",
   "SM-01, SM-02 small steps (load +3 %, P* +2.14 % of INV1): dominant mode": "SM-01, SM-02 langkah kecil (load +3 %, P* +2,14 % dari INV1): mode dominan",

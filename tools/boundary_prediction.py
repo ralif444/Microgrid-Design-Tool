@@ -55,18 +55,27 @@ def with_lc(snap: dict) -> dict:
 def side(c, snap: dict, tol: float) -> dict:
     pts, recs, crit = critical_kx(c, snap, K_M, 0.02, 1.0, 50)
     again = critical_kx(c, snap, K_M, 0.02, 1.0, 50)[1]
-    assert [r["result_hash"] for r in recs] == [r["result_hash"] for r in again], "result hashes differ on repeat"
+    assert [r["result_hash"] for r in recs] == [r["result_hash"] for r in again], (
+        "result hashes differ on repeat"
+    )
     assert [cr["k_m"] for cr in crit] == K_M, f"one crossing per k_m expected: {crit}"
     for cr in crit:  # engine σ and ζ at the planned bisection start points, for window lengths
         mid = sum(cr["k_x_bracket"]) / 2
         p, r = study(c, snap, kx_axis(0.8 * mid, 1.2 * mid, 3), "k_x", [cr["k_m"]])
         recs += r
-        cr["start_points"] = [{k: q[k] for k in ("k_x", "zeta_min", "re_lambda_dom_per_s")} for q in p]
-        slope = (p[0]["re_lambda_dom_per_s"] - p[2]["re_lambda_dom_per_s"]) / (p[2]["k_x"] - p[0]["k_x"])
+        cr["start_points"] = [
+            {k: q[k] for k in ("k_x", "zeta_min", "re_lambda_dom_per_s")} for q in p
+        ]
+        slope = (p[0]["re_lambda_dom_per_s"] - p[2]["re_lambda_dom_per_s"]) / (
+            p[2]["k_x"] - p[0]["k_x"]
+        )
         cr["dsigma_dkx_per_s"] = slope  # σ falls as k_X grows
         cr["pass_half_width_k_x"] = tol / slope  # §6 decay-rate tolerance mapped onto k_X
         cr["pass_half_width_pct"] = 100 * tol / slope / mid
-    return {"critical_k_x": crit, "records": [{"record_id": r["record_id"], "result_hash": r["result_hash"]} for r in recs]}
+    return {
+        "critical_k_x": crit,
+        "records": [{"record_id": r["record_id"], "result_hash": r["result_hash"]} for r in recs],
+    }
 
 
 def inner() -> int:
@@ -81,7 +90,9 @@ def inner() -> int:
     lc = with_lc(base)
     assert len(lc["lines"]) == len(base["lines"]) + 2 and len(lc["buses"]) == len(base["buses"]) + 2
     l1, l2 = side(c, base, 0.5), side(c, lc, 1.5)  # Doc 13 §6 decay-rate tolerance per layer
-    for cr in l1["critical_k_x"] + l2["critical_k_x"]:  # held-out: no start point near the calibration set
+    for cr in (
+        l1["critical_k_x"] + l2["critical_k_x"]
+    ):  # held-out: no start point near the calibration set
         assert all(sp["k_x"] <= 0.9 * CALIBRATION_K_X for sp in cr["start_points"]), cr
     doc = {
         "written": datetime.date.today().isoformat(),
@@ -115,13 +126,18 @@ def inner() -> int:
     print(f"written {OUT.relative_to(ROOT)}")
     for name, s in (("layer 1", l1), ("layer 2 (engine + L_c)", l2)):
         for cr in s["critical_k_x"]:
-            print(f"{name}: k_m {cr['k_m']} critical k_X {cr['k_x_bracket']} start {[round(p['re_lambda_dom_per_s'], 2) for p in cr['start_points']]} 1/s, pass +-{cr['pass_half_width_pct']:.1f} %")
+            print(
+                f"{name}: k_m {cr['k_m']} critical k_X {cr['k_x_bracket']} start {[round(p['re_lambda_dom_per_s'], 2) for p in cr['start_points']]} 1/s, pass +-{cr['pass_half_width_pct']:.1f} %"
+            )
     return 0
 
 
 def at_point(snap: dict, k_m: float, k_x: float) -> dict:
     ids = {r.split("/")[1] for r in REACTORS}
-    lines = [ln | {"x_ohm_per_km": ln["x_ohm_per_km"] * k_x} if ln["id"] in ids else ln for ln in snap["lines"]]
+    lines = [
+        ln | {"x_ohm_per_km": ln["x_ohm_per_km"] * k_x} if ln["id"] in ids else ln
+        for ln in snap["lines"]
+    ]
     return scaled(snap, k_m) | {"lines": lines}
 
 
@@ -130,9 +146,15 @@ def make_point(c, snap: dict, run_id: str, out: str, layer2: bool = False) -> di
     sys.path.insert(0, str(ROOT / "validation"))
     from m5 import sheet
 
-    ex = json.loads((ROOT / "frontend/public/examples/guided-d2-lr.example.json").read_text(encoding="utf-8"))
+    ex = json.loads(
+        (ROOT / "frontend/public/examples/guided-d2-lr.example.json").read_text(encoding="utf-8")
+    )
     sm01 = next(p["fields"] for p in ex["screens"]["transient"]["presets"] if p["id"] == "SM-01")
-    settling = {"frequency_band_hz": 0.05, "voltage_band_kv": 0.0088, "window_s": 0.5}  # as make_validation_fixtures
+    settling = {
+        "frequency_band_hz": 0.05,
+        "voltage_band_kv": 0.0088,
+        "window_s": 0.5,
+    }  # as make_validation_fixtures
 
     def post(t: str, **body) -> dict:
         body = {"project_snapshot": snap, "parameters": {}, "solver_config": {}} | body
@@ -142,8 +164,15 @@ def make_point(c, snap: dict, run_id: str, out: str, layer2: bool = False) -> di
 
     m1 = post("M1")
     ref = {k: m1[k] for k in ("record_id", "snapshot_hash", "result_hash")}
-    ref |= {"analysis_type": "M1", "status": m1["result"]["status"], "result_payload": m1["result"]["payload"]}
-    m4a, m4b = post("M4a", depends_on=ref), post("M4b", depends_on=ref, parameters=sm01 | {"settling": settling})
+    ref |= {
+        "analysis_type": "M1",
+        "status": m1["result"]["status"],
+        "result_payload": m1["result"]["payload"],
+    }
+    m4a, m4b = (
+        post("M4a", depends_on=ref),
+        post("M4b", depends_on=ref, parameters=sm01 | {"settling": settling}),
+    )
     rdir, odir = ROOT / "validation" / "records", ROOT / "validation" / "out" / out / run_id
     for name, rec in (("M1", m1), ("M4a", m4a), ("SM-01", m4b)):
         (rdir / f"{run_id}_{name}.mgrun.json").write_text(json.dumps(rec), "utf-8")
@@ -166,14 +195,20 @@ def client():
     from mgapp.main import create_app
 
     # offline tool: an unstable M4b integrates to network loss and can pass the app's 30 s budget
-    return TestClient(create_app(Settings(engine=EngineChoice.REAL, time_budget_s_override=900), serve_static=False))
+    return TestClient(
+        create_app(
+            Settings(engine=EngineChoice.REAL, time_budget_s_override=900), serve_static=False
+        )
+    )
 
 
 def inner_point(k_m: float, k_x: float, layer2: bool) -> int:
     from measure_time import snapshot
 
     pred = json.loads(OUT.read_text(encoding="utf-8"))
-    assert k_m in pred["k_m"] and 0 < k_x <= pred["k_x_cap"], "point outside the frozen protocol (D-138)"
+    assert k_m in pred["k_m"] and 0 < k_x <= pred["k_x_cap"], (
+        "point outside the frozen protocol (D-138)"
+    )
     run_id = f"BT{'L2' if layer2 else ''}_km{k_m:g}_kx{k_x:.4f}".replace(".", "p")
     make_point(client(), at_point(snapshot(CASE), k_m, k_x), run_id, "boundary", layer2)
     return 0
@@ -181,6 +216,7 @@ def inner_point(k_m: float, k_x: float, layer2: bool) -> int:
 
 def calibration_cases(snap: dict) -> dict[str, dict]:
     """WP-1, manuscript 3.10.4: six layer-1 SM-01 cases on D2-LR beside the 11 of Doc 13 §5."""
+
     def tau(t: float) -> dict:
         return snap | {"inverters": [i | {"tau_p_s": t, "tau_q_s": t} for i in snap["inverters"]]}
 
@@ -208,7 +244,16 @@ def main(argv: list[str]) -> int:
         if argv[1:2] == ["--calib"]:
             return inner_calib()
         return inner()
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner", *argv]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+        *argv,
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

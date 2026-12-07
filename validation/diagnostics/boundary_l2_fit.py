@@ -26,7 +26,9 @@ lim = (d["LIM_INV1"] > 0.5) | (d["LIM_INV2"] > 0.5)
 after = t[lim & (t > 0.3)]
 first = float(after[0]) if len(after) else None
 fin = all(np.isfinite(v).all() for v in d.values())
-print(f"{case}: t_end {t[-1]:.4f}, finite {fin}, LIM samples {int(lim.sum())}, first LIM after 0.3 s {first}")
+print(
+    f"{case}: t_end {t[-1]:.4f}, finite {fin}, LIM samples {int(lim.sum())}, first LIM after 0.3 s {first}"
+)
 grid = np.arange(t[0], t[-1] + 1e-12, DT)
 tc, f = one_cycle(grid, np.interp(grid, t, d["f_INV1"]))
 pay = json.loads(Path(f"records/{case}_M4a.mgrun.json").read_text("utf-8"))["result"]["payload"]
@@ -37,7 +39,9 @@ for lo, hi in wins or [(0.55, 0.95), (0.55, end), (1.05, end), (1.05, 2.0)]:
     w = np.arange(lo, hi + 1e-12, 2.5e-3)
     r = compare.eig(np.interp(w, tc, f), 2.5e-3, pay, pol, 2)
     m, p = r["psim"]["mode"], r["psim"]
-    print(f"  {lo}-{hi:.2f} s: sigma {m['sigma_per_s']:+.3f}, f {m['freq_hz']:.3f}, R2 {p['r2']:.6f}, SNR {p['snr']:.0f}, trusted {p['trusted']}")
+    print(
+        f"  {lo}-{hi:.2f} s: sigma {m['sigma_per_s']:+.3f}, f {m['freq_hz']:.3f}, R2 {p['r2']:.6f}, SNR {p['snr']:.0f}, trusted {p['trusted']}"
+    )
 for a in [0.5, 0.9, 1.2, 1.5, 2.0, 2.5]:
     s = (tc > a) & (tc < a + 0.1)
     print(f"  one-cycle peak-to-peak {a}-{a + 0.1:.1f} s: {np.ptp(f[s]) * 1e3:.4f} mHz")

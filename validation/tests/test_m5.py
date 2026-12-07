@@ -106,7 +106,9 @@ def test_aid_effect_d121() -> None:
     rows = compare.aid_effect(a, a, names, policy, layer=1)
     assert {r["verdict"] for r in rows} <= {"PASS", "REPORTED"}
     b = psim.add_derived(a | {"Q_INV1": a["Q_INV1"] + 200.0}, snap)  # > 20 VAR + 1 % of 6.3 kvar
-    bad = {r["quantity"] for r in compare.aid_effect(a, b, names, policy, 1) if r["verdict"] == "FAIL"}
+    bad = {
+        r["quantity"] for r in compare.aid_effect(a, b, names, policy, 1) if r["verdict"] == "FAIL"
+    }
     assert "Q_INV1" in bad
 
 
@@ -236,7 +238,9 @@ def test_shortened_run_d128(tmp_path: Path) -> None:
     comparison stops where PSIM stops."""
     vals = dict(
         ln.split(" = ")
-        for ln in sheet.psim_params(sheet.input_sheet(rec("sm01_m4b"), t_end_s=2.0)).splitlines()[1:]
+        for ln in sheet.psim_params(sheet.input_sheet(rec("sm01_m4b"), t_end_s=2.0)).splitlines()[
+            1:
+        ]
     )
     assert float(vals["t_dist"]) == 1.0 and float(vals["t_end"]) == 2.0
     ss = sheet.input_sheet(rec("m1"), t_end_s=1.5)

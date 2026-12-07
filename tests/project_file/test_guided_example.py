@@ -21,7 +21,7 @@ from mgapp.main import create_app
 
 EXAMPLES = Path(__file__).parents[2] / "frontend" / "public" / "examples"
 DESIGNS = ["d1", "d2", "d2-lr", "d2-lf", "d2s", "d2h"]  # every example opens guided (D-125)
-GUIDED = [f"guided-{d}" for d in DESIGNS]
+GUIDED = [f"guided-{d}" for d in DESIGNS] + ["guided-d2-lr-bess"]  # D2-LR + profile + banks
 
 
 def load(name: str) -> dict[str, Any]:
@@ -120,6 +120,8 @@ def with_overrides(snap: dict[str, Any], overrides: list[dict[str, Any]]) -> dic
 CLASSES = {
     "guided-d2": ("UNSTABLE", {"TS-02": "RECOVERED_STABLE"}, "UNSTABLE"),
     "guided-d2-lr": ("STABLE", {"TS-01": "CRITERIA_VIOLATED"}, "RECOVERED_STABLE"),
+    # the LoadProfile and banks are not seen by M1 - M4 (A2, Eq. 12.9 only in PS/M3b/BA)
+    "guided-d2-lr-bess": ("STABLE", {"TS-01": "CRITERIA_VIOLATED"}, "RECOVERED_STABLE"),
 }
 
 
@@ -182,3 +184,36 @@ def test_fr_104_guided_example_end_to_end_on_the_real_engine(name: str) -> None:
     invalid = {t for t, s in status.items() if s == "INPUT_INVALID"}
     assert invalid == NEEDS_VALUE, status
     assert all(s == "FEASIBLE" for t, s in status.items() if t not in NEEDS_VALUE), status
+
+
+def test_battery_example_profile_and_ba_on_the_real_engine() -> None:
+    """Blum et al. 2013 Table B.1, 350 households: 162.4 kWh/day (paper: 162.5); both Deye
+    racks carry the whole day from SoC 1.0; the zero-load daytime hours are not 'charging'."""
+    doc = load("guided-d2-lr-bess.mgproj.json")
+    base = load("guided-d2-lr.mgproj.json")
+    for key in ("buses", "lines", "loads", "inverters", "design_constraints", "scenarios"):
+        assert doc[key] == base[key], key
+    prof = [v["p_kw"] for v in doc["load_profile"]["values"]]
+    assert sum(prof) == pytest.approx(162.4) and max(prof) == pytest.approx(22.4)
+    snap = {k: doc[k] for k in ("buses", "lines", "loads", "inverters", "load_profile")}
+    snap |= {k: doc["project"][k] for k in ("nominal_voltage_kv", "nominal_frequency_hz")}
+    snap["design_constraints"] = doc["design_constraints"]
+    client = TestClient(create_app(engine=RealEngine(), serve_static=False))
+    body = {"project_snapshot": snap, "parameters": {}, "solver_config": SOLVER}
+    rec = client.post("/api/analyses/M1", json=body).json()["run_record"]
+    dep = {
+        "record_id": rec["record_id"], "analysis_type": "M1", "snapshot_hash": rec["snapshot_hash"],
+        "status": rec["result"]["status"], "result_hash": rec["result_hash"],
+        "result_payload": rec["result"]["payload"],
+    }  # fmt: skip
+    params = {"banks": doc["battery_banks"], "start_hour": 0}
+    res = client.post("/api/analyses/BA", json=body | {"parameters": params, "depends_on": dep})
+    out = res.json()["result"]
+    assert out["status"] == "FEASIBLE", out
+    rows = {b["inverter_id"]: b for b in out["payload"]["banks"]}
+    assert {i: (b["power"]["outcome"], b["autonomy"]["outcome"]) for i, b in rows.items()} == {
+        "INV1": ("OK", "NOT_DEPLETED"),
+        "INV2": ("OK", "NOT_DEPLETED"),
+    }
+    drawn = sum(b["autonomy"]["curve"][-1]["cumulative_energy_kwh"] for b in rows.values())
+    assert 162.4 < drawn < 162.4 * 1.01  # the profile plus line losses

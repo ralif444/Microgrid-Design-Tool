@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import Any
 
 from mgapp.domain.battery import BatteryBank
+from mgapp.services.battery.autonomy import P_NOISE_KW
 
 
 def bank_summary(b: BatteryBank) -> dict[str, Any]:
@@ -45,10 +46,10 @@ def _power(b: BatteryBank, p_kw: float | None) -> dict[str, Any]:
         out["reason"] = "module has no power capability"
     elif p_kw is None:
         out["reason"] = "no M1 power for this inverter"
-    elif p_kw < 0:  # [DESIGN CHOICE] guideline §3.2
+    elif p_kw < -P_NOISE_KW:  # [DESIGN CHOICE] guideline §3.2
         out["reason"] = "inverter absorbs power; charging is not modelled"
     else:
-        dc = p_kw / eta  # Eq. 12.7
+        dc = max(p_kw, 0.0) / eta  # Eq. 12.7
         margin = cap - dc  # Eq. 12.8
         out |= {"dc_side_power_kw": dc, "margin_kw": margin}
         out["outcome"] = "OK" if margin >= 0 else "SHORT"

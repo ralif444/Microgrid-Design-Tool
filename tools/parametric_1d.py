@@ -42,10 +42,16 @@ GRIDS = {  # Tabel 4.7
 
 def apply(snap: dict, var: str, v: float) -> dict:
     def invs(**f) -> dict:
-        return snap | {"inverters": [i | {k: fn(i) for k, fn in f.items()} for i in snap["inverters"]]}
+        return snap | {
+            "inverters": [i | {k: fn(i) for k, fn in f.items()} for i in snap["inverters"]]
+        }
 
     if var == "lambda":
-        return snap | {"loads": [ld | {"p_kw": ld["p_kw"] * v, "q_kvar": ld["q_kvar"] * v} for ld in snap["loads"]]}
+        return snap | {
+            "loads": [
+                ld | {"p_kw": ld["p_kw"] * v, "q_kvar": ld["q_kvar"] * v} for ld in snap["loads"]
+            ]
+        }
     if var == "k_m":
         return invs(frequency_droop_hz_per_kw=lambda i: i["frequency_droop_hz_per_kw"] * v)
     if var == "k_n":
@@ -53,7 +59,10 @@ def apply(snap: dict, var: str, v: float) -> dict:
     if var == "tau_s":
         return invs(tau_p_s=lambda i: v, tau_q_s=lambda i: v)
     if var == "k_R":
-        lines = [ln | {"r_ohm_per_km": ln["r_ohm_per_km"] * v} if ln.get("kind") != "REACTOR" else ln for ln in snap["lines"]]
+        lines = [
+            ln | {"r_ohm_per_km": ln["r_ohm_per_km"] * v} if ln.get("kind") != "REACTOR" else ln
+            for ln in snap["lines"]
+        ]
         return snap | {"lines": lines}
     if var == "v_star":
         return invs(voltage_setpoint_kv=lambda i: i["voltage_setpoint_kv"] * v)
@@ -74,7 +83,11 @@ def point(c, snap: dict) -> tuple[dict, list[dict]]:
     recs = [m1]
     if m1["result"]["status_code"] == "OK":
         ref = {k: m1[k] for k in ("record_id", "snapshot_hash", "result_hash")}
-        ref |= {"analysis_type": "M1", "status": m1["result"]["status"], "result_payload": m1["result"]["payload"]}
+        ref |= {
+            "analysis_type": "M1",
+            "status": m1["result"]["status"],
+            "result_payload": m1["result"]["payload"],
+        }
         m2, m4a = post("M2", parameters=M2_PARAMS, depends_on=ref), post("M4a", depends_on=ref)
         recs += [m2, m4a]
         p2, p4 = m2["result"]["payload"] or {}, m4a["result"]["payload"] or {}
@@ -98,19 +111,28 @@ def study(c, base: dict) -> tuple[list[dict], list[dict]]:
 
 
 def inner() -> int:
-    from measure_time import snapshot
-
     from boundary_prediction import client
+    from measure_time import snapshot
 
     base = snapshot(CASE)
     assert sum(len(g) for g in GRIDS.values()) == 132
     for var in GRIDS:  # self-check: the reference value leaves the snapshot unchanged
-        ref = {"lambda": 1, "k_m": 1, "k_n": 1, "tau_s": base["inverters"][0]["tau_p_s"], "k_R": 1, "v_star": 1, "k_S": 1}[var]
+        ref = {
+            "lambda": 1,
+            "k_m": 1,
+            "k_n": 1,
+            "tau_s": base["inverters"][0]["tau_p_s"],
+            "k_R": 1,
+            "v_star": 1,
+            "k_S": 1,
+        }[var]
         assert apply(base, var, ref) == base, var
     c = client()
     points, records = study(c, base)
     again = study(c, base)[1]
-    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in again], "result hashes differ on repeat"
+    assert [r["result_hash"] for r in records] == [r["result_hash"] for r in again], (
+        "result hashes differ on repeat"
+    )
     rdir = ROOT / "validation" / "records" / "parametric"
     rdir.mkdir(parents=True, exist_ok=True)
     for r in records:
@@ -134,7 +156,15 @@ def inner() -> int:
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner()
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner"]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

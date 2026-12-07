@@ -57,7 +57,9 @@ def test_w4_model_inspector_edits_the_design(server: Callable[[str], str], page:
     page.get_by_role("button", name="+ Add inverter").click()
     expect(page.get_by_role("complementary", name="Inspector: Inverter INV3")).to_be_visible()
     page.get_by_role("button", name="+ Add bus").click()  # next free id, as for the other kinds
-    expect(page.get_by_role("complementary", name=re.compile(r"^Inspector: Bus B\d+$"))).to_be_visible()
+    expect(
+        page.get_by_role("complementary", name=re.compile(r"^Inspector: Bus B\d+$"))
+    ).to_be_visible()
     # the tables show the same design
     step(page, "Network")
     page.get_by_role("tab", name="Inverters").click()

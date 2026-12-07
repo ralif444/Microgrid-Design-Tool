@@ -108,7 +108,15 @@ def inner() -> int:
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner()
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", str(Path(__file__).resolve()), "--inner"]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

@@ -45,7 +45,9 @@ def resample(psim: dict[str, np.ndarray], name: str, t_engine: np.ndarray) -> np
 LAYER2_FROM_S = 0.55
 
 
-def until(series: dict[str, np.ndarray], t_end: float, t_start: float = 0.0) -> dict[str, np.ndarray]:
+def until(
+    series: dict[str, np.ndarray], t_end: float, t_start: float = 0.0
+) -> dict[str, np.ndarray]:
     """The engine series cut to the PSIM run (Doc 13 §5, D-128): compare only where both exist.
     The settling window then ends at t_end for both tools alike. t_start: SIMVIEW's text export
     has no t = 0 row, its first sample is one print step (0.5 ms) in (user 2026-12-06)."""

@@ -48,6 +48,11 @@ const EXAMPLES: { key: string; label: string; cases: string[] }[] = [
   },
   { key: "d2s", label: "D2S: D2-LR stressed, 2.4 × load, 65.22 kW + 26.09 kvar", cases: ["SS-03 steady state at 56 % of rating"] },
   { key: "d2h", label: "D2H: D2-LR near the limit, 4.0 × load, 108.7 kW + 43.48 kvar", cases: ["SS-04 steady state at 94 % of rating"] },
+  {
+    key: "d2-lr-bess",
+    label: "D2-LR with battery: Indonesian village daily profile, one Deye BOS-A160 rack per inverter",
+    cases: ["Battery adequacy (advice only, not a validation case): profile from Blum et al. 2013, Table B.1"],
+  },
 ];
 
 export default function Home() {
