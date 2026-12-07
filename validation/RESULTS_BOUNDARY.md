@@ -114,6 +114,24 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 - **BT-7r** k_X 0.39663: σ **+0.1829 s⁻¹**, 9.035 Hz, R² 0.999997, SNR 598, trusted (BT-7 +0.1830); 1.2–3.0 s +0.1817, 0.1–0.95 s +0.1851. **UNSTABLE.**
 - **As predicted:** σ moves by at most 0.0003 s⁻¹, verdicts unchanged. The time step does not move the layer-1 result (D-135 K445 met); **PSIM critical k_X at k_m 1 stays 0.4026.**
 
+### k_m 2 and k_m 4, layer 1 — start and widening points (written 2026-12-07 before any run)
+
+User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_prediction.py --point K_M K_X` (layer 1, same schematic and settings as BT-1: 2.5 µs, 3 s, print 200). Two predictions per point, both fixed now: the frozen engine value (`predictions/boundary_v1.json`, D-138) and the A1A4 value of the offline A1 diagnostic (`tools/a1_network_dynamics.py`, D-146), which matched BT-6 and BT-7 within 0.002 s⁻¹.
+
+| Run | k_m | k_X | Role (D-138) | Engine σ, f | A1A4 σ, f | Predicted PSIM verdict |
+|---|---|---|---|---|---|---|
+| BT2-1 | 2 | 0.3428 | 0.8 × critical | +3.49, 12.45 | +10.0, 12.61 (fsolve warned: value rough) | UNSTABLE |
+| BT2-2 | 2 | 0.5142 | 1.2 × critical | −2.47, 11.20 | +2.69, 11.59 | UNSTABLE (engine says STABLE) |
+| BT2-3 | 2 | 0.7713 | first widening ×1.5 | −6.43, 9.71 | −3.36, 10.12 | STABLE |
+| BT4-1 | 4 | 0.4236 | 0.8 × critical | +4.15, 16.12 | +17.1, 16.33 | UNSTABLE |
+| BT4-2 | 4 | 0.6354 | 1.2 × critical | −2.77, 14.47 | +7.47, 15.12 | UNSTABLE (engine says STABLE) |
+| BT4-3 | 4 | 0.9000 | first widening, capped (0.9531 > k_x_cap 0.9) | −6.47, 12.81 | +0.07, 13.52 | MARGINAL (σ within ±0.1) |
+
+- **Folders:** `out/boundary/BT_km2_kx0p3428`, `…km2_kx0p5142`, `…km2_kx0p7713`, `…km4_kx0p4236`, `…km4_kx0p6354`, `…km4_kx0p9000` (a `BT_km2_kx0p9000` sheet also exists for a second k_m 2 widening; not needed if BT2-3 is STABLE).
+- **Run order:** the widening points are run together with the start points (six runs in parallel) to save a round trip; each is used only if the protocol reaches it.
+- **Expected outcome:** k_m 2: PSIM boundary in [0.5142, 0.7713], A1A4 crossing about 0.66 (linear between the two A1A4 values), against the predicted 0.4285: shift about +50 %, FAIL. k_m 4: PSIM boundary at or above the cap; a MARGINAL or UNSTABLE BT4-3 reports "critical k_X at or above the cap 0.9" (D-138), FAIL. The engine's optimism grows with k_m (quasi-static error larger at the faster droop modes, 12–16 Hz).
+- **Risk:** the A1A4 values at k_m 2 and 4 are outside the range where the diagnostic was checked (k_m 1, 6–10 Hz); BT2-1 had a solver warning. The engine verdicts stay the frozen D-138 reference.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
