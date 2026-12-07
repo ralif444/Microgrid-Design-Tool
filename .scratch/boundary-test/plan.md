@@ -19,7 +19,7 @@ Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-1
 4. Done (D-138): `validation/predictions/boundary_v1.json` frozen; held-out test `validation/tests/test_boundary_holdout.py`.
 5. Done (D-139–D-157): bisection closed in layer 1 at k_m 1, 2, 4 and in layer 2 at k_m 1; all FAIL, engine optimistic; layer-1 cause A1 (D-146, D-149). Summary `validation/RESULTS_BOUNDARY.md` §0.
 6. Triggered (layer-2 shift +136 % against ±34 %, D-156): one no-$L_c$ copy at the boundary (SM-01-NLC pattern). Sheet and prediction ready (79cd61a, `BTL2NLC_km1_kx0p3156`); **PSIM run open.**
-7. Done (D-138 K458): `validation/tests/test_boundary_holdout.py`.
+7. Done (D-138 K458): `validation/tests/test_boundary_holdout.py`; checked again on the run points after the runs (D-160).
 8. Done: `validation/RESULTS_BOUNDARY.md` §0, register D-138–D-158. Open: WP-4 manuscript text (`.scratch/writing/structure.md`).
 
 ## Backup track (if time runs out)
