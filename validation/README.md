@@ -39,6 +39,7 @@ Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifes
 | Calibration runs (WP-1) | `RESULTS_CALIBRATION.md` | yes |
 | Frozen predictions | `predictions/` (`boundary_v1.json`, `a1_diagnostic_v1*.json`, `limiter_v1.json`) | yes |
 | Engine parameter studies | `parametric/` | yes |
+| Figure and table data for Bab 4 (`../tools/validation_figdata.py`) | `figdata/` | yes |
 | Diagnostics (not verdicts) | `diagnostics/layer2_onecycle.py`, `diagnostics/boundary_l2_fit.py` | yes |
 | Cited REAL engine records, gzipped (D-145, `tools/evidence_manifest.py`) | `evidence/` | yes |
 | Layer-1 archive manifest | `archive_layer1.json` | yes |

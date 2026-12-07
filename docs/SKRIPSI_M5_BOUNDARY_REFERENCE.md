@@ -29,8 +29,9 @@ Source map for the post-council validation (manuscript 3.10.3, 3.10.4, Bab 4). S
 
 - **Direction:** the engine is optimistic in every case. It calls points STABLE that PSIM shows UNSTABLE.
 - **Time step:** every layer-1 bracket end moves σ by at most 0.0003 s⁻¹ at 1.25 µs.
-- **Cause (layer 1), A1.** The in-sample rule gave NOT ATTRIBUTED: the nominal point misses by 0.55 s⁻¹ against a 0.5 band. A fit bias was found after the run and is disclosed as post-hoc. The pre-registered out-of-sample check is BT-6/BT-7: A1A4 matches PSIM within |Δσ| 0.002 s⁻¹ and |Δf| 0.003 Hz, so the check is met (D-149) and the shift is attributed to A1. A1A4 then matched every k_m 2 and k_m 4 point within 0.07 s⁻¹, all predicted before the runs. A4 adds ≤ 0.03 s⁻¹.
+- **Cause (layer 1), A1.** The in-sample rule gave NOT ATTRIBUTED: the nominal point misses by 0.55 s⁻¹ against a 0.5 band. A fit bias was found after the run and is disclosed as post-hoc. The pre-registered out-of-sample check is BT-6/BT-7: A1A4 matches PSIM within |Δσ| 0.002 s⁻¹ and |Δf| 0.003 Hz, so the check is met (D-149) and the shift is attributed to A1. A1A4 then matched every k_m 2 and k_m 4 bracket point within 0.07 s⁻¹ (0.185 at the unneeded spare k_m 2, k_X 0.9), all predicted before the runs. A4 adds ≤ 0.03 s⁻¹.
 - **Layer 2:** the boundary lies below the layer-1 one (0.301 against 0.403), the direction $L_c$ predicts. But $L_c$ moves it by about half of what the engine predicts (−0.10 against −0.19 in k_X).
+- **Layer 2 without $L_c$ (BTL2NLC, D-163):** at k_X 0.3156 PSIM layer 2 without $L_c$ grows at σ +7.62 (9.57 Hz) against layer 1 / A1A4 +3.29 and layer 2 with $L_c$ −0.52. $L_c$ stabilizes by about 8.1 s⁻¹; the rest of layer 2 (inner loops, PWM delay, $C_f$) destabilizes by about 4.3 s⁻¹. The layer-2 boundary is the net of both; SM-01 D2-AB shows the same structure (+13.5 with, +30.9 without, engine +25.3).
 - **WP-1 (six cases, D-159).**
   - Verdicts: 2 PASS (CAL_tau0p10, CAL_kR8) and 4 FAIL (CAL_tau0p01, CAL_tau0p02, CAL_kR2, CAL_km2).
   - Predictions: the original §1 and the A1A4 §1b each scored 4 of 6, on different cases.
@@ -47,7 +48,7 @@ Source map for the post-council validation (manuscript 3.10.3, 3.10.4, Bab 4). S
 
 ## 5. Limitations to state
 
-- **A1:** near weakly damped boundaries with small reactors the engine is optimistic by 2–13 s⁻¹ in σ, so a design close to its stability limit needs margin. Deep in the unstable region (D2-AB) the error has the other sign (`SKRIPSI_M5_LAYER2_REFERENCE.md` §4).
+- **A1:** near weakly damped boundaries with small reactors the engine is optimistic by 1.5–13 s⁻¹ in σ, so a design close to its stability limit needs margin. Deep in the unstable region (D2-AB) the error has the other sign (`SKRIPSI_M5_LAYER2_REFERENCE.md` §4).
 - **Scope:** one design (D2-LR), one axis family (reactor k_X × k_m); layer 2 at k_m 1 only.
 - **k_m 4:** closed at the protocol cap as MARGINAL, so the shift is a lower bound.
 - **Post-hoc readings,** each disclosed: the fit-bias note in the A1 diagnostic; the one-cycle mean for layer-2 `mode` and r_in.
@@ -62,11 +63,12 @@ Source map for the post-council validation (manuscript 3.10.3, 3.10.4, Bab 4). S
 | Frozen predictions | `validation/predictions/` |
 | Engine studies | `validation/parametric/km_kx.json`, `km_lambda.json`, `oned.json`, `a1_diagnostic.json` |
 | Exports (gitignored) | `validation/out/results_boundary/`, `validation/out/results_calibration/` |
-| Decisions | `docs/09_register.md` D-135–D-159 |
+| Figure and table data (CSV) | `validation/figdata/` (made by `python tools/validation_figdata.py`, see its README) |
+| Decisions | `docs/09_register.md` D-135–D-163 |
 | Cited RunRecords | `validation/evidence/manifest.json` |
 
 ## 7. Open before the chapter is final
 
-1. **PSIM run:** BTL2NLC, the no-$L_c$ copy at the layer-2 boundary (sheet and prediction in RESULTS_BOUNDARY §1).
+1. **Done (D-163):** BTL2NLC, the no-$L_c$ copy at k_X 0.3156: UNSTABLE, σ +7.62, 9.57 Hz, above the predicted band [+0.80, +5.78] around A1A4 +3.29.
 2. **Done (D-161):** CAL_tau0p02 at 1.25 µs unchanged; the gap is reported as unexplained.
 3. **Backup:** back up `validation/out/results_boundary/`, `results_calibration/`, `boundary/` and `calibration/` by hand (gitignored).
