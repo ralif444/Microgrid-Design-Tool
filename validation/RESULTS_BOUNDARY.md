@@ -54,12 +54,26 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
   - In between: reported as partial.
 - **Prediction:** σ moves by less than 0.5 s⁻¹. F2 showed the delay scales with Δt, but a 2.5 µs delay is 0.01° of phase at 9 Hz, too small for a 3 s⁻¹ shift.
 
+### BT-3, BT-2r outcome (exports `out/results_layer2/BT_km1_kx0p5769.txt`, `…0p3846_dt1p25us.txt`, fitted 2026-12-07)
+
+- **Feasibility:** both runs reach 3.0 s, every column finite. BT-2r is a separate run (own `.smv`, 12 min at 1.25 µs; the export differs from BT-2's from line 2).
+- **BT-2r** (`m5 eig … f_INV1 1.0 3.0`): σ **+0.590 s⁻¹**, 9.11 Hz, R² 0.999998, SNR 664, trusted; 1.2–3.0 s +0.589, 0.1–0.95 s +0.593. BT-2 gave +0.59: σ moves by less than 0.001 s⁻¹. **Reading rule: the time step is not the cause**, as predicted. The bisection stays at 2.5 µs; the protocol's 1.25 µs rerun of the final bracket stays as planned.
+- **BT-3** (`m5 eig … f_INV1 1.0 3.0`): σ **−4.42 s⁻¹**, 8.05 Hz, ζ 0.087, R² 0.999999, SNR 900, trusted; 1.0–2.5 s −4.42, 0.1–0.95 s −4.19. Engine −5.91, 7.77 Hz. **Verdict STABLE, as predicted.** Pre-step f_INV1 peak-to-peak 0.004 mHz (0.9–1.0 s).
+- **Offset pattern:** PSIM σ − engine σ is +3.27, +2.75, +1.49 s⁻¹ at k_X 0.2564, 0.3846, 0.5769: the gap shrinks as the reactor grows, frequency within 0.3 Hz. This fits candidate A1 (the quasi-static network error grows as the network L gets small) better than a fixed build offset; not tested, no claim.
+- **Bracket:** [0.3846, 0.5769] (UNSTABLE, STABLE). Layer-1 pass interval 0.3077–0.3333 (0.3205 ± 4.0 %): the PSIM boundary already lies above it, so **layer 1 at k_m 1 FAILS** whatever the bisection gives; the bisection only measures the shift. Linear interpolation between BT-2 and BT-3 puts σ = 0 near k_X 0.407 (+27 %); estimate only.
+- **Next (D-138 halving, stop at (hi − lo)/mid ≤ 5 %):** BT-4 at the mid k_X 0.4808 (`out/boundary/BT_km1_kx0p4808`), engine σ −4.42 s⁻¹, 8.30 Hz. Run in parallel with BT-5 at k_X 0.4327 (`…0p4327`, engine σ −3.41 s⁻¹, 8.59 Hz), the next mid if BT-4 is STABLE; if BT-4 is UNSTABLE, BT-5 is dropped. About two further halvings after these reach 5 %.
+  - **Prediction BT-4: STABLE** (σ near −2.3 s⁻¹ with the offset interpolated at +2.1).
+  - **Prediction BT-5: STABLE** (σ near −1.0 s⁻¹ with the offset interpolated at +2.4).
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
 |---|---|---|---|---|---|---|
 | BT-1 | 1 | 1 | 0.2564 | UNSTABLE (+2.84, 9.80) | +6.11, 9.88 (0.2–1.2 s) | UNSTABLE, as predicted |
 | BT-2 | 1 | 1 | 0.3846 | STABLE (−2.16, 8.90) | +0.59, 9.11 (1.0–3.0 s) | UNSTABLE, mismatch |
-| BT-3 | 1 | 1 | 0.5769 | STABLE (−5.91, 7.77) | pending | pending |
+| BT-3 | 1 | 1 | 0.5769 | STABLE (−5.91, 7.77) | −4.42, 8.05 (1.0–3.0 s) | STABLE, as predicted |
+| BT-2r | 1 (1.25 µs) | 1 | 0.3846 | σ moves < 0.5 | +0.59, 9.11 (1.0–3.0 s) | diagnostic: time step not the cause |
+| BT-4 | 1 | 1 | 0.4808 | STABLE (−4.42, 8.30) | pending | pending |
+| BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |
