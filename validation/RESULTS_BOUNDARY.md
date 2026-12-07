@@ -203,6 +203,11 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - **Offset** PSIM − engine with $L_c$: +4.27 and +4.02 s⁻¹, on the falling trend of BT-L2a–d (+6.55, +5.95, +4.98, +4.00).
 - **Bisection closed (D-138):** bracket [0.286875, 0.315563], (hi − lo)/mid 9.52 % ≤ 10 %. **Layer-2 PSIM critical k_X 0.3012** (bracket mid) against the engine-with-$L_c$ prediction 0.1275 (bracket [0.127, 0.128]): shift **+136 %**, pass half-width ±34 % → **layer 2, k_m 1: FAIL** (engine optimistic). The layer-2 boundary lies below the layer-1 one (0.4026), the predicted direction of $L_c$.
 
+### BT4-3r outcome — k_m 4 cap point at 1.25 µs (export `out/results_layer2/BT_km4_kx0p9000_dt1p25us.txt`, fitted 2026-12-07)
+
+- Reaches 3.0 s, 6000 samples, every column finite.
+- k_X 0.9: σ **+0.0718 s⁻¹**, 13.519 Hz, R² 1.0, SNR 1574, trusted (BT4-3 +0.0718); 1.0–2.0 s +0.0707, 1.2–3.0 s +0.0722, 0.1–0.95 s +0.0709. **MARGINAL**, as predicted (Δσ < 0.0001). The k_m 4 result stands: critical k_X at the cap 0.9, FAIL.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -219,7 +224,7 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 | BT-7r | 1 (1.25 µs) | 1 | 0.39663 | UNSTABLE, σ within 0.01 of BT-7 | +0.183, 9.04 (1.0–3.0 s) | UNSTABLE, as predicted (Δσ 0.0001) |
 | BT2-7r | 1 (1.25 µs) | 2 | 0.594544 | UNSTABLE, σ within 0.01 of BT2-7 (+0.283) | +0.283, 11.10 (1.0–3.0 s) | UNSTABLE, as predicted (Δσ < 0.0001) |
 | BT2-6r | 1 (1.25 µs) | 2 | 0.610613 | STABLE, σ within 0.01 of BT2-6 (−0.134) | −0.134, 11.01 (1.0–3.0 s) | STABLE, as predicted (Δσ 0.0001) |
-| BT4-3r | 1 (1.25 µs) | 4 | 0.9000 | MARGINAL, σ within 0.01 of BT4-3 (+0.072) | pending | pending |
+| BT4-3r | 1 (1.25 µs) | 4 | 0.9000 | MARGINAL, σ within 0.01 of BT4-3 (+0.072) | +0.072, 13.52 (1.0–3.0 s) | MARGINAL, as predicted (Δσ < 0.0001) |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | +7.48, 9.02 (0.55–1.25 s, to first LIM) | UNSTABLE, as predicted |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | +5.13, 8.86 (0.55–1.85 s, to first LIM) | UNSTABLE, mismatch |
 | BT-L2c | 2 | 1 | 0.2295 | UNSTABLE (engine with $L_c$ −2.86; PSIM σ near +2) | +2.12, 8.55 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
