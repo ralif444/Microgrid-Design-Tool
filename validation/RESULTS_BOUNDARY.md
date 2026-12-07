@@ -235,6 +235,14 @@ Plan step 6 (D-138 `layer_2_scope`, triggered by D-156: layer-2 shift +136 % aga
 - **Prediction: UNSTABLE**, σ near +3.3 s⁻¹, f near 9.5 Hz (A1A4). Fit on the one-cycle mean with `diagnostics/boundary_l2_fit.py`, window from the step to the first LIM (growth of about ×700 over 2 s may reach the limiter before 3 s).
 - **Reading rule (fixed now):** "$L_c$ accounts for the layer-2 shift" if σ is within the layer-2 mode band of A1A4 (|Δσ| ≤ 1.5 + 0.3 · 3.29 = 2.49 s⁻¹) and f within 0.6 + 0.09 · 9.53 = 1.46 Hz, i.e. σ in [+0.80, +5.78]. σ below +0.80 (still near zero or negative) means a second layer-2 effect besides $L_c$ moves the boundary. Diagnostic, no verdict on the D-138 pass test.
 
+### BT-L2NLC outcome (export `out/results_boundary/BTL2NLC_km1_kx0p3156.txt`, fitted 2026-12-08)
+
+- **Feasibility:** reaches 3.0 s, every column finite. No LIM before 1.4345 s; from then the limiter engages repeatedly (3132 LIM samples), so every fit ends at 1.38 s (first LIM − 0.05 s). Fits on the one-cycle mean with `diagnostics/boundary_l2_fit.py`.
+- The mode grows from the droop release at 0.3 s, before the step (one-cycle peak-to-peak 0.36 mHz at 0.5 s, 9.0 at 0.9 s, 98 at 1.2 s). 1.05–1.38 s: σ **+7.62 s⁻¹**, 9.574 Hz, R² 0.99999, SNR 287, trusted; 0.55–0.95 s +7.76, 0.4–0.9 s +7.75, 0.6–1.2 s +7.48, 1.0–1.38 s +7.63, all 9.57–9.59 Hz. **UNSTABLE, as predicted.**
+- **Against the reading rule:** f within band (9.57 against A1A4 9.53, |Δf| 0.05 ≤ 1.46 Hz), but σ +7.6 is above the band [+0.80, +5.78] around A1A4 (+3.29). So $L_c$ alone does not account for the layer-2 shift. The rule named only the low side (σ < +0.80); a value above the band means the same thing the other way: a second layer-2 effect besides $L_c$, here destabilizing.
+- **Reading.** At k_X 0.3156: layer 1 / A1A4 about +3.3; layer 2 without $L_c$ +7.6; layer 2 with $L_c$ (BT-L2f) −0.52. $L_c$ stabilizes by about 8.1 s⁻¹; the rest of layer 2 (inner loops, PWM delay, $C_f$) destabilizes by about 4.3 s⁻¹ against layer 1. The layer-2 boundary (0.301) is the net of two opposing effects, the first larger. The same structure shows on D2-AB (RESULTS_LAYER2 tier A/C): with $L_c$ +13.5, without +30.9, engine +25.3, i.e. without $L_c$ layer 2 is 5.6 s⁻¹ more unstable than the engine there as well.
+- Diagnostic, no verdict on the D-138 pass test (layer 2 at k_m 1 stays FAIL, D-156).
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
@@ -269,6 +277,7 @@ Plan step 6 (D-138 `layer_2_scope`, triggered by D-156: layer-2 shift +136 % aga
 | BT-L2d | 2 | 1 | 0.34425 | STABLE (engine with $L_c$ −4.99; PSIM σ near −1.5) | −0.99, 8.17 (1.05–2.90 s; LIM only at the start-up sample) | STABLE, as predicted |
 | BT-L2e | 2 | 1 | 0.286875 | UNSTABLE (engine with $L_c$ −4.04; PSIM σ near +0.45) | +0.229, 8.29 (1.05–2.90 s, no LIM) | UNSTABLE, as predicted |
 | BT-L2f | 2 | 1 | 0.315563 | STABLE (engine with $L_c$ −4.54; PSIM σ near −0.3) | −0.517, 8.28 (1.05–2.90 s, no LIM) | STABLE, as predicted |
+| BT-L2NLC | 2 (no $L_c$) | 1 | 0.315563 | UNSTABLE, σ near +3.3 (A1A4), band [+0.80, +5.78] | +7.62, 9.57 (1.05–1.38 s, to first LIM) | UNSTABLE, as predicted; σ above the band: a second layer-2 effect besides $L_c$ (diagnostic) |
 
 ## 3. Cause of the layer-1 shift: offline A1 diagnostic (D-146)
 
