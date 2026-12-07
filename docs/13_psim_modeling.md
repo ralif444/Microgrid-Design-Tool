@@ -267,6 +267,7 @@ Numbers are kept so that references elsewhere stay valid.
 
 | Date | Change |
 |---|---|
+| 2026-12-07 | Layer-2 tier D: TS-01 D2-LR PASS (class CRITERIA_VIOLATED in both; load aid 200 µF + 1 Ω, aid check passed). One-cycle mean diagnostic on DR-01 and SM-01 D2-LR: the D2-LR mode passes (D-135 K441, K442). The D-128 subset is complete. |
 | 2026-12-06 | Layer-2 tiers A–C run in parallel PSIM instances (D-134): SS-02 D2-LR PASS; SM-01 D2-AB FAIL, cause (4) $L_c$, confirmed on σ by SM-01-NLC; DR-01 D2-LR FAIL on V only and the D2-LR `mode` fits FAIL on PWM ripple, cause (3); layer-2 `series` from 0.55 s (§5). Results in `validation/RESULTS_LAYER2.md`. |
 | 2026-12-06 | Policy v3 (D-133): NRMSE resolution floor for layer 2, §6 Eq. 13.6 note; open point 6 decided. |
 | 2026-12-06 | Layer 1 closed: `m5.verify_layer1` 35/35 verdicts as recorded, archive manifest `validation/archive_layer1.json` (K82 closed, D-132 K424–K426); header updated. |

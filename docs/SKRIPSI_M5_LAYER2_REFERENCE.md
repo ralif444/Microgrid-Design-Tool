@@ -32,6 +32,8 @@ PSIM 9.1.4.400, time step 1.25 µs, print step 0.5 ms, runs in parallel PSIM ins
 | C | SM-01-NLC D2-AB | Diagnostic. Without $L_c$: σ +30.88 s⁻¹, 9.82 Hz, ζ −0.447; σ back inside the M4a band |
 | B | DR-01 D2-LR | f rows PASS (floored NRMSE ≤ 0.0021, nadir 49.8799 Hz in both); P, Q, I PASS (0.074–0.143, limit 0.15); V NRMSE 0.24–0.28 and V nadir/peak FAIL, cause (3); settling PASS |
 | C | SM-01 D2-LR | `mode` FAIL, cause (3): the fit takes a ripple term |
+| D | TS-01 D2-LR | PASS: class CRITERIA_VIOLATED in both; every series NRMSE passes; V nadir fails unfiltered (cause (3)), passes with the one-cycle mean; final V about −2.3 V from the engine |
+| — | One-cycle mean diagnostic (DR-01, SM-01 D2-LR) | 20 ms mean on both tools: D2-LR `mode` PASS on both (DR-01 σ −7.20 vs −7.88 s⁻¹, 5.81 vs 6.14 Hz), f, P, Q, I, V_INV1T/2T pass; V_B1–B3 fail on the steady offset; diagnostic, verdicts stand (D-135 K441) |
 
 Limiter: never engaged on D2-LR, as predicted; on D2-AB only through the growing oscillation (first at 0.8545 s, 0.534 s without $L_c$).
 
@@ -42,14 +44,16 @@ Limiter: never engaged on D2-LR, as predicted; on D2-AB only through the growing
 
 ## 5. Figures and tables worth making
 
+- TS-01 D2-LR: f_sys and V_B2 engine vs PSIM (raw and one-cycle mean), limits 49.75 Hz and 418 V marked.
 - SM-01 D2-AB growth: f_INV1 with $L_c$ and without, against the M4a envelope, fit windows marked.
 - DR-01 D2-LR: f_INV1 engine vs PSIM after the step (tracks within 0.03 mHz), and V_B1 showing the ripple against the engine move.
 - Table: SS-02 D2-LR steady rows, layer 1 vs layer 2 against the engine.
 
 ## 6. Limitations to state
 
-- Layer 2 is a subset (D-128); TS-01 D2-LR (tier D) not run.
-- No layer-2 evidence on the D2-LR ring-down mode or on the V transient beyond settling; layer 1 holds it.
+- Layer 2 is a subset (D-128), run in full (tiers A–D).
+- The D2-LR ring-down mode passes at layer 2 only with the declared one-cycle mean (diagnostic, decided after the raw result was seen); the raw verdicts stay FAIL, cause (3).
+- The steady A2 offset on the bus voltages grows with load (−0.5 V at M1, about −2.3 V at the TS-01 post-step point), inside the steady band.
 - One data point for the conservative direction of A2 on an unstable design; designs near the stability boundary not tested.
 - Parallel runs accepted without the solo byte-identity check.
 - The 0.55 s series start was decided after the first DR-01 result was seen (D-134 K437).
