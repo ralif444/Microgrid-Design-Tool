@@ -223,6 +223,17 @@ User request 2026-12-07 ("Yes, make them"). Sheets made with `tools/boundary_pre
 - Reaches 3.0 s, 6000 samples, every column finite.
 - k_X 0.9: σ **+0.0718 s⁻¹**, 13.519 Hz, R² 1.0, SNR 1574, trusted (BT4-3 +0.0718); 1.0–2.0 s +0.0707, 1.2–3.0 s +0.0722, 0.1–0.95 s +0.0709. **MARGINAL**, as predicted (Δσ < 0.0001). The k_m 4 result stands: critical k_X at the cap 0.9, FAIL.
 
+### BT-L2NLC — layer 2 without $L_c$ at the layer-2 boundary (`BTL2NLC_km1_kx0p3156`, written 2026-12-07 before the run)
+
+Plan step 6 (D-138 `layer_2_scope`, triggered by D-156: layer-2 shift +136 % against ±34 %). One run, SM-01-NLC pattern (RESULTS_LAYER2 tier C), at the STABLE end of the layer-2 bracket.
+
+- **Question.** Is the gap between the layer-2 boundary (0.3012) and the layer-1 boundary (0.4026) the $L_c$ effect, with everything else in layer 2 (inner loops, PWM, delay) behaving as layer 1?
+- **PSIM:** Save As the `BTL2_km1_kx0p3156` schematic into `out/boundary/BTL2NLC_km1_kx0p3156/`; replace the two inverter subcircuits with `INV_L2_NLC` / `INV2_L2_NLC` (`out/layer2/d2_SM-01/`: `rlc`+`lc` removed per phase, $C_f$ node wired to the terminal); `.FILE` → the new folder's `params.txt` (copied unchanged from `BTL2_km1_kx0p3156`; `lc_h_`/`rlc_ohm_` stay, unused). 1.25 µs, print 400, 3 s. Export `out/results_boundary/BTL2NLC_km1_kx0p3156.txt`.
+- **Records:** `records/BTL2NLC_km1_kx0p3156_*` are copies of the layer-1 point `BT_km1_kx0p3156` (engine without $L_c$, D-139 tool).
+- **Values at k_X 0.315563, k_m 1:** with $L_c$ (BT-L2f) PSIM σ −0.517 s⁻¹, 8.28 Hz, STABLE. Without $L_c$: engine M4a +0.18 s⁻¹, 9.38 Hz; A1A4 +3.29 s⁻¹, 9.53 Hz; layer-1 PSIM interpolated between BT-1 and BT-2 about +3.3.
+- **Prediction: UNSTABLE**, σ near +3.3 s⁻¹, f near 9.5 Hz (A1A4). Fit on the one-cycle mean with `diagnostics/boundary_l2_fit.py`, window from the step to the first LIM (growth of about ×700 over 2 s may reach the limiter before 3 s).
+- **Reading rule (fixed now):** "$L_c$ accounts for the layer-2 shift" if σ is within the layer-2 mode band of A1A4 (|Δσ| ≤ 1.5 + 0.3 · 3.29 = 2.49 s⁻¹) and f within 0.6 + 0.09 · 9.53 = 1.46 Hz, i.e. σ in [+0.80, +5.78]. σ below +0.80 (still near zero or negative) means a second layer-2 effect besides $L_c$ moves the boundary. Diagnostic, no verdict on the D-138 pass test.
+
 ## 2. Verdicts
 
 | Point | Layer | k_m | k_X | Predicted | PSIM σ (s⁻¹), f (Hz) | Verdict |
