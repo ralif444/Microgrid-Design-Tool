@@ -1,0 +1,63 @@
+{
+  "source": "Skripsi draft v3, Subbab 3.10.1, Tabel 3.13 (same rows as v2); P1 of .scratch/alignment-skripsi-v2/report.md; D-145",
+  "base": "frontend/public/examples/d2-lr.mgproj.json (design limits empty)",
+  "base_m1": {
+    "engine": "mgengine 0.5.0, 972e41e6de5581cffbea95a5a06ed7570acbf3e9, REAL",
+    "system_frequency_hz": 49.89085126786318,
+    "bus_voltage_pu_min": {"bus": "B2", "value": 0.9842082173689403},
+    "bus_voltage_pu_max": {"bus": "INV1T", "value": 0.9913723023793665},
+    "inverter_loading_ratio_max": {"inverter": "INV2", "value": 0.23733055061467034},
+    "line_current_a_max": {"line": "LN1", "value": 23.301137537724152},
+    "m2_lambda_s": 14.24375,
+    "note": "Read from the base M1 and M2 (margins 0) before any case below was run; every value below follows from these by the rule written next to it."
+  },
+  "m2_parameters": {"inverter_margin_ratio": 0, "line_margin_ratio": 0},
+  "cases": [
+    {
+      "id": "I1", "table": "Masukan tidak sah (beban negatif)", "analysis": "M1",
+      "rule": "load L1 p_kw = -1",
+      "load_p_kw": {"L1": -1},
+      "expect": {"status": "INPUT_INVALID", "issue": {"id": "L1", "field": "p_kw"}}
+    },
+    {
+      "id": "I2", "table": "Beban jauh di atas lambda_s", "analysis": "M1",
+      "rule": "every load P and Q x 2 * lambda_s (2 * 14.24375)",
+      "load_scale": 28.4875,
+      "expect": {"status": "SOLVER_FAILED"}
+    },
+    {
+      "id": "I3", "table": "n_q ekstrem hingga akar tegangan tidak fisis",
+      "engine_level_only": "engine/tests/test_m1.py (v_set < 0); through the app stage-1 validation stops the input first as INPUT_INVALID (D-145)"
+    },
+    {
+      "id": "I4", "table": "Pita tegangan sempit", "analysis": "M2",
+      "rule": "voltage_min_pu = V_min + 0.01, voltage_max_pu = V_max + 0.01 (4 decimals)",
+      "design_constraints": {"voltage_min_pu": 0.9942, "voltage_max_pu": 1.0014},
+      "expect": {"status": "INFEASIBLE", "limiting_kinds": ["BUS_VOLTAGE_MIN"]}
+    },
+    {
+      "id": "I5", "table": "Pita frekuensi sempit", "analysis": "M2",
+      "rule": "frequency_min_hz = f + 0.01, frequency_max_hz = f + 0.02 (4 decimals)",
+      "design_constraints": {"frequency_min_hz": 49.9009, "frequency_max_hz": 49.9109},
+      "expect": {"status": "INFEASIBLE", "limiting_kinds": ["FREQUENCY_MIN"]}
+    },
+    {
+      "id": "I6", "table": "Batas pembebanan inverter di bawah beban", "analysis": "M2",
+      "rule": "inverter_loading_limit_ratio = 0.9 x largest M1 loading ratio (4 decimals)",
+      "design_constraints": {"inverter_loading_limit_ratio": 0.2136},
+      "expect": {"status": "INFEASIBLE", "limiting_kinds": ["INVERTER_LOADING"]}
+    },
+    {
+      "id": "I7", "table": "Batas arus saluran di bawah arus beban", "analysis": "M2",
+      "rule": "line_current_limit_a = 0.9 x largest M1 line current (2 decimals)",
+      "design_constraints": {"line_current_limit_a": 20.97},
+      "expect": {"status": "INFEASIBLE", "limiting_kinds": ["LINE_CURRENT"]}
+    },
+    {
+      "id": "I8", "table": "M2 dengan rujukan M1 basi", "analysis": "M2",
+      "rule": "M1 on the base, then load L1 p_kw 27.17 -> 27.18 and M2 with the old M1 reference",
+      "stale_load_p_kw": {"L1": 27.18},
+      "expect": {"status": "UNAVAILABLE", "status_code": "DEPENDENCY_NOT_MET"}
+    }
+  ]
+}
