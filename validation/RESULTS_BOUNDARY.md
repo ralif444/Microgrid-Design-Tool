@@ -86,7 +86,34 @@ User request 2026-12-07 ("do the bt3 run and bt2 rerun too"). Tests candidate (6
 | BT-2r | 1 (1.25 µs) | 1 | 0.3846 | σ moves < 0.5 | +0.59, 9.11 (1.0–3.0 s) | diagnostic: time step not the cause |
 | BT-4 | 1 | 1 | 0.4808 | STABLE (−4.42, 8.30) | −2.30, 8.55 (1.0–3.0 s) | STABLE, as predicted |
 | BT-5 | 1 | 1 | 0.4327 | STABLE (−3.41, 8.59) | −0.94, 8.82 (1.0–3.0 s) | STABLE, as predicted |
-| BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2) | pending | pending |
-| BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2) | pending | pending |
+| BT-6 | 1 | 1 | 0.40865 | STABLE (engine −2.82, 8.75; PSIM σ near −0.2; A1 diagnostic −0.21, 8.97, §3) | pending | pending |
+| BT-7 | 1 | 1 | 0.39663 | UNSTABLE (engine −2.50, 8.82; PSIM σ near +0.2; A1 diagnostic +0.18, 9.04, §3) | pending | pending |
 | BT-L2a | 2 | 1 | 0.102 | UNSTABLE (+0.93, engine with $L_c$) | pending | pending |
 | BT-L2b | 2 | 1 | 0.153 | STABLE (−0.82, engine with $L_c$) | pending | pending |
+
+## 3. Cause of the layer-1 shift: offline A1 diagnostic (D-146)
+
+**Question.** Is the layer-1 shift (PSIM critical k_X near 0.40 against the engine's 0.3205) caused by line-inductor dynamics (A1, with A4 as PSIM builds it)?
+
+**Method.** `tools/a1_network_dynamics.py`, test-only (engine, M4a and app unchanged; dynamic network stays out of the model's scope). The engine's droop loop and constant-PQ load with RL line and reactor currents as dq states (Pogaku et al. 2007 [26]); series branches through a bus with no load and no inverter are merged (exact). Variants: QS (quasi-static, reproduces M4a to 1e-5 on all eight snapshots), A1 (L = X/ω at the operating point, steady state equals M1), A1A4 (L = X/ω_nom fixed, as PSIM; deciding), A1A4_C100 (aid capacitor doubled). The A1 variants carry PSIM's declared load-bus aid exactly as built (50 µF + 1 Ω per phase at B2, steady RC current cancelled at ω_INV1); without it a constant-PQ load behind pure inductors diverges, in the model and in PSIM. That amendment was committed before any droop-mode value was read (`a24f00a`).
+
+**Reading rule.** Frozen before the run in `predictions/a1_diagnostic_v1.json` (`0d5fb8e`): attributed if |σ_A1A4 − σ_PSIM| ≤ 0.5 s⁻¹ and |Δf| ≤ 0.5 Hz at all six in-sample points with the critical k_X inside the PSIM bracket; partly attributed if the gap is at most half the engine's at every point; otherwise not attributed.
+
+| Point | k_X | PSIM σ, f | Engine σ (frozen file) | A1A4 σ, f | A1A4 − PSIM |
+|---|---|---|---|---|---|
+| nominal D2-LR | 1.0 | −8.51, 6.29 | −9.18 (M4b fit; M4a eigenvalue −8.64) | −7.96, 6.30 | 0.55 |
+| BT-1 | 0.2564 | +6.11, 9.88 | +2.84 | +6.14, 9.88 | 0.03 |
+| BT-2 | 0.3846 | +0.59, 9.11 | −2.16 | +0.59, 9.11 | 0.00 |
+| BT-5 | 0.4327 | −0.94, 8.82 | −3.41 | −0.94, 8.82 | 0.00 |
+| BT-4 | 0.4808 | −2.30, 8.55 | −4.42 | −2.22, 8.54 | 0.08 |
+| BT-3 | 0.5769 | −4.42, 8.05 | −5.91 | −4.19, 8.01 | 0.23 |
+
+A1A4 crosses σ = 0 between k_X 0.3966 (+0.18) and 0.4087 (−0.21), about 0.402, inside the PSIM bracket [0.3846, 0.4327]. A1 alone gives the same values within 0.03 s⁻¹ (A4 is negligible here); A1A4_C100 equals A1A4 (the aid does not move the mode). Results `parametric/a1_diagnostic.json`.
+
+**Verdict under the frozen rule: NOT ATTRIBUTED.** Only the nominal point fails: 0.55 against the 0.5 band, and against 0.34 for "partly". Every boundary point is within 0.23 s⁻¹ and 0.04 Hz.
+
+**Disclosed, found after the run (no effect on the verdict).** At the nominal point the engine's own M4b fit (−9.18) differs from its own M4a eigenvalue (−8.64) by 0.54 s⁻¹: fitting the well-damped ring-down (ζ ≈ 0.21) shifts σ by about −0.5. The rule compared a PSIM fit with a diagnostic eigenvalue; with the same fit bias the nominal diagnostic value would be about −8.50 against −8.51. This is a post-hoc reading, reported as such.
+
+**Out-of-sample check (pre-registered, `predictions/a1_diagnostic_v1_predictions.json`, `7e4c7ca`).** BT-6 k_X 0.40865: σ −0.21 s⁻¹, 8.97 Hz, STABLE; BT-7 k_X 0.39663: σ +0.18 s⁻¹, 9.04 Hz, UNSTABLE; band ±0.5 s⁻¹. These decide the formal attribution to A1 (user decision 2026-12-07).
+
+**Link to WP-1.** The engine's quasi-static error is 2.6–3.3 s⁻¹ at the boundary points against 0.7 at nominal, where r_τ falls to 1.08–1.61: supporting evidence for the r_τ threshold; the threshold itself still comes from the six WP-1 runs.

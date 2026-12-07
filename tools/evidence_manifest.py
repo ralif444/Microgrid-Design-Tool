@@ -64,7 +64,7 @@ def main() -> int:
         for rid in resolve(run, metas):
             cites.setdefault(rid, set()).update(f"{f}: {run}" for f in files)
     for f in sorted((VAL / "parametric").glob("*.json")):
-        for r in json.loads(f.read_text(encoding="utf-8"))["records"]:
+        for r in json.loads(f.read_text(encoding="utf-8")).get("records", []):  # summaries only
             cites.setdefault(r["record_id"], set()).add(f"parametric/{f.name}")
     missing = sorted(r for r in cites if r not in by_id)
     if missing:
