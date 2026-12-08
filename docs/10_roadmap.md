@@ -105,7 +105,7 @@ The manuscript cells are short; the lists below are how each cell is checked. It
 | 1.5.5 | Feasibility envelope (M3d, Could) | M3d; may be Fake-only | 1.5.2 |
 | 1.6.1 | Reference designs and test families | Reference designs; case list | — |
 | 1.6.2 | Frozen tolerance policy | Version 2 locked by hash (D-123; v1 kept as history) | 1.6.1 |
-| 1.6.3 | Two-layer PSIM models and input sheets | Input sheets; two models | 1.6.1 |
+| 1.6.3 | Two-layer PSIM models and input sheets | Input sheets; two models (layer 2 runs a tiered subset, D-128) | 1.6.1 |
 | 1.6.4 | Steady-state validation M1 and M2 | Error tables; cause log | 1.4.1, 1.6.2, 1.6.3 |
 | 1.6.5 | Dynamic validation M4 | Error tables; cause log | 1.5.4, 1.6.4 |
 | 1.6.6 | Offline validation report | Report without aggregate score | 1.6.4, 1.6.5 |

@@ -1,6 +1,6 @@
 # Code vs skripsi draft v2 (Bab 1–3): alignment report
 
-Status: needs-info (waiting for the author's decisions in §B; nothing implemented)
+Status: ready-for-human (all §B decisions and P1–P9 settled or done by 2026-12-07, D-127 and D-145; left for the author: the manuscript changes in `naskah_changes.md`, merging and tagging P10, the second-computer replay)
 Date: 2026-12-03. Brief: `BRIEF_APLIKASI_alignment_v2.md` (03-12-2026).
 Code checked: branch `feat/base-catalogue-cable-on`, commit `d38fb1d` (2026-12-03). This is newer than the brief's `main e30c717` and `feat/cable-sizing 0476874`, and already holds BESS, catalogue and cable sizing, so the brief's stop rule ("code older than the laptop") does not apply.
 

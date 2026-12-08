@@ -171,6 +171,14 @@ def test_fr_117_negative_inverter_power_not_evaluated() -> None:
     assert a["reason"] == "inverter absorbs power at clock hour 2; charging is not modelled"
 
 
+def test_fr_117_zero_load_hour_solver_noise_is_zero_power() -> None:
+    # the Real Engine gives about -1e-15 kW at a λ = 0 hour; that is no load, not charging
+    p = powers()
+    p[2] = {"INV1": -1e-15}
+    a = autonomy(full("INV1", 8, 8), 0, p, None, None)
+    assert a["outcome"] == "NOT_DEPLETED" and a["curve"][2]["inverter_p_kw"] == 0.0
+
+
 def test_eq_12_9_lambdas_and_scaling() -> None:
     from fixtures.designs import two_bus_snapshot  # noqa: PLC0415
 

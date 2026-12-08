@@ -1,0 +1,29 @@
+<mxfile>
+  <diagram id="fig" name="Figure">
+    <mxGraphModel grid="1" gridSize="5" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="g" value="Laptop pengguna: lokal, satu pengguna, tanpa internet" style="rounded=0;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=4;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;rounded=0;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=4;" vertex="1" parent="1"><mxGeometry x="150" y="0" width="370" height="185" as="geometry"/></mxCell>
+        <mxCell id="u" value="Insinyur perancang" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;rounded=0;" vertex="1" parent="1"><mxGeometry x="0" y="35" width="80" height="45" as="geometry"/></mxCell>
+        <mxCell id="b" value="Peramban: antarmuka (&lt;i&gt;SPA&lt;/i&gt;)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;rounded=0;" vertex="1" parent="1"><mxGeometry x="170" y="35" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="p" value="Proses aplikasi lokal: API, layanan, &lt;i&gt;engine&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;rounded=0;" vertex="1" parent="1"><mxGeometry x="390" y="35" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="f" value="Berkas &lt;i&gt;Project&lt;/i&gt; dan RunRecord" style="shape=cylinder3;size=6;boundedLbl=1;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;shape=cylinder3;size=6;boundedLbl=1;" vertex="1" parent="1"><mxGeometry x="170" y="120" width="120" height="50" as="geometry"/></mxCell>
+        <mxCell id="x" value="PSIM dan skrip M5 (luring)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=12.5;strokeColor=#000000;strokeWidth=1;fillColor=#FFFFFF;rounded=0;" vertex="1" parent="1"><mxGeometry x="545" y="120" width="85" height="50" as="geometry"/></mxCell>
+        <mxCell id="e1" value="merancang" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;endSize=5;strokeWidth=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="u" target="b"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e2" value="HTTP JSON&lt;br&gt;(&lt;i&gt;loopback&lt;/i&gt;)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;endSize=5;strokeWidth=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;startArrow=block;startFill=1;startSize=5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b" target="p"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e3" value="simpan, buka" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;endSize=5;strokeWidth=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.5;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;startSize=5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;align=left;spacingLeft=4;" edge="1" parent="1" source="b" target="f"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+        <mxCell id="e4" value="RunRecord REAL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;endSize=5;strokeWidth=1;strokeColor=#000000;fontFamily=Times New Roman;fontColor=#000000;fontSize=11.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="f" target="x"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="src" name="Sources">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n" value="Fig. 3.a system context · word/full · sources: docs/04_architecture.md §2-§3, ADR-001, ADR-002, ADR-004, ADR-010. Solid = request/use, dashed = file exchange outside the app." style="text;html=1;align=left;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry width="600" height="120" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

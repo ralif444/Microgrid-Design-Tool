@@ -98,6 +98,20 @@ def test_steady_chain_passes_on_identical_data(tmp_path: Path) -> None:
     assert len(rows) == 1 + 2 * 6 + 5 * 2 + 4 * 2 + 1
 
 
+def test_aid_effect_d121() -> None:
+    policy, snap = compare.load_policy(), rec("m1")["snapshot"]
+    eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])
+    a = psim.add_derived({k: v[eng["time"] < 1.0] for k, v in eng.items()}, snap)
+    names = list(psim.m1_values(rec("m1")["result"]["payload"]))
+    rows = compare.aid_effect(a, a, names, policy, layer=1)
+    assert {r["verdict"] for r in rows} <= {"PASS", "REPORTED"}
+    b = psim.add_derived(a | {"Q_INV1": a["Q_INV1"] + 200.0}, snap)  # > 20 VAR + 1 % of 6.3 kvar
+    bad = {
+        r["quantity"] for r in compare.aid_effect(a, b, names, policy, 1) if r["verdict"] == "FAIL"
+    }
+    assert "Q_INV1" in bad
+
+
 def test_series_chain_and_resampling(tmp_path: Path) -> None:
     policy = compare.load_policy()
     eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])
@@ -217,3 +231,95 @@ def test_limiter_prediction_on_d2_lr_sm01() -> None:
     rows = layer2.limiter_prediction(rec("sm01_m4b"))
     assert [r["engages"] for r in rows] == [False, False]
     assert rows[0]["limit_a"] == pytest.approx(147.6, abs=0.1)
+
+
+def test_shortened_run_d128(tmp_path: Path) -> None:
+    """Layer-2 subset (D-128): t_end shortens the PSIM run, the disturbance instant stays, and the
+    comparison stops where PSIM stops."""
+    vals = dict(
+        ln.split(" = ")
+        for ln in sheet.psim_params(sheet.input_sheet(rec("sm01_m4b"), t_end_s=2.0)).splitlines()[
+            1:
+        ]
+    )
+    assert float(vals["t_dist"]) == 1.0 and float(vals["t_end"]) == 2.0
+    ss = sheet.input_sheet(rec("m1"), t_end_s=1.5)
+    ss_vals = dict(ln.split(" = ") for ln in sheet.psim_params(ss).splitlines()[1:])
+    assert float(ss_vals["t_end"]) == 1.5 and float(ss_vals["t_dist"]) > 1.5
+    with pytest.raises(sheet.RefusedRecordError):
+        sheet.input_sheet(rec("sm01_m4b"), t_end_s=0.9)
+    eng = psim.engine_series(rec("sm01_m4b")["result"]["payload"])
+    fine = np.arange(0.0, 2.0 + 1e-12, 5e-4)
+    write_csv(
+        tmp_path / "short.csv",
+        {"time": fine}
+        | {k: np.interp(fine, eng["time"], v) for k, v in eng.items() if k != "time"},
+    )
+    data = psim.read_psim(tmp_path / "short.csv")
+    cut = psim.until(eng, data["time"][-1])
+    assert cut["time"][-1] <= 2.0 + 1e-9
+    rows = compare.series(cut, data, 1.0, compare.load_policy(), layer=2)
+    assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
+    # SIMVIEW's text export has no t = 0 row: the engine grid starts at the first PSIM sample
+    late = {k: v[1:] for k, v in data.items()}
+    with pytest.raises(ValueError, match="does not cover"):
+        compare.series(cut, late, 1.0, compare.load_policy(), layer=2)
+    cut = psim.until(eng, late["time"][-1], late["time"][0])
+    assert cut["time"][0] >= late["time"][0]
+    rows = compare.series(cut, late, 1.0, compare.load_policy(), layer=2)
+    assert all(r["nrmse"] < 1e-6 and r["nrmse_pass"] for r in rows)
+    json.dumps(rows)  # the CLI prints the rows
+
+
+def test_policy_v3_adds_only_the_nrmse_floor() -> None:
+    v2, v3 = compare.load_policy(2), compare.load_policy(3)
+    assert v3["policy_version"] == 3 and v3["sha256"] != v2["sha256"]
+    added = set(v3) - set(v2)
+    assert added == {"nrmse_floor"} and v3["nrmse_floor"]["layers"] == [2]
+    assert all(v3[k] == v2[k] for k in v2 if k not in ("policy_version", "source", "sha256"))
+    assert compare.policy_for_layer(1)["sha256"] == v2["sha256"]  # layer 1 stays on v2 (D-132)
+    assert compare.policy_for_layer(2)["sha256"] == v3["sha256"]
+
+
+def test_nrmse_floor_clamps_only_small_excursions() -> None:
+    p = np.array([0.0, 1.0, 1.0])
+    a = p + 0.01
+    assert compare.nrmse(a, p, 0.0, floor=0.5) == compare.nrmse(a, p, 0.0)  # move ≥ floor
+    assert compare.nrmse(a, p, 0.0, floor=2.0) == pytest.approx(0.01 / 2.0)
+    assert compare.nrmse(a, np.zeros(3), 0.0) == math.inf  # no move, no floor
+    # F4 at 2.5 µs: 8 mV RMS on a 0.133 V move; layer-1 V tolerance 0.002 × 436.2 V
+    assert 0.008 / 0.133 > 0.05 and 0.008 / (0.002 * 436.2) < 0.01
+
+
+def test_series_floor_is_layer_2_only_and_reports_both() -> None:
+    t = np.arange(0.0, 2.0 + 1e-9, 0.01)
+    eng = {"time": t, "V_B1": 400.0 + 0.1 * (t >= 1.0)}  # a 0.1 V move
+    ps = {"time": t, "V_B1": eng["V_B1"] + 0.01}  # 10 mV offset: raw NRMSE 0.1
+    l1 = compare.series(eng, ps, 1.0, compare.policy_for_layer(1), 1)[0]
+    assert "nrmse_floored" not in l1 and not l1["nrmse_pass"]  # v2 unchanged
+    l2 = compare.series(eng, ps, 1.0, compare.policy_for_layer(2), 2)[0]
+    assert l2["nrmse"] == pytest.approx(0.1) and l2["floor_active"]
+    assert l2["floor"] == pytest.approx(0.006 * 400.01)
+    assert l2["nrmse_floored"] == pytest.approx(0.01 / (0.006 * 400.01)) and l2["nrmse_pass"]
+    big = {"time": t, "V_B1": 400.0 + 50.0 * (t >= 1.0)}  # a 50 V move: floor inactive
+    r = compare.series(big, {"time": t, "V_B1": big["V_B1"] + 0.01}, 1.0,
+                       compare.policy_for_layer(2), 2)[0]  # fmt: skip
+    assert not r["floor_active"] and r["nrmse_floored"] == r["nrmse"]
+
+
+def test_layer2_series_starts_after_the_aids(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    from m5.__main__ import main
+
+    r = rec("sm01_m4b")
+    eng = psim.engine_series(r["result"]["payload"])
+    fine = np.arange(5e-4, 2.0 + 1e-12, 5e-4)  # no t = 0 row, as SIMVIEW
+    cols = {k: np.interp(fine, eng["time"], v) for k, v in eng.items() if k != "time"}
+    cols["P_INV1"] = np.where(fine < 0.3, 0.0, cols["P_INV1"])  # start-up: load gated out
+    write_csv(tmp_path / "l2.csv", {"time": fine} | cols)
+    (tmp_path / "rec.json").write_text(json.dumps(r), encoding="utf-8")
+    rows = {}
+    for layer in ("1", "2"):
+        main(["series", str(tmp_path / "rec.json"), str(tmp_path / "l2.csv"), layer])
+        rows[layer] = {x["quantity"]: x for x in json.loads(capsys.readouterr().out)["rows"]}
+    assert not rows["1"]["P_INV1"]["nrmse_pass"]  # layer 1 still compares from the start
+    assert rows["2"]["P_INV1"]["nrmse"] < 1e-6  # layer 2 from 0.55 s (D-134)

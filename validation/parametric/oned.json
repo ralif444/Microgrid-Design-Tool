@@ -1,0 +1,6369 @@
+{
+ "case": "d2-lr",
+ "engine": {
+  "engine_kind": "REAL",
+  "engine_version": "0.5.0",
+  "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9"
+ },
+ "grids": {
+  "lambda": [
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0,
+   1.05,
+   1.1,
+   1.15,
+   1.2,
+   1.25,
+   1.3,
+   1.35,
+   1.4,
+   1.45,
+   1.5,
+   1.55,
+   1.6,
+   1.65,
+   1.7,
+   1.75,
+   1.8,
+   1.85,
+   1.9,
+   1.95,
+   2.0,
+   2.05,
+   2.1,
+   2.15,
+   2.2,
+   2.25,
+   2.3,
+   2.35,
+   2.4,
+   2.45,
+   2.5,
+   2.55,
+   2.6,
+   2.65,
+   2.7,
+   2.75,
+   2.8,
+   2.85,
+   2.9,
+   2.95,
+   3.0,
+   3.05,
+   3.1,
+   3.15,
+   3.2,
+   3.25,
+   3.3,
+   3.35,
+   3.4,
+   3.45,
+   3.5,
+   3.55,
+   3.6,
+   3.65,
+   3.7,
+   3.75,
+   3.8,
+   3.85,
+   3.9,
+   3.95,
+   4.0,
+   4.05,
+   4.1,
+   4.15,
+   4.2,
+   4.25,
+   4.3,
+   4.35,
+   4.4,
+   4.45,
+   4.5
+  ],
+  "k_m": [
+   0.25,
+   0.35,
+   0.5,
+   0.7,
+   1,
+   1.4,
+   2,
+   2.8,
+   4
+  ],
+  "k_n": [
+   0.25,
+   0.35,
+   0.5,
+   0.7,
+   1,
+   1.4,
+   2,
+   2.8,
+   4
+  ],
+  "tau_s": [
+   0.01,
+   0.02,
+   0.03,
+   0.05,
+   0.07,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "k_R": [
+   0.5,
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "v_star": [
+   0.98,
+   0.99,
+   1.0,
+   1.01,
+   1.02,
+   1.03,
+   1.04,
+   1.05
+  ],
+  "k_S": [
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.2,
+   1.3,
+   1.4,
+   1.5,
+   1.6
+  ]
+ },
+ "m2_parameters": {
+  "inverter_margin_ratio": 0.2,
+  "line_margin_ratio": 0.2
+ },
+ "source": "manuscript Tabel 4.7; draft v2 3.11; D-141",
+ "records": [
+  {
+   "record_id": "b319018168964ba783845fc9120d1cad",
+   "analysis_type": "M1",
+   "result_hash": "8ad7ccca8dcadca9a7262102048a8cdabf24eaef7b7fadffdafa6307632d5f9c"
+  },
+  {
+   "record_id": "42c6a96e1dd644ffaa259ba5dac5f0bf",
+   "analysis_type": "M2",
+   "result_hash": "23c0c737f7ffd4abde9566425e1e96b05b46ebdceae8166d5a8e514a9394a7cf"
+  },
+  {
+   "record_id": "b376a441865d43d3a057f9763229d7e0",
+   "analysis_type": "M4a",
+   "result_hash": "d3b171dfed94a0d56a97e6987eb00df23881a37f0683a8e3ad367f2f05ada831"
+  },
+  {
+   "record_id": "8833d80d16ca447290d34b765284da8e",
+   "analysis_type": "M1",
+   "result_hash": "109542c51bf4fbe26e4864bbffef37a02c6027beabe8ac3c4c415f846b735f93"
+  },
+  {
+   "record_id": "78dd47de87524e6c97c57e0b815c1d28",
+   "analysis_type": "M2",
+   "result_hash": "48499151c9d60bb299b1ab553cef623a200923a60d1fa5070c6bf9e50cda41aa"
+  },
+  {
+   "record_id": "f207ae95563342a1bf0f0c1cc37511db",
+   "analysis_type": "M4a",
+   "result_hash": "ba7c1fe6567bb66f7b56598fd4fd74fd50ff21775386579d1aa20a5635e98080"
+  },
+  {
+   "record_id": "ce1f44c6acf3439a97aec9b5e4d5c490",
+   "analysis_type": "M1",
+   "result_hash": "f405a7bfaf9a4a206bdb0b738a301c34c1b382924df1db75f62cb55c8d23766a"
+  },
+  {
+   "record_id": "e4482c4336f44c9d839b612e419d9c27",
+   "analysis_type": "M2",
+   "result_hash": "cf226c8ff8e37f53fcbc6ef8a417424e2d8f685d709f719c074e36fa8b4f930c"
+  },
+  {
+   "record_id": "e67264a2fbf4467ea17d9f3d9da45f77",
+   "analysis_type": "M4a",
+   "result_hash": "4b3877973013b4c377492fca606a05e0774dfd8270570d45a4ad7d57b0052e2b"
+  },
+  {
+   "record_id": "aa94ea0321ce4ad287f9c99889db8d18",
+   "analysis_type": "M1",
+   "result_hash": "a91ec4e2c397a190ef6850b3f103956532c4e83b623354c021defc6364c179ac"
+  },
+  {
+   "record_id": "a7283b564a63457ca50e0f5adaf87632",
+   "analysis_type": "M2",
+   "result_hash": "e3f74238bf0d71969f3c3a00039b2bd18b4c33a93654800c2869a93507eba8bd"
+  },
+  {
+   "record_id": "5ad760dc75d74702b8ec2de6fb1e8fc2",
+   "analysis_type": "M4a",
+   "result_hash": "42ea6f8c329182c927945cbe121fae829adcd70b88508affb06470da8653eba3"
+  },
+  {
+   "record_id": "bcd884cfefb847d7a4a6340040244eca",
+   "analysis_type": "M1",
+   "result_hash": "c41f9ed3dc1336eae1b7e35c4be77189a13c68228e0dc9fe0f2805f2558b8110"
+  },
+  {
+   "record_id": "4b3221044cce4dad919a9f5d02a04575",
+   "analysis_type": "M2",
+   "result_hash": "eff198909a034d6015aeda7e50e7e1633a0ab3e9bbe08e376fbcd58964aa59d1"
+  },
+  {
+   "record_id": "32804c493b674e9bbf87ad0497fef9bd",
+   "analysis_type": "M4a",
+   "result_hash": "fe1c94453eeebceeba70fa9ab50b94dae3b1eb18eb4293f595fcb59f0088c0ea"
+  },
+  {
+   "record_id": "fe39979bc44847c080480e5e5a980934",
+   "analysis_type": "M1",
+   "result_hash": "8996afe148106c852b7980045d26a44d9378c8872f47dff11fa8f14a1092a34e"
+  },
+  {
+   "record_id": "8e61e0540e34488d8d9d0c366e008e96",
+   "analysis_type": "M2",
+   "result_hash": "f5f15417646c62a63cd788b75d6290b94299f53db1e59e234d302b3ee8c3c6a2"
+  },
+  {
+   "record_id": "6d43ef7bf0224863be5adcea0e538c50",
+   "analysis_type": "M4a",
+   "result_hash": "f714872010334e827b2f5aeb0a3c7cd0151ab61dadaf6ba957d8c01b8de5257e"
+  },
+  {
+   "record_id": "eb9e819a8d76473997f9ec400625fb8e",
+   "analysis_type": "M1",
+   "result_hash": "5687949363b759a10d8241fa731a7d7710c81d64fbc85fe6181956344cd7728d"
+  },
+  {
+   "record_id": "5950d23f2c07415abd55e65bb2195d56",
+   "analysis_type": "M2",
+   "result_hash": "9a5e81c96982077a8be3bd81c9a8ac188e3caf10d14e93280b8343104322dc64"
+  },
+  {
+   "record_id": "4c834a68efff42218fd7353b54499620",
+   "analysis_type": "M4a",
+   "result_hash": "45a813a50b464f68f75844dde178f9778ec6a048d49f9a850635f970c49ce962"
+  },
+  {
+   "record_id": "a46e0030ef754ba8b6dbd0a387d12398",
+   "analysis_type": "M1",
+   "result_hash": "fac9275f2fd59a87e39e808fc1efc3282dd7049037059b843fe032fc3b2f3e03"
+  },
+  {
+   "record_id": "3bf2ada152b44edebfb0505de32f5b59",
+   "analysis_type": "M2",
+   "result_hash": "652a44932586324848ecc9b0d8ce3af2f50503fd23ee96df00224d04b7717d2c"
+  },
+  {
+   "record_id": "60a17b32b7564d699e80bea6c9ec7cea",
+   "analysis_type": "M4a",
+   "result_hash": "85d6b1a2a0db4a33aa743cdbd56e705e5e61cf176e38f3b481f1df03f0a4ce9a"
+  },
+  {
+   "record_id": "c8b6dbf4e76642a6a941c0c4b6b0d817",
+   "analysis_type": "M1",
+   "result_hash": "53a67123a7fe59163c69ebdf33d2e59d0bd0a6c02bb07bbeafc4dae1fcde99f0"
+  },
+  {
+   "record_id": "35328ca454fc485ea0519f8620464b3b",
+   "analysis_type": "M2",
+   "result_hash": "9d84b6849ec3be5f93d99f5fadc2b19275ca72d797a5e1d46d0282d87ed2b779"
+  },
+  {
+   "record_id": "01379dd992164365b3b3cab40e22855a",
+   "analysis_type": "M4a",
+   "result_hash": "29fe231dfd03d4bdacc64558e65a3cdeaa58dd6dd19c6d5be5c0fe9e843ff809"
+  },
+  {
+   "record_id": "e14e8651847f4f78a3bce1ac72ecc82f",
+   "analysis_type": "M1",
+   "result_hash": "f8245991654b7a8fa586bfe11da49a4632bf421387cfd188f40099a986496669"
+  },
+  {
+   "record_id": "c4b29c997e284ccaae9b60f9767863e1",
+   "analysis_type": "M2",
+   "result_hash": "3f3343748c9d62b8a6c7dc0e59d31bfc4c27f7f6b7d1321e772d05932107180a"
+  },
+  {
+   "record_id": "dac92f9548d34d96a6a6b4af9c5e7ebe",
+   "analysis_type": "M4a",
+   "result_hash": "f9a0cb10038447bc23fd9b3b0dc5dccffdc6727a56cc229135455b063c790caa"
+  },
+  {
+   "record_id": "9eb8a6a824c24adf8d639d394f78742b",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "1de8c19df0fb4ab68ce2552f4fb56626",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "b7e3b9fc6ee74f3e8a6d1f40d1978f30",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "cd8cc79457034f84ac7c5e15e7b17c9e",
+   "analysis_type": "M1",
+   "result_hash": "fce532149433a060d4bda6a7055f9f2d849b9d5853a6d98d0f29c5d6afac878f"
+  },
+  {
+   "record_id": "e4bf752f221942a0a8287571005d8783",
+   "analysis_type": "M2",
+   "result_hash": "982a9aad8cdad7d7702bbdcde62f0ffde18a3377c4bcaf472387bcb494272a83"
+  },
+  {
+   "record_id": "7c306f5b21f045959097fe636c56c2f6",
+   "analysis_type": "M4a",
+   "result_hash": "cdd760674e12e4e572356ea12e4dc1561e82797f56071f5fd3eb42f2db8348b5"
+  },
+  {
+   "record_id": "9aa1a85e9426483dba8738b6dd39dca3",
+   "analysis_type": "M1",
+   "result_hash": "09324c00820a3cd5c374d471537b3373900b56b91ced323acd7e36b4c01535e9"
+  },
+  {
+   "record_id": "917abe75f9ae4203b2125876e76ffb70",
+   "analysis_type": "M2",
+   "result_hash": "c6ca30ca397e8b969e965c760c80088b9c4311801d0c7114e541c14b2ba23d80"
+  },
+  {
+   "record_id": "1c31bb21faac40a1a2f74f98cd474c67",
+   "analysis_type": "M4a",
+   "result_hash": "a5a64f77697684294a10d9f0f5e985bf079418a7459ecace2982d4f1a26930e9"
+  },
+  {
+   "record_id": "bd03987156644da2b54b39b78aa03d81",
+   "analysis_type": "M1",
+   "result_hash": "b944f0c5786e1f7ca313339413df5afd760701c5f5a7a8ad1db0ef0a546a9041"
+  },
+  {
+   "record_id": "748cb2569a2a492b877ebfbb276913ff",
+   "analysis_type": "M2",
+   "result_hash": "df4d7342b58926dde782f9e17d7c5ab6fed999e02fb3dc662acbca07e5e62089"
+  },
+  {
+   "record_id": "39198d0000f545408cd20b3097aaed23",
+   "analysis_type": "M4a",
+   "result_hash": "33a85c1d2bf66e3dc65ca183ca3fab1dd636951afe0095c32746d6f3d7ce4ce5"
+  },
+  {
+   "record_id": "dab001c9da1145d99ff13fd8192eb09f",
+   "analysis_type": "M1",
+   "result_hash": "270c92bf5da5ae289be42ac6a2cd0979d3b2054bb81aefe5c2a19ab89d741ddc"
+  },
+  {
+   "record_id": "007d9c6b3677433e8cdd7265fa086464",
+   "analysis_type": "M2",
+   "result_hash": "035960374de294c4e1b70b21b9296d87911bb2c4d1cb753608abfdf04d38b65b"
+  },
+  {
+   "record_id": "b29b2f7d9d104ea7b3875120fc5cbfbb",
+   "analysis_type": "M4a",
+   "result_hash": "e63670aac4106f883f9ef28568088661b59ab746c51ed019b7de87744be2a47a"
+  },
+  {
+   "record_id": "f12500844d2a4e3b8dd2bf87b3367cb7",
+   "analysis_type": "M1",
+   "result_hash": "caebae1db8678e779921f9ec927d6aeaf7d75c7ad134b0c847dd3df4eaead17c"
+  },
+  {
+   "record_id": "c067a9d2878e4e3a91fac08b5803f2c9",
+   "analysis_type": "M2",
+   "result_hash": "6f478c3405251f9aed14d8bd21589fae2cce0bb493b861d01879882465514ddf"
+  },
+  {
+   "record_id": "d7d40dc170e44fddb7f2e46671652251",
+   "analysis_type": "M4a",
+   "result_hash": "0e8a8f7453b8a92f00f59b1b3b587609abdbee83c3c04a04b9716f047a8df73b"
+  },
+  {
+   "record_id": "6b178f07d1664716843442e07ec76bcb",
+   "analysis_type": "M1",
+   "result_hash": "2e446c73ec36aea99605ba4aeb8e097238d435c59b0d8fcf36ac3b19007fbef1"
+  },
+  {
+   "record_id": "872dfb3676214f2bb5f7c0a446924e4c",
+   "analysis_type": "M2",
+   "result_hash": "bf825bf3e3c3d7a80536e8867104b8ef4ced3adc0ef983d2b5680b6e37861d6c"
+  },
+  {
+   "record_id": "f559f54fe1d9493184863deeb986f3d0",
+   "analysis_type": "M4a",
+   "result_hash": "0c4582a9bc694b7af32eba28b263694764fd441574ba059a722cd02296c54dd0"
+  },
+  {
+   "record_id": "c205a343bce843efbf2d0a93bd3d0c36",
+   "analysis_type": "M1",
+   "result_hash": "043a7a8e25e2c53a8c5ae2ce867d37677fb75f3c65a291461fac22d2e2803009"
+  },
+  {
+   "record_id": "c648fb600f1c4b3aaf7e461cefae85be",
+   "analysis_type": "M2",
+   "result_hash": "85c1c0a6d37578930b954ffa482b09beba0d37d7b857164ee373b7fb1ce5c012"
+  },
+  {
+   "record_id": "19a44502f4c14d0c91a60649c227ece5",
+   "analysis_type": "M4a",
+   "result_hash": "0b4a654e6a4b02c2b4d4f5ec18afe288f506399cc519f781d038961ebcba6742"
+  },
+  {
+   "record_id": "af8968f801ec455bad67fc3832dce167",
+   "analysis_type": "M1",
+   "result_hash": "4b6cbb1d2b10489a11a73fb4c5d1cdcfd66c669ce9d47a008867bee6aa85d6a1"
+  },
+  {
+   "record_id": "b6c4a17cc77a46d09a4406faabdfedc8",
+   "analysis_type": "M2",
+   "result_hash": "45d825cb8f484f911fa17d614de31e82108deef023a80bd558963df8ba0623ee"
+  },
+  {
+   "record_id": "b33884c139fc40dab29e4e18bcb1cf5b",
+   "analysis_type": "M4a",
+   "result_hash": "917fa34965745ac27088f88f625b03f86939c53df9ee98a32ea90026a58a8d54"
+  },
+  {
+   "record_id": "cc1590f1fa5e4d1183fe9c3c3e7d12da",
+   "analysis_type": "M1",
+   "result_hash": "2ceab44a75f558fe89bbd229509912dd4d87fbff11f3a5fee8acf7ee2d8d5337"
+  },
+  {
+   "record_id": "752ebbdca63b4b49ac9fd41494a348ba",
+   "analysis_type": "M2",
+   "result_hash": "a345e1a4a2b9701cc5789b190de37a650a8504009a7867427f4d3cb49b86f0a5"
+  },
+  {
+   "record_id": "b2baa7d38a90426b9ae13763b3974a8e",
+   "analysis_type": "M4a",
+   "result_hash": "69b656825c02fe748bfe0d3800dab31254effd73bbe0b8ff3a87d204a2f76bbd"
+  },
+  {
+   "record_id": "88401f05cff74a878891dcdf5eb586b8",
+   "analysis_type": "M1",
+   "result_hash": "7866ff9fb48b306160650e40dea1632a9b144f352d5c0a30ef08179e18212d43"
+  },
+  {
+   "record_id": "a284b0a9a33649a2b9d90b2d742f6bfa",
+   "analysis_type": "M2",
+   "result_hash": "2a31b90d1df331da4c948d2d5cf3973a18fb0ea98278018330077ffa474a504b"
+  },
+  {
+   "record_id": "8085838731144d36abd63ae1c5f72421",
+   "analysis_type": "M4a",
+   "result_hash": "1b381afb695dfe6dbf134a600a86e1884b5e2bb739c0d352f4d5fb57d861482e"
+  },
+  {
+   "record_id": "6bd28ca5fc29427496bb47d6804c01cc",
+   "analysis_type": "M1",
+   "result_hash": "213772474fe824f41a522f5f7d8db433cd086cd8885d71abbd9f67f1d8201dd2"
+  },
+  {
+   "record_id": "e21dc4e8022e48b9869cf3da64997297",
+   "analysis_type": "M2",
+   "result_hash": "6c8e2a3d6f6c72c6a73b13f56e7825d47592ddaec992397927aad3fd41564e1d"
+  },
+  {
+   "record_id": "26b4b8fdab3c4663b8e8e80b17e0605f",
+   "analysis_type": "M4a",
+   "result_hash": "0c588975fa20b6061313661e23ca2f86df606d9d6023c450c90f9d4ecca7c0b1"
+  },
+  {
+   "record_id": "ac4072911a8c46b681fdedeee98021ed",
+   "analysis_type": "M1",
+   "result_hash": "c6fa1e679dafdb8419732144b7ae74cc9e42f71b6f7994fb340ed44c55a49686"
+  },
+  {
+   "record_id": "42fb9f1637f24a8e988c87a7852d0751",
+   "analysis_type": "M2",
+   "result_hash": "0713e57ac671487822da49370e0c5e1fe55fee22a1691e16abeb0669307369ac"
+  },
+  {
+   "record_id": "5eb3c68aa9b049189d441ee4284f7b75",
+   "analysis_type": "M4a",
+   "result_hash": "2c3977a8aeabbad66bb85fa5c3e86f13f59edd00bf7316a06c5f5ff048f08995"
+  },
+  {
+   "record_id": "cd557097bade434c810fffcb62cd56aa",
+   "analysis_type": "M1",
+   "result_hash": "ae3dc024d4dfce2988e870cb3937fa8c5a51f58ea4c7fbd58f62233bd0dea20a"
+  },
+  {
+   "record_id": "e0db23bb52324fd4ad7de6ce7991c8e3",
+   "analysis_type": "M2",
+   "result_hash": "07d3c95c53d2aa1c9db8a45c50ad114d7141203db2a98b9331e128a6648362d4"
+  },
+  {
+   "record_id": "2d9369749ed946fd981bd4bead159eb6",
+   "analysis_type": "M4a",
+   "result_hash": "16acd8a2d5ea788d6f1de72c7209d484914200db65d048de3a654220bb44df92"
+  },
+  {
+   "record_id": "d706014626354e5fbf77204fe17ad267",
+   "analysis_type": "M1",
+   "result_hash": "2d451ec2f51bebf2a2ec37dba6e45fcd183e1a6feb5333e533da8db2767f9053"
+  },
+  {
+   "record_id": "bb0b3dc11da441e5b1944d8d969cda51",
+   "analysis_type": "M2",
+   "result_hash": "11d93e8a589df89b3b79fe11e98919432a06e5f530fe6a65019ae5d2cdd332b5"
+  },
+  {
+   "record_id": "23f36ed815074a8094d02da2c500de64",
+   "analysis_type": "M4a",
+   "result_hash": "342847da4ee443277c43ee2b8ff5476e311ebc984720241078fea8c2d1752bb8"
+  },
+  {
+   "record_id": "034505fe27f54e3987694c8e9ffc7aa9",
+   "analysis_type": "M1",
+   "result_hash": "42230614b9f089a2ae802505824aff7e1c39ba5a1e78ab953887c01d42479075"
+  },
+  {
+   "record_id": "85fc116a73f5448ea415f019326cfcb8",
+   "analysis_type": "M2",
+   "result_hash": "6e1d4c0ace85be54cd7aa9f768df5167430fe7477d20e21d60eb37a467804efd"
+  },
+  {
+   "record_id": "e622ac8069704539a09e755131544e96",
+   "analysis_type": "M4a",
+   "result_hash": "b4e7f30182460b3dee8c5e4a384bedba108ac7a51bd659e40730aaa84a42fbdd"
+  },
+  {
+   "record_id": "cb05c5d5ce184de4a3ba8cb472cfd840",
+   "analysis_type": "M1",
+   "result_hash": "1eeb8a1a1e22fde56129318f14bf21af453dac1d410e401d6e0dbb803a061bec"
+  },
+  {
+   "record_id": "a99659ce1e24430da56292cf4479f7e5",
+   "analysis_type": "M2",
+   "result_hash": "2355777e0b798969158ce911386e264ebe0f77afcdd4132fa3d375223c522e3f"
+  },
+  {
+   "record_id": "2f5526df28f54766b4e86ed5d890b492",
+   "analysis_type": "M4a",
+   "result_hash": "68bb2fe2673901a36419e7d6180942dea787e3aad9b9543eb311c23a2c893a60"
+  },
+  {
+   "record_id": "7981538756f84de795c93d409e111435",
+   "analysis_type": "M1",
+   "result_hash": "72b0a8aa15992b2602e0d001a467091969bf1fb66754922f56845404bf4e540d"
+  },
+  {
+   "record_id": "2a4191e498b2463e90569f214993f53c",
+   "analysis_type": "M2",
+   "result_hash": "8480f48435c92472fbe8608c17c8c9b4d033c229c0058a29d2a4f10838bce3bf"
+  },
+  {
+   "record_id": "1e555cf165a34806a58c98228f1eb71d",
+   "analysis_type": "M4a",
+   "result_hash": "6d223a0bfde1f8d4972ef07046b38a6d5e7a30c130c9608066d641a6b1aaf533"
+  },
+  {
+   "record_id": "3d49fccfff5a473c84bcc9cfd6f378f4",
+   "analysis_type": "M1",
+   "result_hash": "1a3750f1c1f574b8ef75f83234b777c5b20eaf8d7a29803f55d3ec8632014136"
+  },
+  {
+   "record_id": "8b87b286184641c8aa11f567ab76c3a1",
+   "analysis_type": "M2",
+   "result_hash": "de83d1fc43d31463764f76a9261cae1b7104c70417649dd2c3b3f7af7ba4f6a9"
+  },
+  {
+   "record_id": "e8f08d5b44394fd084066ea76a2195c1",
+   "analysis_type": "M4a",
+   "result_hash": "9be9f8423ecb4e814cae7035f794a228f83dd9a8a1614d037bd04a9de56e68aa"
+  },
+  {
+   "record_id": "e0b85da008a746c89cd90b08274d9cbf",
+   "analysis_type": "M1",
+   "result_hash": "17d8ae4cc1ad7cc6900425cb58dcb3b998eec9ec828f532d6e7ef29c17a9e014"
+  },
+  {
+   "record_id": "1542f5ce41914475a8aed7b29ec0837f",
+   "analysis_type": "M2",
+   "result_hash": "8f7239a8bf7cba1d379abf84a4ad96d48fcd647ee45652bd7642dc13b0dbb0a4"
+  },
+  {
+   "record_id": "b245fa998df041efb825e8f480e83960",
+   "analysis_type": "M4a",
+   "result_hash": "1982f950f3d93eb5ac2a38b8f56a4d08acec2a622d952782e6bde5e88d736a95"
+  },
+  {
+   "record_id": "cf5302150e7643d0abd4687eb47cec1a",
+   "analysis_type": "M1",
+   "result_hash": "1f2fae24ced8b269232f9ed17b7a8556a93dbd1dfa5d2bab0e389840c1e66f1a"
+  },
+  {
+   "record_id": "2405a7905b1845eb96f5ac1ed8853f0e",
+   "analysis_type": "M2",
+   "result_hash": "32e50c6ba7014acb28d48d31b176112381ef643d46bcb78c17a109baff33f0f9"
+  },
+  {
+   "record_id": "eec6e77834c34b5d9e4691eb2882fc57",
+   "analysis_type": "M4a",
+   "result_hash": "578601831b080b425d8b63103ad9c8ad4909691f843fe09441e9b19b861aa222"
+  },
+  {
+   "record_id": "95934793a63045c89c93b9cb2e37ab01",
+   "analysis_type": "M1",
+   "result_hash": "8e747db155675e43f1e053cd6db8754b616db058f36f2b6f434a63286d9daed1"
+  },
+  {
+   "record_id": "2637dd73c67f473a8b8bfb8f5311daa6",
+   "analysis_type": "M2",
+   "result_hash": "03c949fb2f6677f43a804069129425df9c9c277e3fa157c82858b0c7854afbc4"
+  },
+  {
+   "record_id": "b00db8febe4346f9881e408fb9b61932",
+   "analysis_type": "M4a",
+   "result_hash": "19cc8192eb3277bd97b6ff961b2d0e907640e6a9b0d22b712f500bf330287c17"
+  },
+  {
+   "record_id": "b88d06ae609740e189342f77e36edb18",
+   "analysis_type": "M1",
+   "result_hash": "e8bb4c8382cf9183917f5bab1bac3175ff5b628ec75bf68d4ec82e6002f317c9"
+  },
+  {
+   "record_id": "779dae15cebf407ab6af41a1e0088067",
+   "analysis_type": "M2",
+   "result_hash": "6b190228528a5385da537a85394c2e63558b75c7252796d8ad19d4df82a1e56d"
+  },
+  {
+   "record_id": "29852403aea94cdfb9b84900399f1ab5",
+   "analysis_type": "M4a",
+   "result_hash": "d88cd4138adc423a80d009d627806382d9aeff18d91b9dffd27b4e60407c4e23"
+  },
+  {
+   "record_id": "4e38a46687a447c5aec1c1940f9d4b75",
+   "analysis_type": "M1",
+   "result_hash": "941129e7ba4ffa98f02601362f2243e645a8ee7a00364b8ddf84f9b96b6bd4f9"
+  },
+  {
+   "record_id": "1920e47484a6449a8967c6d773cb6a0d",
+   "analysis_type": "M2",
+   "result_hash": "44e906e40ae4073e8763589593803f9f4a25ae60b1383084aa1cc3ee79dc90c2"
+  },
+  {
+   "record_id": "532b7a2b376e4c1da8d648c1bbdf6c6f",
+   "analysis_type": "M4a",
+   "result_hash": "1696d17fa8033e716dceeba3d9fb4849122917acb54522b9de05f57138ae203e"
+  },
+  {
+   "record_id": "3851b5897a2e40e5b20fdbf9fd5a66f6",
+   "analysis_type": "M1",
+   "result_hash": "f53efb2188cc07f2fd6505de6bb66432735271eea96bfb14babedb270a4fa889"
+  },
+  {
+   "record_id": "084c96b488ce48ccaaf47b3af1f2fd0c",
+   "analysis_type": "M2",
+   "result_hash": "dd7e74e1904215f410f247418339042508c829ab1332ba48704508bbc4bcaa78"
+  },
+  {
+   "record_id": "3fcbb1ea98694a5096470cb4f37d493b",
+   "analysis_type": "M4a",
+   "result_hash": "0ba7ca96ac620e53be8606fdf2858cf2a78c4a4e26598ca25b8e94232444890f"
+  },
+  {
+   "record_id": "6f003ac8b589483ab48389c8cc6473b2",
+   "analysis_type": "M1",
+   "result_hash": "6eab21dda4b0e4dbe74b5a77b34f10aebf3f07729318c39d28e6f8f78b8de59f"
+  },
+  {
+   "record_id": "ea7c0ca57cfc42b49f864535b3e95d1b",
+   "analysis_type": "M2",
+   "result_hash": "8667d38b09cf174f44600bc9f9a5dca4e397082da15ea6abc0268d7bc3032e56"
+  },
+  {
+   "record_id": "fb56c3f574e44fab83bc986913fcee87",
+   "analysis_type": "M4a",
+   "result_hash": "d5c4b0f35afb38db006c644a835f83c14a0771eeee8b91ddf70b0c0a7c67644a"
+  },
+  {
+   "record_id": "dcc3198737864fe2a886e40e1f3b8e1b",
+   "analysis_type": "M1",
+   "result_hash": "fff3e1aceaa13b2681f32759a01462a3f5f95ed492f05264f7ae0e31bf0138cb"
+  },
+  {
+   "record_id": "6030af3d3da545969b6e6caf2c657a1c",
+   "analysis_type": "M2",
+   "result_hash": "8aff3a054a3ea0487c9299c5daf94f24fe9efaa07f6455eb349c937de54ab3f8"
+  },
+  {
+   "record_id": "cee64f6b8f15494782cf2cbbf242901c",
+   "analysis_type": "M4a",
+   "result_hash": "a2c76c2e3127dece77d093b8e83a1ef088f3b1e96346f7d1f97e01d83083bb92"
+  },
+  {
+   "record_id": "f86a4743e75545d4a3302d9e5654bdc4",
+   "analysis_type": "M1",
+   "result_hash": "056088bdf73d9885acaf7f43cd186e676e7d703da0d7174eef77ca6d168eb926"
+  },
+  {
+   "record_id": "e4cfc247b6db4e00846f16e18b250f6c",
+   "analysis_type": "M2",
+   "result_hash": "b52e50cf7cf3cfb26aff5e5a1fd4083d362a91ceead1b8cc48b01dde95287924"
+  },
+  {
+   "record_id": "1f1c96404d0a4e8c8699536278bdbd60",
+   "analysis_type": "M4a",
+   "result_hash": "4c11f4c0f0114e0d8150c2b2a0362ee9080695ef569b70873ff214e0fb016ccb"
+  },
+  {
+   "record_id": "94b329b8a2bb464c90f8799fb8a8f9fc",
+   "analysis_type": "M1",
+   "result_hash": "c0d3eab4f983a9e4ac9b9206f6e48065a29358d4e9f4c723e8575462b2e2fa0b"
+  },
+  {
+   "record_id": "2d0472beae584940a6d617528140c8ba",
+   "analysis_type": "M2",
+   "result_hash": "5c53e359630bf11fded8c4e8cf7cc8654c977b541d4e155ed76f4c4defc28541"
+  },
+  {
+   "record_id": "624920ddf1d24d2cbf5b75892252aac5",
+   "analysis_type": "M4a",
+   "result_hash": "28ff5d4461f1cb7e7b1677f7895227a863c36acbb94c4d9d2af7d808ec0540e3"
+  },
+  {
+   "record_id": "8c96c334d5014877921f6d1d7cdf8945",
+   "analysis_type": "M1",
+   "result_hash": "b13f512192f22ed7b1517dd1c8b0bb36f54883444e1ce2bd7ebc19a84bf6c387"
+  },
+  {
+   "record_id": "948133119d7a4a7e934fe9d367a573a6",
+   "analysis_type": "M2",
+   "result_hash": "9ae801faf17ee533133850b21cab6edecf195c287b1ce2a8e45b53991671b5cf"
+  },
+  {
+   "record_id": "f30cf40f680d48b1b5281fafff6c24d3",
+   "analysis_type": "M4a",
+   "result_hash": "16f658c21963384ddb4f08f313a938c71c64ab19905db80c6e2b79b9c0d74ec1"
+  },
+  {
+   "record_id": "32f0fc63dc144cc5b3fbfff8c34409be",
+   "analysis_type": "M1",
+   "result_hash": "a9896a8cc5742ad89e1f5d7733cc8a7dd192ab3a2e83a52799815f933d3391fe"
+  },
+  {
+   "record_id": "734e6d6dc93e40b0bec541376ab8ae37",
+   "analysis_type": "M2",
+   "result_hash": "ee2e6110d5b78854ab11586ede2021c5dd2dc038723d619d5a4e7f0126049d18"
+  },
+  {
+   "record_id": "2e3987653ac9419d933f9711332d5365",
+   "analysis_type": "M4a",
+   "result_hash": "20f1ff32e59fbe2d6069d3e2e0fcddd1a8b1113733b0b6da1041648554439a82"
+  },
+  {
+   "record_id": "ac6cdfd50d874f63a26ae297ffc6fda4",
+   "analysis_type": "M1",
+   "result_hash": "2079a77c44781a153c1fb95d6abff0aa24f02efb17f7ab0373d8d59f9a7e7814"
+  },
+  {
+   "record_id": "95e916b76ce84fb08ffa0c581e2247cf",
+   "analysis_type": "M2",
+   "result_hash": "649a3a392f350a103f9fc645cbc7989e1bbece60813174d4d7c334df0975a147"
+  },
+  {
+   "record_id": "2b35f8bbaa19407b9edefc1e9030bb8e",
+   "analysis_type": "M4a",
+   "result_hash": "3f93cdbbb3d8cf78d5d6a93bdecec986bf67324830963bf1b17820b2269956c3"
+  },
+  {
+   "record_id": "29be3edd5173441cafed27f49965c7cf",
+   "analysis_type": "M1",
+   "result_hash": "ed18f57c848dbefdd53f1dbdce470c320f725e12e9ead3b02b260ee960018ce3"
+  },
+  {
+   "record_id": "6c17f22128514528b8309ff88e4ba505",
+   "analysis_type": "M2",
+   "result_hash": "8ed75d268192fc5a2468e09708a2fb004a70ad3c88683ee415d09ee4443c514e"
+  },
+  {
+   "record_id": "33c0dd274a884a04bec9f643ab764b85",
+   "analysis_type": "M4a",
+   "result_hash": "5b44a90b2b3af8696adeac73ca1fb00e234b7c105a2d132cbd604735d29c5f67"
+  },
+  {
+   "record_id": "8d8923e7369940f1b0cbf4c1d291e834",
+   "analysis_type": "M1",
+   "result_hash": "4294607ea81c1925ea3f1983fa9bcea0fdef8f0a5c3e1a854085550fbdd6380d"
+  },
+  {
+   "record_id": "2e12208b51fd4e4d94e3786ad8f72e8b",
+   "analysis_type": "M2",
+   "result_hash": "9561782e3f7404522a7c2fa1adba36b4ddacadde995f6d2730e65329845a1824"
+  },
+  {
+   "record_id": "9bf3972e27674342aa8e93cb12d1224c",
+   "analysis_type": "M4a",
+   "result_hash": "b24208d96280f522d64df6057b640304173bfc7a1692208572fbf522c0bf7c4e"
+  },
+  {
+   "record_id": "99403410cdcf4b428c833f125d748af0",
+   "analysis_type": "M1",
+   "result_hash": "7c9bdb1b3f7761141a1b48fb43625ac74bc01ece3d0572321922d6f8d16ba885"
+  },
+  {
+   "record_id": "6688580829c947bdaae21e51a7384ea4",
+   "analysis_type": "M2",
+   "result_hash": "5e43fe3f548ceec582adc6fde295a435d5e960f93c7b78daee20ad33f62dee4c"
+  },
+  {
+   "record_id": "6c70e3542e384231bebc16551cd76abd",
+   "analysis_type": "M4a",
+   "result_hash": "0b597a0cb232c53aa575cddced2314a134c0c853cfe5a248fe1c8cde3711b508"
+  },
+  {
+   "record_id": "c646ad78d5d140e28e87d84d277edbb8",
+   "analysis_type": "M1",
+   "result_hash": "e2c09cce5146d2bdc8fd80ad4af439f04b7522fbc4fd811c85264f318a54c7ce"
+  },
+  {
+   "record_id": "3ae68ef0536a4a8a84c0fa0307648052",
+   "analysis_type": "M2",
+   "result_hash": "b2a6108a95e1e8dfb89a5bde6485c0c3ca071f8089d5cc3901690555f3b76666"
+  },
+  {
+   "record_id": "85de986037ad4ea88478ebbba00e07ef",
+   "analysis_type": "M4a",
+   "result_hash": "701fd5d9015e3b0fc86728ecd303b31963bb671a93286d32d58c719cb953d44b"
+  },
+  {
+   "record_id": "23fba7051d524a9aa73aa63c766f3094",
+   "analysis_type": "M1",
+   "result_hash": "a610daf4b7f3a98060f888389dd977f101c7e1c957e9e3a5a9f35ca8ff130bf5"
+  },
+  {
+   "record_id": "c5b2f41ef18d4066a4b46cbc2fa58c49",
+   "analysis_type": "M2",
+   "result_hash": "4ebc2d101f22ec023bf2bb1fdd3d910fc01bb4789b07ddba090e199c2208025c"
+  },
+  {
+   "record_id": "06dc037ffb51475ba2cd1d79c60d9f16",
+   "analysis_type": "M4a",
+   "result_hash": "e2fb4215d5b5d4b5805e69d7a0a7d37b7fc6114b4219855131e5c4fc3b4f8a1f"
+  },
+  {
+   "record_id": "c4d3c3387aac4a4c8a17b401b6af7acc",
+   "analysis_type": "M1",
+   "result_hash": "2ec90d1021322acaeb1e9697405adb91503be609cf63ff27cbb6b6b71f7fb049"
+  },
+  {
+   "record_id": "6a9e356b6c2342e48e015b357bd87d7c",
+   "analysis_type": "M2",
+   "result_hash": "3a448cc392d9bdd1ce30c5dddf11b1dee9553162524efe10fd5f448d987d870b"
+  },
+  {
+   "record_id": "c35326808f9349f38666d05586408b22",
+   "analysis_type": "M4a",
+   "result_hash": "cc4aef9b96e346525cc6248b9b5e258f8cb00db8fe57a704f6f93410e8c816c7"
+  },
+  {
+   "record_id": "7320b0ef2467499f9f63ebb5ceab1ba8",
+   "analysis_type": "M1",
+   "result_hash": "1cedaa253bdd17abffbc33932d14499d4beb66750ef943100c68fc4889b90a39"
+  },
+  {
+   "record_id": "51a8c68a57d04436b12756aecb9c4134",
+   "analysis_type": "M2",
+   "result_hash": "fa7fa298e0700bb82978b00f21b26b44870d90a74bc5735bd367d4ff14e44b7c"
+  },
+  {
+   "record_id": "c24572c0bb3f491e847f54fa61f30440",
+   "analysis_type": "M4a",
+   "result_hash": "093a55e14220bfb590e77063bc12173896c8c5ab30b87b3702a2224f28de0d72"
+  },
+  {
+   "record_id": "da4ddd17979740c99194347a6c424d18",
+   "analysis_type": "M1",
+   "result_hash": "f0f11bc25018a0bb68c547d7f5f565db7dfafb631822a70ece6e18c690fbb617"
+  },
+  {
+   "record_id": "c37e2b65844346479b17e5ed069accb4",
+   "analysis_type": "M2",
+   "result_hash": "693b36e18cd8a58fd47a241e34e5dd3a98667f8916847d8ec64a721484fc0f6c"
+  },
+  {
+   "record_id": "9a27901553ff4f219623c29cfd196c49",
+   "analysis_type": "M4a",
+   "result_hash": "ed8b51cb81fcf06c57449c6fcb04459c6409afb9eee1ac5d3dd723eafdfc14db"
+  },
+  {
+   "record_id": "b58f85ad106a49248a3af2f21477dd8b",
+   "analysis_type": "M1",
+   "result_hash": "884f36c149290bdaf561f59dda2df48e5c6e8eb54de0b63c8b719ad5eb71ce10"
+  },
+  {
+   "record_id": "5d29d0c57e6840b8854c55748bf26034",
+   "analysis_type": "M2",
+   "result_hash": "698042da087b097a05b97567de036648de25aee1b2c1aa0fffdd18777e88517d"
+  },
+  {
+   "record_id": "8297b0ebde69467881d691c9c93c6fee",
+   "analysis_type": "M4a",
+   "result_hash": "ed5458ead717a7a120dc379b8a7bc33dd7e5fb62cd3fe7e9d53983a5b012ed2c"
+  },
+  {
+   "record_id": "95f7407a44a24263ad4436c84d8602ac",
+   "analysis_type": "M1",
+   "result_hash": "c14694bb5e9977fb4993cbf0bf94fb2462d14d0359a7f6aebf2d02983b3dd538"
+  },
+  {
+   "record_id": "eb042fec65c7421da4da3855b8b2c2b0",
+   "analysis_type": "M2",
+   "result_hash": "e579a05d114e29fc2e9ac3a7f109b0bba4fa64c9e2174f9ed26dca100f91d93a"
+  },
+  {
+   "record_id": "152d808910b84f34a5f11592c4d265c5",
+   "analysis_type": "M4a",
+   "result_hash": "4833986d1dae857ca14ea3525a12b12fde2202325f5c270d49fcae2f1f649332"
+  },
+  {
+   "record_id": "54e11cda466d47f5a8c15f60b3e21137",
+   "analysis_type": "M1",
+   "result_hash": "aebae126aa071bbb87a0a14cac8f3efc2b0766be3bed7f6b996c862ec79c1efd"
+  },
+  {
+   "record_id": "a97a2c0ab9114b35a81860917e57018b",
+   "analysis_type": "M2",
+   "result_hash": "390b9300500f65d67d1d0a39aa5c052271d0bc88e87ec89cbc03a5f595277fa6"
+  },
+  {
+   "record_id": "58a8f5717b8e444db796550e88aa7405",
+   "analysis_type": "M4a",
+   "result_hash": "8b620e393f7c514ed40453f903bb005749cfbf866a2ef0c23efc33e851ded291"
+  },
+  {
+   "record_id": "ca5168bd998844a891382c41d3d4e647",
+   "analysis_type": "M1",
+   "result_hash": "058f2936b9ec0c0a0653117cc6d047b0ea5733e62f7afb514527fee5ef4a8192"
+  },
+  {
+   "record_id": "81bc18884e8a43aa80bf738e4049f357",
+   "analysis_type": "M2",
+   "result_hash": "021c9e2b070e76e03e22d68d7ff227a2a9843dd046b6e5569a574a8c6e410b11"
+  },
+  {
+   "record_id": "cbf2799585f14912bd02b6343c956ab4",
+   "analysis_type": "M4a",
+   "result_hash": "912a3dda3675a4f743eae6da36f7741adc75b878d60f27b99f6f201262751a46"
+  },
+  {
+   "record_id": "84174e33c54e4066a8f2232f1f92ae3a",
+   "analysis_type": "M1",
+   "result_hash": "150d3535bff7f6c3cc2b1458af431efddce2912ce293d77dab251ba15d9bf426"
+  },
+  {
+   "record_id": "7d42501e2c344cc38e48b95ed3103a59",
+   "analysis_type": "M2",
+   "result_hash": "084a112f3ed15667167f59194555375e161424d84fd4bf38b65e27176a4b5582"
+  },
+  {
+   "record_id": "c506f42036024c3db9846b18cd4f7a0c",
+   "analysis_type": "M4a",
+   "result_hash": "7da7298d96750a1e06538f518c923cbbf7115379753d8f7e560891ea80e8aac3"
+  },
+  {
+   "record_id": "bcf129a83f864b92a9accce88fc9f3f4",
+   "analysis_type": "M1",
+   "result_hash": "4e3d9107be4c16913fcdff96928c36bb1e66b310ea038df37c8d92e891c66226"
+  },
+  {
+   "record_id": "6696bfa88022431294f56cf54343e6ff",
+   "analysis_type": "M2",
+   "result_hash": "f73405d645c78446e86a6cbcbe235d5de656650ddaf3cf5fbfa0743e8d13f234"
+  },
+  {
+   "record_id": "34265ccb18fa49c783cdd671640ad2e5",
+   "analysis_type": "M4a",
+   "result_hash": "315688e779ca46b5c511ce8d31776e3f23ba33000a28a4a638760538bb27cc20"
+  },
+  {
+   "record_id": "a4b64413fe61415cb7e3e32127f416f6",
+   "analysis_type": "M1",
+   "result_hash": "34e91e928ea6e90a38a0fb943356610dda451953d45bb1e9b6d702eb84cf5849"
+  },
+  {
+   "record_id": "2070e38be0f249f7b7e6cc2eec9ee645",
+   "analysis_type": "M2",
+   "result_hash": "b1cd64fe5dd6f78ac671f8848e08878b4e4452a86ad59b3fe0780b68efca9666"
+  },
+  {
+   "record_id": "93cc09b4a66445c383d6cc1cff533036",
+   "analysis_type": "M4a",
+   "result_hash": "b3cece8de323540805cbca4144b20b6149bd64769fa1f859238af256e26ff6bf"
+  },
+  {
+   "record_id": "9f900edad150453ab5766cd58e5df8ae",
+   "analysis_type": "M1",
+   "result_hash": "2410744a679fc91db39e9ff712a5e3cd4f217015083dad0f8eef82d73868ac2f"
+  },
+  {
+   "record_id": "c6e0833a268445e293aa78a69a70cc95",
+   "analysis_type": "M2",
+   "result_hash": "942d6b320995221c29712b2e34cd26b5c147c7ec43b4b0191cb458f0806bd81a"
+  },
+  {
+   "record_id": "2f7a63f79976480797f1d175e5709fd9",
+   "analysis_type": "M4a",
+   "result_hash": "bba02cd369eb62db13684466bf9a14857c9cdd0dbaf226c310b5a1c6e6fc6573"
+  },
+  {
+   "record_id": "2625cd9396eb46078bae442f8d206b8b",
+   "analysis_type": "M1",
+   "result_hash": "2a362e7fcb7b8b5329426cc41d3765fc5fdd63c3a5532359b17812c472938fb5"
+  },
+  {
+   "record_id": "6ebe724e28024613b83ccc0974cad3f8",
+   "analysis_type": "M2",
+   "result_hash": "41dd70c1ec259a9f1301224d88102f4b32ee27be1f931f6a5ffe993333ef50cc"
+  },
+  {
+   "record_id": "720b9000b0574eaf933bccd61c79555d",
+   "analysis_type": "M4a",
+   "result_hash": "00c8c0da3a6dda05ca805701a6c690b164ac61ddc1ab34807f03fb131713c41c"
+  },
+  {
+   "record_id": "c884852a1b814ef9930b9ecf69b18812",
+   "analysis_type": "M1",
+   "result_hash": "5a214683dbc43813ee04d81791471c978548d59e9d8e37be70b6a7f73b94e148"
+  },
+  {
+   "record_id": "f3c0d7bfbd62445ab382011127e67ba7",
+   "analysis_type": "M2",
+   "result_hash": "b0646f6ee5ee5262f1f032cd7eccdd92b424653b08914c83e47fa955aad80f9a"
+  },
+  {
+   "record_id": "1020fe6c4ccd4ba3afdc602b89fa9397",
+   "analysis_type": "M4a",
+   "result_hash": "16666371c6b6df344d888b954d6057d81e5ce0c4070b165ffd711ccb1528759d"
+  },
+  {
+   "record_id": "a6ea0ac072304b7c8d1fcb5247cc795d",
+   "analysis_type": "M1",
+   "result_hash": "24ced9f1fc381bec36650c0831421dc266f2c6ddc5c75dea5b6b8229bbc215f3"
+  },
+  {
+   "record_id": "2769046c391645b0a67bfeabf5f00ced",
+   "analysis_type": "M2",
+   "result_hash": "5a0af079812a64921b0e230f929eb6335dc23c142d206805e93b1f4f6d15b173"
+  },
+  {
+   "record_id": "3809bb727c5b4531a4b0c17187eabc6c",
+   "analysis_type": "M4a",
+   "result_hash": "a7199a4c7761d1148917ee0d439117023b0c103bd66f3cab2449d01caa2a38ba"
+  },
+  {
+   "record_id": "ddeacf4d6105400d94d8b3988bc47299",
+   "analysis_type": "M1",
+   "result_hash": "b59e715f1d5fda6d6470aad8c49bbb4be1533ed432fe5fc696c4cd2123507836"
+  },
+  {
+   "record_id": "a6492451666a494d8ba9aedd106ea8f2",
+   "analysis_type": "M2",
+   "result_hash": "a702b9cbb574197cf8d8d537bbb25b7311c925d94accb70c9025c81655ecc24e"
+  },
+  {
+   "record_id": "d7f4b52762214d028abbf16c8453e19f",
+   "analysis_type": "M4a",
+   "result_hash": "0e8a39120471a0ae4f75f9ad4e107f627783e4d75cbcffb0416b24e861dd18e3"
+  },
+  {
+   "record_id": "bd72f7ffbb824028a855e91eedaf6c7c",
+   "analysis_type": "M1",
+   "result_hash": "50c9749b4974b115a5f93784c9a2f07e07bd9346c7ed4487399f1cbec1ddab76"
+  },
+  {
+   "record_id": "681460c74e3e434ba417d54fe59be7e9",
+   "analysis_type": "M2",
+   "result_hash": "91b910cdbb4919337b75685115ce61854b11a755b517c5445c8d1676132e5cf0"
+  },
+  {
+   "record_id": "447f9a2b39ad4136893cef123332c55d",
+   "analysis_type": "M4a",
+   "result_hash": "c20284d1d47e9a40bb21e745de09a454d495c120ce72ef7184839d8f3a682ae0"
+  },
+  {
+   "record_id": "9575d14610e84a84850482f89f7a0b70",
+   "analysis_type": "M1",
+   "result_hash": "4441bd017c2471720c75211e3c9e1740fbd912af964456cd62a43c00fb108676"
+  },
+  {
+   "record_id": "c7250865fad4421fae0bdaded873f047",
+   "analysis_type": "M2",
+   "result_hash": "101d301d7a4cc7e0370ba1648548e8e931fffe2d680fce9bb02c4918873041a1"
+  },
+  {
+   "record_id": "d3de74e3fc8a449cbc1953552bf5f309",
+   "analysis_type": "M4a",
+   "result_hash": "be9588b3917e6045b100ea2e94ad900aff085189ec258bd92f86f11fbada4cec"
+  },
+  {
+   "record_id": "6041a608508e4727864bace9438cb859",
+   "analysis_type": "M1",
+   "result_hash": "9a1c654e8aa1714e46978d8eb0ebd4497f9bb96b1f3a799d3ce63f776a6ae4cd"
+  },
+  {
+   "record_id": "728d30f7112e457e8ba231b0d6836719",
+   "analysis_type": "M2",
+   "result_hash": "a4128259a3d06ab6ada77dab177d1e871e8a3967b34fdb3d7bda51bd26aa1f88"
+  },
+  {
+   "record_id": "ae2162bf15284e389844a05bde1eb5e5",
+   "analysis_type": "M4a",
+   "result_hash": "fd5e134d867da8ad4fb11dba414d2f072c7e87f7760c493c0aa8354fa071f16b"
+  },
+  {
+   "record_id": "7849ec14068e41b0baeac841bc68182b",
+   "analysis_type": "M1",
+   "result_hash": "2f9121b2151005cb89cfe910507065a069c9d0632ff0251818daabdf5b8b0a06"
+  },
+  {
+   "record_id": "d11d0dd59b7f424fbb26f85dca2726d7",
+   "analysis_type": "M2",
+   "result_hash": "a46f0222a7781b84cee56a79baf89914cd8f3092756875acfe331cd623762c68"
+  },
+  {
+   "record_id": "cc81767d184a4e12a04e55a394a8bba2",
+   "analysis_type": "M4a",
+   "result_hash": "beedc9082bedd63cd63ba7ec5a6309f9bf1f919cf20736464d0da800670bc3e5"
+  },
+  {
+   "record_id": "c5ae44ea8cbf4c5eab4ef02c1ff16443",
+   "analysis_type": "M1",
+   "result_hash": "2b75f01c7a9800a0e48bf04d2328e8c452b467fb4b7cb5427713f12a5ae476e6"
+  },
+  {
+   "record_id": "258279b8ce3b44058edb245cccd19c69",
+   "analysis_type": "M2",
+   "result_hash": "5d45657b038e377ebe063986eccc79946b060ec3315c7be2e7713e4943e27d12"
+  },
+  {
+   "record_id": "23b01cb1aa7641cca761c732dbb409f2",
+   "analysis_type": "M4a",
+   "result_hash": "834a74121e7ce69eae3acc847b27f7978d007cd9e75aebe2fedef25baba712a5"
+  },
+  {
+   "record_id": "e37efec8b88d42e09380c33fc75e4b5a",
+   "analysis_type": "M1",
+   "result_hash": "5912ef1ae7acb8cc372b73515e2dae7ae1dabb36c3010e7a5466af6cac7366d7"
+  },
+  {
+   "record_id": "3e7dcce704b046f99f42884db6057fbb",
+   "analysis_type": "M2",
+   "result_hash": "1dbeff02f76f3da2431074c28ebe27cbb24c9e4ce26f611878b7c7f4e3cea680"
+  },
+  {
+   "record_id": "6213d7cfd0614cb8a1a1a5ee28648ee6",
+   "analysis_type": "M4a",
+   "result_hash": "08e70c67d442d7164f116281500b4cdb33bfe60ad05cfe218b7c35722e12cba0"
+  },
+  {
+   "record_id": "756d2c227a5c4783ac05afe328d684ea",
+   "analysis_type": "M1",
+   "result_hash": "bddce37423d543891ccf3230afa720e706cff729c9a69eda1365c8f482f5293b"
+  },
+  {
+   "record_id": "6020fbc6d91741dc968b921eff52ac7a",
+   "analysis_type": "M2",
+   "result_hash": "f71b6436e99eb5fa82ba066230b0d7c1768e887cdc23ed5b6a206a8f96401d96"
+  },
+  {
+   "record_id": "4f7bf1717a704e558460000c8303ca88",
+   "analysis_type": "M4a",
+   "result_hash": "42414b440e4ae6a79dafd2c3d83625f52b3eb61e2837e7378114965ba099268b"
+  },
+  {
+   "record_id": "75768763650b4bbf872a65d8f545325c",
+   "analysis_type": "M1",
+   "result_hash": "68237ddec3283dbe6388e45ecafa9cde44ae1b3bd8976dfe23dda9be11623495"
+  },
+  {
+   "record_id": "d612f3804cc74e6abdde1065c63b8120",
+   "analysis_type": "M2",
+   "result_hash": "0881c9e0cd1ab1e20a9f5ff9ea45c8bef39f1837b2f605cd4b49af605d154b66"
+  },
+  {
+   "record_id": "ebad675b077843688dfc6e181bf1829e",
+   "analysis_type": "M4a",
+   "result_hash": "5c47c5ecba368b3b4325b551284c11559ac50fe54fbae15e94ccff172036361e"
+  },
+  {
+   "record_id": "a440e89c4e1a427d8d4c0fa2bfe27874",
+   "analysis_type": "M1",
+   "result_hash": "4aeaf0865b9ac649b0097f0f35924aaba06e259b6a788eb4e32f8ccdb6639d28"
+  },
+  {
+   "record_id": "d3f9da8d059146a286d90c7f1597bbe4",
+   "analysis_type": "M2",
+   "result_hash": "6f69a3ce35c8c85ebfa2be41cb704525c4ac416ee18c20497c745a5dd1058550"
+  },
+  {
+   "record_id": "3258f035fcc04e36bf973a61d8c47434",
+   "analysis_type": "M4a",
+   "result_hash": "c5cea5f4a3e9c56f31d49432b2dfc49c16d680b11d5c1fd4097b43c35abb2019"
+  },
+  {
+   "record_id": "48bdd421d80a4694b3bece5d04dda249",
+   "analysis_type": "M1",
+   "result_hash": "d43dc0f1140f541732966da4dbe5968ac710575cebdc0a8f9903f07c92404dd7"
+  },
+  {
+   "record_id": "ce946755ebbc40b192b8ff707744bc6b",
+   "analysis_type": "M2",
+   "result_hash": "438e8a37732290cbd7c35975fde54481c979f421b2607af03aad3a71fd85efdc"
+  },
+  {
+   "record_id": "0d3d54c1f38647bebba7d049c85538af",
+   "analysis_type": "M4a",
+   "result_hash": "b8d64c82c41d77d4d6c60dc53edd81c928300361ba179a599df48982ade4717a"
+  },
+  {
+   "record_id": "cebf053b10c34ca2a9daa06b596326f0",
+   "analysis_type": "M1",
+   "result_hash": "1e40c2874e781fe29cac3cc8e04db9247ced6e35dfb323b2a315578ff90207d3"
+  },
+  {
+   "record_id": "f018393b2cf74aa6b5aec0da43a688c0",
+   "analysis_type": "M2",
+   "result_hash": "36c363c51924bb3918b2bca74390e4dad87bd3cb433866aa76cdd3132d19b38b"
+  },
+  {
+   "record_id": "1b6c2ce7a86046659d6e47c6f9c437c3",
+   "analysis_type": "M4a",
+   "result_hash": "fd4b7e4a4f738e93d1fd4efd77ade485b28a6a0ea587827b0731def8873ec593"
+  },
+  {
+   "record_id": "6a35b0a07e5a4b17924a0820c0755e30",
+   "analysis_type": "M1",
+   "result_hash": "aa056d6a3660ac799e727270fbfe6bf1695155a656b63f9253f5a42b1b08207c"
+  },
+  {
+   "record_id": "ce73cfcb3489480ea57e01370a3e30d4",
+   "analysis_type": "M2",
+   "result_hash": "048d614d6f48b0425c622c7d59de51b37f50cad403a2f3de0f1266b15d9fc647"
+  },
+  {
+   "record_id": "03db91fc38a94a60994207d1f54a3438",
+   "analysis_type": "M4a",
+   "result_hash": "085a58bc94eebb5d17c286aacdd7b159f47f54934d8cdfb5e411d9cd14013010"
+  },
+  {
+   "record_id": "93f5906ebbeb4172897383ec79715b98",
+   "analysis_type": "M1",
+   "result_hash": "3759eac183797dfa542d0d62e2e8e60b8b7e24b0995f541f524e9e4a8ba59261"
+  },
+  {
+   "record_id": "4b55398b98c04608a3f67a65bb697f9d",
+   "analysis_type": "M2",
+   "result_hash": "28d4c9f7a0b026199640bacd337657e1925d5b69c6008e9e8f1e374c34cacad6"
+  },
+  {
+   "record_id": "e7a1eb98da3f46e6b5fcc3330ba27d38",
+   "analysis_type": "M4a",
+   "result_hash": "0a83cd094257bbaf3d76fcc887d42a1a649aea4dceb0e7960b1a99867b1a04ab"
+  },
+  {
+   "record_id": "13fc82b755e546d5ac988647edc2de1f",
+   "analysis_type": "M1",
+   "result_hash": "35293144958bc573f921e8ef7d75219e819c9dd9a2edca6f5ed080e3b52906b3"
+  },
+  {
+   "record_id": "ef85adeb26a04b678bea87ce0757ea97",
+   "analysis_type": "M2",
+   "result_hash": "9e7a26f26de8fee36810d7dec6f315b844133b135268772ccce50c74ccdff1cd"
+  },
+  {
+   "record_id": "b54d1527420844a891744eaecfa26f31",
+   "analysis_type": "M4a",
+   "result_hash": "7c29895784434bbb0270eeb8d1e634c1ef5ac406540f92a95b4806e96457a072"
+  },
+  {
+   "record_id": "a04a917a0f8143ae93ae0ad566d5cd5d",
+   "analysis_type": "M1",
+   "result_hash": "798584c421af5335518fab9cb2d74050d4c8460ea0d2ae02aade36e5b11f4432"
+  },
+  {
+   "record_id": "9aa08adfdefd4fd5964a19fec74008e7",
+   "analysis_type": "M2",
+   "result_hash": "f7a416f453c9ac41133c6ff6a87dfd6c3cc3567b1dd470e6d05edc339a2d634a"
+  },
+  {
+   "record_id": "a486fd01445d471c91706ff15f78705a",
+   "analysis_type": "M4a",
+   "result_hash": "00a7b3b24c5be8307d1e936ed7ed6ff67b81198621ef6666eab9277e7a850241"
+  },
+  {
+   "record_id": "364a4dd3ce1a4a93995a6a9a1385d462",
+   "analysis_type": "M1",
+   "result_hash": "2366fd7225673a03b61cc6912401bf9ecdc7eda1713043367794484f3289a6e1"
+  },
+  {
+   "record_id": "2f4afbdd5c5848e090f17abd2b4e1eba",
+   "analysis_type": "M2",
+   "result_hash": "27a0e7c5b730cb1f203cea4e0822312c4e7716db4c58414f01c54d417a2d44dd"
+  },
+  {
+   "record_id": "031b3d3bc54748679a893b13edfccce6",
+   "analysis_type": "M4a",
+   "result_hash": "6572a07ca96711261b25cd8b713c0e41b5eefcb47511e08a8ec4467646023fda"
+  },
+  {
+   "record_id": "0c0bbf8c227244c8a929b1bf7fc07004",
+   "analysis_type": "M1",
+   "result_hash": "f67f838c869b233d6241c63bc80f0d85b9f87f97ab9adbdaa6e30b0d97c11a74"
+  },
+  {
+   "record_id": "fea0715af318437985cf454181ee1f9e",
+   "analysis_type": "M2",
+   "result_hash": "71d5fdcf699a1fa42c5bee72ffbf7ca45a08787bab7d7f35432ea541dd279514"
+  },
+  {
+   "record_id": "2b20c10e766d4633a2a32818395bfd8d",
+   "analysis_type": "M4a",
+   "result_hash": "cd408719a615587c26fe70effb991ce5c3392106e965cad9c778680110483746"
+  },
+  {
+   "record_id": "880660e61ae145818bebe5f2167695ca",
+   "analysis_type": "M1",
+   "result_hash": "93676d30196b9f932eee48b0056b98322e1e0055335fa1d675a1ec2a876df8e9"
+  },
+  {
+   "record_id": "067547a16705438f846134c99aec6c32",
+   "analysis_type": "M2",
+   "result_hash": "2151e19cb43cf93a3405b1370387edf4fc087cd59aa713899fb6e4d81b7cc1a9"
+  },
+  {
+   "record_id": "2275d9da24cd4a2394b840ec863691e2",
+   "analysis_type": "M4a",
+   "result_hash": "a68576b745713d3d6b73f2acdee50c6b49e90624459348c4446f8d026987ea11"
+  },
+  {
+   "record_id": "4371fb8f6e664be985397f2dc41494fb",
+   "analysis_type": "M1",
+   "result_hash": "d6156e6a347b379ae89d25615d124727d04c1727d3564c3eb4ba859ba5c1618f"
+  },
+  {
+   "record_id": "150259f8aa8e430fa4111df5ab515e8a",
+   "analysis_type": "M2",
+   "result_hash": "70b5693f17acb7ccb968cef41afb15881566de82bed9f7a081f89428e13d8538"
+  },
+  {
+   "record_id": "026179dbf46f401485f1c59c6b84e752",
+   "analysis_type": "M4a",
+   "result_hash": "2f3e846167743719fc5bc8b631171b75792d155b48fba9525651079ccae89832"
+  },
+  {
+   "record_id": "2d4453cf23914d26bb49858183ab2c8d",
+   "analysis_type": "M1",
+   "result_hash": "d25cb41eae3be03137cb32a3e186f40417c471fa120fd17a2b06a632dc195123"
+  },
+  {
+   "record_id": "5231069925c94cfab11a1034c9981a8b",
+   "analysis_type": "M2",
+   "result_hash": "89302b848ae740d52ed7cc6cb921dcc76837a5afb616043b0625a0eebab31675"
+  },
+  {
+   "record_id": "4281b7966f1b449faa3b66d63fd27736",
+   "analysis_type": "M4a",
+   "result_hash": "9d6581ef9f80cd2f8e4b76960f539ce9a3a8a208500301cb9e2459077ef17c72"
+  },
+  {
+   "record_id": "5e67ba277f5f4bd7a73c7cb90a4a8474",
+   "analysis_type": "M1",
+   "result_hash": "5a26bdacc4cb3ec83df36777289da6f6ecdba1448325e4a1293b2d5b479f8eec"
+  },
+  {
+   "record_id": "448cfd072147499aba2066dd8d8f4373",
+   "analysis_type": "M2",
+   "result_hash": "1f5d9dbc3dacce210445131999f991191be561789d736500255064c019ef29cc"
+  },
+  {
+   "record_id": "c31b443841d54b0097b3e1d00737437e",
+   "analysis_type": "M4a",
+   "result_hash": "d57b37fdbad5993d7c292b4548a0b91bc3eaf777a7a83fe112d069f00eb7e921"
+  },
+  {
+   "record_id": "a6b1c0bfc76c440fadc443a27b92b8dc",
+   "analysis_type": "M1",
+   "result_hash": "fb1dfd741e05465afede13d075a1b2dbd48fc1af115d5091199e033625b73e67"
+  },
+  {
+   "record_id": "02edbf1985d145c39540693591c0cb29",
+   "analysis_type": "M2",
+   "result_hash": "e9df66f2220c4dba28935d3dc2b129d50b64664eaaf393017a356bdbbf7cf5fe"
+  },
+  {
+   "record_id": "eae3b822a61d45eaa03694892d98aeef",
+   "analysis_type": "M4a",
+   "result_hash": "64a6aba621c37e81869d859b7c96280181912fb5e76b90bc399e331b524e1c19"
+  },
+  {
+   "record_id": "38c3766a952e49709072cdb92df07aae",
+   "analysis_type": "M1",
+   "result_hash": "64548eb04362838d314c7b821c07621eb865fa6c4dabac98d6ee31f1f72e992e"
+  },
+  {
+   "record_id": "4d8db1ec9ed34e2fad3301dd85c3fb3c",
+   "analysis_type": "M2",
+   "result_hash": "09049b2ee6a4178736b98fe3ef1f52f3786709c7d506b0e28ae979f8e8fd5480"
+  },
+  {
+   "record_id": "925505b9b47d4bb29be03ddacb84ce39",
+   "analysis_type": "M4a",
+   "result_hash": "80c92bd80a23f4a63032c74ca046ae8a66f84749ab5b9dd94485893cdf551ae9"
+  },
+  {
+   "record_id": "b510cf6954dc4ee9b62e1f9e70cbbeab",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "64306c0e362a49b09603429d98365ea6",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "3998eea633144a0c836fd828398c6543",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "609b70b568fa444aa945d804a4c2621f",
+   "analysis_type": "M1",
+   "result_hash": "8b06ac3442831c87c0754128320ed40d749afa5b0c07ba45dca6d06a6dcb5f2e"
+  },
+  {
+   "record_id": "04e1e6792aca4cffb251039292abd47c",
+   "analysis_type": "M2",
+   "result_hash": "1f4638768d4bca3e801d962d6bb29f2bff2ccef5b0ebd5f9c609b8e3ff57ba26"
+  },
+  {
+   "record_id": "b15185967c8c4332821d3b063a4394cb",
+   "analysis_type": "M4a",
+   "result_hash": "6b7203b4c85f8cca63d78ac148fc446d261af3bd6128c1586ab6d527c42e0753"
+  },
+  {
+   "record_id": "d8c2a5564c634f0c875b3f751c5b693a",
+   "analysis_type": "M1",
+   "result_hash": "2d2af9184ab8c03288cbdb621f576f87884801699140408c55e30c35d44ae9cb"
+  },
+  {
+   "record_id": "47d1689b67314cfca6873815276ebd10",
+   "analysis_type": "M2",
+   "result_hash": "e0bcdb26a6d243bfd3696dd2472b2dfe222539db32fb256c2122185eb94f2ef8"
+  },
+  {
+   "record_id": "3d67c114a13f473fa14a5ab757f06d46",
+   "analysis_type": "M4a",
+   "result_hash": "482d69406b5b571b8ef247f462b0f36f4f02defb48579a590eb10e027f35dc03"
+  },
+  {
+   "record_id": "f029a25f103841cc9545132f05f9c260",
+   "analysis_type": "M1",
+   "result_hash": "5ca71175c59de0a4681cfdc70b08dd478da490ae49bf15832146a75a4132a698"
+  },
+  {
+   "record_id": "df8d6fcea530429fb382d21f6fe94918",
+   "analysis_type": "M2",
+   "result_hash": "2489ba72864387cde55a27cee0529beafd15ea58e9ee64e930e55b44c5de61f7"
+  },
+  {
+   "record_id": "c9876f3d11244272b1cd7ab2ce393800",
+   "analysis_type": "M4a",
+   "result_hash": "f027bd261d3ac21aa6c9d1f4350a3895ddedb6e43d4c0356fd5f3f6d2037626b"
+  },
+  {
+   "record_id": "8bb2d506617c46619a5fb8214e496c5c",
+   "analysis_type": "M1",
+   "result_hash": "8b57309c9cdb1713f287c93383a822f295311d1d462ccac589f34cdad3f085fc"
+  },
+  {
+   "record_id": "199c245dce9f4bc3b497255caa2b6b31",
+   "analysis_type": "M2",
+   "result_hash": "79bf955d48990363ef23308c16a79abf9118285a4e451779ca7febbfe9d64703"
+  },
+  {
+   "record_id": "e2fba1b7791348928df21fe8e2624464",
+   "analysis_type": "M4a",
+   "result_hash": "29ac0a839a57dd7ebd5ab36c14d8f9110a20acbdc74807471da2b85783c09e71"
+  },
+  {
+   "record_id": "0774b0f97f4443ddad44c941cfa3205c",
+   "analysis_type": "M1",
+   "result_hash": "08b297fc907d7cde979c5ed4ed6d2cb535bbc69664513049ee9bb5bc04df07d0"
+  },
+  {
+   "record_id": "97e9b341b2bd483381beaba12482a973",
+   "analysis_type": "M2",
+   "result_hash": "887025680f998f10708c2bda5cfb85cea92f3c68a68b36d136524a5de69676a9"
+  },
+  {
+   "record_id": "98f974643cc8438e9ab4574000253aa2",
+   "analysis_type": "M4a",
+   "result_hash": "fd072f3287e3571e97ee6906d9709faecb3c9563c65c9c6ff164799e6f09694f"
+  },
+  {
+   "record_id": "98b00082a3f6452f9af493152dac5867",
+   "analysis_type": "M1",
+   "result_hash": "1cd6ca18758972d8935c346bfd954bcd5af745710b652f86e2ba6a1280fa954e"
+  },
+  {
+   "record_id": "44cbb335a6294e718a2fab47be52b5d7",
+   "analysis_type": "M2",
+   "result_hash": "1e23ff8723027d29a60cd2b47c6f32b5492ac1ad9fe4f6839ef7cd1abe940de3"
+  },
+  {
+   "record_id": "83089746794b440b8f784cb615ad88fb",
+   "analysis_type": "M4a",
+   "result_hash": "9d522c5d4cce1974e4ea2fd1817f95c18ac01f60e94ad20d3e755cc3a593f801"
+  },
+  {
+   "record_id": "2c821bf59cd541c389835bccb526dbed",
+   "analysis_type": "M1",
+   "result_hash": "a4e12065313939f0ae82b713186a828e5eda6fc98c73f5a54c59dc1f2816f781"
+  },
+  {
+   "record_id": "0473b13b242c403c92730f87806acb40",
+   "analysis_type": "M2",
+   "result_hash": "82392a303a88b49cc1172ebceebc2449bd7f2ae9932372bb23023e9eb31c348a"
+  },
+  {
+   "record_id": "1d8fac745fc34fc98a45487c2dabb136",
+   "analysis_type": "M4a",
+   "result_hash": "e78e03ab4ddbba73daa628094e58aa21ed00c6f608b7df3397f4cdac5a59df4e"
+  },
+  {
+   "record_id": "3e695adf7fca467fae85831c436a817f",
+   "analysis_type": "M1",
+   "result_hash": "a2bab21f7d371e9e171e38a7446ab4c6687692d04f11c067c4c368e350c78966"
+  },
+  {
+   "record_id": "b16a4677771d4303a5fb188a317d75c3",
+   "analysis_type": "M2",
+   "result_hash": "8c63bfcc91f7dd56679617fa458c7eb4d9838f4af218253c860f1b7c930b2a9a"
+  },
+  {
+   "record_id": "3c1989a70ea449b196182b425ace1250",
+   "analysis_type": "M4a",
+   "result_hash": "a30df677825e97b0216fe0b1295148ccb33e42cb4cbf67533cc070364200d276"
+  },
+  {
+   "record_id": "cb6922b0d4a240e19c110b9a45fbabc5",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "c9e57d73263548b19c344f266db4de88",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "9dd1eaa796b0441097cb76012ee8bf13",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "fb1d1f352289446083813199aec7dc49",
+   "analysis_type": "M1",
+   "result_hash": "b990105a1ae3ceb84b4b533b8f89762293f5f2f00624edb838602ebb0d795772"
+  },
+  {
+   "record_id": "c4e52903b30747319c9959fa1550a0bd",
+   "analysis_type": "M2",
+   "result_hash": "87c5865a8b732fbe0001ba491675ddb99ba98f5b907fed00fb3c3d85d76d6e69"
+  },
+  {
+   "record_id": "ba8c7fea6018406ba91ae5e2f04521df",
+   "analysis_type": "M4a",
+   "result_hash": "1eabba680c3ee151d6d51365bd38e00b66954e75f7dc2474b1ceeef4bf564cb5"
+  },
+  {
+   "record_id": "55a20f5b81cd4965b62f2fc45dd02935",
+   "analysis_type": "M1",
+   "result_hash": "2afa81e2c6a5553d2e257b7988b1793f1660648b48c2d11c3425ef4a8c4a348d"
+  },
+  {
+   "record_id": "5316b8e33ca544e2896d4ea535a33302",
+   "analysis_type": "M2",
+   "result_hash": "92231ecda063d813d80e044b9a6c667ac06f5d2bafbdc419c39f697e9672571f"
+  },
+  {
+   "record_id": "bfad2fa3198242b994efe6497cee6a9b",
+   "analysis_type": "M4a",
+   "result_hash": "d2547a8ca6b3e3f6885449effc23d8c61ed2cce86d6b64ababe7d2832f6ef0fb"
+  },
+  {
+   "record_id": "45b2e602c8844390bdadb9258511b523",
+   "analysis_type": "M1",
+   "result_hash": "3df1a392fd80406f21ec779e98c98209f92875e90b024185d6ef06993a4f0be1"
+  },
+  {
+   "record_id": "25f68dc20fd44bcebc30ff98f15a6e03",
+   "analysis_type": "M2",
+   "result_hash": "280d7efbaf262515a4308e34251ae1f306dfafa172f422306921802e94e9364e"
+  },
+  {
+   "record_id": "7b9cf81db96f4896a5ad1cb5898b010c",
+   "analysis_type": "M4a",
+   "result_hash": "d25a9dec32e182727ec019defc59733c190bb39d11f254c212eaf7ec7e523372"
+  },
+  {
+   "record_id": "961a76bd16c84858ab8d7deb4804f257",
+   "analysis_type": "M1",
+   "result_hash": "22ca24acf983cca2763c3ebcecc9c38e2ea85f3a3e3f7d4bf819eee6273ec7f2"
+  },
+  {
+   "record_id": "bebaa8513661489b89e1cc2946d36017",
+   "analysis_type": "M2",
+   "result_hash": "f2b4279fd9ed81e802306088fb1fbb2db26006bd8183a9d70784f915556d1700"
+  },
+  {
+   "record_id": "713528db459d4ce6bd4ea91a4a8ee1eb",
+   "analysis_type": "M4a",
+   "result_hash": "737dab60ce43db8b989ac12ebf18b940a443cea919be6211e3d48dc56ce68feb"
+  },
+  {
+   "record_id": "bbf494da99fe48d1b264b8cac7fd3a89",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "3e6d85fecc324b9aacf898df170bcffa",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "0a4c4359e5e84083b03b770775a08694",
+   "analysis_type": "M4a",
+   "result_hash": "9babf5b693d6f4edbb232130276d33895d1d4570250eb2d0cc5caf229bc9e8ea"
+  },
+  {
+   "record_id": "ae23d0513d5649d5bb597f0c2b9f2e79",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "d812919f3ab54eb2bee72bbbf1dde336",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "a68535066b634d9ea940c10ac5224d23",
+   "analysis_type": "M4a",
+   "result_hash": "e02330c3dcf69802d6f15548c40eff2266d70cf30bb51370946e7446c1a1d77e"
+  },
+  {
+   "record_id": "d22485f240e84fc5aeb8cd84082a057a",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "d2c2dd0b9b6d4fc9bb294b4b8bac2223",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "5f5e0297d9384843afba318fd8f4a682",
+   "analysis_type": "M4a",
+   "result_hash": "eba97b1d43192b42409d5dbcd0bb6df1db19657c8f6db72917a48e3e4f370c82"
+  },
+  {
+   "record_id": "453273d223c54aff8750b7ebe4151aa6",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "c663ae2c4c84465d9920cb9bd41a24c1",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "da059161632846bd8fb82c0cfc089c78",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "ae7fd93444374c748ab443e6d62c1740",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "68b657b9ccbe4a71a92d3999454afb1f",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "93d17e2a7e664641b5db3958b61db324",
+   "analysis_type": "M4a",
+   "result_hash": "9008024ec8ea8424a5b3855378c703c98330abca00eb6593231511bea2f725e4"
+  },
+  {
+   "record_id": "a1b150d0ad1544b5992d386e982f450b",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "e44d1f8cc24042babfceb4f64907a61e",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "f6dccfcfdf7b448787ee493854f6d1d1",
+   "analysis_type": "M4a",
+   "result_hash": "419017b780c3ab56a0bbd82d299b26603c296ab14998c6f113841c7a1411f398"
+  },
+  {
+   "record_id": "194ee8de55bb4ef9b72e184285b2614c",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "2bcf647901b349f684fd790bebf7f13f",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "1ae86f5e227d4895bb22dff211e744e6",
+   "analysis_type": "M4a",
+   "result_hash": "d8a5b35633ba1fb9b9d4eff2f2e34e90ebeeda43980eb88ad9ca877f52f55c15"
+  },
+  {
+   "record_id": "483ee51b53a1458595beeca533dd4530",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "f7addac19c37400da24100205c5e7b7c",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "34b969dda65d4a4fb462cbab3ac6d6a8",
+   "analysis_type": "M4a",
+   "result_hash": "ac28ef616d57cb8596c7d941f1942182045125066ebee1d3406f27edc18653c5"
+  },
+  {
+   "record_id": "e82d4fe92b0c4d1398caa34d44630b98",
+   "analysis_type": "M1",
+   "result_hash": "05b980f3ff207acb3e5465b218a286a459f35f4c81079b5b6f3bdde405e23df1"
+  },
+  {
+   "record_id": "04cdc210429a4053a03a62a963e3758d",
+   "analysis_type": "M2",
+   "result_hash": "842469712e2da6e65ffda6baa0e235c01edb8e43e604750c23c79bd4ebb78ecc"
+  },
+  {
+   "record_id": "473eb0b7e42148749946a314cec7f233",
+   "analysis_type": "M4a",
+   "result_hash": "93239d9b2178f69efbb9c5b11809d8bdcc296824a32448f5dc34566604eb5539"
+  },
+  {
+   "record_id": "bca8f21713b6491d8c9021c1dec9d038",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "a12afb1bea9d4bbd9c6ed763b59592ba",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "c2c99cb4af7441ea837a1272488d6fb0",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "9ebdae17f2fc4526b3b801661c87afa9",
+   "analysis_type": "M1",
+   "result_hash": "d9b26b691f93ce2a4d0feac2ecc5ef43f6153f954296625f2f9d3518f3865aae"
+  },
+  {
+   "record_id": "e81526cbf9914269b31500f1f5b47a2c",
+   "analysis_type": "M2",
+   "result_hash": "dd24907f3bf1a7ff3806dc9f5418c6de3bdc3f3860bce847bba522a7554b2f8e"
+  },
+  {
+   "record_id": "2b52abac18f84d2ab6bf6cdec73c276b",
+   "analysis_type": "M4a",
+   "result_hash": "fa33054af434c342013d86e3de504b69eb327f076208310d682760e07f52e1db"
+  },
+  {
+   "record_id": "5ccd20d59a514021bf12fa00cc995c9a",
+   "analysis_type": "M1",
+   "result_hash": "80c381492c2905f9f7db8ee5b1b29ce88bf36c7419afea624151edd0306dc983"
+  },
+  {
+   "record_id": "c874d76228ee401e9bd86d59afaeb43a",
+   "analysis_type": "M2",
+   "result_hash": "e9bdc22601628bed7d3267f2f8b8e0ed081a4e53024392ceaeb492b00fd60592"
+  },
+  {
+   "record_id": "40467aa47e7c4b0fb72d0da04abd3735",
+   "analysis_type": "M4a",
+   "result_hash": "94b2773c1c08c89ff83bff082f33e58eb60e78d3569f379246562fa549ec879a"
+  },
+  {
+   "record_id": "2bfa33dfdac148c48f9a319b6a044a67",
+   "analysis_type": "M1",
+   "result_hash": "85cb7dfc57d4820178337f2c28630eceab55ad830448562e581aa8fa31354db1"
+  },
+  {
+   "record_id": "d5cf1b0ec7b0429fa91c57123dca316b",
+   "analysis_type": "M2",
+   "result_hash": "7b08375acb494141b58c9896804de8efa8a6ae7fe99aaca43396913f3c92869d"
+  },
+  {
+   "record_id": "91072e7252ca4d26a0e8cf87f731cc18",
+   "analysis_type": "M4a",
+   "result_hash": "26165abf073f3cce6818e18193722786c970eabf0c8e1f046ad3fe2bb5266df5"
+  },
+  {
+   "record_id": "da9d3acdb8c840bca6aab94d92da316c",
+   "analysis_type": "M1",
+   "result_hash": "e0b8374edb156a388da985359114446b377be7b219ca7f0ded6786e00b8f9447"
+  },
+  {
+   "record_id": "1e3caeb27d2a47439c5cc150405c16b4",
+   "analysis_type": "M2",
+   "result_hash": "2168a17473fca21c54836784a765ad97deea6fbb7ccff712ad98d9da9d986fd7"
+  },
+  {
+   "record_id": "02a11dd8a9ff45ea8463a1fb34463912",
+   "analysis_type": "M4a",
+   "result_hash": "eff069fad33f38485ade9debc4cdb20e5ece900b7cc74c7f0dbf7d2451ca5a92"
+  },
+  {
+   "record_id": "b88285197d8346d8921d2804b4bdfcf6",
+   "analysis_type": "M1",
+   "result_hash": "806f471e2e9870a856c3a0aabf781f1b7952723d3ef9b3711dd00b90464d5aa3"
+  },
+  {
+   "record_id": "c7fcc021be6449fe98a8d1e8bf3011dd",
+   "analysis_type": "M2",
+   "result_hash": "7ab3f0405087b509dfde8b488e95775715a323fb07d2a7ebd97774e2df28f8fb"
+  },
+  {
+   "record_id": "6e75862770da4dc9b8c6466bb59097fc",
+   "analysis_type": "M4a",
+   "result_hash": "b921b172038430756315c27d5b93c14b4238e2b37350c5389cbef2ad262cc86d"
+  },
+  {
+   "record_id": "8361da193aed4ff5abf1b69182be9de7",
+   "analysis_type": "M1",
+   "result_hash": "0362d36ab2eb45f5de817acfe7e1a7b57e0cbbe0a9b8040590a68dea3dc9d286"
+  },
+  {
+   "record_id": "04629176a57d4e95ab28a8b59f3f3e3d",
+   "analysis_type": "M2",
+   "result_hash": "081b422c548c7288cebb46e8fcf1c8f3a7dd3c287255c40c95bed437dab29030"
+  },
+  {
+   "record_id": "04a57cc4e43a44e3ad9184d152aa4479",
+   "analysis_type": "M4a",
+   "result_hash": "4be9d1fae6964bf605d0686d9075539b54d56b20548b99f4075bfcecff1ebcea"
+  },
+  {
+   "record_id": "fff255c48a194c7c81c9189f6df63633",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "8e0b39afd6cb40ab8ed63fcd9705576a",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "18b588a9147f4ae7bf13911257d16ae8",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "b0010ee4b187402e832965297e48c476",
+   "analysis_type": "M1",
+   "result_hash": "558a969df4080b6e4f1ca66e422bd284001a6f7153e4effb970fa44a5dec4940"
+  },
+  {
+   "record_id": "23803bbaa6444c7e9a96ab7efb89bb31",
+   "analysis_type": "M2",
+   "result_hash": "ac0eb213965e4aede2654169770d2a02e61b0147f078cb784afc6c59d29e0966"
+  },
+  {
+   "record_id": "768ccb4a77e24b53849fa5e8bc86bd5f",
+   "analysis_type": "M4a",
+   "result_hash": "fa40eb244be16bd33602be9da3aaae290e33309f46873b065fe3e2d44f7cbd4b"
+  },
+  {
+   "record_id": "d2b8c8138ad64a7b9f29d610932f78d6",
+   "analysis_type": "M1",
+   "result_hash": "145eed0b71351013c8ddf0964cc763a3dcddc706bd00beebe4c75ce975d062c9"
+  },
+  {
+   "record_id": "c029abdd6467410bbb5b70630c7a1f92",
+   "analysis_type": "M2",
+   "result_hash": "9eaa020bdf0f55d72a9847d9ee3855be3fb26bb89a7a824bea177a394d1030bd"
+  },
+  {
+   "record_id": "32ae6f6bf76b4e62bdb2f2ed4a78e337",
+   "analysis_type": "M4a",
+   "result_hash": "760f7e6f714609ac32ec61b2ca820faf98272518ea4b7d17b4bd88def2a862ed"
+  },
+  {
+   "record_id": "502adfae05de4631821a8caa9dd2ead5",
+   "analysis_type": "M1",
+   "result_hash": "c21b4c12d893688becbbdc3b3ffca1e0af1b9d6d369c46eb3cc6ac58d301b21e"
+  },
+  {
+   "record_id": "2332c76fb6e24fcea90a0b4d701de83c",
+   "analysis_type": "M2",
+   "result_hash": "9f07924f3e8095f6e191a2b2f20992cafd054bad67bf3206207f584e6a71aa30"
+  },
+  {
+   "record_id": "17c2b4e2cc7c455eb6b9fccd376a7d2b",
+   "analysis_type": "M4a",
+   "result_hash": "4cf64af75ef3c87b8c40528244bc3a303187886dc9b3172c672cb6796da58480"
+  },
+  {
+   "record_id": "eb6b213dddf54346903fe7f9d13dd9f1",
+   "analysis_type": "M1",
+   "result_hash": "3ba2775c415c6d9b6fe17d29275ec11edc73ff121b73cd8b90a52f6c020cfbd7"
+  },
+  {
+   "record_id": "3f1beb0b282f46efb2a79d1251a00edf",
+   "analysis_type": "M2",
+   "result_hash": "bb8cd2805ba9363150854e7ea55ba1a7f192d7ba5f99f612bad2ccf756150e00"
+  },
+  {
+   "record_id": "15a499c90f4646a59b068e519cca2889",
+   "analysis_type": "M4a",
+   "result_hash": "d7323c56dbb0d4d9edd72f17f41c3c1d01a36df4c4e6de11d65dc6e57d7aa262"
+  },
+  {
+   "record_id": "c39ac51a7ce349d59643cc8cb09f989b",
+   "analysis_type": "M1",
+   "result_hash": "e660a13c0fd15fb3f177a6caeb5b473548de3042178ab7d521c662f46ae27691"
+  },
+  {
+   "record_id": "1828ac99cb0249e28a00f834be7c1bee",
+   "analysis_type": "M2",
+   "result_hash": "335f759df72e9a405b299f3034c2bda897dd7fd311753e17b680742d7309fccd"
+  },
+  {
+   "record_id": "f051a53cccb040579452279645f067dc",
+   "analysis_type": "M4a",
+   "result_hash": "7c96d2e3ff5a8fd14b73fd899590ef8ee9a997b0bea655d84ddf16cac4a6d4a8"
+  },
+  {
+   "record_id": "5f164ed0d85d4294899c230037ae06f5",
+   "analysis_type": "M1",
+   "result_hash": "050b2cc64ede2f33be63c8b03795ce8d70631b6f8bffbe467a5ae604beab5dba"
+  },
+  {
+   "record_id": "cc6545b7a7da42ea80ea159d21d3440f",
+   "analysis_type": "M2",
+   "result_hash": "ed2f311b7d8ced308284ba706e8aa964ed3946d66d6514a71fe771fedabdedf1"
+  },
+  {
+   "record_id": "2edb5986dc154dc799ed5071191ea364",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "e0f65ebf62ae44f6be4a89a48a012dda",
+   "analysis_type": "M1",
+   "result_hash": "b734e1bae30521604df441d4d6013fd4dd011bc649b50d0b5612aa2ee51e6f54"
+  },
+  {
+   "record_id": "5387ca32d1f4412484a2920b4895348b",
+   "analysis_type": "M2",
+   "result_hash": "f1e8f72f556d116cb9654bcdd3069856f497d332c0c8fc7825b1a48f6ca097bb"
+  },
+  {
+   "record_id": "ae6a2c25d624448db5868d94b6f140e5",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "a3802e14a1b5403ba33e679f5cfa838e",
+   "analysis_type": "M1",
+   "result_hash": "c5c408d9638889835d33415533c6dc85e366b5fe6b9c767bfb970b0abafa2c13"
+  },
+  {
+   "record_id": "9872f6287a6a4919ae859e465eb4c49e",
+   "analysis_type": "M2",
+   "result_hash": "343ff1345496ad05b9686aec32da71d72eaff501e22bc473b2e68b7153b74874"
+  },
+  {
+   "record_id": "64d1e5753fe5453490c6ced3577ad468",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "51860effdf88491da66ceea8674bddae",
+   "analysis_type": "M1",
+   "result_hash": "bd13cf64595581e7a8f8bf2bfd38e1a00607071178dcbbc3685efe292a3b8140"
+  },
+  {
+   "record_id": "c1ca37b1a737448183c351fe3c5f5f0a",
+   "analysis_type": "M2",
+   "result_hash": "cd1bba03a3657c5c2a3a000e5f432e45be52abb3811c37b2b0c20cdc2d28f4a3"
+  },
+  {
+   "record_id": "eb4d2f77efa94f238e0356d681780556",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "d65849489e08400582aeb782a4419dc5",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "4fdf64bf758f4de9ab8d7cedae658f57",
+   "analysis_type": "M2",
+   "result_hash": "0a20963c8d15da4056fb5211b6ff17ba87b2e20b4eea73932818be97082e6109"
+  },
+  {
+   "record_id": "0e7e617c5155402a9d51b919ab1c2c92",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "d2302aa65377435bbf12a2c6b7382dd0",
+   "analysis_type": "M1",
+   "result_hash": "f39930626a69ca5ee0321fd5fb120c627b9d6d0037ae1de647e1bdfd306b617e"
+  },
+  {
+   "record_id": "9d188ef1767d4b97ae498ab9db261fed",
+   "analysis_type": "M2",
+   "result_hash": "4cbfd64bdd97fb174608277a79d7531f910c5f0b446de34181c6be82b61a641c"
+  },
+  {
+   "record_id": "726bbe7f25674ca8b1a411170edadb3a",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "ddfa68f461f64198b15c28412f80de94",
+   "analysis_type": "M1",
+   "result_hash": "a3fdd809593455f695c142959e9e5cc858f61f72b05be5eef57257969b3af61e"
+  },
+  {
+   "record_id": "3e503491073347f2aba322ae7d0c9869",
+   "analysis_type": "M2",
+   "result_hash": "27f2125f71840c5c5a40fe4a1a967bf4ab05e9b3c21313d9eb4710524e1d77da"
+  },
+  {
+   "record_id": "93a93eb7282a437588def0059c18614d",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "b088c4d8b171496d8657dcfc8947c72c",
+   "analysis_type": "M1",
+   "result_hash": "4952af21aa2e35404f659332d707a1c927f77471598b178c8a79e104b75c17cc"
+  },
+  {
+   "record_id": "e3264a214a854d6fa394dedb857d13fc",
+   "analysis_type": "M2",
+   "result_hash": "253b5d82e09987631e574fcf19ab5869c0d7a73c7bf5e104faa6e65053f01caf"
+  },
+  {
+   "record_id": "94d64d2429114a4c85fd126fc084a094",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "242fc545504d443b8e02931dc8ae275a",
+   "analysis_type": "M1",
+   "result_hash": "341f01ef9092ede136426396fa2679ec89dc1073323eb6bc2664e87495db3311"
+  },
+  {
+   "record_id": "298d71b4148541949cbdf9f9657d0f02",
+   "analysis_type": "M2",
+   "result_hash": "ca5dc4634aa86e3da8fff890b146f99661ae1ee5be38ff12bbf774086887e110"
+  },
+  {
+   "record_id": "e16710080a0a449db9e7e478b2a3ea38",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "4612bdc313cf461d95949a3ca4a86536",
+   "analysis_type": "M1",
+   "result_hash": "9ab89582545a24407d42ed1eca2b7ebc689b13688ea54d94c16d43a6fd1dc53d"
+  },
+  {
+   "record_id": "39367c1bf99a4101be5b0ae21be11826",
+   "analysis_type": "M2",
+   "result_hash": "2ddcccb7f2d30544a6231bfc17965cd7fffffd21b12142dc50e8a03a7931f944"
+  },
+  {
+   "record_id": "7854cc7c4d024c22bc329dad8c471c61",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  },
+  {
+   "record_id": "cf8bc1284aac471e8f2f7740b5ef0c39",
+   "analysis_type": "M1",
+   "result_hash": "0e36730197381f9b37474023f3ac2021e77104f41fff67a580ba6f8e4332e6be"
+  },
+  {
+   "record_id": "c1fe6f5b3ee84f9da1da0bd4dba89646",
+   "analysis_type": "M2",
+   "result_hash": "3caf61fbf92f33559cf0ad53f62e3e2a5b5ac7efe485d2d6b984a1a3b7a98fee"
+  },
+  {
+   "record_id": "1c83e38376484c37b86d6245f556c1db",
+   "analysis_type": "M4a",
+   "result_hash": "db107b1fca7ab4c0b16e387efacc22980dc113822b35eeb8a393a53aee5810a9"
+  }
+ ],
+ "points": [
+  {
+   "variable": "lambda",
+   "value": 0.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.94554469045015,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1955446904501412,
+    "normalised_margin": 0.3910893809002837
+   },
+   "loadability": {
+    "lambda_c": 4.5531250000000005,
+    "lambda_s": 28.4875,
+    "lambda_ub": 8.542998915369704,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 28.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21675442123762492,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.34878418070712,
+    "r_in": null,
+    "epsilon_x": 0.0010891061909971591
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.55,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.94008625341474,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.19008625341473906,
+    "normalised_margin": 0.3801725068294794
+   },
+   "loadability": {
+    "lambda_c": 4.1375,
+    "lambda_s": 25.896875,
+    "lambda_ub": 7.766362650336093,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 25.9"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21689818525417526,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.344203496973426,
+    "r_in": null,
+    "epsilon_x": 0.0011982749317052017
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.93462542457238,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.18462542457237974,
+    "normalised_margin": 0.36925084914476075
+   },
+   "loadability": {
+    "lambda_c": 3.79375,
+    "lambda_s": 23.740625,
+    "lambda_ub": 7.1191657628080875,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 23.75"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21704256715248882,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.339610367497157,
+    "r_in": null,
+    "epsilon_x": 0.0013074915085523882
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.65,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.92916219227346,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.17916219227345537,
+    "normalised_margin": 0.35832438454691196
+   },
+   "loadability": {
+    "lambda_c": 3.5,
+    "lambda_s": 21.9125,
+    "lambda_ub": 6.571537627207464,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 21.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21718754132687515,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.33500566222095,
+    "r_in": null,
+    "epsilon_x": 0.0014167561545308756
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.92369654476065,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1736965447606455,
+    "normalised_margin": 0.34739308952129216
+   },
+   "loadability": {
+    "lambda_c": 3.25,
+    "lambda_s": 20.346875,
+    "lambda_ub": 6.102142082406932,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 20.35"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2173331511329784,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.330388060973279,
+    "r_in": null,
+    "epsilon_x": 0.0015260691047870732
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.75,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.9182284701676,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.16822847016759632,
+    "normalised_margin": 0.33645694033519374
+   },
+   "loadability": {
+    "lambda_c": 3.0343750000000007,
+    "lambda_s": 18.990625,
+    "lambda_ub": 5.695332610246469,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 19"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21747938805820116,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.325757904964119,
+    "r_in": null,
+    "epsilon_x": 0.0016354305966480567
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.91275795651747,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.16275795651746414,
+    "normalised_margin": 0.3255159130349294
+   },
+   "loadability": {
+    "lambda_c": 2.84375,
+    "lambda_s": 17.803125,
+    "lambda_ub": 5.339374322106064,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 17.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21762624579666845,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.321115446089664,
+    "r_in": null,
+    "epsilon_x": 0.0017448408696507005
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.85,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.907284991721575,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1572849917215673,
+    "normalised_margin": 0.31456998344313564
+   },
+   "loadability": {
+    "lambda_c": 2.6781250000000005,
+    "lambda_s": 16.75625,
+    "lambda_ub": 5.025293479629238,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 16.8"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21777373448533827,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.316460438530175,
+    "r_in": null,
+    "epsilon_x": 0.001854300165568637
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.9,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.90180956357784,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.15180956357783923,
+    "normalised_margin": 0.3036191271556795
+   },
+   "loadability": {
+    "lambda_c": 2.528125,
+    "lambda_s": 15.825000000000001,
+    "lambda_ub": 4.746110508538724,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 15.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21792186238286404,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.311792689128728,
+    "r_in": null,
+    "epsilon_x": 0.001963808728443198
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 0.95,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89633165976943,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1463316597694262,
+    "normalised_margin": 0.2926633195388534
+   },
+   "loadability": {
+    "lambda_c": 2.3937500000000003,
+    "lambda_s": 14.99375,
+    "lambda_ub": 4.496315218615634,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 15"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2180706258367158,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.307112370914398,
+    "r_in": null,
+    "epsilon_x": 0.002073366804611459
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.88536837530809,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.13536837530808368,
+    "normalised_margin": 0.27073675061616825
+   },
+   "loadability": {
+    "lambda_c": 2.1656250000000004,
+    "lambda_s": 13.565625,
+    "lambda_ub": 4.068094721604621,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 13.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2183700842883968,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.297713521496481,
+    "r_in": null,
+    "epsilon_x": 0.0022926324938383094
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.8798829694338,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1298829694337955,
+    "normalised_margin": 0.25976593886759186
+   },
+   "loadability": {
+    "lambda_c": 2.06875,
+    "lambda_s": 12.946875000000002,
+    "lambda_ub": 3.8831813251680467,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 12.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21852079567320976,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.292994597632555,
+    "r_in": null,
+    "epsilon_x": 0.002402340611324073
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.15,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.87439503744899,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1243950374489837,
+    "normalised_margin": 0.24879007489796823
+   },
+   "loadability": {
+    "lambda_c": 1.9781250000000001,
+    "lambda_s": 12.384374999999999,
+    "lambda_ub": 3.714347354508567,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 12.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21867216656432822,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.288262635376253,
+    "r_in": null,
+    "epsilon_x": 0.002512099251020309
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.86890456643977,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.11890456643976169,
+    "normalised_margin": 0.23780913287952418
+   },
+   "loadability": {
+    "lambda_c": 1.8968749999999999,
+    "lambda_s": 11.86875,
+    "lambda_ub": 3.5595828814040438,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 11.9"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21882419559542124,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.283517733125318,
+    "r_in": null,
+    "epsilon_x": 0.0026219086712047494
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.86341154336806,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.11341154336805595,
+    "normalised_margin": 0.22682308673611265
+   },
+   "loadability": {
+    "lambda_c": 1.81875,
+    "lambda_s": 11.39375,
+    "lambda_ub": 3.4171995661478816,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 11.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21897689115396138,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.278759689661541,
+    "r_in": null,
+    "epsilon_x": 0.002731769132638864
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.3,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.85791595506995,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.10791595506994135,
+    "normalised_margin": 0.21583191013988343
+   },
+   "loadability": {
+    "lambda_c": 1.75,
+    "lambda_s": 10.95625,
+    "lambda_ub": 3.285768813603732,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 11"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2191302534613415,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.273988576142225,
+    "r_in": null,
+    "epsilon_x": 0.002841680898601156
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.85241778825395,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.10241778825394944,
+    "normalised_margin": 0.20483557650789955
+   },
+   "loadability": {
+    "lambda_c": 1.684375,
+    "lambda_s": 10.55,
+    "lambda_ub": 3.1640736723591494,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 10.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.219284291589184,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.269204186419477,
+    "r_in": null,
+    "epsilon_x": 0.0029516442349209943
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.8469170294994,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.09691702949939471,
+    "normalised_margin": 0.19383405899879005
+   },
+   "loadability": {
+    "lambda_c": 1.625,
+    "lambda_s": 10.171875,
+    "lambda_ub": 3.051071041203466,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 10.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21943901308342886,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.264406341310625,
+    "r_in": null,
+    "epsilon_x": 0.003061659410012089
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.45,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.84141366525454,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.09141366525453812,
+    "normalised_margin": 0.18282733050907685
+   },
+   "loadability": {
+    "lambda_c": 1.56875,
+    "lambda_s": 9.821874999999999,
+    "lambda_ub": 2.9458616949550707,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 9.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21959441896674398,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.259595088218278,
+    "r_in": null,
+    "epsilon_x": 0.0031717266949092206
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.83590768183491,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.08590768183490433,
+    "normalised_margin": 0.17181536366980923
+   },
+   "loadability": {
+    "lambda_c": 1.515625,
+    "lambda_s": 9.49375,
+    "lambda_ub": 2.8476663051232345,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 9.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21975051035675733,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.2547704642606,
+    "r_in": null,
+    "epsilon_x": 0.0032818463633018965
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.55,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.83039906542143,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.08039906542142711,
+    "normalised_margin": 0.16079813084285477
+   },
+   "loadability": {
+    "lambda_c": 1.46875,
+    "lambda_s": 9.1875,
+    "lambda_ub": 2.755806101732163,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 9.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21990730283154775,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.249932057142358,
+    "r_in": null,
+    "epsilon_x": 0.003392018691571441
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.824887802058605,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.07488780205860378,
+    "normalised_margin": 0.14977560411720808
+   },
+   "loadability": {
+    "lambda_c": 1.4218749999999998,
+    "lambda_s": 8.9,
+    "lambda_ub": 2.669687161053032,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 8.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22006478436673746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.24508031898909,
+    "r_in": null,
+    "epsilon_x": 0.003502243958827907
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.65,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.819373877652644,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.06937387765264057,
+    "normalised_margin": 0.1387477553052816
+   },
+   "loadability": {
+    "lambda_c": 1.378125,
+    "lambda_s": 8.63125,
+    "lambda_ub": 2.5887875501120314,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 8.65"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22022297703363297,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.240214631072675,
+    "r_in": null,
+    "epsilon_x": 0.0036125224469471715
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.81385727796953,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.0638572779695256,
+    "normalised_margin": 0.12771455593905162
+   },
+   "loadability": {
+    "lambda_c": 1.3375000000000001,
+    "lambda_s": 8.378125,
+    "lambda_ub": 2.512646739814619,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 8.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22038187624335592,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.235335216519898,
+    "r_in": null,
+    "epsilon_x": 0.003722854440609471
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.75,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.80833798863311,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.05833798863311102,
+    "normalised_margin": 0.11667597726622243
+   },
+   "loadability": {
+    "lambda_c": 1.3,
+    "lambda_s": 8.1375,
+    "lambda_ub": 2.4408568329627727,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 8.15"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22054148441358384,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.230442068850687,
+    "r_in": null,
+    "epsilon_x": 0.0038332402273377622
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.80281599512313,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.05281599512313167,
+    "normalised_margin": 0.10563199024626369
+   },
+   "loadability": {
+    "lambda_c": 1.2625,
+    "lambda_s": 7.9125000000000005,
+    "lambda_ub": 2.373055254269362,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22070181666452107,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.225534803423159,
+    "r_in": null,
+    "epsilon_x": 0.0039436800975373495
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.85,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.79729128277316,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.04729128277315142,
+    "normalised_margin": 0.09458256554630316
+   },
+   "loadability": {
+    "lambda_c": 1.2281250000000001,
+    "lambda_s": 7.696875,
+    "lambda_ub": 2.308918625775595,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22086286966482646,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.220613599966189,
+    "r_in": null,
+    "epsilon_x": 0.004054174344536954
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.9,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.79176383676863,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.0417638367686272,
+    "normalised_margin": 0.08352767353725468
+   },
+   "loadability": {
+    "lambda_c": 1.196875,
+    "lambda_s": 7.496875,
+    "lambda_ub": 2.248157609307817,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2210246523440123,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.21567825867574,
+    "r_in": null,
+    "epsilon_x": 0.004164723264627438
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 1.95,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.78623364214471,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.03623364214470149,
+    "normalised_margin": 0.07246728428940322
+   },
+   "loadability": {
+    "lambda_c": 1.165625,
+    "lambda_s": 7.3031250000000005,
+    "lambda_ub": 2.190512542402488,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.35"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22118716790008736,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.210728762083006,
+    "r_in": null,
+    "epsilon_x": 0.004275327157105953
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.780700683784126,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.03070068378412155,
+    "normalised_margin": 0.061401367568243305
+   },
+   "loadability": {
+    "lambda_c": 1.1375,
+    "lambda_s": 7.121875,
+    "lambda_ub": 2.135749728842426,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.15"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2213504251700352,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.205764910501829,
+    "r_in": null,
+    "epsilon_x": 0.004385986324317552
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.77516494641512,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.025164946415113406,
+    "normalised_margin": 0.05032989283022698
+   },
+   "loadability": {
+    "lambda_c": 1.109375,
+    "lambda_s": 6.946875,
+    "lambda_ub": 2.083658272041392,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2215144225092306,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.20078684197461,
+    "r_in": null,
+    "epsilon_x": 0.004496701071697715
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.76962641460914,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.019626414609138207,
+    "normalised_margin": 0.039252829218276546
+   },
+   "loadability": {
+    "lambda_c": 1.0812500000000003,
+    "lambda_s": 6.78125,
+    "lambda_ub": 2.0340473608023104,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.8"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22167917437192913,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.195794192951237,
+    "r_in": null,
+    "epsilon_x": 0.004607471707817219
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.15,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.7640850727787,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.014085072778693829,
+    "normalised_margin": 0.02817014555738775
+   },
+   "loadability": {
+    "lambda_c": 1.05625,
+    "lambda_s": 6.625,
+    "lambda_ub": 1.986743933806908,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.65"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22184467939162517,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.190787082625636,
+    "r_in": null,
+    "epsilon_x": 0.004718298544426106
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.75854090517496,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.008540905174953624,
+    "normalised_margin": 0.017081810349907307
+   },
+   "loadability": {
+    "lambda_c": 1.034375,
+    "lambda_s": 6.471875,
+    "lambda_ub": 1.9415906625840234,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2220109419844856,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.18576546116093,
+    "r_in": null,
+    "epsilon_x": 0.00482918189650091
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.752993895885524,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.002993895885522799,
+    "normalised_margin": 0.005987791771045618
+   },
+   "loadability": {
+    "lambda_c": 1.009375,
+    "lambda_s": 6.328125000000001,
+    "lambda_ub": 1.8984442034154898,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.35"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22217797630004107,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.180728979606313,
+    "r_in": null,
+    "epsilon_x": 0.004940122082289527
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.3,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.74744402883207,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.00255597116793189,
+    "normalised_margin": -0.005111942335863797
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 6.190625,
+    "lambda_ub": 1.8571736772542835,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22234578191770105,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.175677732922063,
+    "r_in": null,
+    "epsilon_x": 0.0050511194233586205
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.74189128776783,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.008108712232179073,
+    "normalised_margin": -0.016217424464358202
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 6.059375000000001,
+    "lambda_ub": 1.8176593436956816,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.1"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22251436360287907,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.170611660748557,
+    "r_in": null,
+    "epsilon_x": 0.005162174244643564
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.73633565627522,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.013664343724784016,
+    "normalised_margin": -0.027328687449568127
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.934375,
+    "lambda_ub": 1.7797914407020219,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2226837262609226,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.165530696776306,
+    "r_in": null,
+    "epsilon_x": 0.005273286874495663
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.45,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.73077711776331,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.019222882236696038,
+    "normalised_margin": -0.0384457644733922
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.812500000000001,
+    "lambda_ub": 1.7434691664019804,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2228538798303548,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.160434630144055,
+    "r_in": null,
+    "epsilon_x": 0.005384457644733904
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.725215655465306,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.024784344534700214,
+    "normalised_margin": -0.049568689069400595
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.696875,
+    "lambda_ub": 1.7085997830739408,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22302482917340383,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.155323397611294,
+    "r_in": null,
+    "epsilon_x": 0.005495686890693987
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.55,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.71965125243585,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.030348747564149563,
+    "normalised_margin": -0.060697495128299334
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.5843750000000005,
+    "lambda_ub": 1.6750978265430794,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22319657972118553,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.150196921902099,
+    "r_in": null,
+    "epsilon_x": 0.005606974951282974
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.71408389154851,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.03591610845148911,
+    "normalised_margin": -0.07183221690297847
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.4781249999999995,
+    "lambda_ub": 1.642884406801866,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22336913708012712,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.145055121029781,
+    "r_in": null,
+    "epsilon_x": 0.005718322169029765
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.65,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.70851355549295,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.04148644450705141,
+    "normalised_margin": -0.0829728890141031
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.375,
+    "lambda_ub": 1.6118865878056046,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2235425070110281,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.13989791419257,
+    "r_in": null,
+    "epsilon_x": 0.005829728890141011
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.70294022677227,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.04705977322773441,
+    "normalised_margin": -0.09411954645546913
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.275,
+    "lambda_ub": 1.5820368361795747,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.3"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22371669543109204,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.134725208941152,
+    "r_in": null,
+    "epsilon_x": 0.005941195464554671
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.75,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.69736388770013,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.05263611229987836,
+    "normalised_margin": -0.10527222459975707
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.1781250000000005,
+    "lambda_ub": 1.553272530067219,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22389171225826907,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.129536798235904,
+    "r_in": null,
+    "epsilon_x": 0.0060527222459975496
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.691784520397924,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.05821547960207945,
+    "normalised_margin": -0.11643095920415929
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 5.0843750000000005,
+    "lambda_ub": 1.525535520601733,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5.1"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22406755982082122,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.12433270690685,
+    "r_in": null,
+    "epsilon_x": 0.006164309592041572
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.85,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.68620210679188,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.06379789320812095,
+    "normalised_margin": -0.12759578641624233
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.996875,
+    "lambda_ub": 1.4987717395385445,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22424424461851028,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.11911283174327,
+    "r_in": null,
+    "epsilon_x": 0.006275957864162402
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.9,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.68061662861006,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.06938337138994063,
+    "normalised_margin": -0.13876674277988174
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.909375000000001,
+    "lambda_ub": 1.4729308474775353,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22442177298195767,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.113877072574022,
+    "r_in": null,
+    "epsilon_x": 0.006387667427798795
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 2.95,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.67502806737934,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.07497193262067053,
+    "normalised_margin": -0.14994386524134157
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.828125,
+    "lambda_ub": 1.4479659178592716,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22460015559286364,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.108625210695653,
+    "r_in": null,
+    "epsilon_x": 0.006499438652413394
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.669436404422235,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.08056359557776717,
+    "normalised_margin": -0.1611271911555349
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.746875,
+    "lambda_ub": 1.4238331525616172,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.75"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2247793953836811,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.103357248980702,
+    "r_in": null,
+    "epsilon_x": 0.006611271911555326
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.66384162085392,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.08615837914607845,
+    "normalised_margin": -0.17231675829215748
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.668750000000001,
+    "lambda_ub": 1.4004916254704434,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22495949582080546,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.098073181506924,
+    "r_in": null,
+    "epsilon_x": 0.006723167582921552
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.65824369757887,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.09175630242113673,
+    "normalised_margin": -0.18351260484227408
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.59375,
+    "lambda_ub": 1.3779030508660814,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22514047134102647,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.092772677196908,
+    "r_in": null,
+    "epsilon_x": 0.006835126048422718
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.15,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.652642615287604,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.09735738471239766,
+    "normalised_margin": -0.19471476942479596
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.5218750000000005,
+    "lambda_ub": 1.356031573868207,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.55"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22532232561709845,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.087455723487102,
+    "r_in": null,
+    "epsilon_x": 0.006947147694247936
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.647038353805684,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.10296164619431916,
+    "normalised_margin": -0.20592329238863902
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.45,
+    "lambda_ub": 1.334843580526516,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2255050631390472,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.08212228797831,
+    "r_in": null,
+    "epsilon_x": 0.007059232923886366
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.64143089458534,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.10856910541466126,
+    "normalised_margin": -0.21713821082932325
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.38125,
+    "lambda_ub": 1.3143075254414927,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22568869412991788,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.076772166405533,
+    "r_in": null,
+    "epsilon_x": 0.007171382108293208
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.3,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.63582021709039,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.11417978290961357,
+    "normalised_margin": -0.22835956581922792
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.315625,
+    "lambda_ub": 1.2943937750560157,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.35"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22587322021626138,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.071405413308428,
+    "r_in": null,
+    "epsilon_x": 0.0072835956581922545
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.630206301120005,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.11979369887999675,
+    "normalised_margin": -0.2395873977599943
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.25,
+    "lambda_ub": 1.2750744649805525,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.3"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22605865588010438,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.066021700974085,
+    "r_in": null,
+    "epsilon_x": 0.0073958739775999175
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.62458912624187,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.1254108737581328,
+    "normalised_margin": -0.2508217475162665
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.1875,
+    "lambda_ub": 1.2563233699073095,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22624500609379128,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.060620988660858,
+    "r_in": null,
+    "epsilon_x": 0.0075082174751626395
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.45,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.61896867178839,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.13103132821161784,
+    "normalised_margin": -0.26206265642323656
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.128125,
+    "lambda_ub": 1.238115784836189,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.15"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2264322788712987,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.055203139945148,
+    "r_in": null,
+    "epsilon_x": 0.007620626564232339
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.613344916853,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.13665508314700384,
+    "normalised_margin": -0.2733101662940086
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.06875,
+    "lambda_ub": 1.2204284164813863,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.1"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2266204765054109,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.049768195640803,
+    "r_in": null,
+    "epsilon_x": 0.00773310166294006
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.55,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.60771784028621,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.1422821597137887,
+    "normalised_margin": -0.28456431942757837
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 4.0125,
+    "lambda_ub": 1.203239283854888,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4.05"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22680961092404575,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.044315915118707,
+    "r_in": null,
+    "epsilon_x": 0.007845643194275756
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.60208742069173,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.14791257930826995,
+    "normalised_margin": -0.2958251586165409
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.9562500000000003,
+    "lambda_ub": 1.186527627134681,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22699969072338558,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.038846149231016,
+    "r_in": null,
+    "epsilon_x": 0.007958251586165381
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.65,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.596453636422346,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.15354636357766127,
+    "normalised_margin": -0.3070927271553236
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.9000000000000004,
+    "lambda_ub": 1.170273824023247,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22719072180242736,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.0333588349351,
+    "r_in": null,
+    "epsilon_x": 0.008070927271553207
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.590816465575884,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.15918353442411823,
+    "normalised_margin": -0.31836706884823757
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.846875,
+    "lambda_ub": 1.1544593128877976,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.85"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22738271035117688,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.027853900647692,
+    "r_in": null,
+    "epsilon_x": 0.008183670688482348
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.75,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.58517588599092,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.16482411400908092,
+    "normalised_margin": -0.32964822801816296
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.796875,
+    "lambda_ub": 1.139066522049294,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.8"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22757566870284482,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.022331099627214,
+    "r_in": null,
+    "epsilon_x": 0.008296482280181601
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.57953187524256,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.17046812475744452,
+    "normalised_margin": -0.3409362495148902
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.746875,
+    "lambda_ub": 1.1240788046539085,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.75"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22776960321518508,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.016790356233914,
+    "r_in": null,
+    "epsilon_x": 0.008409362495148873
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.85,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.57388441063802,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.1761155893619832,
+    "normalised_margin": -0.35223117872396764
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.6968750000000004,
+    "lambda_ub": 1.109480378619442,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2279645178404926,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.011231669800415,
+    "r_in": null,
+    "epsilon_x": 0.008522311787239646
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.9,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.568233469212075,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.181766530787928,
+    "normalised_margin": -0.36353306157585724
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.6500000000000004,
+    "lambda_ub": 1.095256271201244,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22816042809878653,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.00565470259411,
+    "r_in": null,
+    "epsilon_x": 0.008635330615758543
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 3.95,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.5625790277226,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.18742097227740867,
+    "normalised_margin": -0.37484194455481856
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.6031250000000004,
+    "lambda_ub": 1.081392267768317,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.65"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22835733558732657,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.000059527373566,
+    "r_in": null,
+    "epsilon_x": 0.008748419445548156
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.556921062645756,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.19307893735424866,
+    "normalised_margin": -0.3861578747084986
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.559375,
+    "lambda_ub": 1.067874864421213,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2285552532569552,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.994445883302446,
+    "r_in": null,
+    "epsilon_x": 0.008861578747084957
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.55125955017134,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.1987404498286695,
+    "normalised_margin": -0.3974808996573404
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.515625,
+    "lambda_ub": 1.0546912241197166,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.55"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22875418861105695,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.988813672292285,
+    "r_in": null,
+    "epsilon_x": 0.008974808996573373
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.54559446619772,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.20440553380228474,
+    "normalised_margin": -0.4088110676045708
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.471875,
+    "lambda_ub": 1.041829136020696,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22895414950489168,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.983162786985848,
+    "r_in": null,
+    "epsilon_x": 0.009088110676045678
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.15,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.539925786327046,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.21007421367295792,
+    "normalised_margin": -0.4201484273459173
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.4312500000000004,
+    "lambda_ub": 1.0292769777553858,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.45"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22915514665709635,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.977493039373782,
+    "r_in": null,
+    "epsilon_x": 0.009201484273459142
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.53425348585994,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.21574651414005913,
+    "normalised_margin": -0.43149302828011976
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.390625,
+    "lambda_ub": 1.0170236804011552,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22935718557420917,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.971804392326792,
+    "r_in": null,
+    "epsilon_x": 0.009314930282801165
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.52857753979041,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.22142246020959444,
+    "normalised_margin": -0.4428449204191904
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.35,
+    "lambda_ub": 1.0050586959258476,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22956028007218743,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.966096573242836,
+    "r_in": null,
+    "epsilon_x": 0.009428449204191872
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.3,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.52289792280042,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.22710207719958875,
+    "normalised_margin": -0.45420415439917905
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.3125,
+    "lambda_ub": 0.993371966903454,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.35"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22976443618220604,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.960369534285013,
+    "r_in": null,
+    "epsilon_x": 0.009542041543991757
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.51721460925445,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.23278539074555032,
+    "normalised_margin": -0.46557078149110226
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.2718750000000005,
+    "lambda_ub": 0.9819538983183568,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.3"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22996966278215436,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.954623147318101,
+    "r_in": null,
+    "epsilon_x": 0.009655707814910989
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.51152757319401,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.23847242680599828,
+    "normalised_margin": -0.4769448536119982
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.234375,
+    "lambda_ub": 0.9707953312920117,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2301759690739955,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.94885727610492,
+    "r_in": null,
+    "epsilon_x": 0.009769448536119949
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.45,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.5058367883317,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.24416321166830696,
+    "normalised_margin": -0.4883264233366156
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.2,
+    "lambda_ub": 0.9598875185808656,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.23038336931922498,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.943071641284297,
+    "r_in": null,
+    "epsilon_x": 0.009883264233366123
+   }
+  },
+  {
+   "variable": "lambda",
+   "value": 4.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.50014222804561,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.24985777195439643,
+    "normalised_margin": -0.4997155439087946
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.1624999999999996,
+    "lambda_ub": 0.9492221017077449,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2305918681032992,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.937266244056157,
+    "r_in": null,
+    "epsilon_x": 0.00999715543908791
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 0.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9842082173689404,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.034208217368940336,
+    "normalised_margin": 0.3420821736894029
+   },
+   "loadability": {
+    "lambda_c": 3.0187500000000003,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.4755785861964341,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 4.206321347451117,
+    "r_in": null,
+    "epsilon_x": 0.0005457436606841594
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 0.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9842082173689407,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.03420821736894067,
+    "normalised_margin": 0.34208217368940624
+   },
+   "loadability": {
+    "lambda_c": 3.0187500000000003,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.3963285261732103,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 4.965593632830697,
+    "r_in": null,
+    "epsilon_x": 0.0007640411249577509
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 0.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9842082173689404,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.034208217368940336,
+    "normalised_margin": 0.3420821736894029
+   },
+   "loadability": {
+    "lambda_c": 3.0187500000000003,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.3252661526071574,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 5.916929783294588,
+    "r_in": null,
+    "epsilon_x": 0.001091487321368138
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 0.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9842082173689405,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.03420821736894045,
+    "normalised_margin": 0.342082173689404
+   },
+   "loadability": {
+    "lambda_c": 3.0187500000000003,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2686781234539498,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 6.976538798828714,
+    "r_in": null,
+    "epsilon_x": 0.0015280822499155018
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 1.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.84719177500845,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.09719177500843994,
+    "normalised_margin": 0.1943835500168805
+   },
+   "loadability": {
+    "lambda_c": 1.63125,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.1784304594921162,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 9.77847935563058,
+    "r_in": null,
+    "epsilon_x": 0.0030561644998311844
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.781702535726346,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.03170253572634441,
+    "normalised_margin": 0.06340507145268903
+   },
+   "loadability": {
+    "lambda_c": 1.1437499999999998,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.14345403328834405,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 11.626563614497673,
+    "r_in": null,
+    "epsilon_x": 0.004365949285473095
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 2.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.69438355001687,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.05561644998312834,
+    "normalised_margin": -0.11123289996625706
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.11637233651008329,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 13.687436662642586,
+    "r_in": null,
+    "epsilon_x": 0.00611232899966255
+   }
+  },
+  {
+   "variable": "k_m",
+   "value": 4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.56340507145268,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": -0.18659492854732843,
+    "normalised_margin": -0.37318985709465813
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.09305559659198691,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 16.27438262760274,
+    "r_in": null,
+    "epsilon_x": 0.00873189857094655
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 0.25,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89085781157231,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14085781157230776,
+    "normalised_margin": 0.28171562314461646
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 22.515625,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 22.55"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2373424884901655,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.058475895341473,
+    "r_in": null,
+    "epsilon_x": 0.0021828437685538276
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 0.35,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89085694770756,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14085694770755594,
+    "normalised_margin": 0.2817138954151128
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 20.640625000000004,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 20.65"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.23101963311560997,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.095991240996474,
+    "r_in": null,
+    "epsilon_x": 0.002182861045848864
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 0.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890855639581574,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14085563958156916,
+    "normalised_margin": 0.28171127916313926
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 18.509375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 18.55"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2246362615893059,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.154215137624947,
+    "r_in": null,
+    "epsilon_x": 0.0021828872083686
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 0.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890853891008575,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408538910085704,
+    "normalised_margin": 0.28170778201714175
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 16.43125,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 16.45"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22016035356384855,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.223860650609536,
+    "r_in": null,
+    "epsilon_x": 0.0021829221798285747
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 1.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89084776317141,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14084776317140357,
+    "normalised_margin": 0.2816955263428081
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 12.253125,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 12.3"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21938030914033071,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.365674133461983,
+    "r_in": null,
+    "epsilon_x": 0.002183044736571912
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9752334089668615,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.025233408966861527,
+    "normalised_margin": 0.2523340896686149
+   },
+   "loadability": {
+    "lambda_c": 1.9656250000000002,
+    "lambda_s": 10.284375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 10.3"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22323948491305662,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.404930102204803,
+    "r_in": null,
+    "epsilon_x": 0.002183150663628144
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 2.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9680477714689498,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.0180477714689498,
+    "normalised_margin": 0.18047771468949778
+   },
+   "loadability": {
+    "lambda_c": 1.5375,
+    "lambda_s": 8.596875,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 8.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.22847588105669525,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.405010437877504,
+    "r_in": null,
+    "epsilon_x": 0.00218329405692924
+   }
+  },
+  {
+   "variable": "k_n",
+   "value": 4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9572582636244473,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.007258263624447343,
+    "normalised_margin": 0.07258263624447334
+   },
+   "loadability": {
+    "lambda_c": 1.1624999999999999,
+    "lambda_s": 7.009375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 7.05"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.23499514153324869,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.358344798511414,
+    "r_in": null,
+    "epsilon_x": 0.0021835147632755757
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.01,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.5356867953109817,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 20.979020979021023,
+    "kappa": 18.834526814061952,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.02,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.3682755654822567,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 10.489510489510511,
+    "kappa": 13.256984925608513,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.03,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.29344127424859434,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 6.9930069930070085,
+    "kappa": 10.783119904234297,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.07,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.1784304633593623,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 2.997002997003003,
+    "kappa": 6.984627990447816,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.14345403696396944,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 2.0979020979021024,
+    "kappa": 5.813281690627172,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.15,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.11145560778962128,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 1.3986013986014016,
+    "kappa": 4.7177589687651285,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "tau_s",
+   "value": 0.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.09305559780780244,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 1.0489510489510512,
+    "kappa": 4.06859561604399,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 0.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89107380410383,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14107380410382847,
+    "normalised_margin": 0.2821476082076579
+   },
+   "loadability": {
+    "lambda_c": 2.2874999999999996,
+    "lambda_s": 15.171875,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 15.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.23396174028977432,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.578284198356995,
+    "r_in": null,
+    "epsilon_x": 0.0021785239179234134
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89040189601525,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14040189601524591,
+    "normalised_margin": 0.28080379203049277
+   },
+   "loadability": {
+    "lambda_c": 2.253125,
+    "lambda_s": 12.553125000000001,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 12.6"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.18193137668791212,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 7.446943120043325,
+    "r_in": null,
+    "epsilon_x": 0.0021919620796950648
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9736513419970505,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.023651341997050473,
+    "normalised_margin": 0.2365134199705044
+   },
+   "loadability": {
+    "lambda_c": 1.85,
+    "lambda_s": 9.878125,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 9.9"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.16143904667349657,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 5.669146448283628,
+    "r_in": null,
+    "epsilon_x": 0.0022103272912495035
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9591710794596306,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.009171079459630667,
+    "normalised_margin": 0.09171079459630656
+   },
+   "loadability": {
+    "lambda_c": 1.2125,
+    "lambda_s": 6.625,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 6.65"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.27418377012015244,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 3.6070324845801944,
+    "r_in": null,
+    "epsilon_x": 0.0022490241196802168
+   }
+  },
+  {
+   "variable": "k_R",
+   "value": 16,
+   "m1_status": "FEASIBLE",
+   "m2_status": "INFEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9285696631656675,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": -0.021430336834332497,
+    "normalised_margin": -0.21430336834332467
+   },
+   "loadability": {
+    "lambda_c": null,
+    "lambda_s": 3.7625,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 3.8"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.6600356093165872,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 2.0278683081250675,
+    "r_in": null,
+    "epsilon_x": 0.002338434095950228
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 0.98,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9640546355556386,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.014054635555638661,
+    "normalised_margin": 0.14054635555638642
+   },
+   "loadability": {
+    "lambda_c": 1.84375,
+    "lambda_s": 13.796875,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 13.8"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.223625578261448,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.132691041925296,
+    "r_in": null,
+    "epsilon_x": 0.0021833705796158805
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 0.99,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MIN",
+    "element_id": "B2",
+    "value": 0.9741322563927854,
+    "limit": 0.95,
+    "unit": "pu",
+    "margin": 0.024132256392785413,
+    "normalised_margin": 0.2413225639278538
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.01875,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.05"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.2208949793760199,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.217556115249696,
+    "r_in": null,
+    "epsilon_x": 0.0021831695238713473
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.01,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890860715768135,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14086071576812817,
+    "normalised_margin": 0.2817214315362573
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.468750000000002,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.5"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21559905858831208,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.387280418375736,
+    "r_in": null,
+    "epsilon_x": 0.0021827856846374197
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.02,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89086987946259,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14086987946258575,
+    "normalised_margin": 0.2817397589251725
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.693750000000001,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.7"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21303043929219537,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.472139433696736,
+    "r_in": null,
+    "epsilon_x": 0.002182602410748268
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.03,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.89087877028897,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.14087877028896914,
+    "normalised_margin": 0.2817575405779392
+   },
+   "loadability": {
+    "lambda_c": 2.278125,
+    "lambda_s": 14.921875,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.95"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21051261575748784,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.556996484358816,
+    "r_in": null,
+    "epsilon_x": 0.0021824245942206003
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.04,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MAX",
+    "element_id": "INV1T",
+    "value": 1.0313802290816083,
+    "limit": 1.05,
+    "unit": "pu",
+    "margin": 0.018619770918391815,
+    "normalised_margin": 0.1861977091839179
+   },
+   "loadability": {
+    "lambda_c": 2.278125,
+    "lambda_s": 15.15,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 15.2"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.20804407999345428,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.641852090687477,
+    "r_in": null,
+    "epsilon_x": 0.0021822520194670686
+   }
+  },
+  {
+   "variable": "v_star",
+   "value": 1.05,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "BUS_VOLTAGE_MAX",
+    "element_id": "INV1T",
+    "value": 1.0413819945863203,
+    "limit": 1.05,
+    "unit": "pu",
+    "margin": 0.008618005413679887,
+    "normalised_margin": 0.08618005413679876
+   },
+   "loadability": {
+    "lambda_c": 2.278125,
+    "lambda_s": 15.378125,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 15.4"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.20562341314359145,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.726705689070803,
+    "r_in": null,
+    "epsilon_x": 0.002182084481492267
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 0.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 2.5628996746109114,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 0.7,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 2.9900496203793967,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 0.8,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 3.4171995661478816,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 0.9,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 3.844349511916367,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.0,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.271499457684852,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.1,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 4.698649403453337,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.2,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 5.125799349221823,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.3,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 5.552949294990308,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.4,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 5.980099240758793,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.5,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 6.407249186527278,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  },
+  {
+   "variable": "k_S",
+   "value": 1.6,
+   "m1_status": "FEASIBLE",
+   "m2_status": "FEASIBLE",
+   "limiting": {
+    "kind": "FREQUENCY_MIN",
+    "element_id": "SYSTEM",
+    "value": 49.890851267863184,
+    "limit": 49.75000000000001,
+    "unit": "Hz",
+    "margin": 0.1408512678631763,
+    "normalised_margin": 0.28170253572635356
+   },
+   "loadability": {
+    "lambda_c": 2.275,
+    "lambda_s": 14.24375,
+    "lambda_ub": 6.834399132295763,
+    "resolution": 0.005,
+    "grid_step": 0.05,
+    "stop_reason": "first failure at \u03bb = 14.25"
+   },
+   "m4a_status": "FEASIBLE",
+   "zeta_min": 0.21822003371648746,
+   "stability_class": "STABLE",
+   "indicators": {
+    "r_tau": 4.195804195804205,
+    "kappa": 8.302419272875136,
+    "r_in": null,
+    "epsilon_x": 0.002182974642736457
+   }
+  }
+ ]
+}

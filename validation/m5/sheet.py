@@ -44,7 +44,11 @@ def _m1_payload(record: dict[str, Any]) -> dict[str, Any]:
     return dep["result_payload"]  # type: ignore[no-any-return]
 
 
-def input_sheet(record: dict[str, Any], with_layer2: bool = False) -> dict[str, Any]:
+def input_sheet(
+    record: dict[str, Any], with_layer2: bool = False, t_end_s: float | None = None
+) -> dict[str, Any]:
+    """t_end_s shortens the PSIM run (layer-2 subset, Doc 13 §5, D-128); the comparison then
+    stops where PSIM stops. The disturbance instant stays the record's."""
     _check(record)
     snap = record["snapshot"]
     v_ll = snap["nominal_voltage_kv"] * 1e3
@@ -135,6 +139,11 @@ def input_sheet(record: dict[str, Any], with_layer2: bool = False) -> dict[str, 
         },
         "psim_signals": SIGNALS,
     }
+    if t_end_s is not None:
+        d = (record.get("parameters") or {}).get("disturbance")
+        if not t_end_s > (d["start_time_s"] if d else 0.0):
+            raise RefusedRecordError(f"t_end {t_end_s} s does not pass the disturbance instant")
+        sheet["t_end_s"] = t_end_s
     if with_layer2:
         sheet["layer2_hash"] = hashlib.sha256(
             json.dumps([i["layer2"] for i in inverters], sort_keys=True).encode()
@@ -194,7 +203,8 @@ def _disturbance(sheet: dict[str, Any]) -> dict[str, float]:
     schematic per topology runs every case (PSIM refuses an undefined parameter). Values in SI,
     as the engine applies them (mgapp studies._magnitude). A steady case gets t_dist after t_end,
     so no step fires."""
-    out: dict[str, float] = {"t_dist": SS_END_S + 1.0, "t_end": SS_END_S}
+    end = sheet.get("t_end_s", SS_END_S)
+    out: dict[str, float] = {"t_dist": end + 1.0, "t_end": end}
     for ld in sheet["loads"]:
         out |= {f"dp_{ld['id']}": 0.0, f"dq_{ld['id']}": 0.0}
     for inv in sheet["inverters"]:
@@ -203,7 +213,7 @@ def _disturbance(sheet: dict[str, Any]) -> dict[str, float]:
     d = params.get("disturbance")
     if not d:
         return out
-    out |= {"t_dist": d["start_time_s"], "t_end": params["simulation_end_s"]}
+    out |= {"t_dist": d["start_time_s"], "t_end": sheet.get("t_end_s", params["simulation_end_s"])}
     if d.get("duration_s") is not None and d["kind"] != "INVERTER_OUTAGE":
         out["t_dist_end"] = d["start_time_s"] + d["duration_s"]
     eid, x = d["element_id"], float(d.get("magnitude") or 0.0)

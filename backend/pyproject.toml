@@ -48,6 +48,11 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# offline research scripts: long docstrings and engineering symbols (V, J, A) are kept as written
+"../tools/*.py" = ["E501", "N806"]
+"../validation/**/*.py" = ["E501"]
+
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]

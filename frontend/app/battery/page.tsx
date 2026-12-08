@@ -11,6 +11,7 @@ import { autonomyText, BA_SUMMARY_COLUMNS, SocChart } from "../../components/Bat
 import { DataTable } from "../../components/DataTable";
 import { Toggletip } from "../../components/Term";
 import { EmptyState } from "../../components/EmptyState";
+import { ExampleGuide } from "../../components/ExampleForm";
 import { fixedOr } from "../../components/format";
 import { OutOfDate, RunButton, useDependentRun } from "../../components/Further";
 import { Icon } from "../../components/Icon";
@@ -123,6 +124,7 @@ function Battery() {
         <M1FreshnessBadge f={fresh} />
       </div>
       <M1BlockedNote f={fresh} />
+      <ExampleGuide screen="battery" />
       <div className={further.study}>
       <form
         aria-label={t("Battery adequacy settings")}

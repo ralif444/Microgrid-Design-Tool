@@ -210,6 +210,7 @@ export default function CataloguePage() {
       {entries.length === 0 ? (
         <p>{t("The Catalogue is empty.")}</p>
       ) : (
+        <div className="table-scroll" role="region" aria-label={t("{label}, scrolls sideways", { label: t("Catalogue entries") })} tabIndex={0}>
         <table aria-label={t("Catalogue entries")} className={styles.list}>
           <thead>
             <tr>
@@ -231,7 +232,7 @@ export default function CataloguePage() {
                   <td className={styles.kind}>{t(e.kind.toLowerCase().replace("_", " "))}</td>
                   <td>{t(isBase(e.id) ? "Base" : "Yours")}</td>
                   <td>{[e.provenance?.manufacturer, e.provenance?.model].filter(Boolean).join(" ") || "—"}</td>
-                  <td className={styles.kind}>{keyValues(e)}</td>
+                  <td>{keyValues(e)}</td>
                   <td>
                     {!c ? (
                       checkError ? t("Not checked: {error}", { error: checkError }) : t("Checking…")
@@ -250,23 +251,25 @@ export default function CataloguePage() {
                   </td>
                   <td>
                     {isBase(e.id) ? (
-                      <button type="button" onClick={() => copy(e)}>
-                        {t("Copy {id}", { id: e.id })}
+                      // visible "Copy", the id stays in the accessible name (the row header already shows it)
+                      <button type="button" aria-label={t("Copy {id}", { id: e.id })} onClick={() => copy(e)}>
+                        {t("Copy")}
                       </button>
                     ) : (
                       <>
-                    <button type="button" onClick={() => setSelected(e.id)}>
-                      {t("Edit {id}", { id: e.id })}
+                    <button type="button" aria-label={t("Edit {id}", { id: e.id })} onClick={() => setSelected(e.id)}>
+                      {t("Edit")}
                     </button>{" "}
                     <button
                       type="button"
+                      aria-label={t("Delete {id}", { id: e.id })}
                       onClick={() =>
                         confirm(t("Delete {id}?", { id: e.id }), `${t("Catalogue entry {id} is removed; designs that used it keep their values.", { id: e.id })} ${t(CANNOT_UNDO)}`, () =>
                           setCatalog({ ...catalog, entries: entries.filter((x) => x.id !== e.id) }),
                         )
                       }
                     >
-                      {t("Delete {id}", { id: e.id })}
+                      {t("Delete")}
                     </button>
                       </>
                     )}
@@ -276,6 +279,7 @@ export default function CataloguePage() {
             })}
           </tbody>
         </table>
+        </div>
       )}
       {sel && (
         <>

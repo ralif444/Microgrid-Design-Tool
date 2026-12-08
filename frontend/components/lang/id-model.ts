@@ -310,6 +310,8 @@ export const ID_MODEL: Record<string, string> = {
   "Information only: {reasons}": "Hanya informasi: {reasons}",
   "Information only: {count} things to fix": "Hanya informasi: {count} hal perlu diperbaiki",
   "Copy {id}": "Salin {id}",
+  "Copy": "Salin",
+  "Edit": "Ubah",
   "Edit {id}": "Ubah {id}",
   "Catalogue entry {id} is removed; designs that used it keep their values.": "Entri katalog {id} dihapus; desain yang memakainya tetap menyimpan nilainya.",
   "Entry {id} ({kind})": "Entri {id} ({kind})",

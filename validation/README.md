@@ -17,13 +17,40 @@ PSIM export names: `Time`, `f_sys` (Hz, mean of the inverters in service), `f_<i
 ```
 cd validation
 ../engine/.venv/Scripts/python -m pytest -p no:cacheprovider tests
-../engine/.venv/Scripts/python -m m5 sheet RECORD.json out/CASE [--layer2]
+../engine/.venv/Scripts/python -m m5 sheet RECORD.json out/CASE [--layer2] [--t-end S]
 ../engine/.venv/Scripts/python -m m5 steady M1_RECORD.json psim.csv 1
 ../engine/.venv/Scripts/python -m m5 series M4B_RECORD.json psim.csv 1
 ../engine/.venv/Scripts/python -m m5 class M4B_RECORD.json psim.csv
 ../engine/.venv/Scripts/python -m m5 mode M4B_RECORD.json psim.csv 1 [SIGNAL] [UNTIL_S]
 ../engine/.venv/Scripts/python -m m5 eig M4A_RECORD.json psim.csv 1 SIGNAL T_FROM T_TO
+../engine/.venv/Scripts/python -m m5.verify_layer1   # layer-1 closing check, 35 comparisons
 ```
+
+Policy in force: v2 for layer 1, v3 for layer 2 (v2 plus the NRMSE resolution floor, D-133).
+Layer 1 is closed (2026-12-06): verdicts in `RESULTS_LAYER1.md`, archive manifest `archive_layer1.json`
+(zip in `out/archive/`, git-ignored). Layer 2 complete (tiers A–D, 2026-12-07): `RESULTS_LAYER2.md`. Boundary test closed 2026-12-07: `RESULTS_BOUNDARY.md` (one diagnostic run open, BTL2NLC). WP-1 calibration run, 2 PASS / 4 FAIL, no threshold (D-159): `RESULTS_CALIBRATION.md`. Writing references: `../docs/SKRIPSI_M5_*_REFERENCE.md`. After every new result: `uv run --project engine python tools/evidence_manifest.py` from the repo root.
+
+## Where things are
+
+| Item | Place | In git |
+|---|---|---|
+| Layer 1 / layer 2 suite verdicts | `RESULTS_LAYER1.md`, `RESULTS_LAYER2.md` | yes |
+| Boundary test (reactor k_X × k_m) | `RESULTS_BOUNDARY.md` (summary in §0) | yes |
+| Calibration runs (WP-1) | `RESULTS_CALIBRATION.md` | yes |
+| Frozen predictions | `predictions/` (`boundary_v1.json`, `a1_diagnostic_v1*.json`, `limiter_v1.json`) | yes |
+| Engine parameter studies | `parametric/` | yes |
+| Figure and table data for Bab 4 (`../tools/validation_figdata.py`) | `figdata/` | yes |
+| Diagnostics (not verdicts) | `diagnostics/layer2_onecycle.py`, `diagnostics/boundary_l2_fit.py` | yes |
+| Cited REAL engine records, gzipped (D-145, `tools/evidence_manifest.py`) | `evidence/` | yes |
+| Layer-1 archive manifest | `archive_layer1.json` | yes |
+| Run records | `records/` | no |
+| Suite sheets, PSIM schematics | `out/layer1/`, `out/layer2/` | no |
+| Suite PSIM exports | `out/results/` (layer 1), `out/results_layer2/` (layer 2) | no |
+| Boundary sheets / exports | `out/boundary/<run_id>/`, `out/results_boundary/<run_id>.txt` | no |
+| Calibration sheets / exports | `out/calibration/<case>/`, `out/results_calibration/<case>.txt` | no |
+| Layer-1 archive zip | `out/archive/` | no |
+
+The engine-side tools live in `../tools/` (`boundary_prediction.py`, `a1_network_dynamics.py`, `km_lambda_sweep.py`). The commands above also run as `uv run --project ../backend python -m m5 …` from this folder.
 
 Records: `uv run --project backend python tools/make_validation_fixtures.py --records validation/records`
 (every case; git-ignored). Test fixtures and the limiter prediction: the same tool without

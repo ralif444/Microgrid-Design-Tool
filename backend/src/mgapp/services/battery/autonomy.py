@@ -20,6 +20,8 @@ from mgapp.domain.profile import has_daily_profile, profile_lambdas
 from mgapp.services.guard import GuardedOutcome
 
 NO_PROFILE = "no daily load profile"
+# |P| below 1 mW is solver noise (M1 mismatch tolerance 0.001 W), e.g. -1e-15 kW at a zero-load hour
+P_NOISE_KW = 1e-6
 
 
 def lambdas(s: ProjectSnapshot) -> tuple[list[float] | None, str | None]:
@@ -145,6 +147,8 @@ def autonomy(
         p = step.get(b.inverter_id)
         if p is None:
             return out | {"reason": f"no M1 power for this inverter at clock hour {h}"}
+        if -P_NOISE_KW < p < 0:
+            p = 0.0
         if p < 0:  # guideline §3.3; hours after depletion are not used (D-110 K325)
             return out | {
                 "reason": f"inverter absorbs power at clock hour {h}; charging is not modelled"

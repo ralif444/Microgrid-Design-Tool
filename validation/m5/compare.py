@@ -23,6 +23,11 @@ def load_policy(version: int = 2) -> dict[str, Any]:
     return policy
 
 
+def policy_for_layer(layer: int) -> dict[str, Any]:
+    """Policy in force: v2 for layer 1 (verdicts closed under it, D-132), v3 for layer 2 (D-133)."""
+    return load_policy(3 if layer == 2 else 2)
+
+
 def within(a: float, p: float, eps_abs: float, eps_rel: float) -> bool:
     """Eq. 13.5: pass iff |a - p| <= eps_abs + eps_rel |p|."""
     return abs(a - p) <= eps_abs + eps_rel * abs(p)
@@ -58,9 +63,24 @@ def steady(
     return rows
 
 
-def nrmse(a: np.ndarray, p: np.ndarray, p_pre: float) -> float:
-    """Eq. 13.6. Infinite when PSIM does not move (no excursion to normalise by)."""
-    span = float(np.max(np.abs(p - p_pre)))
+def aid_effect(
+    a: dict[str, np.ndarray],
+    b: dict[str, np.ndarray],
+    names: list[str],
+    policy: dict[str, Any],
+    layer: int,
+) -> list[dict[str, Any]]:
+    """D-121 (Doc 13 §10): one steady case run with two aid sizes. The aid's steady effect is the
+    difference of their final values, judged by Eq. 13.5 with run `b` as reference; in the rows
+    "engine" holds run `a`."""
+    w = policy["steady_window_s"]
+    return steady({k: final_value(a["time"], a[k], w) for k in names if k in a}, b, policy, layer)
+
+
+def nrmse(a: np.ndarray, p: np.ndarray, p_pre: float, floor: float = 0.0) -> float:
+    """Eq. 13.6; with policy v3 the excursion is clamped from below by the resolution floor
+    (D-133). Infinite when PSIM does not move and there is no floor."""
+    span = max(float(np.max(np.abs(p - p_pre))), floor)
     rmse = float(np.sqrt(np.mean((a - p) ** 2)))
     return rmse / span if span > 0 else float("inf")
 
@@ -103,11 +123,17 @@ def series(
         p_pre = float(p[t < t0][-1])
         ok = np.isfinite(a)  # a tripped inverter has no frequency after the trip (TS-02)
         e = nrmse(a[ok], p[ok], p_pre)
-        row: dict[str, Any] = {
-            "quantity": name,
-            "nrmse": e,
-            "nrmse_pass": e <= policy["nrmse"][f"layer{layer}"],
-        }
+        row: dict[str, Any] = {"quantity": name, "nrmse": e}
+        floor_rule = policy.get("nrmse_floor")
+        if floor_rule is not None and layer in floor_rule["layers"]:
+            # D-133: floor = the steady tolerance of the quantity at the PSIM pre-step value
+            eps_abs, eps_rel = policy["steady"][name.split("_", 1)[0]][f"layer{layer}"]
+            floor = eps_abs + eps_rel * abs(p_pre)
+            span = float(np.max(np.abs(p[ok] - p_pre)))
+            e = nrmse(a[ok], p[ok], p_pre, floor)
+            row |= {"nrmse_floored": e, "excursion": span, "floor": floor,
+                    "floor_active": span < floor}  # fmt: skip
+        row["nrmse_pass"] = e <= policy["nrmse"][f"layer{layer}"]
         band = {"f": st["frequency_band_hz"], "V": st["voltage_band_v"]}.get(name[0])
         if band is not None and ok.all():
             ta = settling_time(t, a, t0, band, st["window_s"])
@@ -124,7 +150,7 @@ def series(
             xp = p[post][np.argmax(np.abs(p[post] - p_pre))]
             tol = rule[f"layer{layer}"] * (v_nom_ll_v if name[0] == "V" else 1.0)
             row |= {"extreme_engine": float(xa), "extreme_psim": float(xp)}
-            row["extreme_pass"] = abs(xa - xp) <= tol
+            row["extreme_pass"] = bool(abs(xa - xp) <= tol)  # np.bool_ is not JSON
         rows.append(row)
     return rows
 

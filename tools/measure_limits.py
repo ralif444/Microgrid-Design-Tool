@@ -14,6 +14,7 @@ import json
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from _common import BACKEND, uv
 from measure_time import snapshot
@@ -107,7 +108,15 @@ def inner() -> int:
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner()
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", __file__, "--inner"]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

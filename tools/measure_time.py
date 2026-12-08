@@ -15,6 +15,7 @@ import json
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from _common import BACKEND, ROOT, uv
 
@@ -76,12 +77,23 @@ def inner(repeats: int) -> int:
                 times.append(time.perf_counter() - t0)
                 status = f"{r['status']}/{r['status_code']}"
                 assert r["status"] != "INPUT_INVALID", r["diagnostics"]
-            rows.append({"case": case, "type": t, "status": status, "max_s": max(times), "min_s": min(times)})
+            rows.append(
+                {
+                    "case": case,
+                    "type": t,
+                    "status": status,
+                    "max_s": max(times),
+                    "min_s": min(times),
+                }
+            )
             print(f"{case:6} {t:3} {status:28} max {max(times):.4f} s  min {min(times):.4f} s")
     today = datetime.date.today().isoformat()
     out = ROOT / "docs" / "regression" / today / "timing.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"date": today, "engine": engine, "repeats": repeats, "rows": rows}, indent=2), encoding="utf-8")
+    out.write_text(
+        json.dumps({"date": today, "engine": engine, "repeats": repeats, "rows": rows}, indent=2),
+        encoding="utf-8",
+    )
     print(f"written {out.relative_to(ROOT)}")
     return 0
 
@@ -90,7 +102,16 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--inner"]:
         return inner(int(argv[1]))
     repeats = argv[0] if argv else "10"
-    cmd = [uv(), "run", "--project", str(BACKEND), "python", __file__, "--inner", repeats]
+    cmd = [
+        uv(),
+        "run",
+        "--project",
+        str(BACKEND),
+        "python",
+        str(Path(__file__).resolve()),
+        "--inner",
+        repeats,
+    ]
     return subprocess.call(cmd, cwd=BACKEND)
 
 

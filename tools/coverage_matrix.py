@@ -22,7 +22,11 @@ def test_files() -> dict[str, str]:
     files = [*(ROOT / "tests").rglob("*.py"), *(ROOT / "engine" / "tests").rglob("*.py")]
     files += [p for p in (ROOT / "frontend").rglob("*.test.ts") if "node_modules" not in p.parts]
     skip = {"test_id_coverage.py"}
-    return {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in files if p.name not in skip}
+    return {
+        p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8")
+        for p in files
+        if p.name not in skip
+    }
 
 
 def matrix() -> list[tuple[str, str, list[str], str]]:
@@ -49,10 +53,15 @@ def main() -> int:
         "| Requirement | Source | Tests | Note |",
         "|---|---|---|---|",
     ]
-    lines += [f"| {rid} | {doc} | {'<br>'.join(f'`{h}`' for h in hits) or '—'} | {note} |" for rid, doc, hits, note in rows]
+    lines += [
+        f"| {rid} | {doc} | {'<br>'.join(f'`{h}`' for h in hits) or '—'} | {note} |"
+        for rid, doc, hits, note in rows
+    ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"written {OUT.relative_to(ROOT)}: {len(rows)} requirements, {len(untested)} without a test")
+    print(
+        f"written {OUT.relative_to(ROOT)}: {len(rows)} requirements, {len(untested)} without a test"
+    )
     return 1 if untested else 0
 
 

@@ -1,0 +1,376 @@
+{
+ "written": "2026-12-07",
+ "status": "frozen before any boundary-test PSIM run (D-138)",
+ "engine": {
+  "engine_kind": "REAL",
+  "engine_version": "0.5.0",
+  "engine_git_commit": "972e41e6de5581cffbea95a5a06ed7570acbf3e9"
+ },
+ "design": "d2-lr",
+ "lambda": 1.0,
+ "k_m": [
+  1,
+  2,
+  4
+ ],
+ "axis": "k_X scales x_ohm_per_km of LR1 and LR2 (R kept); k_m scales frequency_droop_hz_per_kw of both inverters",
+ "disturbance": "SM-01: load step +3 % at B2 at 1 s (Doc 13 \u00a75), run 3 s",
+ "stability_criterion": {
+  "signal": "f_INV1, matrix pencil (python -m m5 eig / mode); layer 2 on the declared one-cycle mean (D-135 K444)",
+  "window": "stable: from the step to the end; unstable: growth window of the D2-AB rule (Doc 13 \u00a75, D-123), ending at the first LIM, network loss or 10 % deviation",
+  "trust": "R^2 >= 0.99 and SNR >= 10 (Doc 13 \u00a76); untrusted: no verdict, rerun once at 5 s, then report as undetermined",
+  "verdict": "per point by the sign of the fitted sigma: STABLE if sigma < -0.1 1/s, UNSTABLE if sigma > +0.1 1/s, MARGINAL otherwise (author convention: a fit-resolution deadband, about 20 % amplitude change over 2 s; MARGINAL counts as the boundary). The Doc 13 \u00a76 decay-rate tolerance is not used per point: near the boundary the engine sigma at the start points is only 0.8-4 1/s",
+  "limiter": "STABLE needs LIM_INV1 = LIM_INV2 = 0 over the run (validation/predictions/limiter_v1.json)"
+ },
+ "bisection": "start bracket [0.8, 1.2] x the predicted critical k_X; if both ends give the same verdict, widen that side by a factor 1.5, at most 3 times and never above k_x_cap (held out from calibration); reaching the cap reports 'critical k_X above the cap'; halve until (hi - lo)/mid <= 5 % (layer 1) or 10 % (layer 2); PSIM critical k_X = bracket mid",
+ "layer_2_scope": "k_m 1 required (D-135 dissent); k_m 2 and 4 optional, run time about 35 min per simulated second",
+ "time_step": {
+  "layer_1": "2.5 us; final bracket ends rerun once at 1.25 us (D-135 K445)",
+  "layer_2": "1.25 us (Doc 13 \u00a710)"
+ },
+ "first_run": "layer 1 at the lowest start point (k_m 1, 0.8 x critical): numerical feasibility; collapse stops the test",
+ "report": "shift of the PSIM critical k_X against the prediction in %, per k_m and layer; indicator values at the point",
+ "pass": "PASS if |PSIM critical k_X - predicted bracket mid| <= pass_half_width_k_x: the \u00a76 decay-rate tolerance (layer 1 0.5, layer 2 1.5 1/s) divided by the engine slope dsigma/dk_X at the boundary",
+ "prediction": {
+  "layer_1": {
+   "rule": "PSIM critical k_X matches the engine's (no L_c in layer 1)",
+   "critical_k_x": [
+    {
+     "k_m": 1,
+     "k_x_bracket": [
+      0.32,
+      0.321
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.2564,
+       "zeta_min": -0.046065035764835296,
+       "re_lambda_dom_per_s": 2.840194269983348
+      },
+      {
+       "k_x": 0.3205,
+       "zeta_min": 0.0002785995101851539,
+       "re_lambda_dom_per_s": -0.016360277848312066
+      },
+      {
+       "k_x": 0.3846,
+       "zeta_min": 0.03856021887651265,
+       "re_lambda_dom_per_s": -2.1588887002398165
+      }
+     ],
+     "dsigma_dkx_per_s": 38.99440694401845,
+     "pass_half_width_k_x": 0.012822351695662794,
+     "pass_half_width_pct": 4.000733758397128
+    },
+    {
+     "k_m": 2,
+     "k_x_bracket": [
+      0.428,
+      0.429
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.3428,
+       "zeta_min": -0.04451920635288323,
+       "re_lambda_dom_per_s": 3.4869652568745586
+      },
+      {
+       "k_x": 0.4285,
+       "zeta_min": 2.1039114383671032e-05,
+       "re_lambda_dom_per_s": -0.0015610519104569676
+      },
+      {
+       "k_x": 0.5142,
+       "zeta_min": 0.0350234131162897,
+       "re_lambda_dom_per_s": -2.466955616670138
+      }
+     ],
+     "dsigma_dkx_per_s": 34.736994594776526,
+     "pass_half_width_k_x": 0.014393876206987292,
+     "pass_half_width_pct": 3.3591309701253893
+    },
+    {
+     "k_m": 4,
+     "k_x_bracket": [
+      0.529,
+      0.53
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.4236,
+       "zeta_min": -0.04090515116676861,
+       "re_lambda_dom_per_s": 4.147509892260755
+      },
+      {
+       "k_x": 0.5295,
+       "zeta_min": -3.8130897605165437e-06,
+       "re_lambda_dom_per_s": 0.0003657756504784615
+      },
+      {
+       "k_x": 0.6354,
+       "zeta_min": 0.030503145688342517,
+       "re_lambda_dom_per_s": -2.7747066638335802
+      }
+     ],
+     "dsigma_dkx_per_s": 32.68279771527071,
+     "pass_half_width_k_x": 0.015298567899723592,
+     "pass_half_width_pct": 2.8892479508448705
+    }
+   ],
+   "records": [
+    {
+     "record_id": "307366b1b18a4b7388ffa13e59b9c4db",
+     "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+    },
+    {
+     "record_id": "56b8b806f1634b89a0c0657364cbd78d",
+     "result_hash": "258031ddb138cf3c2f4f22f7faab07afc24e66a7960ee2ec3b0ca81e45767aa3"
+    },
+    {
+     "record_id": "6858781592814dd0bd104700d19e38dd",
+     "result_hash": "2d2af9184ab8c03288cbdb621f576f87884801699140408c55e30c35d44ae9cb"
+    },
+    {
+     "record_id": "129368fc53164f018add3c88cc0315d8",
+     "result_hash": "1c9029398c8d2819fdad4557c43a2dcbc20ae3ff47c8e78375592e5917a13cbe"
+    },
+    {
+     "record_id": "213f31836ccc4135a8416af1fd28d9cb",
+     "result_hash": "8b57309c9cdb1713f287c93383a822f295311d1d462ccac589f34cdad3f085fc"
+    },
+    {
+     "record_id": "4f45515a8e534c2699a90f71693a1b56",
+     "result_hash": "8bada43cb683aa5b7e7cf20fa5ca54c7df6bd0326c21b1455e0a1c0602ab56bd"
+    },
+    {
+     "record_id": "c1121531967342609d608a39c8a0dd4a",
+     "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+    },
+    {
+     "record_id": "e2924e0b117d44daa4d1124b72f76e62",
+     "result_hash": "8e26a31e5a9f75b4337f72ebc8888cd0e68e6bd5ae621480a718057fc124d946"
+    },
+    {
+     "record_id": "aa0e0c0260f04fcdab91d4807f0aaf55",
+     "result_hash": "2d2af9184ab8c03288cbdb621f576f87884801699140408c55e30c35d44ae9cb"
+    },
+    {
+     "record_id": "6de6992c9d904aabbdb60f039caef94f",
+     "result_hash": "0eac61ea98c85cb819b1fbd92ddc49169b7993699014f6067a577d129f092c18"
+    },
+    {
+     "record_id": "8c391caceddb4478a3c1e096f92f07dd",
+     "result_hash": "8b57309c9cdb1713f287c93383a822f295311d1d462ccac589f34cdad3f085fc"
+    },
+    {
+     "record_id": "9b8b9e673c8f4b79864240aa0bef4706",
+     "result_hash": "3fb8feeef3a3d70033d40fd89beb817629ea9307ad7018096897c75287144e64"
+    },
+    {
+     "record_id": "1c1f3446868243e49243b8ea274c6858",
+     "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+    },
+    {
+     "record_id": "1503ec45b3994ca8a77c9c75c739af51",
+     "result_hash": "600dc8a47f8ee01ab35c545652dbd25a79fdbf9375e01d7db8757ba5abb2154e"
+    },
+    {
+     "record_id": "eafa87ef1d744e13869e78fbd97a537c",
+     "result_hash": "2d2af9184ab8c03288cbdb621f576f87884801699140408c55e30c35d44ae9cb"
+    },
+    {
+     "record_id": "ac88caee26534bdc84889dc90a417a8b",
+     "result_hash": "4e50eab0154eb193f8f527d53fb4bda32be5c281068dd5c80ef6b28fd91fc019"
+    },
+    {
+     "record_id": "39da8ead8d58463c90dfa7bea24a1c2d",
+     "result_hash": "8b57309c9cdb1713f287c93383a822f295311d1d462ccac589f34cdad3f085fc"
+    },
+    {
+     "record_id": "58d6018e9c4a4468abbd983ed9aa7d6c",
+     "result_hash": "a5be57f720bbd1882050432ba1d3820837f859ee235342757ed4125d0b07619c"
+    }
+   ]
+  },
+  "layer_2": {
+   "rule": "PSIM critical k_X matches the engine-with-L_c value, below the layer-1 one (engine conservative)",
+   "l_c": {
+    "LR1": {
+     "bus": "INV1T",
+     "l_h": 6.26e-05,
+     "r_ohm": 0.00536
+    },
+    "LR2": {
+     "bus": "INV2T",
+     "l_h": 9.39e-05,
+     "r_ohm": 0.00804
+    }
+   },
+   "critical_k_x": [
+    {
+     "k_m": 1,
+     "k_x_bracket": [
+      0.127,
+      0.128
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.102,
+       "zeta_min": -0.016518503179838846,
+       "re_lambda_dom_per_s": 0.928711428899401
+      },
+      {
+       "k_x": 0.1275,
+       "zeta_min": -0.00023437031637147738,
+       "re_lambda_dom_per_s": 0.012962319789134646
+      },
+      {
+       "k_x": 0.153,
+       "zeta_min": 0.015007915755616892,
+       "re_lambda_dom_per_s": -0.8165576442789613
+      }
+     ],
+     "dsigma_dkx_per_s": 34.22096221918357,
+     "pass_half_width_k_x": 0.043832782678423075,
+     "pass_half_width_pct": 34.378653081116134
+    },
+    {
+     "k_m": 2,
+     "k_x_bracket": [
+      0.245,
+      0.246
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.1964,
+       "zeta_min": -0.022951161658510445,
+       "re_lambda_dom_per_s": 1.6514991310314473
+      },
+      {
+       "k_x": 0.2455,
+       "zeta_min": -0.00020407113847181345,
+       "re_lambda_dom_per_s": 0.014301721132296663
+      },
+      {
+       "k_x": 0.2946,
+       "zeta_min": 0.019921488809298244,
+       "re_lambda_dom_per_s": -1.3602324793887814
+      }
+     ],
+     "dsigma_dkx_per_s": 30.66936466823044,
+     "pass_half_width_k_x": 0.04890874056983023,
+     "pass_half_width_pct": 19.92209391846445
+    },
+    {
+     "k_m": 4,
+     "k_x_bracket": [
+      0.355,
+      0.356
+     ],
+     "resolution": 0.001,
+     "start_points": [
+      {
+       "k_x": 0.2844,
+       "zeta_min": -0.024431702170239964,
+       "re_lambda_dom_per_s": 2.289999862143799
+      },
+      {
+       "k_x": 0.3555,
+       "zeta_min": 0.00013755827912170416,
+       "re_lambda_dom_per_s": -0.012489942392435616
+      },
+      {
+       "k_x": 0.4266,
+       "zeta_min": 0.020719484518635648,
+       "re_lambda_dom_per_s": -1.8233574305763405
+      }
+     ],
+     "dsigma_dkx_per_s": 28.926563239944723,
+     "pass_half_width_k_x": 0.051855451598503355,
+     "pass_half_width_pct": 14.586624922223168
+    }
+   ],
+   "records": [
+    {
+     "record_id": "882c1b276e6a4a23ae0fc22929941168",
+     "result_hash": "09c0a7304757d4ad17c8f57cabdbe39779c4b885b2b228276a729535fcfa553e"
+    },
+    {
+     "record_id": "25e4ef5ff32b49f9b955c2e6b8d34ae1",
+     "result_hash": "4822d5bcad104ce3df7d594bc479ece5f06b3f92f6a5367491d2a0ae05bd04e5"
+    },
+    {
+     "record_id": "4e12a569be8649b89a09229080f9d646",
+     "result_hash": "b929746c295ef72aa79bdb855f3960086055ed5152e6ba21cad61a924b3f5aef"
+    },
+    {
+     "record_id": "9119d5cbe2ae4fb5b714188e57187148",
+     "result_hash": "a755247e816ac39f6af2afcbe13a9cbc2f44adb73faa86663389fd521e9d1ed1"
+    },
+    {
+     "record_id": "21f909c510ab4c5e9e622dedcc5eaeb3",
+     "result_hash": "6e7779ef0f04fc3c06bde985431477b64a3fd98a21086cf03e2d678e1628c3b5"
+    },
+    {
+     "record_id": "c762b219aa8f445caec646ad2a403003",
+     "result_hash": "6248a6f0a3507a926537a6dbccac09d6270c7a18923a55c684bdb4e73c38defb"
+    },
+    {
+     "record_id": "af9aa606079d49829852a0495f0bd8af",
+     "result_hash": "09c0a7304757d4ad17c8f57cabdbe39779c4b885b2b228276a729535fcfa553e"
+    },
+    {
+     "record_id": "a6c956e3b40e4d03b84883dd84fb66c1",
+     "result_hash": "a1af8a0b09891619d400b39cc99776d6d3f8f2800cfe296a3e1540fbe90a2631"
+    },
+    {
+     "record_id": "6632a54e978a4be1b0232d7a5835ab30",
+     "result_hash": "b929746c295ef72aa79bdb855f3960086055ed5152e6ba21cad61a924b3f5aef"
+    },
+    {
+     "record_id": "20b0280845334bea9d8848f4fa2726ce",
+     "result_hash": "4d1f786065f599a5f5d364ea5b374fa4eabc0510c37dd2750ece737c7b5ee2a5"
+    },
+    {
+     "record_id": "a1800cc503884d09a07b0273a65c759d",
+     "result_hash": "6e7779ef0f04fc3c06bde985431477b64a3fd98a21086cf03e2d678e1628c3b5"
+    },
+    {
+     "record_id": "bcef1be38bb24699ac99681acc882b16",
+     "result_hash": "d3248b0cf1442b0f06b69bd7da28322bb0fdc9aaa3f6821b61c7e4ac6c4c3110"
+    },
+    {
+     "record_id": "839fa8e40a2f4421acbbabaab3c65007",
+     "result_hash": "09c0a7304757d4ad17c8f57cabdbe39779c4b885b2b228276a729535fcfa553e"
+    },
+    {
+     "record_id": "6260cb5b17a3407898cb29eb0c41672d",
+     "result_hash": "fd1966f57e3551d7412668d36b321d47103e90ec9a4fc96456621d6936980e58"
+    },
+    {
+     "record_id": "eb1a9d7e1c5f4defb1a9f49af1582195",
+     "result_hash": "b929746c295ef72aa79bdb855f3960086055ed5152e6ba21cad61a924b3f5aef"
+    },
+    {
+     "record_id": "b0e3fbc481fe4ae98d9eeddafc44fc16",
+     "result_hash": "7b4c8834bb9c2465b0b33e21fba7adb83cd5596538338c7f5a5469c605dcb672"
+    },
+    {
+     "record_id": "7c2a020ee43d432eb64695c4c1a6e98e",
+     "result_hash": "6e7779ef0f04fc3c06bde985431477b64a3fd98a21086cf03e2d678e1628c3b5"
+    },
+    {
+     "record_id": "c6f49b6574194bf7bd531c0d8b516efd",
+     "result_hash": "4deb09580216682b51c2d3076d31c517a1b96d0a677c6f0b766dc798b1baaae1"
+    }
+   ]
+  }
+ },
+ "k_x_cap": 0.9,
+ "held_out": "all start points k_X <= 0.9; WP-1 calibration cases keep k_X = 1.0"
+}

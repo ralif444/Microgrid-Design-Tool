@@ -40,6 +40,21 @@ def resample(psim: dict[str, np.ndarray], name: str, t_engine: np.ndarray) -> np
     return np.interp(t_engine, t, psim[name])
 
 
+# Layer-2 compared windows start here: after the 0.3 s droop release and its kick
+# (Doc 13 §10 aids; PSIM_STEP3 §13.4 window rule), user decision 2026-12-06 (D-134).
+LAYER2_FROM_S = 0.55
+
+
+def until(
+    series: dict[str, np.ndarray], t_end: float, t_start: float = 0.0
+) -> dict[str, np.ndarray]:
+    """The engine series cut to the PSIM run (Doc 13 §5, D-128): compare only where both exist.
+    The settling window then ends at t_end for both tools alike. t_start: SIMVIEW's text export
+    has no t = 0 row, its first sample is one print step (0.5 ms) in (user 2026-12-06)."""
+    keep = (series["time"] >= t_start - 1e-9) & (series["time"] <= t_end + 1e-9)
+    return {k: v[keep] for k, v in series.items()}
+
+
 def engine_series(payload: dict[str, Any]) -> dict[str, np.ndarray]:
     """M4b payload in the PSIM signal names and SI units of `sheet.SIGNALS`, on `engine_grid`."""
     keep = engine_grid(payload["time_s"])
