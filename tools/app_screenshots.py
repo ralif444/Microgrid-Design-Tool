@@ -5,6 +5,7 @@ Needs the app running on localhost:8010 with MGAPP_ENGINE=REAL (launch config "m
 Cable sizing loads the author's table file data/private/cable_tables.json (not in git).
 Figure numbers follow .scratch/writing/figures-app.md.
 """
+
 import re
 import sys
 from pathlib import Path
@@ -19,8 +20,10 @@ APP = "http://localhost:8010/"
 WIDE, TALL = {"width": 1024, "height": 800}, {"width": 1024, "height": 1100}
 MAXH = 1280
 # Result shots start at the result block (first match in page order), not at the input form
-RESULT = ("article[aria-label^='Sheet:'], section[aria-label='Power flow results'], "
-          "section[aria-label='Constraint check results'], section[aria-label^='Battery adequacy'], form[aria-label='Cable sizing settings'] ~ *")
+RESULT = (
+    "article[aria-label^='Sheet:'], section[aria-label='Power flow results'], "
+    "section[aria-label='Constraint check results'], section[aria-label^='Battery adequacy'], form[aria-label='Cable sizing settings'] ~ *"
+)
 
 # 3.g callouts: (selector, label); a list of selectors gets one box around all of them; the numbers are explained in the figure caption
 CALLOUTS = [
@@ -42,12 +45,20 @@ def shot(pg, name, full=True, top=None):
     else:
         y0 = 0
         if top:
-            y = pg.evaluate("s => { const e = document.querySelector(s); return e && e.getBoundingClientRect().top + scrollY }", top)
+            y = pg.evaluate(
+                "s => { const e = document.querySelector(s); return e && e.getBoundingClientRect().top + scrollY }",
+                top,
+            )
             if y is None:
                 print("  no result block, page top:", name)
             y0 = max(0, (y or 0) - 12)
         total = pg.evaluate("document.documentElement.scrollHeight")
-        clip = {"x": 0, "y": y0, "width": pg.viewport_size["width"], "height": min(MAXH, total - y0)}
+        clip = {
+            "x": 0,
+            "y": y0,
+            "width": pg.viewport_size["width"],
+            "height": min(MAXH, total - y0),
+        }
         pg.screenshot(path=str(OUT / f"{name}.png"), full_page=True, clip=clip)
     print("shot", name, pg.url)
 
@@ -92,7 +103,11 @@ def annotate(pg):
     """Outline each region and put its number on it (for 3.g)."""
     for sel, label in CALLOUTS:
         sels = sel if isinstance(sel, list) else [sel]
-        boxes = [b for b in (pg.locator(x).first.bounding_box() for x in sels if pg.locator(x).count()) if b]
+        boxes = [
+            b
+            for b in (pg.locator(x).first.bounding_box() for x in sels if pg.locator(x).count())
+            if b
+        ]
         if not boxes:
             print("  callout missing:", label, sel)
             continue
@@ -117,7 +132,9 @@ def annotate(pg):
 
 
 def clear_annotations(pg):
-    pg.evaluate("document.querySelectorAll('body > div[style*=\"z-index: 999\"]').forEach(e => e.remove())")
+    pg.evaluate(
+        "document.querySelectorAll('body > div[style*=\"z-index: 999\"]').forEach(e => e.remove())"
+    )
 
 
 with sync_playwright() as p:
@@ -147,7 +164,11 @@ with sync_playwright() as p:
     shot(pg, "4c_check_diagram")
     pg.set_viewport_size(WIDE)
 
-    for s, n in [("Loads", "L_model_loads"), ("Sizing advice", "L_model_sizing_advice"), ("Network", "L_model_network")]:
+    for s, n in [
+        ("Loads", "L_model_loads"),
+        ("Sizing advice", "L_model_sizing_advice"),
+        ("Network", "L_model_network"),
+    ]:
         area(pg, "Model")
         sub(pg, s)
         shot(pg, n)
@@ -158,15 +179,23 @@ with sync_playwright() as p:
     shot(pg, "4c_constraint_check", top=RESULT)
     area(pg, "Studies")
     shot(pg, "L_studies_overview")
-    for s, n in [("Sensitivity", "L_studies_sensitivity"), ("Sweep", "4d_sweep"), ("Scenarios", "L_studies_scenarios"),
-                 ("Envelope", "L_studies_envelope"), ("Small-signal", "4d_small_signal"), ("Transient", "L_studies_transient")]:
+    for s, n in [
+        ("Sensitivity", "L_studies_sensitivity"),
+        ("Sweep", "4d_sweep"),
+        ("Scenarios", "L_studies_scenarios"),
+        ("Envelope", "L_studies_envelope"),
+        ("Small-signal", "4d_small_signal"),
+        ("Transient", "L_studies_transient"),
+    ]:
         sub(pg, s)
         shot(pg, n, top=RESULT)
     sub(pg, "Cable and breaker sizing")
     pg.locator("main input[type=file]").set_input_files(str(CABLE_TABLES))
     pg.wait_for_timeout(1500)
     click_run(pg)
-    pg.set_viewport_size({"width": 1200, "height": 800})  # the 10-column table scrolls sideways at 1024 and hides "R check"
+    pg.set_viewport_size(
+        {"width": 1200, "height": 800}
+    )  # the 10-column table scrolls sideways at 1024 and hides "R check"
     shot(pg, "4g_cable_sizing", top=RESULT)
     pg.set_viewport_size(WIDE)
     sub(pg, "Battery adequacy")

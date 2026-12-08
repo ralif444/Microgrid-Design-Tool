@@ -31,7 +31,9 @@ def num(s: str) -> float:
 
 def table(md: Path, section: str, prefix: str) -> list[list[str]]:
     text = md.read_text(encoding="utf-8").split(section)[1].split("\n## ")[0]
-    return [[c.strip() for c in r.split("|")[1:-1]] for r in text.splitlines() if r.startswith(prefix)]
+    return [
+        [c.strip() for c in r.split("|")[1:-1]] for r in text.splitlines() if r.startswith(prefix)
+    ]
 
 
 def record(name: str) -> dict:
@@ -50,7 +52,10 @@ def a1a4(run_ids: list[str]) -> dict[str, tuple[float, float]]:
     out = subprocess.run([sys.executable, str(ROOT / "tools" / "a1_network_dynamics.py"), *paths],
                          capture_output=True, text=True, check=True).stdout  # fmt: skip
     rows = [json.loads(line) for line in out.splitlines() if line.startswith("{")]
-    return {r["record"].removesuffix("_M1.mgrun.json"): (r["A1A4"]["sigma_per_s"], r["A1A4"]["freq_hz"]) for r in rows}
+    return {
+        r["record"].removesuffix("_M1.mgrun.json"): (r["A1A4"]["sigma_per_s"], r["A1A4"]["freq_hz"])
+        for r in rows
+    }
 
 
 def write(name: str, header: list[str], rows: list[list]) -> None:
@@ -69,13 +74,17 @@ def run_id(layer: str, k_m: str, k_x: str) -> str:
 
 def boundary_points() -> None:
     rows = table(VAL / "RESULTS_BOUNDARY.md", "## 2. Verdicts", "| BT")
-    base = [r for r in rows if "1.25" not in r[1]]  # 1.25 µs reruns are time-step checks, not new points
+    base = [
+        r for r in rows if "1.25" not in r[1]
+    ]  # 1.25 µs reruns are time-step checks, not new points
     ids = [run_id(r[1], r[2], r[3]) for r in base]
     a1 = a1a4([i for i in ids if not i.startswith("BTL2_")])  # A1A4 is a layer-1 model (no L_c)
     out = []
     for r, rid in zip(base, ids, strict=True):
         s, f = (num(x) for x in re.match(rf"({NUM}), ({NUM})", r[5]).groups())
-        es, ef, _ = m4a(rid)  # BTL2 records hold the engine without L_c; the L_c value is in the §2 prediction text
+        es, ef, _ = m4a(
+            rid
+        )  # BTL2 records hold the engine without L_c; the L_c value is in the §2 prediction text
         if rid.startswith("BTL2_"):
             m = re.search(rf"\(({NUM}), engine with|engine with \$L_c\$ ({NUM})", r[4])
             es, ef = num(m.group(1) or m.group(2)), float("nan")
@@ -108,7 +117,20 @@ def calibration() -> None:
                     round(abs(p[0] - e[0]), 3), round(tol, 3), r[6].split(" ")[0]])  # fmt: skip
     # reference D2-LR SM-01 (RESULTS_LAYER1 §1): PSIM −8.51 / 6.29 Hz against engine −9.18 / 6.15 Hz, PASS
     _, _, ind = m4a("d2-lr")
-    out.append(["D2-LR", round(ind["r_tau"], 4), round(ind["kappa"], 4), -9.18, 6.15, -8.51, 6.29, 0.67, round(0.5 + 0.851, 3), "PASS"])
+    out.append(
+        [
+            "D2-LR",
+            round(ind["r_tau"], 4),
+            round(ind["kappa"], 4),
+            -9.18,
+            6.15,
+            -8.51,
+            6.29,
+            0.67,
+            round(0.5 + 0.851, 3),
+            "PASS",
+        ]
+    )
     write("calibration_wp1.csv", ["case", "r_tau", "kappa", "engine_m4b_fit_sigma", "engine_m4b_fit_f_hz", "psim_sigma",
           "psim_f_hz", "abs_dsigma", "sigma_tol", "verdict"], out)  # fmt: skip
 
@@ -120,12 +142,16 @@ def dr01_waveforms() -> None:
     from m5 import psim  # the same readers `m5 series` uses
 
     eng = psim.engine_series(record("d2-lr_DR-01.mgrun.json")["result"]["payload"])
+
     def fmt(src: str, d: dict) -> list[list[str]]:
         return [[src, f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}", f"{v:.6g}"]
-                for t, f, p, v in zip(d["time"], d["f_INV1"], d["P_INV1"], d["V_B1"])]  # fmt: skip
+                for t, f, p, v in zip(d["time"], d["f_INV1"], d["P_INV1"], d["V_B1"], strict=True)]  # fmt: skip
 
     rows = fmt("engine", eng)
-    for src, path in (("psim_l1", "out/results/d2-lr_DR-01_dt2p5us.txt"), ("psim_l2", "out/results_layer2/d2-lr_DR-01.txt")):
+    for src, path in (
+        ("psim_l1", "out/results/d2-lr_DR-01_dt2p5us.txt"),
+        ("psim_l2", "out/results_layer2/d2-lr_DR-01.txt"),
+    ):
         rows += fmt(src, psim.read_psim(VAL / path))
     write("dr01_waveforms.csv", ["source", "t_s", "f_inv1_hz", "p_inv1_kw", "v_b1_v"], rows)
 
@@ -154,7 +180,10 @@ def growth() -> None:
     for case, m4a_rec, path, layer, (t0, t1), (p0, p1) in GROWTH:
         data = psim.read_psim(VAL / path)
         keep = (data["time"] >= p0) & (data["time"] <= p1 + 1e-9)
-        series += [[case, f"{t:.6g}", f"{f:.9g}"] for t, f in zip(data["time"][keep], data["f_INV1"][keep])]
+        series += [
+            [case, f"{t:.6g}", f"{f:.9g}"]
+            for t, f in zip(data["time"][keep], data["f_INV1"][keep], strict=True)
+        ]
         dt = 2.5e-3  # as `m5 eig` (__main__.py)
         t = np.arange(t0, t1 + 1e-12, dt)
         y = psim.resample(data, "f_INV1", t)
@@ -162,7 +191,9 @@ def growth() -> None:
                         compare.policy_for_layer(layer), layer)  # fmt: skip
         m = e["psim"]["mode"]
         cyc = t >= t[-1] - 1 / m["freq_hz"]
-        f_ref = record(m4a_rec.replace("_M4a", "_M1") + ".mgrun.json")["result"]["payload"]["system_frequency_hz"]
+        f_ref = record(m4a_rec.replace("_M4a", "_M1") + ".mgrun.json")["result"]["payload"][
+            "system_frequency_hz"
+        ]
         fits.append([case, layer, t0, float(t[-1]), round(m["sigma_per_s"], 4), round(m["freq_hz"], 4),
                      round(m["zeta"], 4), e["psim"]["trusted"], round(e["m4a"]["sigma_per_s"], 4),
                      round(e["m4a"]["freq_hz"], 4), e["verdict"], f"{f_ref:.9g}",
@@ -187,7 +218,10 @@ def ts01_waveforms() -> None:
     rows = []
     for src, d in (("engine", eng), ("psim_l2", data), ("engine_mean", filtered(eng, grid)),
                    ("psim_l2_mean", filtered(data, grid))):  # fmt: skip
-        rows += [[src, f"{t:.6g}", f"{f:.9g}", f"{v:.6g}"] for t, f, v in zip(d["time"], d["f_sys"], d["V_B2"])]
+        rows += [
+            [src, f"{t:.6g}", f"{f:.9g}", f"{v:.6g}"]
+            for t, f, v in zip(d["time"], d["f_sys"], d["V_B2"], strict=True)
+        ]
     write("ts01_waveforms.csv", ["source", "t_s", "f_sys_hz", "v_b2_v"], rows)
 
 
@@ -198,7 +232,10 @@ def km_lambda() -> None:
 
 
 # F2 (RESULTS_LAYER1 §3): PSIM exports per time step (µs) behind the steady test and the DR retests
-DELAY_STEADY = [("d1_M1", {10: "d1_M1", 5: "d1_M1_dt5us"}), ("d2-lr_M1", {10: "d2-lr_M1", 5: "d2-lr_M1_dt5us"})]
+DELAY_STEADY = [
+    ("d1_M1", {10: "d1_M1", 5: "d1_M1_dt5us"}),
+    ("d2-lr_M1", {10: "d2-lr_M1", 5: "d2-lr_M1_dt5us"}),
+]
 DELAY_SERIES = [
     ("d2-lr_DR-01", {10: "d2-lr_DR-01", 2.5: "d2-lr_DR-01_dt2p5us"}),
     ("d2-lr_DR-02", {10: "d2-lr_DR-02", 2.5: "d2-lr_DR-02_dt2p5us", 1.25: "d2-lr_DR-02_dt1p25us"}),
@@ -209,8 +246,11 @@ DELAY_Q = ["P_INV1", "Q_INV1", "Q_INV2", "V_INV1T", "V_INV2T", "V_B1"]
 def delay_offset() -> None:
     """F2: steady error PSIM − engine (`m5 steady`) and NRMSE (`m5 series`, layer 1) per PSIM time step,
     the same CLI calls as verify_layer1.py."""
+
     def m5(*args: str) -> list[dict]:
-        out = subprocess.run([sys.executable, "-m", "m5", *args], cwd=VAL, capture_output=True, text=True, check=True)
+        out = subprocess.run(
+            [sys.executable, "-m", "m5", *args], cwd=VAL, capture_output=True, text=True, check=True
+        )
         return json.loads(out.stdout)["rows"]
 
     rows = []
@@ -218,7 +258,9 @@ def delay_offset() -> None:
         for dt, run in runs.items():
             for r in m5("steady", f"records/{rec}.mgrun.json", f"out/results/{run}.txt", "1"):
                 if r["quantity"] in DELAY_Q:
-                    rows.append(["steady", rec, dt, r["quantity"], f"{r['psim'] - r['engine']:.6g}"])
+                    rows.append(
+                        ["steady", rec, dt, r["quantity"], f"{r['psim'] - r['engine']:.6g}"]
+                    )
     for rec, runs in DELAY_SERIES:
         for dt, run in runs.items():
             for r in m5("series", f"records/{rec}.mgrun.json", f"out/results/{run}.txt", "1"):

@@ -7,7 +7,7 @@ Design D2 uses the base-catalogue values of Doc 13 §4 (D-116); the values below
 ## 0. Prepare (once, needs the internet)
 
 ```
-git clone --branch tahap-1.5 https://github.com/ralif444/Microgrid-Design-Tool
+git clone https://github.com/ralif444/Microgrid-Design-Tool
 cd Microgrid-Design-Tool
 cd backend && uv sync && cd ..
 cd frontend && npm ci && cd ..
@@ -24,7 +24,7 @@ Open http://127.0.0.1:8000 in Chrome. Point at the header badge **Engine: REAL**
 
 ## 2. Open the guided example (S-01)
 
-Click **Open guided example (D2)**. The header shows **Example mode** with **Leave example mode**: design D2 of Doc 13 §4 with the Doc 3 §3.7 limits and the scenarios D2S and D2H (load levels on the as-built D2) already in the Project (Doc 12 X9, D-92). Every screen now carries a banner "Example mode: …" and a disclosure **What this step shows** with its source; the analysis forms are pre-filled, each value tagged "Example" with its source.
+Click **Open example D2**. The header shows **Example mode** with **Leave example mode**: design D2 of Doc 13 §4 with the Doc 3 §3.7 limits and the scenarios D2S and D2H (load levels on the as-built D2) already in the Project (Doc 12 X9, D-92). Every screen now carries a banner "Example mode: …" and a disclosure **What this step shows** with its source; the analysis forms are pre-filled, each value tagged "Example" with its source.
 
 Two ways on:
 - **Short (the run took under 2 s on the Real Engine on 2026-11-05):** in the Model area click **Run the whole example**. It runs PS → M1 → M2 → M3c → M4a → M4b in turn, lists M3a, M3b and M3d as "skipped: not set in the example", and opens the Report (FR-104, D-98). Then go to step 7.
@@ -75,4 +75,4 @@ Open the **Report** area: the line "Produced in example mode from the guided exa
 
 ## What not to claim
 
-Results are not yet validated against PSIM (stage 1.6, Doc 13); the indicator thresholds are not calibrated; limits are study settings, not standard values.
+Validation against PSIM is per case with no aggregate score, and near weakly damped stability boundaries the engine is optimistic (`validation/REPORT.md`); the indicator thresholds are not calibrated; limits are study settings, not standard values (`docs/LIMITATIONS.md`).
