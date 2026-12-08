@@ -3,7 +3,9 @@
 Sources only, no new results: engine and indicator values from the local records (validation/records,
 git-ignored, so this runs on the machine that holds them), A1A4 from tools/a1_network_dynamics.py on the
 same records, PSIM values from the verdict tables of validation/RESULTS_BOUNDARY.md §2 and
-RESULTS_CALIBRATION.md §2, engine critical k_X from validation/parametric/km_kx.json.
+RESULTS_CALIBRATION.md §2, engine critical k_X from validation/parametric/km_kx.json, DR-01 D2-LR
+waveforms from the engine record and the PSIM exports as compared by `m5 series`, the λ × k_m study
+from validation/parametric/km_lambda.json.
 
 Run from the repo root: python tools/validation_figdata.py
 """
@@ -111,9 +113,31 @@ def calibration() -> None:
           "psim_f_hz", "abs_dsigma", "sigma_tol", "verdict"], out)  # fmt: skip
 
 
+def dr01_waveforms() -> None:
+    """DR-01 on D2-LR: engine M4b and the PSIM exports the verdicts used (layer 1 at 2.5 µs, layer 2),
+    f_INV1 (Hz) and P_INV1 (kW), raw samples, no averaging."""
+    sys.path.insert(0, str(VAL))
+    from m5 import psim  # the same readers `m5 series` uses
+
+    eng = psim.engine_series(record("d2-lr_DR-01.mgrun.json")["result"]["payload"])
+    rows = [["engine", f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}"] for t, f, p in zip(eng["time"], eng["f_INV1"], eng["P_INV1"])]
+    for src, path in (("psim_l1", "out/results/d2-lr_DR-01_dt2p5us.txt"), ("psim_l2", "out/results_layer2/d2-lr_DR-01.txt")):
+        d = psim.read_psim(VAL / path)
+        rows += [[src, f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}"] for t, f, p in zip(d["time"], d["f_INV1"], d["P_INV1"])]
+    write("dr01_waveforms.csv", ["source", "t_s", "f_inv1_hz", "p_inv1_kw"], rows)
+
+
+def km_lambda() -> None:
+    pts = json.loads((VAL / "parametric" / "km_lambda.json").read_text(encoding="utf-8"))["points"]
+    write("km_lambda.csv", ["k_m", "lambda", "status", "zeta_min"],
+          [[p["k_m"], p["lambda"], p["status"], round(p["zeta_min"], 5)] for p in pts])  # fmt: skip
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     assert num("−0.5") == -0.5 and run_id("2 (no $L_c$)", "1", "0.315563") == "BTL2NLC_km1_kx0p3156"
     boundary_points()
     engine_curves()
     calibration()
+    dr01_waveforms()
+    km_lambda()
