@@ -22,7 +22,7 @@ yline(ax, 0, 'k-', 'LineWidth', 0.5, 'HandleVisibility', 'off');
 xlim(ax, [0.1 0.6]); ylim(ax, [-8 16]);
 xlabel(ax, 'Faktor reaktansi k_X (–)'); ylabel(ax, 'Laju peluruhan \sigma (s^{-1})');
 lg = legend(ax, 'Engine M4a (tanpa L_c)', 'Engine dengan L_c', 'PSIM lapis 1', 'PSIM lapis 2', ...
-    'PSIM lapis 2 tanpa L_c', 'Model A1A4 tanpa L_c', 'NumColumns', 3);
+    'PSIM lapis 2 tanpa L_c', 'Model A1A4 tanpa L_c', 'NumColumns', 3); lg.ItemTokenSize = [18 8];
 lg.Layout.Tile = 'north';
 ax.XTick = 0.1:0.1:0.6; ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 ax.YTick = -8:4:16;

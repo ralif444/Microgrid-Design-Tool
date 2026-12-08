@@ -16,7 +16,7 @@ errorbar(ax, P.k_m(~cap), mid(~cap), mid(~cap) - P.psim_lo(~cap), P.psim_hi(~cap
 plot(ax, P.k_m(cap), mid(cap), '^', 'Color', [0 0 0], 'MarkerFaceColor', [0 0 0], 'MarkerSize', 5, 'LineStyle', 'none');
 yline(ax, 0.9, ':', 'LineWidth', 0.8, 'HandleVisibility', 'off');
 text(ax, 0.27, 0.88, 'batas k_X = 0,9', 'VerticalAlignment', 'top');
-set(ax, 'XScale', 'log'); xlim(ax, [0.2 5]); ylim(ax, [0 1]);
+set(ax, 'XScale', 'log', 'XMinorGrid', 'off', 'XMinorTick', 'off'); xlim(ax, [0.2 5]); ylim(ax, [0 1]);
 ax.XTick = [0.25 0.5 1 2 4]; ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 ax.YTick = 0:0.2:1; ax.YTickLabel = strrep(compose('%g', ax.YTick), '.', ',');
 xlabel(ax, 'Faktor droop k_m (–)'); ylabel(ax, 'k_X kritis (–)');

@@ -26,7 +26,7 @@ for i = 1:2
         m = ids == T.("case")(k); h = ha{i}(m); pad = "  "; if h == "right", s = lab(k) + pad; else, s = pad + lab(k); end
         text(ax, xs{i}(k), T.ratio(k), s, 'HorizontalAlignment', h, 'VerticalAlignment', va{i}(m));
     end
-    set(ax, 'XScale', 'log'); ylim(ax, [0 3.2]);
+    set(ax, 'XScale', 'log', 'XMinorGrid', 'off', 'XMinorTick', 'off'); ylim(ax, [0 3.2]);
     if i == 1, xlim(ax, [1.5 60]); ax.XTick = [2 5 10 20 50]; else, xlim(ax, [2 60]); ax.XTick = [2 5 10 20 50]; end
     ax.XTickLabel = compose('%g', ax.XTick);
     ax.YTick = 0:0.5:3; ax.YTickLabel = strrep(compose('%g', ax.YTick), '.', ',');
@@ -36,5 +36,5 @@ for i = 1:2
     text(ax, 0.97, 1.03, 'batas lolos', 'Units', 'data', 'Position', [max(xlim(ax))*0.95 1.03], ...
         'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom');
 end
-lg = legend(nexttile(t, 1), 'PASS', 'FAIL', 'NumColumns', 2); lg.Layout.Tile = 'north';
+lg = legend(nexttile(t, 1), 'PASS', 'FAIL', 'NumColumns', 2); lg.ItemTokenSize = [18 8]; lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'wp1-indicators.png'));

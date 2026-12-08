@@ -27,7 +27,7 @@ text(ax, 0.97, 0.04, 'garis titik tipis: INFEASIBLE', 'Units', 'normalized', 'Ho
 ax = nexttile(t); hold(ax, 'on');
 km = unique(K.k_m); lmax = arrayfun(@(m) max(K.lambda(K.k_m == m & K.status == "FEASIBLE")), km);
 plot(ax, km, lmax, '-o', 'Color', [0 0 0], 'MarkerFaceColor', 'w', 'MarkerSize', 4);
-set(ax, 'XScale', 'log'); xlim(ax, [0.2 5]); ylim(ax, [0 3.5]);
+set(ax, 'XScale', 'log', 'XMinorGrid', 'off', 'XMinorTick', 'off'); xlim(ax, [0.2 5]); ylim(ax, [0 3.5]);
 ax.XTick = [0.25 0.5 1 2 4]; ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 ax.YTick = 0:0.5:3.5; ax.YTickLabel = strrep(compose('%g', ax.YTick), '.', ',');
 xlabel(ax, 'Faktor droop k_m (–)'); ylabel(ax, '\lambda FEASIBLE maksimum (–)');
