@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from flows import create_project, step
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Dialog, Page, expect
 
 DRAFT = "localStorage.getItem('mgapp-draft')"
 
@@ -42,3 +42,24 @@ def test_f3_discard_asks_then_removes_the_draft(server: Callable[[str], str], pa
     page.get_by_role("dialog").get_by_role("button", name="Delete", exact=True).click()
     expect(page.get_by_role("region", name="Unsaved work")).to_have_count(0)
     assert page.evaluate(DRAFT) is None
+
+
+def test_f3_example_is_not_autosaved_and_leaving_it_asks_first(
+    server: Callable[[str], str], page: Page
+) -> None:
+    # Example mode is never autosaved (plan F3), so the unsaved-changes guard is what keeps it.
+    page.goto(server("default") + "/")
+    page.get_by_role("button", name="Open example D2-LR:").click()
+    page.wait_for_url("**/workspace/")
+    expect(page.get_by_test_id("project-name")).to_contain_text("*unsaved")
+    assert page.evaluate(DRAFT) is None
+    asked: list[str] = []
+
+    def stay(d: Dialog) -> None:
+        asked.append(d.type)
+        d.dismiss()
+
+    page.on("dialog", stay)
+    page.close(run_before_unload=True)
+    expect(page.get_by_test_id("project-name")).to_contain_text("Guided example D2-LR")
+    assert asked == ["beforeunload"]

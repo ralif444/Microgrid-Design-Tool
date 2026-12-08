@@ -55,6 +55,7 @@ export const ID_STUDIES: Record<string, string> = {
   "Envelope (M3d)": "Selubung kelayakan (M3d)",
   "Small-signal (M4a)": "Sinyal kecil (M4a)",
   "Transient (M4b)": "Transien (M4b)",
+  "Battery adequacy (BA)": "Kecukupan baterai (BA)",
   "Run the whole example": "Jalankan seluruh contoh",
   "Runs every analysis of the pipeline in order with the example values, then opens the Report. Nothing is accepted or edited.": "Menjalankan setiap analisis dalam urutan dengan nilai contoh, lalu membuka Laporan. Tidak ada yang diterima atau diubah.",
   "Example run progress": "Progres run contoh",

@@ -1,6 +1,6 @@
 "use client";
 // "Run the whole example" on S-02 (Doc 12 X9 FR-104, PRD §8, D-98): PS → M1 → M2 → M3a → M3b → M3c →
-// M3d → M4a → M4b in order, one normal synchronous request at a time (ADR-007), then the Report.
+// M3d → M4a → M4b (→ BA when the Project has battery banks) in order, one normal synchronous request at a time (ADR-007), then the Report.
 // Each step sends what its screen would start with: the last RunRecord's parameters of that type,
 // else the guided example's values (D-92 K233). A step whose example leaves a required field empty
 // is skipped; the run stops at the first result that is not FEASIBLE. Nothing is accepted.
@@ -26,7 +26,9 @@ const STEPS: [AnalysisType, string, string][] = [
   ["M3d", "Envelope (M3d)", "envelope"],
   ["M4a", "Small-signal (M4a)", "small-signal"],
   ["M4b", "Transient (M4b)", "transient"],
+  ["BA", "Battery adequacy (BA)", "battery"], // only with battery banks (stepsFor)
 ];
+const stepsFor = (s: Pick<ProjectState, "batteryBanks">) => (s.batteryBanks.length ? STEPS : STEPS.slice(0, -1));
 const NO_PS: PsParameters = {
   inverter_margin_ratio: null, unit_count: null, redundancy: null, autonomy_h: null, dc_efficiency_ratio: null, depth_of_discharge_ratio: null,
 };
@@ -38,7 +40,7 @@ type Outcome = { kind: "pending" | "running" | "skipped" | "error"; text?: strin
 export function stepRequest(
   type: AnalysisType,
   screen: string,
-  s: Pick<ProjectState, "design" | "runRecords" | "scenarios">,
+  s: Pick<ProjectState, "design" | "runRecords" | "scenarios" | "batteryBanks">,
   settings: ExampleSettings,
 ): Omit<AnalysisRequestBody, "depends_on"> | null {
   const base = { project_snapshot: s.design, solver_config: SOLVER };
@@ -50,6 +52,12 @@ export function stepRequest(
       scenarios: s.scenarios.map((x) => ({ scenario_id: x.id, label: x.name, project_snapshot: applyOverrides(s.design, x.overrides) })),
     };
   const last = s.runRecords.findLast((r) => r.analysis_type === type && r.result.status !== "INPUT_INVALID");
+  if (type === "BA") {
+    if (!s.batteryBanks.length) return null;
+    // the current banks, as the screen sends; start hour of the last run, else the screen's 0
+    const start_hour = (last?.parameters as { start_hour?: number } | undefined)?.start_hour ?? 0;
+    return { ...base, parameters: { banks: s.batteryBanks, start_hour } };
+  }
   if (last) return { ...base, parameters: last.parameters as Record<string, unknown> };
   const ex = settings.screens[screen];
   if (!ex || ex.needs_value.some((k) => !OPTIONAL.includes(k))) return type === "M4a" ? { ...base, parameters: {} } : null;
@@ -77,10 +85,11 @@ export function RunWholeExample() {
   async function runAll() {
     setBusy(true);
     setStopped(null);
-    const out: Outcome[] = STEPS.map(() => ({ kind: "pending" }));
+    const steps = stepsFor(state);
+    const out: Outcome[] = steps.map(() => ({ kind: "pending" }));
     const show = () => setOutcomes([...out]);
     let records: RunRecord[] = state.runRecords; // the store updates after this handler, so track runs here
-    for (const [i, [type, label, screen]] of STEPS.entries()) {
+    for (const [i, [type, label, screen]] of steps.entries()) {
       const req = stepRequest(type, screen, { ...state, runRecords: records }, settings);
       if (!req) {
         out[i] = { kind: "skipped", text: "skipped: not set in the example" };
@@ -137,7 +146,7 @@ export function RunWholeExample() {
       </button>
       {outcomes && (
         <ol aria-label={t("Example run progress")} data-testid="example-run">
-          {STEPS.map(([type, label], i) => {
+          {stepsFor(state).slice(0, outcomes.length).map(([type, label], i) => {
             const o = outcomes[i];
             return (
               <li key={type} data-step={type} data-state={o.kind === "done" ? o.status : o.kind}>

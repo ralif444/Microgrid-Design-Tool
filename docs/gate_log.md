@@ -359,3 +359,4 @@ Open for stage 1.6: the BTL2NLC run (the CAL_tau0p02 gap is reported as unexplai
 | UAT script and developer dry run | 2026-12-08 | READY: 17 cases (10 Must, 6 Should, 1 Could) over K1–K10 and the extensions; dry run on REAL 0.5.0: UAT-03 – 09, 15 PASS by hand, the rest covered by named E2E tests; no defect found. The UAT itself (tester + advisor) is open | `docs/UAT_SCRIPT.md`; D-165 |
 
 **Exit 1.7: not yet.** Open: the UAT session with the advisor (it also closes the entry-1.4 advisor review K73), the evidence tag, the Doc 9 OPEN-row review.
+| Dry-run oddities (D-166) | 2026-12-09 | PASS: whole-example run includes BA when banks exist; example leave-page guard tested; check passed; engine 61; Python 652 + 1 skipped; client 168; build passed; E2E 88 Chromium + 88 Chrome | `docs/regression/2026-12-09/`; D-166 |
