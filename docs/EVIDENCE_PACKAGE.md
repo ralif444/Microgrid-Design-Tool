@@ -7,7 +7,7 @@ Index of the evidence for the skripsi and the stage 1.7 exit gate. Everything tr
 | Gate results per criterion | `docs/gate_log.md` | yes |
 | Decisions and assumptions | `docs/09_register.md` | yes |
 | Requirement → test matrix (145 requirements, 140 tested, 5 recorded exceptions) | `docs/regression/coverage_matrix.md` (`python tools/coverage_matrix.py`) | yes |
-| Full regression 2026-12-08: check, engine, Python, client, offline validation, build, E2E Chromium and Chrome | `docs/regression/2026-12-08/` | yes |
+| Full regression 2026-12-08 and, after D-166, 2026-12-09: check, engine, Python, client, offline validation, build, E2E Chromium and Chrome | `docs/regression/2026-12-08/`, `docs/regression/2026-12-09/` | yes |
 | Earlier regression and timing | `docs/regression/2026-11-03/`, `docs/regression/2026-12-03/timing.json` | yes |
 | Replay of archived and cited records (935 and 563, all REPRODUCED) | `docs/regression/2026-12-07/` | yes |
 | Offline validation report (WP 1.6.6) | `validation/REPORT.md` | yes |
