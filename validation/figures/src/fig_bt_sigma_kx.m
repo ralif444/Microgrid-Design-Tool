@@ -1,14 +1,15 @@
 % fig_bt_sigma_kx.m: Bab 4.x.5, decay rate sigma of the dominant mode against reactor factor k_X,
 % layer 1, k_m 1 / 2 / 4: engine (M4a), A1A4 diagnostic and PSIM layer 1.
 % Data: validation/figdata/engine_sigma_kx.csv, boundary_points.csv (tools/validation_figdata.py).
+% Engine points at k_m 4 carry steady-state status INFEASIBLE; their sigma is valid (figdata/README.md).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
 addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
 E = readtable(fullfile(root, 'figdata', 'engine_sigma_kx.csv'));
 B = readtable(fullfile(root, 'figdata', 'boundary_points.csv'), 'TextType', 'string');
 B = B(B.layer == 1, :);
 kms = [1 2 4]; tags = ["(a)", "(b)", "(c)"];
-f = figStyle('word', 'full', 0.42);
-t = tiledlayout(f, 1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
+f = figStyle('word', 'full', 0.45);
+t = tiledlayout(f, 1, 3, 'TileSpacing', 'compact', 'Padding', 'loose');
 for i = 1:3
     ax = nexttile(t); hold(ax, 'on');
     e = sortrows(E(E.k_m == kms(i) & E.k_x <= 1.0, :), 'k_x');  % CSV holds a coarse and a fine grid
@@ -18,19 +19,15 @@ for i = 1:3
     plot(ax, b.k_x, b.psim_sigma, 'o', 'Color', [0 0 0], 'LineStyle', 'none', 'MarkerFaceColor', 'w', 'MarkerSize', 4.5);
     yline(ax, 0, 'k-', 'LineWidth', 0.5, 'HandleVisibility', 'off');
     xline(ax, 0.9, ':', 'LineWidth', 0.8, 'HandleVisibility', 'off');
-    xlim(ax, [0.2 1.0]); ylim(ax, [-10 20]);
+    text(ax, 0.88, 17, 'batas 0,9', 'HorizontalAlignment', 'right');
+    xlim(ax, [0.2 1.0]); ylim(ax, [-10 25]);
     xlabel(ax, 'Faktor reaktansi k_X (–)');
     if i == 1, ylabel(ax, 'Laju peluruhan \sigma (s^{-1})'); end
-    text(ax, 0.97, 0.95, sprintf('%s  k_m = %d', tags(i), kms(i)), 'Units', 'normalized', ...
+    text(ax, 0.97, 0.96, sprintf('%s  k_m = %d', tags(i), kms(i)), 'Units', 'normalized', ...
         'HorizontalAlignment', 'right', 'VerticalAlignment', 'top', 'BackgroundColor', 'w', 'Margin', 1);
-    comma(ax);
+    ax.XTick = 0.2:0.2:1.0; ax.YTick = -10:5:25;
+    ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 end
 lg = legend(nexttile(t, 1), 'Engine (M4a)', 'Model A1A4', 'PSIM lapis 1');
 lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'bt-sigma-kx.png'));
-
-function comma(ax)
-ax.XTick = 0.2:0.2:1.0; ax.YTick = -10:5:20;
-ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
-ax.YTickLabel = compose('%g', ax.YTick);
-end
