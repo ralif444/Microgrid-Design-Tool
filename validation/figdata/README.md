@@ -8,7 +8,7 @@ Made by `python tools/validation_figdata.py` (repo root, needs the local `valida
 | `engine_sigma_kx.csv` | engine grid k_m 0.25–4 × k_X | status, dominant σ | `parametric/km_kx.json` (D-137) | 4.x.5 engine curves; 4.x.7 k_X × k_m study |
 | `critical_kx.csv` | k_m 0.25–4 | engine critical bracket; PSIM bracket at k_m 1, 2, 4 (k_m 4 at the cap) | `parametric/km_kx.json`; RESULTS_BOUNDARY §0 | 4.x.5: critical k_X against k_m, shift growing with k_m |
 | `calibration_wp1.csv` | six WP-1 cases and D2-LR | r_τ, κ, engine (M4b fit) and PSIM σ, f, \|Δσ\|, σ tolerance 0.5 + 0.1\|σ_PSIM\|, verdict | RESULTS_CALIBRATION §2; `records/CAL_*_M4a`; D2-LR from RESULTS_LAYER1 §1 | 4.x.6: \|Δσ\| against r_τ and κ, PASS/FAIL marked |
-| `dr01_waveforms.csv` | engine M4b, PSIM layer 1 (2.5 µs) and layer 2 samples, 0–4 s | source, t, f_INV1 (Hz), P_INV1 (kW), raw (no averaging) | `records/d2-lr_DR-01`; `out/results/d2-lr_DR-01_dt2p5us.txt`, `out/results_layer2/d2-lr_DR-01.txt` via `m5.psim` | 4.x.3 / 4.x.4: DR-01 waveforms, layer 1 and layer 2 |
+| `dr01_waveforms.csv` | engine M4b, PSIM layer 1 (2.5 µs) and layer 2 samples, 0–4 s | source, t, f_INV1 (Hz), P_INV1 (kW), V_B1 (V, line-line), raw (no averaging) | `records/d2-lr_DR-01`; `out/results/d2-lr_DR-01_dt2p5us.txt`, `out/results_layer2/d2-lr_DR-01.txt` via `m5.psim` | 4.x.3 / 4.x.4: DR-01 waveforms, layer 1 and layer 2 |
 | `km_lambda.csv` | 729 λ × k_m points | status, ζ_min | `parametric/km_lambda.json` (D-136) | 4.x.7: ζ_min against λ, largest FEASIBLE λ against k_m |
 
 Notes for the plots:

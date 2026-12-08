@@ -115,16 +115,19 @@ def calibration() -> None:
 
 def dr01_waveforms() -> None:
     """DR-01 on D2-LR: engine M4b and the PSIM exports the verdicts used (layer 1 at 2.5 µs, layer 2),
-    f_INV1 (Hz) and P_INV1 (kW), raw samples, no averaging."""
+    f_INV1 (Hz), P_INV1 (kW) and V_B1 (V, line-line), raw samples, no averaging."""
     sys.path.insert(0, str(VAL))
     from m5 import psim  # the same readers `m5 series` uses
 
     eng = psim.engine_series(record("d2-lr_DR-01.mgrun.json")["result"]["payload"])
-    rows = [["engine", f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}"] for t, f, p in zip(eng["time"], eng["f_INV1"], eng["P_INV1"])]
+    def fmt(src: str, d: dict) -> list[list[str]]:
+        return [[src, f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}", f"{v:.6g}"]
+                for t, f, p, v in zip(d["time"], d["f_INV1"], d["P_INV1"], d["V_B1"])]  # fmt: skip
+
+    rows = fmt("engine", eng)
     for src, path in (("psim_l1", "out/results/d2-lr_DR-01_dt2p5us.txt"), ("psim_l2", "out/results_layer2/d2-lr_DR-01.txt")):
-        d = psim.read_psim(VAL / path)
-        rows += [[src, f"{t:.6g}", f"{f:.8g}", f"{p / 1e3:.6g}"] for t, f, p in zip(d["time"], d["f_INV1"], d["P_INV1"])]
-    write("dr01_waveforms.csv", ["source", "t_s", "f_inv1_hz", "p_inv1_kw"], rows)
+        rows += fmt(src, psim.read_psim(VAL / path))
+    write("dr01_waveforms.csv", ["source", "t_s", "f_inv1_hz", "p_inv1_kw", "v_b1_v"], rows)
 
 
 def km_lambda() -> None:
