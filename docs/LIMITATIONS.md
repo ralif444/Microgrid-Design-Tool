@@ -51,4 +51,4 @@ One list of what App v1 and its validation do not cover or cannot claim, for the
 
 ## 5. Consistency note
 
-Doc 9 still lists 49 rows with status OPEN, most raised before stage 1.1 (A-02 – A-32 with phase gates XG-P0 – P4 of the superseded roadmap). Many were settled by later decisions (for example A-02, A-03 by D-67, A-10 by NFR-13, A-12 by D-68) but the rows were never closed. Closing them needs the author's review row by row; until then this list, not the OPEN column, states the limitations.
+The 49 stale OPEN rows of Doc 9 were reviewed on 2026-12-09 (D-167); their status now stands in Doc 9 §10.1. Four stay open: A-42 (advisor review K73, closes at the UAT session) and S-03, S-07, S-10 (sources for the skripsi text). None changes a limitation listed above.
