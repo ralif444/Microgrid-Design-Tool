@@ -1,0 +1,48 @@
+{
+  "source": "docs/CABLE_BREAKER_FEATURE_GUIDELINES.md §7 (H1-H6); skripsi draft v3 Lampiran F.6. Expected values worked by hand from data/private/cable_tables.json (PUIL 2011, double-entry checked 2026-11-19) and committed before the code was run on them (2026-12-09). Tolerance: exact outcome, size, class and I_n; I_Z to 0.01 A; deviation ratio to 1e-4.",
+  "cases": {
+    "H1": {
+      "what": "Cu PVC B1, 30 C, 1 circuit: all factors 1",
+      "settings": {"method": "B1", "conductor": "CU", "insulation": "PVC", "ambient_temp_c": 30, "grouping_count": 1, "grouping_arrangement": "BUNCHED", "cable_construction": "MULTICORE"},
+      "ib_a": 30,
+      "work": "MCB: smallest In >= 30 is 32 A; k2 1.45 so I_Z >= 32 * max(1, 1.45/1.45) = 32 A. k_theta 1 (A.52-14 30 C), k_g 1 (A.52-17 BUNCHED 1). A.52-4 PVC Cu B1: 4 mm2 28 A < 32; 6 mm2 36 A >= 32.",
+      "expected": {"outcome": "SIZED", "class": "MCB", "in_a": 32, "size_mm2": 6, "iz_a": 36.0}
+    },
+    "H2": {
+      "what": "Al XLPE C, 40 C, 3 circuits SINGLE_LAYER_WALL",
+      "settings": {"method": "C", "conductor": "AL", "insulation": "XLPE", "ambient_temp_c": 40, "grouping_count": 3, "grouping_arrangement": "SINGLE_LAYER_WALL", "cable_construction": "MULTICORE"},
+      "ib_a": 45,
+      "work": "MCB 50 A; I_Z >= 50. k_theta XLPE 40 C = 0.91 (A.52-14), k_g SINGLE_LAYER_WALL 3 = 0.79 (A.52-17); product 0.7189. A.52-5 XLPE Al C: 10 mm2 57 * 0.7189 = 40.98 < 50; 16 mm2 76 * 0.7189 = 54.64 >= 50.",
+      "expected": {"outcome": "SIZED", "class": "MCB", "in_a": 50, "size_mm2": 16, "iz_a": 54.6364}
+    },
+    "H3": {
+      "what": "Cu XLPE D duct, ground 30 C, rho 1.5 K m/W, 2 ducts touching (multicore, A.52-19A)",
+      "settings": {"method": "D_DUCT", "conductor": "CU", "insulation": "XLPE", "ambient_temp_c": 30, "soil_resistivity_k_m_per_w": 1.5, "grouping_count": 2, "grouping_arrangement": "DUCT_TOUCHING", "cable_construction": "MULTICORE"},
+      "ib_a": 60,
+      "work": "MCB 63 A; I_Z >= 63. k_theta ground XLPE 30 C = 0.93 (A.52-15), k_rho 1.5 = 1.10 (A.52-16), k_g A.52-19A DUCT_TOUCHING 2 = 0.85; product 0.86955. A.52-5 XLPE Cu D: 10 mm2 61 * 0.86955 = 53.04 < 63; 16 mm2 79 * 0.86955 = 68.69 >= 63.",
+      "expected": {"outcome": "SIZED", "class": "MCB", "in_a": 63, "size_mm2": 16, "iz_a": 68.69445}
+    },
+    "H4": {
+      "what": "I_B in the MCCB range (> 63 A); Cu XLPE C, 30 C, 1 circuit",
+      "settings": {"method": "C", "conductor": "CU", "insulation": "XLPE", "ambient_temp_c": 30, "grouping_count": 1, "grouping_arrangement": "SINGLE_LAYER_WALL", "cable_construction": "MULTICORE"},
+      "ib_a": 90,
+      "work": "90 > 63 A, so MCCB; smallest In >= 90 is 100 A; k2 1.30 so I_Z >= 100 * max(1, 1.30/1.45) = 100 A. Factors 1. A.52-5 XLPE Cu C: 16 mm2 95 A < 100; 25 mm2 119 A >= 100. CB.2: I_2 130 <= 1.45 * 119 = 172.55.",
+      "expected": {"outcome": "SIZED", "class": "MCCB", "in_a": 100, "size_mm2": 25, "iz_a": 119.0}
+    },
+    "H5": {
+      "what": "B1 above 120 mm2 gives TABLE_GAP",
+      "settings": {"method": "B1", "conductor": "CU", "insulation": "PVC", "ambient_temp_c": 30, "grouping_count": 1, "grouping_arrangement": "BUNCHED", "cable_construction": "MULTICORE"},
+      "ib_a": 220,
+      "work": "MCCB 250 A; I_Z >= 250. A.52-4 PVC Cu B1: 120 mm2 239 A < 250; 150 mm2 blank, met before any size fits, so TABLE_GAP (never 0).",
+      "expected": {"outcome": "TABLE_GAP", "class": "MCCB", "in_a": 250}
+    },
+    "H6": {
+      "what": "Line whose entered r is more than 10 % off gives LINE_R_MISMATCH",
+      "settings": {"method": "B1", "conductor": "CU", "insulation": "PVC", "ambient_temp_c": 30, "grouping_count": 1, "grouping_arrangement": "BUNCHED", "cable_construction": "MULTICORE"},
+      "ib_a": 30,
+      "r_line_ohm_per_km": 4.2,
+      "work": "As H1: 6 mm2. R20 Cu 6 mm2 = 3.08 ohm/km (Tabel 7.3-40); PVC 70 C: R70 = 3.08 * (234.5 + 70) / 254.5 = 3.6851 ohm/km. delta_R = |4.2 - 3.6851| / 3.6851 = 0.1397 > 0.10, flagged.",
+      "expected": {"outcome": "SIZED", "class": "MCB", "in_a": 32, "size_mm2": 6, "iz_a": 36.0, "r_cable_ohm_per_km": 3.6851, "deviation_ratio": 0.1397, "flagged": true, "warning": "LINE_R_MISMATCH"}
+    }
+  }
+}
