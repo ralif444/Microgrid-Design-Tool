@@ -1,6 +1,6 @@
 # Proposal: the boundary test in Bab 3 (3.9.3, Tabel 3.12, 3.10.3, 3.10.4) and policy v3
 
-Status: needs-info (the author approves, edits or rejects each part; not yet applied to the draft)
+Status: done (all five parts and follow-on C applied to draft v3 on 2026-12-09; equations numbered in text order: (3.26) policy v3, (3.27) pass width)
 
 **Sources:**
 - register: D-133 (policy v3), D-135 K443–K445, D-137, D-138, D-146, D-149 K495, D-161;
@@ -36,7 +36,7 @@ The review (`review_structure_v3.md`, finding 1) found the boundary test reporte
 >
 > Ambang laju peluruhan Tabel 3.14 tidak dipakai per titik, karena di dekat batas $\sigma$ mesin hanya beberapa s⁻¹. Ambang itu dipakai untuk menetapkan lebar lulus pada sumbu $k_X$. Uji lulus bila
 >
-> $$\left|k_{X,c}^{PSIM} - k_{X,c}^{pred}\right| \le \frac{\epsilon_\sigma}{\left|\partial \sigma / \partial k_X\right|} \tag{3.26}$$
+> $$\left|k_{X,c}^{PSIM} - k_{X,c}^{pred}\right| \le \frac{\epsilon_\sigma}{\left|\partial \sigma / \partial k_X\right|} \tag{3.27}$$
 >
 > dengan $k_{X,c}^{PSIM}$ titik tengah selang terakhir PSIM, $k_{X,c}^{pred}$ nilai kritis prediksi, $\epsilon_\sigma$ ambang laju peluruhan Tabel 3.14, dan $\partial \sigma / \partial k_X$ kemiringan $\sigma$ mesin di sekitar batas. Persamaan ini merupakan rancangan penulis.
 >
@@ -46,9 +46,9 @@ The review (`review_structure_v3.md`, finding 1) found the boundary test reporte
 
 > Lapis 2 memakai kebijakan toleransi versi 3. Versi ini sama dengan versi 2, ditambah lantai pada penyebut NRMSE, yaitu
 >
-> $$\mathrm{NRMSE} = \frac{\mathrm{RMSE}}{\max\left(\max_k |p_k - p_{pre}|,\ \epsilon_{abs} + \epsilon_{rel}\,|p_{pre}|\right)} \tag{3.27}$$
+> $$\mathrm{NRMSE} = \frac{\mathrm{RMSE}}{\max\left(\max_k |p_k - p_{pre}|,\ \epsilon_{abs} + \epsilon_{rel}\,|p_{pre}|\right)} \tag{3.26}$$
 >
-> untuk $f$, $V$, $P$, $Q$, dan $I$. Lantai ini mencegah simpangan yang lebih kecil daripada riak pensakelaran membuat NRMSE membesar tanpa makna. Versi 3 dikunci dengan hash sebelum hasil lapis 2 mana pun dibuka. Lapis 1 tetap dinilai dengan versi 2. Persamaan (3.27) berbeda dari rumus NRMSE pada proposal, dan perbedaan ini telah disetujui pembimbing. NRMSE tanpa lantai tetap dilaporkan di samping nilai yang dipakai untuk vonis.
+> untuk $f$, $V$, $P$, $Q$, dan $I$. Lantai ini mencegah simpangan yang lebih kecil daripada riak pensakelaran membuat NRMSE membesar tanpa makna. Versi 3 dikunci dengan hash sebelum hasil lapis 2 mana pun dibuka. Lapis 1 tetap dinilai dengan versi 2. Persamaan (3.26) berbeda dari rumus NRMSE pada proposal, dan perbedaan ini telah disetujui pembimbing. NRMSE tanpa lantai tetap dilaporkan di samping nilai yang dipakai untuk vonis.
 
 ## Part 5 — 3.10.4, new sentence at the end
 
@@ -60,9 +60,9 @@ The review (`review_structure_v3.md`, finding 1) found the boundary test reporte
 |---|---|---|---|
 | 1 | Boundary test as a case family in 3.9.3 and Tabel 3.12 | It ran (30 PSIM points) and is the main RM4 result in 4.4.3, but had no method home (review finding 1) | D-137, D-138, RESULTS_BOUNDARY §0 |
 | 2 | Axis, prediction freeze, reading rule, bisection, time step in 3.10.3 | These are the method facts an examiner checks before trusting four FAIL verdicts. All are fixed in the frozen file `boundary_v1.json` | D-138 K454–K457, D-135 K444–K445 |
-| 3 | Equation (3.26), pass width | The pass test is the author's rule (K456), so per KAIDAH rule 21 it belongs in Bab 3 and is labelled "rancangan penulis". New equation number, following (3.25). | D-138 K456 |
+| 3 | Equation (3.27), pass width | The pass test is the author's rule (K456), so per KAIDAH rule 21 it belongs in Bab 3 and is labelled "rancangan penulis". New equation number, following (3.25). | D-138 K456 |
 | 4 | A1 diagnostic named as offline and attribution only | The cause in 4.4.3 rests on it. It must be clear that it adds nothing to the engine (Doc 12 §1, assumptions A1–A6 fixed). | D-146 K483–K486, D-149 K495 |
-| 5 | Policy v3 paragraph and Eq. (3.27) | Layer 2 is judged with v3 (D-133), but v3 3.10.3 only describes v2. It is a KONFLIK with the proposal's NRMSE equation, which the supervisor accepted on 2026-12-07 (K443), so the text must state it once. | D-133 K427–K431, D-135 K443 |
+| 5 | Policy v3 paragraph and Eq. (3.26) | Layer 2 is judged with v3 (D-133), but v3 3.10.3 only describes v2. It is a KONFLIK with the proposal's NRMSE equation, which the supervisor accepted on 2026-12-07 (K443), so the text must state it once. | D-133 K427–K431, D-135 K443 |
 | 6 | 3.10.4 held-out sentence | The handoff names it. It separates the boundary test from the six calibration cases, so the boundary test counts as out-of-sample evidence. | D-161 K527 |
 | 7 | No result numbers in Bab 3 | Results go to 4.4.3; Bab 3 stays a design | KAIDAH rule 21, v3 Catatan Draf B |
 
@@ -70,7 +70,7 @@ The review (`review_structure_v3.md`, finding 1) found the boundary test reporte
 
 **Length:** about 520 words added.
 
-**Equations renumbered:** none. (3.26) and (3.27) are new and follow (3.25).
+**Equations renumbered:** none. (3.26) policy v3 and (3.27) pass width are new and follow (3.25), in text order.
 
 ## Decisions for the author
 
