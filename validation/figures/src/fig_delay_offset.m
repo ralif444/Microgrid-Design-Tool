@@ -4,7 +4,7 @@
 % DR-01 and DR-02 on D2-LR against the PSIM time step, the signals that failed at 10 µs; dotted: limit 0.05.
 % Data: validation/figdata/delay_offset.csv (tools/validation_figdata.py).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 D = readtable(fullfile(root, 'figdata', 'delay_offset.csv'), 'TextType', 'string');
 dec = @(v, fmt) strrep(compose(fmt, v), '.', ',');
 f = figStyle('word', 'full', 0.42);

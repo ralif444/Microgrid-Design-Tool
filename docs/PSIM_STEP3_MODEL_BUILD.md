@@ -34,7 +34,7 @@ Write the typed total time in the run metadata. Stage tests (§10) use `0.5`.
 ## 2. Parameter file
 
 1. Place Elements → Other → Parameter File [check in PSIM] anywhere on the sheet.
-2. Point it to the case file, e.g. `C:\Users\Rifky Alif\Documents\Microgrid-Design-Tool\validation\out\layer1\d1_M1\params.txt`.
+2. Point it to the case file, e.g. `<repo>\validation\out\layer1\d1_M1\params.txt`.
 3. The file starts with a `//` comment line. If PSIM rejects it [check in PSIM], do not edit the file: tell me and I change the generator.
 4. A case change = point this element to another `params.txt`. Nothing else in the schematic changes.
 
@@ -237,7 +237,7 @@ Probes are display only: every signal they show must come from a sensor and math
 | `D2_TS02.psimsch` (`d2_TS-02`) | D2 plus the INV2 breaker of §4.8 | as D2 |
 | `D2LR_TS02.psimsch` (`d2-lr_TS-02`) | D2LR plus the INV2 breaker of §4.8 | as D2LR |
 
-Build D1 first. Make D2 by copying D1, adding INV2 (copy of INV1 renamed), LN2 and B3. Make D2LR by inserting the two reactor lines and terminal buses. Save each in `C:\Users\Rifky Alif\Documents\PSIM\projects\`.
+Build D1 first. Make D2 by copying D1, adding INV2 (copy of INV1 renamed), LN2 and B3. Make D2LR by inserting the two reactor lines and terminal buses. Save each in `%USERPROFILE%\Documents\PSIM\projects\`.
 
 ### 10.1 Staged build (every schematic)
 
@@ -294,11 +294,11 @@ Topology: INV1 @ INV1T, INV2 @ INV2T, LR1 INV1T→B1, LR2 INV2T→B3, plus all o
 
 1. Parameter file: `validation\out\layer1\d1_M1\params.txt`. Run.
 2. Look at SIMVIEW before exporting. Values to expect at the end of the run (from that file): `f_sys` ≈ 49.840 Hz (`f0`), `P_INV1` ≈ 20 112 W (`P0_INV1`), `Q_INV1` ≈ 8 006 VAR, `V_B1` ≈ 433.07 V, `V_B2` ≈ 430.95 V, `I_LN1` ≈ 28.86 A. If the start is not flat or the end differs clearly, check §4.3 initial values, the `mp`/`nq` names and the sensor directions before anything else.
-3. Export to `C:\Users\Rifky Alif\Documents\PSIM\output\SS-01_D1_L1_run01.csv` and write the metadata sidecar (guide §5 step 4).
+3. Export to `%USERPROFILE%\Documents\PSIM\output\SS-01_D1_L1_run01.csv` and write the metadata sidecar (guide §5 step 4).
 4. Compare, from `validation\`:
 
 ```powershell
-..\engine\.venv\Scripts\python -m m5 steady records\d1_M1.mgrun.json "C:\Users\Rifky Alif\Documents\PSIM\output\SS-01_D1_L1_run01.csv" 1
+..\engine\.venv\Scripts\python -m m5 steady records\d1_M1.mgrun.json "%USERPROFILE%\Documents\PSIM\output\SS-01_D1_L1_run01.csv" 1
 ```
 
 Every row should read PASS (angles REPORTED). Send me the output if anything fails.
@@ -356,7 +356,7 @@ All in `validation\out\layer2\` (gitignored: back it up by hand).
 
 ### 13.5 Runs (D-128 order)
 
-From `validation\`, CSV in `C:\Users\Rifky Alif\Documents\PSIM\output\`, a metadata sidecar per run (guide §5 step 4; aids: load gate, denominator guard, droop freeze, 1 Ω + 50 µF; time step 1.25 µs).
+From `validation\`, CSV in `%USERPROFILE%\Documents\PSIM\output\`, a metadata sidecar per run (guide §5 step 4; aids: load gate, denominator guard, droop freeze, 1 Ω + 50 µF; time step 1.25 µs).
 
 | Tier | File | Total time | Compare |
 |---|---|---|---|

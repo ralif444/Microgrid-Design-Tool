@@ -1,5 +1,0 @@
-$ (.) C:\Users\Rifky Alif\.local\bin\uv.EXE run --project C:\Users\Rifky Alif\Documents\Microgrid-Design-Tool\backend pytest -c C:\Users\Rifky Alif\Documents\Microgrid-Design-Tool\backend\pyproject.toml --rootdir C:\Users\Rifky Alif\Documents\Microgrid-Design-Tool C:\Users\Rifky Alif\Documents\Microgrid-Design-Tool\tests\e2e
-........................................................................ [ 81%]
-................                                                         [100%]
-88 passed in 333.78s (0:05:33)
-e2e exit 0

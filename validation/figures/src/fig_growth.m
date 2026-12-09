@@ -6,7 +6,7 @@
 % and from the engine M4a eigenvalue; f_ref = engine M1 frequency, A = largest |f - f_ref| in the last fitted cycle, at t_to (drawing aid, both envelopes share it).
 % Data: validation/figdata/growth_series.csv, growth_fits.csv (tools/validation_figdata.py).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 S = readtable(fullfile(root, 'figdata', 'growth_series.csv'), 'TextType', 'string');
 F = readtable(fullfile(root, 'figdata', 'growth_fits.csv'), 'TextType', 'string');
 make(S, F, ["d2ab_l1" "d2lf_l1"], ["(a)  D2-AB" "(b)  D2-LF"], {[0 0.3], [0 5]}, {0:0.05:0.3, 0:1:5}, ...

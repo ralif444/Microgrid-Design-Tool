@@ -28,3 +28,20 @@ validation/out/
 Skripsi/
 Claude outputs/
 .claude/
+
+# Local only, kept off the public repo (cleanup 2026-12-09): thesis drafts, agent workflow,
+# design screenshots, process logs and internal briefs.
+.scratch/
+CLAUDE.md
+docs/agents/
+docs/archive/
+docs/design/
+docs/_agent_rules_docset.md
+docs/ui-ux-audit*.md
+docs/check-screen-changes.md
+docs/UAT_SCRIPT.md
+docs/demo_script.md
+docs/gate_log.md
+docs/AUDIT_2026-11-11.md
+docs/*_GUIDELINES.md
+docs/regression/**/*.txt

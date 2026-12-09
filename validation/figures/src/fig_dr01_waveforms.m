@@ -3,7 +3,7 @@
 % layer 2 (switching model, raw samples; ripple-only FAIL, RESULTS_LAYER2 cause (3)).
 % Data: validation/figdata/dr01_waveforms.csv (tools/validation_figdata.py, same readers as `m5 series`).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 W = readtable(fullfile(root, 'figdata', 'dr01_waveforms.csv'), 'TextType', 'string');
 t_win = [0.8 2.5];  % layer-2 run ends at 2.5 s; layer-2 aids released at 0.3 s (D-134)
 W = W(W.t_s >= t_win(1) & W.t_s <= t_win(2), :);

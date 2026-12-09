@@ -2,7 +2,7 @@
 % engine (M4a bracket mid) against the PSIM layer-1 bisection brackets; k_m 4 still MARGINAL at the cap 0.9.
 % Data: validation/figdata/critical_kx.csv (tools/validation_figdata.py).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 C = readtable(fullfile(root, 'figdata', 'critical_kx.csv'));
 P = C(~isnan(C.psim_lo), :);
 cap = lower(string(P.psim_at_cap)) == "true";
