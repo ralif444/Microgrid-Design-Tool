@@ -26,7 +26,7 @@ v2 is written as a design-only thesis: the output is a design specification, Bab
 | Section | Status | Content after alignment | Source |
 |---|---|---|---|
 | 2.1–2.6 | Keep | Microgrid and GFM, droop, reduced-order models, droop power flow, constraints and λ margins, stability. Check that every symbol Bab IV uses is defined here: k_m, k_n, k_X, k_R, τ, r_τ, κ, r_in, ε_X, λ_c, λ_s, ζ_min. | v2 |
-| 2.4.5 Referensi kasus uji | Change | The three Level-2 literature cases as used: [20] six-bus, [45] seven-bus Case 1, [22] 33-bus Test 3 (not "[22] excluded"). | D-130; structure.md A 3.10.2 |
+| 2.4.5 Referensi kasus uji | Change | The three Level-2 literature cases as used: Abdelaziz 2013 six-bus, Bayat 2022 seven-bus Case 1, Hameed 2019 33-bus Test 3 (manuscript numbers [20], [45], [22]; new list [49], [33], [32], see `references_audit.md`). | D-130; structure.md A 3.10.2 |
 | 2.7 Standar dan acuan | Change | Add 2.7.x PUIL 2011 (SNI 0225:2011) as the table basis of the cable and overload-device check, and why PUIL 2011 although PUIL 2020 is the mandatory edition. | K-08; D-100 K259 |
 | 2.8 Alat bantu desain | Change | Add 2.8.x on verification and reproducibility practice for engineering software (test seams, fault injection, result hashing and replay), so Bab IV 4.1–4.2 has a theory home. Needs sources: [PERLU REF], register S-07. | S-07 |
 | 2.8.y Kecukupan baterai (short) | New, optional | Battery bank energy from modules, power part, autonomy over a profile, only as far as the app uses it. Sources from the battery feature docs, checked first. Skip if 1.5 names the battery check as a supporting feature only. | `docs/BESS_FEATURE_GUIDELINES.md` (sources to verify) |
@@ -78,6 +78,6 @@ Appendix: `analysis-sequence.png` (L.6), `repo-tree.png` (L.7).
 ## Open for the author
 
 1. Period of the work, PSIM version and licence, computer model, CPU and RAM (1.5, 3.13).
-2. Sources for 2.8.x software verification and 2.9.x pre-registration (S-07); battery theory sources if 2.8.y is kept.
+2. Sources for 2.8.x and 2.9.x found and verified (`references_audit.md`); five items there still to confirm. Recommend skipping 2.8.y.
 3. Gambar 3.1 and 3.2 still to be drawn.
 4. Faculty rule on AI use (3.14, S-10).
