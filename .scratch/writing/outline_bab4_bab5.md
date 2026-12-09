@@ -128,11 +128,7 @@ Appendix, only the screens the text refers to: cable and breaker sizing (Lampira
 
 ## Decisions for the author before drafting
 
-1. **R1 selection (D-168), made today on the v2 basis.**
-   - Draft v3 removed R1 (Catatan Draf B: it answers optimisation, not RM5). D-168 applied it, citing T4 "as written" in v2.
-   - Under v3 its result (k_m 0.25 selected) has no RM to answer.
-   - Options: leave it out of Bab 4, or keep one sentence in 4.6.
-   - Not placed in this outline.
+1. ~~R1 selection~~ decided 2026-12-09 (D-169): left out of Bab 4 and Bab 5; v3 removed R1.
 2. **Gaps v3 plans but the repo lacks:**
    - design turnaround time (4.2.4);
    - battery's 6 cases and the cable's H1–H6 hand cases (4.2.5);
