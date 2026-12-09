@@ -9,7 +9,7 @@ Drafted 2026-12-09 from `structure.md` (2026-12-08) and `figures-app.md`, aligne
 | Change | Why |
 |---|---|
 | New 4.1 "Hasil implementasi" with the D2-LR walkthrough | The app screenshots 4.b–4.i (`figures-app.md`) had no home in the old skeleton; T1 needs the built app shown, not only tested |
-| 4.2 gains the full regression of 2026-12-09, the UAT result and the D-162 hash match | Done after 2026-12-08 (D-162 K530, D-165, D-166) |
+| 4.2 gains the full regression of 2026-12-09 and the D-162 hash match; 4.1–4.2 trimmed to about 6 pages, extra screenshots to the appendix | Done after 2026-12-08 (D-162 K530, D-165, D-166); the UAT is internal only, not part of the thesis (user 2026-12-09) |
 | 4.8 parametric study gets its 1D table from `validation/parametric/oned.json` | 1D sweeps ran (D-141 K463) |
 | Layer-2 run without $L_c$ (D-163) placed in 4.6 | As `structure.md` D.2 said |
 | Old "4.7 Limitations" becomes 4.9.3, inside a new 4.9 Pembahasan that answers T1–T6 one by one | Bab 4 needs a discussion that closes each objective; Bab 5 then only states the answers |
@@ -35,20 +35,19 @@ Order: evidence chain (decided 2026-12-09). Tabel 3.1 maps each RM to these sect
 
 | Section | Pages | Paragraph plan (point + evidence) |
 |---|---|---|
-| **4.1 Hasil implementasi aplikasi** | 5 | |
+| **4.1 Hasil implementasi aplikasi** | 3 | |
 | 4.1.1 Aplikasi yang dibangun | 1 | What exists: four areas, the analysis types, Fake/REAL engine behind the port, version stack (Tabel 4.1). Source: `README.md`, `docs/07_ui_ia.md`, `.scratch/alignment-skripsi-v2/report.md` lock versions. |
-| 4.1.2 Studi kasus D2-LR | 4 | Walk the design through the app: Model (Gb 4.1), Check M1 + M2 feasible, 16 pass, 3 not evaluated (Gb 4.2), Studies M4a + M3b (Gb 4.3), cable and breaker (Gb 4.4), battery SoC (Gb 4.5), report (Gb 4.6); key values in Tabel 4.2. Source: `docs/UAT_SCRIPT.md` dry-run column, `docs/figures/app/README.md`. |
-| **4.2 Verifikasi aplikasi (T1)** | 4 | |
+| 4.1.2 Studi kasus D2-LR | 2 | Walk the design through the app: (a) Model, (b) Check with M1 + M2 feasible, 16 pass, 3 not evaluated (Gb 4.1); (a) small-signal, (b) 1D sweep (Gb 4.2); battery state of charge over the profile day, the BESS part of initial sizing (Gb 4.3); key values in Tabel 4.2. Cable sizing and the report page go to the appendix. Source: D2-LR RunRecords in the evidence manifest (same hashes as the guided run, D-162 K530), `docs/figures/app/README.md`. |
+| **4.2 Verifikasi aplikasi (T1)** | 3 | |
 | 4.2.1 Pengujian otomatis | 1 | Suites and counts (Tabel 4.3) and the coverage matrix 145 / 140 / 5 (Tabel 4.4). Source: `docs/regression/2026-12-09/`, `docs/regression/coverage_matrix.md`. |
-| 4.2.2 Injeksi kesalahan I1–I8 | 1.5 | Case → expected → result (Tabel 4.5); what the user sees: invalid input I1 (Gb 4.7), violated line limit I7 (Gb 4.8), stale result blocks M2 after an edit, I8 (Gb 4.9). Source: injection catalogue, D-145. |
+| 4.2.2 Injeksi kesalahan I1–I8 | 1.5 | Case → expected → result (Tabel 4.5); one figure pair: (a) violated line limit I7, (b) stale result blocks M2 after an edit, I8 (Gb 4.4); I1 invalid input in the appendix. Source: injection catalogue, D-145. |
 | 4.2.3 Reproduksibilitas | 0.5 | 935 archived and 563 cited records REPRODUCED; guided run matches the evidence hashes (Tabel 4.6). Source: `docs/regression/2026-12-07/replay_evidence_563.json`, D-160 K524, D-162 K530. |
-| 4.2.4 Uji penerimaan pengguna (UAT) | 1 | 17 cases, verdicts and tester remarks (Tabel 4.7). **Pending:** the session. Source: `docs/UAT_SCRIPT.md` sign-off. |
-| **4.3 Verifikasi M1 dan M2** | 2.5 | M1: Level 1 hand checks with the worked D2 hand calculation (49.87736 Hz, 15.4113 kW, 9.6321 kW) and sanity tests (Tabel 4.8); Level 2 literature cases (Tabel 4.9). M2: constraint check, λ_c/λ_s and sizing on D2-LR and D2H (Tabel 4.9a), D2H limiting constraints named. Source: `validation/REPORT.md` §1–§2, D-130, D-64, `docs/UAT_SCRIPT.md` UAT-04/07. |
-| **4.4 Validasi PSIM lapis 1** | 3 | Case × design matrix (Tabel 4.10); F1 the engine predicts the instability that stops PSIM (Gb 4.10); F2/F4 the PSIM one-step delay, errors halve with the step (Gb 4.11); F3 initial state at the trip. Source: `RESULTS_LAYER1.md`, REPORT §3, §7. |
-| **4.5 Validasi PSIM lapis 2** | 3 | Tier table (Tabel 4.11); $L_c$ halves the growth rate of D2-AB, verdict unchanged (Gb 4.12); PWM ripple on V in DR-01 (Gb 4.13); TS-01 passes (Gb 4.14). Source: `RESULTS_LAYER2.md`, REPORT §4. |
-| **4.6 Uji batas kestabilan** | 3 | Predicted before every run, held out from calibration; σ against k_X per k_m (Gb 4.15); critical k_X against k_m, shift grows with k_m (Gb 4.16); layer 2 with and without $L_c$: $L_c$ stabilises by about 8 s⁻¹, the rest destabilises by about 4 s⁻¹ (Gb 4.17); verdicts (Tabel 4.12); cause A1, both verdicts on attribution reported. Source: `RESULTS_BOUNDARY.md`, REPORT §5, D-163. |
-| **4.7 Kalibrasi indikator validitas** | 1.5 | Six cases (Tabel 4.13); \|Δσ\| against r_τ and κ, no separating threshold (Gb 4.18); CAL_tau0p02 gap unexplained, time step ruled out; r_in at one value. Source: `RESULTS_CALIBRATION.md`, REPORT §6, D-161. |
-| **4.8 Studi parametrik** | 2.5 | λ × k_m: no small-signal boundary, FEASIBLE λ range shrinks with k_m (Gb 4.19); seven 1D sweeps, variable → limiting constraint → ζ_min range (Tabel 4.14); k_X × k_m engine curve (refer to Gb 4.16); 4.8.x Pemilihan rancangan terbaik: R1 screen, ranking top five and screened-out points (Tabel 4.15), with its limits (one variable at a time, engine only, no PSIM run of the selected design); why R1 over R2 and R3 (R3 needs a rating sweep, and k_S changed nothing, D-141 K463). Read with 4.6: the engine is optimistic near the boundary. Source: `validation/parametric/{km_lambda,oned,km_kx,r1}.json`, D-136, D-137, D-141 K463, D-168. |
+| **4.3 Verifikasi M1 dan M2** | 2.5 | M1: Level 1 hand checks with the worked D2 hand calculation (49.87736 Hz, 15.4113 kW, 9.6321 kW) and sanity tests (Tabel 4.7); Level 2 literature cases (Tabel 4.8). M2: constraint check, λ_c/λ_s and sizing on D2-LR and D2H (Tabel 4.9), D2H limiting constraints named. Source: `validation/REPORT.md` §1–§2, D-130, D-64, D2-LR and D2H RunRecords. |
+| **4.4 Validasi PSIM lapis 1** | 3 | Case × design matrix (Tabel 4.10); F1 the engine predicts the instability that stops PSIM (Gb 4.5); F2/F4 the PSIM one-step delay, errors halve with the step (Gb 4.6); F3 initial state at the trip. Source: `RESULTS_LAYER1.md`, REPORT §3, §7. |
+| **4.5 Validasi PSIM lapis 2** | 3 | Tier table (Tabel 4.11); $L_c$ halves the growth rate of D2-AB, verdict unchanged (Gb 4.7); PWM ripple on V in DR-01 (Gb 4.8); TS-01 passes (Gb 4.9). Source: `RESULTS_LAYER2.md`, REPORT §4. |
+| **4.6 Uji batas kestabilan** | 3 | Predicted before every run, held out from calibration; σ against k_X per k_m (Gb 4.10); critical k_X against k_m, shift grows with k_m (Gb 4.11); layer 2 with and without $L_c$: $L_c$ stabilises by about 8 s⁻¹, the rest destabilises by about 4 s⁻¹ (Gb 4.12); verdicts (Tabel 4.12); cause A1, both verdicts on attribution reported. Source: `RESULTS_BOUNDARY.md`, REPORT §5, D-163. |
+| **4.7 Kalibrasi indikator validitas** | 1.5 | Six cases (Tabel 4.13); \|Δσ\| against r_τ and κ, no separating threshold (Gb 4.13); CAL_tau0p02 gap unexplained, time step ruled out; r_in at one value. Source: `RESULTS_CALIBRATION.md`, REPORT §6, D-161. |
+| **4.8 Studi parametrik** | 2.5 | λ × k_m: no small-signal boundary, FEASIBLE λ range shrinks with k_m (Gb 4.14); seven 1D sweeps, variable → limiting constraint → ζ_min range (Tabel 4.14); k_X × k_m engine curve (refer to Gb 4.11); 4.8.x Pemilihan rancangan terbaik: R1 screen, ranking top five and screened-out points (Tabel 4.15), with its limits (one variable at a time, engine only, no PSIM run of the selected design); why R1 over R2 and R3 (R3 needs a rating sweep, and k_S changed nothing, D-141 K463). Read with 4.6: the engine is optimistic near the boundary. Source: `validation/parametric/{km_lambda,oned,km_kx,r1}.json`, D-136, D-137, D-141 K463, D-168. |
 | **4.9 Pembahasan** | 3 | |
 | 4.9.1 Jawaban tujuan penelitian | 1.5 | One row per T1–T6: what was asked, the answer, the evidence section (Tabel 4.16). |
 | 4.9.2 Perubahan terhadap rancangan | 0.5 | Catalogue designs, tolerance policies v2/v3, tiered layer 2, comparison start, numerical aids, boundary test (Tabel 4.17). Source: REPORT §8. |
@@ -69,42 +68,36 @@ All files exist. App screenshots: D2-LR, REAL engine, English UI.
 
 | No. | Content | File | Section |
 |---|---|---|---|
-| Gb 4.1 | Workspace with INV1 in the inspector | `docs/figures/app/4b_workspace_inv1_inspector.png` | 4.1.2 |
-| Gb 4.2 | Check area: results on the diagram, margins drawer | `docs/figures/app/4c_check_diagram.png` | 4.1.2 |
-| Gb 4.3 | (a) small-signal result, (b) 1D sweep | `docs/figures/app/4d_small_signal.png`, `4d_sweep.png` | 4.1.2 |
-| Gb 4.4 | Cable and breaker sizing | `docs/figures/app/4g_cable_sizing.png` | 4.1.2 |
-| Gb 4.5 | Battery state of charge over the day | `docs/figures/app/4h_battery.png` | 4.1.2 |
-| Gb 4.6 | Report after "Run the whole example" | `docs/figures/app/4i_report.png` | 4.1.2 |
-| Gb 4.7 | I1 invalid input: (a) field error, (b) M1 refused | `4f_invalid_input_inspector.png`, `4f_invalid_input_run.png` | 4.2.2 |
-| Gb 4.8 | I7 line limit violated, "Not feasible" | `4c_check_infeasible_I7.png` | 4.2.2 |
-| Gb 4.9 | I8 edit after M1: (a) M1 stale, (b) M2 blocked | `4e_stale_model.png`, `4e_stale_check.png` | 4.2.2 |
-| Gb 4.10 | Unstable growth, PSIM layer 1 against engine | `validation/figures/growth-layer1.emf` | 4.4 |
-| Gb 4.11 | F2: steady error against PSIM time step | `validation/figures/delay-offset.emf` | 4.4 |
-| Gb 4.12 | Unstable growth, layer 2 with and without $L_c$ | `validation/figures/growth-layer2.emf` | 4.5 |
-| Gb 4.13 | DR-01 waveforms: engine, layer 1, layer 2 | `validation/figures/dr01-waveforms.emf` | 4.5 |
-| Gb 4.14 | TS-01 layer 2, raw and one-cycle mean | `validation/figures/ts01-layer2.emf` | 4.5 |
-| Gb 4.15 | σ against k_X per k_m: engine, A1A4, PSIM | `validation/figures/bt-sigma-kx.emf` | 4.6 |
-| Gb 4.16 | Critical k_X against k_m, engine and PSIM | `validation/figures/bt-critical-km.emf` | 4.6, 4.8 |
-| Gb 4.17 | Layer-2 boundary with and without $L_c$ | `validation/figures/bt-layer2.emf` | 4.6 |
-| Gb 4.18 | \|Δσ\| against r_τ and κ, PASS/FAIL marked | `validation/figures/wp1-indicators.emf` | 4.7 |
-| Gb 4.19 | ζ_min against λ per k_m | `validation/figures/km-lambda.emf` | 4.8 |
+| Gb 4.1 | D2-LR: (a) Model with INV1 in the inspector, (b) Check with results on the diagram | `docs/figures/app/4b_workspace_inv1_inspector.png`, `4c_check_diagram.png` | 4.1.2 |
+| Gb 4.2 | (a) small-signal result, (b) 1D sweep | `docs/figures/app/4d_small_signal.png`, `4d_sweep.png` | 4.1.2 |
+| Gb 4.3 | Battery state of charge over the profile day | `docs/figures/app/4h_battery.png` | 4.1.2 |
+| Gb 4.4 | (a) I7 line limit violated, (b) I8 edit after M1 blocks M2 | `4c_check_infeasible_I7.png`, `4e_stale_check.png` | 4.2.2 |
+| Gb 4.5 | Unstable growth, PSIM layer 1 against engine | `validation/figures/growth-layer1.emf` | 4.4 |
+| Gb 4.6 | F2: steady error against PSIM time step | `validation/figures/delay-offset.emf` | 4.4 |
+| Gb 4.7 | Unstable growth, layer 2 with and without $L_c$ | `validation/figures/growth-layer2.emf` | 4.5 |
+| Gb 4.8 | DR-01 waveforms: engine, layer 1, layer 2 | `validation/figures/dr01-waveforms.emf` | 4.5 |
+| Gb 4.9 | TS-01 layer 2, raw and one-cycle mean | `validation/figures/ts01-layer2.emf` | 4.5 |
+| Gb 4.10 | σ against k_X per k_m: engine, A1A4, PSIM | `validation/figures/bt-sigma-kx.emf` | 4.6 |
+| Gb 4.11 | Critical k_X against k_m, engine and PSIM | `validation/figures/bt-critical-km.emf` | 4.6, 4.8 |
+| Gb 4.12 | Layer-2 boundary with and without $L_c$ | `validation/figures/bt-layer2.emf` | 4.6 |
+| Gb 4.13 | \|Δσ\| against r_τ and κ, PASS/FAIL marked | `validation/figures/wp1-indicators.emf` | 4.7 |
+| Gb 4.14 | ζ_min against λ per k_m | `validation/figures/km-lambda.emf` | 4.8 |
 
-Left for the appendix (`figures-app.md` L.1–L.7): every screen, dark theme, run history with "Reproduced", restore offer, sequence diagram, repository tree. `4c_constraint_check*.png` and `4e_stale_studies.png` are spares.
+Appendix, only screens the text refers to: L.1 cable and breaker sizing (`4g_cable_sizing.png`, with the 1.5 scope note and the PUIL 2011 edition), L.2 report page (`4i_report.png`), L.3 I1 invalid input (`4f_invalid_input_inspector.png`, `4f_invalid_input_run.png`), L.4 run history with "Reproduced" (`L3_run_history_rerun.png`, for 4.2.3), L.5 sequence diagram (`analysis-sequence.png`), L.6 repository tree (`repo-tree.png`). Left out as not needed by the text: the other `L_*` screens, dark theme, restore offer, `4c_constraint_check*.png`, `4e_stale_model.png`, `4e_stale_studies.png`.
 
 ## Table list (Bab 4)
 
 | No. | Content | Source |
 |---|---|---|
 | Tabel 4.1 | Features and analysis types built, with their priority | Doc 2, `docs/07_ui_ia.md` |
-| Tabel 4.2 | D2-LR key values in the app | `docs/UAT_SCRIPT.md` dry run |
+| Tabel 4.2 | D2-LR key values in the app | D2-LR RunRecords (evidence manifest) |
 | Tabel 4.3 | Test suites and counts, 2026-12-09 | `docs/regression/2026-12-09/` |
 | Tabel 4.4 | Requirement coverage 145 / 140 / 5 | `docs/regression/coverage_matrix.md` |
 | Tabel 4.5 | Injections I1–I8 | injection catalogue, D-145 |
 | Tabel 4.6 | Reproducibility counts | D-160 K524, D-162 K530 |
-| Tabel 4.7 | UAT results | sign-off sheet (pending) |
-| Tabel 4.8 | Level 1 hand checks | REPORT §1 |
-| Tabel 4.9 | Level 2 literature cases | REPORT §2 |
-| Tabel 4.9a | M2 on D2-LR and D2H: verdict, limiting constraints, λ_c, λ_s | UAT dry run; evidence records |
+| Tabel 4.7 | Level 1 hand checks | REPORT §1 |
+| Tabel 4.8 | Level 2 literature cases | REPORT §2 |
+| Tabel 4.9 | M2 on D2-LR and D2H: verdict, limiting constraints, λ_c, λ_s, sizing advice | D2-LR and D2H RunRecords |
 | Tabel 4.10 | Layer-1 case × design matrix | REPORT §3 |
 | Tabel 4.11 | Layer-2 tiers | REPORT §4 |
 | Tabel 4.12 | Boundary-test verdicts | REPORT §5 |
@@ -118,8 +111,8 @@ Left for the appendix (`figures-app.md` L.1–L.7): every screen, dark theme, ru
 
 | Finding | Tables | Figures | Status |
 |---|---|---|---|
-| H1 | 4.1, 4.2 | 4.1–4.6 | have |
-| H2 | 4.3–4.7 | 4.7–4.9 | have, UAT pending |
+| H1 | 4.1, 4.2 | 4.1–4.3 | have |
+| H2 | 4.3–4.6 | 4.4 | have |
 | H3 | 4.8, 4.9 | — | have |
 | H4 | 4.10, 4.11 | 4.10–4.14 | have |
 | H5 | 4.12 | 4.15–4.17 | have |
@@ -132,7 +125,6 @@ No orphan figure: every figure supports one finding.
 ## Gaps for the author
 
 1. **R1 applied (D-168).** Open: draft v2 step L9 plans a PSIM run of the selected design; none exists for k_m 0.25. Run SS + SM on it, or state it as a limit in 4.9.3.
-2. **UAT** (Tabel 4.7) waits on the session.
 3. **Objective numbering.** `docs/11_traceability.md` names T1–T6; D-141 K461 calls the parametric study "RM5". Take the numbering from draft v3 and map H1–H7 to it.
 4. **Recount at the evidence tag** (coverage, test counts, record counts), as `structure.md` D.4.
 5. Bab 3 edits of `structure.md` A still stand; not repeated here.
