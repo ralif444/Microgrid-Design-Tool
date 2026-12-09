@@ -48,6 +48,11 @@ Only for work finished after v3 (05–06-12) and cited by the Bab 4 outline. Eac
 | Nosek et al. 2018 | 4.4.3: the boundary-test prediction was frozen before any run. | B. A. Nosek, C. R. Ebersole, A. C. DeHaven, dan D. T. Mellor, "The preregistration revolution," *Proc. Natl. Acad. Sci. USA*, vol. 115, no. 11, hlm. 2600–2606, 2018, doi: 10.1073/pnas.1708274114. |
 | PSIM user's guide | 3.12, only if the faculty wants software cited | Powersim Inc., *PSIM User's Guide*, Versi 9.0, Rilis 3, Mei 2010. |
 
+**Approved 2026-12-09:** [N25] M. E. Baran dan F. F. Wu, "Network reconfiguration in distribution systems for loss reduction and load balancing," *IEEE Trans. Power Del.*, vol. 4, no. 2, hlm. 1401–1407, Apr. 1989, doi: 10.1109/61.25627.
+- **Why:** it is the source of the 33-bus line and load data for level-2 case [22] (3.10.2).
+- **Check:** Crossref match, no correction notice.
+- **Effect:** the list is 68 entries, or 69 with Permen ESDM.
+
 **Recommendation:**
 - **Permen ESDM 7/2021:** add it (list becomes 68). Without it, the PUIL 2011 limitation has no source.
 - **Nosek:** skip it. The frozen prediction can be stated as method.

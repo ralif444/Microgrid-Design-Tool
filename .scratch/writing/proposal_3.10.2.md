@@ -1,6 +1,6 @@
 # Proposal: revision of 3.10.2 Verifikasi Perhitungan (draft v3, part 4)
 
-Status: needs-info (the author approves, edits or rejects the revision; not yet applied to the draft)
+Status: done (applied to draft v3 on 2026-12-09 as proposed: decision A (a), decision B (a), follow-on edits C made; the A4 sentence corrected to [22] and [45], following Tabel 1.1)
 
 **Sources:**
 - register: D-49 K31, D-64, D-129, D-130 (K410–K414), D-111, D-170 (K555);
@@ -23,7 +23,7 @@ Tiga putusan pada tingkat 2 diambil penulis dan diungkapkan di sini karena memen
 2. Pada [22], dua nilai tidak tercetak dan disimpulkan dari tabel hasilnya, yaitu daya dasar 500 kVA dan daya nominal pembangkit nol pada Uji 3.
 3. Kriteria lulus ditetapkan setelah hasil pertama [45] terlihat, bukan sebelum pengujian. Kriterianya berbasis orde besaran: selisih paling besar sepuluh kali kesesuaian antara aliran daya dan simulasi yang dilaporkan paper itu sendiri, atau sepuluh kali digit terakhir yang tercetak bila paper tidak melaporkannya.
 
-Karena [20] dan [22] memperbarui reaktansi terhadap frekuensi sedangkan mesin tidak (A4), tingkat 2 dibaca sebagai pemeriksaan formulasi M1, bukan validasi model.
+Karena [22] dan [45] memperbarui reaktansi terhadap frekuensi sedangkan mesin tidak (A4), tingkat 2 dibaca sebagai pemeriksaan formulasi M1, bukan validasi model.
 
 Pemeriksaan baterai dan penghantar diverifikasi dengan hitung manual karena aturannya berupa aljabar deterministik. Masing-masing diuji dengan enam kasus yang dirinci pada Lampiran F. Kasus baterai dijalankan pada rancangan D2 dengan data modul fiktif. Nilai harapan kasus penghantar dihitung dari tabel PUIL 2011 yang ditranskripsi pengguna dan dicatat sebelum layanan dijalankan. Saran reaktor tidak diverifikasi tersendiri karena seluruh keputusannya diambil dari M1 dan M4a. Hasil pemeriksaan pendukung dilaporkan bersama verifikasi aplikasi pada Subbab 4.2 sebagai bukti kebenaran implementasi, bukan sebagai jawaban rumusan masalah keempat.
 
