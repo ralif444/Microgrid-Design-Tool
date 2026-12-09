@@ -2,7 +2,7 @@
 
 Status: ready-for-human
 
-Source: council verdict `Claude outputs/PUTUSAN_COUNCIL_validasi_tambahan_2026-12-07.md`, handoff in the same folder, Doc 9 D-135.
+Source: council verdict `docs/archive/PUTUSAN_COUNCIL_validasi_tambahan_2026-12-07.md`, handoff in the same folder, Doc 9 D-135.
 
 ## Fixed decisions (D-135)
 - PSIM step 2.5 µs; final bisection bracket repeated once at 1.25 µs.

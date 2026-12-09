@@ -87,11 +87,31 @@ def inner(repeats: int) -> int:
                 }
             )
             print(f"{case:6} {t:3} {status:28} max {max(times):.4f} s  min {min(times):.4f} s")
+    # Design turnaround (skripsi v3 3.10.1): the two D2-LR parametric studies, each timed once.
+    import km_lambda_sweep
+    import parametric_1d
+
+    studies = []
+    for name, fn, n in [
+        ("1D sweeps", parametric_1d.study, 132),
+        ("lambda x k_m", km_lambda_sweep.study, 729),
+    ]:
+        t0 = time.perf_counter()
+        pts, recs = fn(c, snapshot("d2-lr"))
+        studies.append({"case": "d2-lr", "study": name, "points": len(pts), "records": len(recs),
+                        "wall_s": time.perf_counter() - t0})  # fmt: skip
+        assert len(pts) == n, (name, len(pts))
+        print(
+            f"d2-lr  {name}: {len(pts)} points, {len(recs)} records, {studies[-1]['wall_s']:.1f} s"
+        )
     today = datetime.date.today().isoformat()
     out = ROOT / "docs" / "regression" / today / "timing.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        json.dumps({"date": today, "engine": engine, "repeats": repeats, "rows": rows}, indent=2),
+        json.dumps(
+            {"date": today, "engine": engine, "repeats": repeats, "rows": rows, "studies": studies},
+            indent=2,
+        ),  # fmt: skip
         encoding="utf-8",
     )
     print(f"written {out.relative_to(ROOT)}")

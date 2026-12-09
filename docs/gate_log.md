@@ -346,3 +346,17 @@ Note: work after 2026-11-13 is recorded in the register (Doc 9 D-113 to D-121), 
 | WP-1 indicator calibration | 2026-12-07 | RUN: 2 PASS, 4 FAIL; neither r_τ nor κ alone separates them, no threshold follows | `validation/RESULTS_CALIBRATION.md`, D-159 |
 
 Open for stage 1.6: the BTL2NLC run (the CAL_tau0p02 gap is reported as unexplained, D-161), and the offline validation report (WP 1.6.6 = Bab 4; map in `.scratch/writing/structure.md`).
+
+## Stage 1.6 report and stage 1.7 rerun (2026-12-08)
+
+| WP | Date | Result | Evidence |
+|---|---|---|---|
+| 1.6.6 Offline validation report | 2026-12-08 | DONE: per-case report over levels 1–4, boundary test and WP-1, no aggregate score; numbers copied from the results files, which win. Stage 1.6 has no open work package left; Bab 4 writing follows it (`.scratch/writing/structure.md`) | `validation/REPORT.md`; D-165 |
+| 1.7.3 Full regression, rerun after the 1.5 extensions | 2026-12-08 | PASS: check passed (after formatting two figure scripts and `zip(strict=True)` in `tools/validation_figdata.py`, figure data byte-identical); engine 61; Python 652 + 1 skipped; client 167; offline validation 32; build passed; E2E 87 Chromium + 87 Chrome. Coverage matrix unchanged: 145 requirements, 140 tested, 5 recorded exceptions | `docs/regression/2026-12-08/`; D-165 |
+| 1.7.4 Demo script refresh | 2026-12-08 | DONE: clone from `main`, button "Open example D2", "What not to claim" points to the validation report and the limitations list | `docs/demo_script.md`; D-165 |
+| 1.7.5 Evidence package | 2026-12-08 | INDEX DONE; evidence tag and hand backup of the untracked PSIM folders open | `docs/EVIDENCE_PACKAGE.md`; D-165 |
+| 1.7.6 Final limitations list | 2026-12-08 | DRAFT DONE; the stale OPEN rows of Doc 9 (49) need the author's review | `docs/LIMITATIONS.md`; D-165 |
+| UAT script and developer dry run | 2026-12-08 | READY: 17 cases (10 Must, 6 Should, 1 Could) over K1–K10 and the extensions; dry run on REAL 0.5.0: UAT-03 – 09, 15 PASS by hand, the rest covered by named E2E tests; no defect found. The UAT itself (tester + advisor) is open | `docs/UAT_SCRIPT.md`; D-165 |
+
+**Exit 1.7: not yet.** Open: the UAT session with the advisor (it also closes the entry-1.4 advisor review K73), the evidence tag, the Doc 9 OPEN-row review.
+| Dry-run oddities (D-166) | 2026-12-09 | PASS: whole-example run includes BA when banks exist; example leave-page guard tested; check passed; engine 61; Python 652 + 1 skipped; client 168; build passed; E2E 88 Chromium + 88 Chrome | `docs/regression/2026-12-09/`; D-166 |

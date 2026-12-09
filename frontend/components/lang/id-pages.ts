@@ -235,7 +235,7 @@ export const ID_PAGES: Record<string, string> = {
   "eigenvalue": "nilai eigen",
   "no dominant mode": "tidak ada mode dominan",
   "Outside definition": "Di luar definisi",
-  "the operating point violates constraints [19]": "titik operasi melanggar constraint [19]",
+  "the operating point violates constraints (Farrokhabadi et al., 2020)": "titik operasi melanggar constraint (Farrokhabadi dkk., 2020)",
   "Transient class": "Kelas transien",
   "not classified": "tidak diklasifikasi",
   "Settled": "Settle",

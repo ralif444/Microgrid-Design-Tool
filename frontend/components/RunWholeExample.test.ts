@@ -27,6 +27,15 @@ describe("run the whole example: step requests", () => {
     expect(stepRequest("M3c", "scenarios", s, settings)!.scenarios!.map((x) => x.label)).toEqual(["D2 base", "D2S load × 2.4", "D2H load × 4.0"]);
   });
 
+  it("adds the battery check only when the Project has battery banks", () => {
+    expect(stepRequest("BA", "battery", s, settings)).toBeNull(); // D2 has no bank
+    const bess = { ...fromProjectFile(file("guided-d2-lr-bess.mgproj.json") as ProjectFile), runRecords: [] as RunRecord[] };
+    const bessSettings = parseExampleSettings(file("guided-d2-lr-bess.example.json"))!;
+    expect(stepRequest("BA", "battery", bess, bessSettings)?.parameters).toEqual({ banks: bess.batteryBanks, start_hour: 0 });
+    const rec = { analysis_type: "BA", result: { status: "FEASIBLE" }, parameters: { start_hour: 18 } } as unknown as RunRecord;
+    expect(stepRequest("BA", "battery", { ...bess, runRecords: [rec] }, bessSettings)?.parameters).toMatchObject({ start_hour: 18 });
+  });
+
   it("prefers the last run of a step over the example, as its screen does", () => {
     const rec = { analysis_type: "M3a", result: { status: "FEASIBLE" }, parameters: { step_relative: 0.01 } } as unknown as RunRecord;
     expect(stepRequest("M3a", "sensitivity", { ...s, runRecords: [rec] }, settings)?.parameters).toEqual({ step_relative: 0.01 });

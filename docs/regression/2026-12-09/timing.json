@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-09",
+  "engine": {
+    "engine_kind": "REAL",
+    "engine_version": "0.5.0",
+    "engine_git_commit": "2ab86e1c656121593b72ce2a0e43c1e817eedd3d"
+  },
+  "repeats": 10,
+  "rows": [
+    {
+      "case": "d1",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.010475099996256176,
+      "min_s": 0.008358899998711422
+    },
+    {
+      "case": "d1",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.010813400003826246,
+      "min_s": 0.009826900000916794
+    },
+    {
+      "case": "d1",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.32355299999471754,
+      "min_s": 0.27936829999816837
+    },
+    {
+      "case": "d1",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.02267530000244733,
+      "min_s": 0.011899000004632398
+    },
+    {
+      "case": "d1",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.05623800000466872,
+      "min_s": 0.047735000000102445
+    },
+    {
+      "case": "d2",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.011655000002065208,
+      "min_s": 0.0088404000052833
+    },
+    {
+      "case": "d2",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01263430000108201,
+      "min_s": 0.01014220000070054
+    },
+    {
+      "case": "d2",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.5456554999982473,
+      "min_s": 0.423746200001915
+    },
+    {
+      "case": "d2",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.02338410000083968,
+      "min_s": 0.014638800006650854
+    },
+    {
+      "case": "d2",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.07577930000115884,
+      "min_s": 0.06444069999997737
+    },
+    {
+      "case": "d2-lr",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01249630000529578,
+      "min_s": 0.009161299996776506
+    },
+    {
+      "case": "d2-lr",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01482409999880474,
+      "min_s": 0.01172210000368068
+    },
+    {
+      "case": "d2-lr",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.2790106999964337,
+      "min_s": 0.22206979999464238
+    },
+    {
+      "case": "d2-lr",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.021940400001767557,
+      "min_s": 0.015664500002458226
+    },
+    {
+      "case": "d2-lr",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.09683819999918342,
+      "min_s": 0.0753917999973055
+    },
+    {
+      "case": "d2-lf",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.009737500004121102,
+      "min_s": 0.008577200002036989
+    },
+    {
+      "case": "d2-lf",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.011688900005538017,
+      "min_s": 0.010239600000204518
+    },
+    {
+      "case": "d2-lf",
+      "type": "M2",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.19056319999799598,
+      "min_s": 0.15617020000354387
+    },
+    {
+      "case": "d2-lf",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.017189899997902103,
+      "min_s": 0.013301799997861963
+    },
+    {
+      "case": "d2-lf",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.07594210000388557,
+      "min_s": 0.06108920000406215
+    },
+    {
+      "case": "d2s",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01149269999586977,
+      "min_s": 0.009039099997607991
+    },
+    {
+      "case": "d2s",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012197399999422487,
+      "min_s": 0.011033200004021637
+    },
+    {
+      "case": "d2s",
+      "type": "M2",
+      "status": "INFEASIBLE/CONSTRAINT_VIOLATED",
+      "max_s": 0.14656149999791523,
+      "min_s": 0.1109669999932521
+    },
+    {
+      "case": "d2s",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.020565700004226528,
+      "min_s": 0.015229199998429976
+    },
+    {
+      "case": "d2s",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.09252359999663895,
+      "min_s": 0.07419409999420168
+    },
+    {
+      "case": "d2h",
+      "type": "PS",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.012131099996622652,
+      "min_s": 0.00959790000342764
+    },
+    {
+      "case": "d2h",
+      "type": "M1",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.0143233999988297,
+      "min_s": 0.0120392000026186
+    },
+    {
+      "case": "d2h",
+      "type": "M2",
+      "status": "INFEASIBLE/CONSTRAINT_VIOLATED",
+      "max_s": 0.1105050999976811,
+      "min_s": 0.09158889999525854
+    },
+    {
+      "case": "d2h",
+      "type": "M4a",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.01836429999821121,
+      "min_s": 0.016474900003231596
+    },
+    {
+      "case": "d2h",
+      "type": "M3b",
+      "status": "FEASIBLE/OK",
+      "max_s": 0.10117400000308407,
+      "min_s": 0.07478439999977127
+    }
+  ],
+  "studies": [
+    {
+      "case": "d2-lr",
+      "study": "1D sweeps",
+      "points": 132,
+      "records": 396,
+      "wall_s": 29.077777099999366
+    },
+    {
+      "case": "d2-lr",
+      "study": "lambda x k_m",
+      "points": 729,
+      "records": 18,
+      "wall_s": 3.3775345999965793
+    }
+  ]
+}

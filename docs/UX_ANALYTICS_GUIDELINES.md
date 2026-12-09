@@ -146,7 +146,7 @@ Continue on branch `tahap-1.5` (as the Carbon steps did) unless the user says ot
 
 - Prototype frontend (reference only, not to be copied): `docs/ref/zip-frontend-v5/` (gitignored). Most relevant: `components/charts/svgScale.ts`, `ChartAxes.tsx`, `TimeSeriesChart.tsx`, `SweepChart.tsx`, `EigenvaluePlot.tsx`, `EnvelopeHeatmap.tsx`, `components/results/Inspector.tsx`, `DesignKpis.tsx`, `components/common/InfoTooltip.tsx`, `lib/glossary.ts`, `docs/README.md` ("UI/UX overhaul pass" section).
 - Look and feel: `VISUAL_DESIGN_GUIDELINES.md` (if not in the repo, ask the user to paste it), ADR-012, `docs/design/carbon_*_review.md`.
-- Lessons already learned: `docs/HANDOFF_UI_DESIGN_SYSTEM.md` §3.5.
+- Lessons already learned: `docs/archive/HANDOFF_UI_DESIGN_SYSTEM.md` §3.5.
 
 ## 12. Open points
 
