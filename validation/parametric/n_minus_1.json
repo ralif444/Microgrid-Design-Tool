@@ -1,0 +1,227 @@
+{
+ "case": "d2-lr",
+ "engine": {
+  "engine_kind": "REAL",
+  "engine_version": "0.5.0",
+  "engine_git_commit": "2ab86e1c656121593b72ce2a0e43c1e817eedd3d"
+ },
+ "source": "Doc 12 P12, FR-80",
+ "records": [
+  {
+   "record_id": "a7396d2b3c8f4bd6b3a8ba3d573082ac",
+   "analysis_type": "M1",
+   "result_hash": "d206bdbba9c6b7dd6642940a725f15ed0be58624abf4b5ff086a81b14b13e9b0"
+  },
+  {
+   "record_id": "a90ab72be3a84b48aed25e3b16ef5001",
+   "analysis_type": "M3c",
+   "result_hash": "2abdd9299fcbc8bbb69ce00832178d6d98e83c3a66161ddc670b9a08b458059f"
+  }
+ ],
+ "status": "FEASIBLE",
+ "payload": {
+  "scenario_results": [
+   {
+    "scenario_id": "BASE",
+    "status": "FEASIBLE",
+    "status_code": "OK",
+    "key_metrics": {
+     "system_frequency_hz": 49.89085126786318,
+     "min_voltage_pu": 0.9842082173689403,
+     "max_loading_ratio": 0.23733055061467034,
+     "total_losses_kw": 0.11718303421676683,
+     "epsilon_x_ratio": 0.002182974642736457,
+     "max_q_sharing_error_pu": 0.004107982232717495,
+     "lambda_c": null,
+     "zeta_min": null,
+     "re_lambda_dom_per_s": null,
+     "r_tau": null,
+     "kappa": null
+    },
+    "limiting_constraints": [
+     {
+      "kind": "FREQUENCY_MIN",
+      "element_id": "SYSTEM",
+      "value": 49.890851267863184,
+      "limit": 49.75000000000001,
+      "unit": "Hz",
+      "margin": 0.1408512678631763,
+      "normalised_margin": 0.28170253572635356
+     }
+    ]
+   },
+   {
+    "scenario_id": "N-1 INV1",
+    "status": "INFEASIBLE",
+    "status_code": "CONSTRAINT_VIOLATED",
+    "key_metrics": {
+     "system_frequency_hz": 49.725577464191694,
+     "min_voltage_pu": 0.9606702906849267,
+     "max_loading_ratio": 0.5952049419087622,
+     "total_losses_kw": 0.2722535858178926,
+     "epsilon_x_ratio": 0.005488450716166214,
+     "max_q_sharing_error_pu": 0.0,
+     "lambda_c": null,
+     "zeta_min": null,
+     "re_lambda_dom_per_s": null,
+     "r_tau": null,
+     "kappa": null
+    },
+    "limiting_constraints": [
+     {
+      "kind": "FREQUENCY_MIN",
+      "element_id": "SYSTEM",
+      "value": 49.725577464191694,
+      "limit": 49.75000000000001,
+      "unit": "Hz",
+      "margin": -0.024422535808311552,
+      "normalised_margin": -0.04884507161662327
+     }
+    ]
+   },
+   {
+    "scenario_id": "N-1 INV2",
+    "status": "FEASIBLE",
+    "status_code": "OK",
+    "key_metrics": {
+     "system_frequency_hz": 49.81742961893843,
+     "min_voltage_pu": 0.97261642917135,
+     "max_loading_ratio": 0.3951127757824236,
+     "total_losses_kw": 0.2155571596190821,
+     "epsilon_x_ratio": 0.0036514076212315564,
+     "max_q_sharing_error_pu": 0.0,
+     "lambda_c": null,
+     "zeta_min": null,
+     "re_lambda_dom_per_s": null,
+     "r_tau": null,
+     "kappa": null
+    },
+    "limiting_constraints": [
+     {
+      "kind": "FREQUENCY_MIN",
+      "element_id": "SYSTEM",
+      "value": 49.81742961893843,
+      "limit": 49.75000000000001,
+      "unit": "Hz",
+      "margin": 0.06742961893842132,
+      "normalised_margin": 0.13485923787684312
+     }
+    ]
+   }
+  ],
+  "deltas": [
+   {
+    "metric": "SYSTEM_FREQUENCY",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": -0.16527380367148786,
+    "unit": "Hz",
+    "relative_delta_ratio": -0.003312707630185251
+   },
+   {
+    "metric": "MIN_BUS_VOLTAGE",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": -0.023537926684013572,
+    "unit": "pu",
+    "relative_delta_ratio": -0.0239155965868045
+   },
+   {
+    "metric": "MAX_BUS_VOLTAGE",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": -0.014402285061678429,
+    "unit": "pu",
+    "relative_delta_ratio": -0.014527625017475154
+   },
+   {
+    "metric": "MAX_INVERTER_LOADING",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": 0.3578743912940918,
+    "unit": "ratio",
+    "relative_delta_ratio": 1.5079153963416043
+   },
+   {
+    "metric": "MAX_LINE_CURRENT",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": 16.669584457402486,
+    "unit": "A",
+    "relative_delta_ratio": 0.7153978826318976
+   },
+   {
+    "metric": "TOTAL_LOSSES",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": 0.15507055160112576,
+    "unit": "kW",
+    "relative_delta_ratio": 1.323319136064305
+   },
+   {
+    "metric": "MAX_Q_SHARING_ERROR",
+    "scenario_id": "N-1 INV1",
+    "reference_scenario_id": "BASE",
+    "delta": -0.004107982232717495,
+    "unit": "pu",
+    "relative_delta_ratio": -1.0
+   },
+   {
+    "metric": "SYSTEM_FREQUENCY",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": -0.07342164892475499,
+    "unit": "Hz",
+    "relative_delta_ratio": -0.0014716455433994367
+   },
+   {
+    "metric": "MIN_BUS_VOLTAGE",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": -0.011591788197590183,
+    "unit": "pu",
+    "relative_delta_ratio": -0.011777780344669572
+   },
+   {
+    "metric": "MAX_BUS_VOLTAGE",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": -0.006467443790632857,
+    "unit": "pu",
+    "relative_delta_ratio": -0.0065237285479032596
+   },
+   {
+    "metric": "MAX_INVERTER_LOADING",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": 0.15778222516775325,
+    "unit": "ratio",
+    "relative_delta_ratio": 0.6648205414730964
+   },
+   {
+    "metric": "MAX_LINE_CURRENT",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": 16.178645042048345,
+    "unit": "A",
+    "relative_delta_ratio": 0.6943285500914017
+   },
+   {
+    "metric": "TOTAL_LOSSES",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": 0.09837412540231526,
+    "unit": "kW",
+    "relative_delta_ratio": 0.8394911947777476
+   },
+   {
+    "metric": "MAX_Q_SHARING_ERROR",
+    "scenario_id": "N-1 INV2",
+    "reference_scenario_id": "BASE",
+    "delta": -0.004107982232717495,
+    "unit": "pu",
+    "relative_delta_ratio": -1.0
+   }
+  ]
+ }
+}

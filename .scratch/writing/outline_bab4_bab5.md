@@ -58,8 +58,8 @@ The supporting checks (battery, cable and breaker, reactor) are outside the RM c
 | 4.2.1 Pengujian otomatis dan uji penerimaan | 1 | Suites and counts (Tabel 4.2); coverage matrix 145 / 140 / 5 (Tabel 4.3). Source: `docs/regression/2026-12-09/`, `docs/regression/coverage_matrix.md`. |
 | 4.2.2 Daya beda diagnostik: katalog injeksi | 1 | I1–I8: case → expected status → result (Tabel 4.4); Gb 4.2 shows (a) I7, a violated line limit, and (b) I8, a stale M1 blocking M2. Source: `tests/fixtures/injection/catalogue.json`, D-145. |
 | 4.2.3 Ketertelusuran dan *replay* | 0.5 | Provenance; stale-result block; replay after a version change, with 935 and 563 REPRODUCED (Tabel 4.5); cross-machine replay not run, reported as a limitation (D-145 K481). |
-| 4.2.4 Waktu putaran desain | 0.5 | **[PERLU DATA]** v3 3.10.1 plans a measured turnaround, compared with the time of one PSIM layer-1 run. No turnaround measurement exists in the repo; the PSIM run times are in the D-131 exports. |
-| 4.2.5 Verifikasi pemeriksaan pendukung | 1 | Battery check, cable and breaker (H1–H6), reactor advice. **[PERLU DATA]** The battery's 6 cases and the cable's H1–H6 hand cases are not in the repo (D-101 K277 still open). Otherwise only the unit tests on the FAKE tables can be reported. |
+| 4.2.4 Waktu putaran desain | 0.5 | Engine on D2-LR: PS 0.009–0.013 s, M1 0.012–0.015 s, M2 0.22–0.28 s, M4a 0.016–0.022 s per request (10 repeats); 1D study 132 points 29.1 s, λ × k_m 729 points 3.4 s (Tabel 4.5a). Source: `docs/regression/2026-12-09/timing.json` (REAL 0.5.0). **[PERLU DATA]** PSIM layer-1 run time of D2-LR M1 and SM-01 for the order-of-magnitude comparison (PSIM not on this laptop). |
+| 4.2.5 Verifikasi pemeriksaan pendukung | 1 | Battery V1–V6 pass on the D2 catalogue design (D-111, `tests/api/test_battery_cases.py`). Cable H1–H6 pass at first run against hand values committed before the run (f61d34f): sizes 6, 16, 16, 25 mm², MCCB 100 A in H4, TABLE_GAP in H5, LINE_R_MISMATCH δ_R 0.1397 in H6 (`tests/fixtures/cable_hand_cases.json`, `tests/project_file/test_cable_hand_cases.py`, user's PUIL 2011 tables). Reactor advice: no hand case (v3 F.6). |
 | **4.3 Hasil Verifikasi Perhitungan** | 2 | Level 1: hand calculation of D2 (49.87736 Hz, 15.4113 kW, 9.6321 kW) and the sanity tests (Tabel 4.6). Level 2: three literature cases with the three disclosures of H3 (Tabel 4.7). Source: `validation/REPORT.md` §1–§2, D-129, D-130. |
 | **4.4 Hasil Validasi Antarmodel terhadap PSIM** | 8 | |
 | 4.4.1 Lapis 1 (model rata-rata) | 2.5 | Case × design matrix (Tabel 4.8). Gb 4.3: F1, where the engine predicts the instability that stops PSIM. Gb 4.4: F2/F4 step delay, errors halving with the step. F3: initial state at the trip. Source: `RESULTS_LAYER1.md`, REPORT §3. |
@@ -70,7 +70,7 @@ The supporting checks (battery, cable and breaker, reactor) are outside the RM c
 | 4.5.1 Demonstrasi alur pada D2-LR | 2 | Rating → M1 → M2 → M4 → report → replay in the app. Gb 4.12: Check results on the diagram. Gb 4.13: small-signal result. M2 on D2-LR (λ_c 2.275, λ_s 14.244) and D2H (four violated constraints, each with its limiting element) in Tabel 4.12. Source: D2-LR and D2H RunRecords (evidence manifest), `docs/figures/app/`. |
 | 4.5.2 Sapuan λ × k_m | 1 | No small-signal boundary; the FEASIBLE λ range shrinks as k_m grows (Gb 4.14). Source: `validation/parametric/km_lambda.json`, D-136. |
 | 4.5.3 Sapuan satu dimensi | 1.5 | Seven sweeps: variable → limiting constraint → ζ_min range (Tabel 4.13). Gb 4.15 is one 1D sweep from the app. The engine curve of critical k_X against k_m points back to Gb 4.9. Source: `oned.json`, `km_kx.json`, D-141 K463. |
-| 4.5.4 Kontingensi N−1 | 0.5 | **[PERLU DATA]** Named in the v3 outline, but no N−1 run exists in `validation/`. |
+| 4.5.4 Kontingensi N−1 | 0.5 | Static N−1 on D2-LR, one M3c request (Tabel 4.13a): base FEASIBLE 49.891 Hz; without INV1 (75 kVA) INFEASIBLE, frequency 49.726 Hz below the 49.75 Hz limit, loading 0.595; without INV2 FEASIBLE 49.817 Hz, loading 0.395; FREQUENCY_MIN limits all three. Steady state only, no stability per scenario. Source: `validation/parametric/n_minus_1.json`, `tools/n_minus_1.py`. |
 | **4.6 Pembahasan** | 3 | One answer per RM1–RM5 and the main question (Tabel 4.14). Position against the tools reviewed in 2.3.3. How the gates ran. Read 4.5 together with 4.4.3: near the stability boundary the engine is optimistic. |
 | **4.7 Keterbatasan** | 1.5 | Limits of the app, the engine and the validation (shared errors between models); the test designs are not real sites; no user evaluation with participants; cross-machine replay not run; PUIL 2011 used instead of 2020 (K-08). Source: `docs/LIMITATIONS.md`. |
 
@@ -129,11 +129,7 @@ Appendix, only the screens the text refers to: cable and breaker sizing (Lampira
 ## Decisions for the author before drafting
 
 1. ~~R1 selection~~ decided 2026-12-09 (D-169): left out of Bab 4 and Bab 5; v3 removed R1.
-2. **Gaps v3 plans but the repo lacks:**
-   - design turnaround time (4.2.4);
-   - battery's 6 cases and the cable's H1–H6 hand cases (4.2.5);
-   - an N−1 run (4.5.4).
-   - For each: run it, or drop it from v3 3.10.1 / 3.11 and say so in 4.7.
+2. ~~Gaps~~ run 2026-12-09: engine turnaround, cable H1–H6, N−1 (battery V1–V6 already existed, D-111). Only the PSIM run time is still missing (author, on the PSIM machine). Bab 3 text to match: `review_structure_v3.md` findings 1–6.
 3. **Disclosures in 3.10.2** (handoff §5): v3 3.10.2 still says [22] is excluded and level 2 is not built. Rewrite it with three cases and the K411/K413/K414 disclosures before Bab 4 refers to it.
 4. **⟦HASIL⟧ triggers that fired:**
    - indicator calibration gave no range (1.4, 3.6.8);
