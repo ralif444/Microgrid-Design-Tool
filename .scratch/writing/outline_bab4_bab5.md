@@ -22,7 +22,7 @@ Each is a checkable result; every one maps to a table or figure below.
 
 - **H1 (T1).** The app runs the whole design chain M1 → M2 → M3 → M4 plus cable, battery and reactor checks on a real catalogue design (D2-LR) on the REAL engine, and its results carry the same snapshot and result hashes as the cited validation records (D-162 K530).
 - **H2 (T1).** Verification: 140 of 145 requirements have a test, 5 have a recorded exception; the regression of 2026-12-09 passes (engine 61, Python 652 + 1 skipped, client 168, E2E 88 on Chromium and 88 on Chrome); 7 of 8 injected faults are refused through the app, I3 at engine level; 935 archived and 563 cited records are REPRODUCED on replay.
-- **H3 (T2, T3).** Engine: hand checks pass; 3 of 3 literature cases within their pass rule (largest voltage error 0.00008 p.u.).
+- **H3 (T2, T3).** Engine: hand checks pass; 3 of 3 literature cases within their pass rule (largest voltage error 0.00008 p.u.). M2 on the reference designs: D2-LR meets every set limit with λ_c 2.275 and λ_s 14.244; D2H violates four (frequency 49.557 Hz, B2, B3, B1 voltage), each with the limiting element named.
 - **H4 (T6, T2–T5).** PSIM layer 1: 17 PASS, 1 reported only, 2 FAIL out of 20 case–design verdicts, each FAIL with its cause; layer 2 per tier: SS-02 and TS-01 PASS, the rest FAIL with causes (3) ripple and (4) $L_c$.
 - **H5 (T5).** Boundary test held out from calibration: 4 of 4 FAIL, the engine is optimistic (critical k_X +25.6 %, +40.6 %, ≥ +70 %, +136 %), cause A1.
 - **H6 (T5).** Indicators r_τ and κ: 2 PASS, 4 FAIL in six calibration cases, no threshold separates them, so the app keeps "validity not yet calibrated".
@@ -30,6 +30,8 @@ Each is a checkable result; every one maps to a table or figure below.
 - **H8 (T4).** Rule R1, stated before the sweeps, selects k_m 0.25 among 48 screened candidates (λ_c 3.019 against 2.275 for D2-LR, ζ_min 0.476 against 0.218, limit moves from frequency to bus voltage); runners-up k_m 0.35–0.7, then τ 0.01 s; inside the catalogue droop range (D-168).
 
 ## Bab 4 structure
+
+Order: evidence chain (decided 2026-12-09). Tabel 3.1 maps each RM to these sections: RM1 → 4.1, 4.2; RM2 → 4.3 and the steady-state rows of 4.4/4.5; RM3 → 4.3; RM4 → 4.8; RM5 → 4.6, 4.7 and the dynamic rows of 4.4/4.5; RM6 → 4.4, 4.5; RM utama → 4.9. Tabel 4.16 walks back through RM1–RM6 in order.
 
 | Section | Pages | Paragraph plan (point + evidence) |
 |---|---|---|
@@ -41,12 +43,12 @@ Each is a checkable result; every one maps to a table or figure below.
 | 4.2.2 Injeksi kesalahan I1–I8 | 1.5 | Case → expected → result (Tabel 4.5); what the user sees: invalid input I1 (Gb 4.7), violated line limit I7 (Gb 4.8), stale result blocks M2 after an edit, I8 (Gb 4.9). Source: injection catalogue, D-145. |
 | 4.2.3 Reproduksibilitas | 0.5 | 935 archived and 563 cited records REPRODUCED; guided run matches the evidence hashes (Tabel 4.6). Source: `docs/regression/2026-12-07/replay_evidence_563.json`, D-160 K524, D-162 K530. |
 | 4.2.4 Uji penerimaan pengguna (UAT) | 1 | 17 cases, verdicts and tester remarks (Tabel 4.7). **Pending:** the session. Source: `docs/UAT_SCRIPT.md` sign-off. |
-| **4.3 Verifikasi mesin perhitungan** | 1.5 | Level 1 hand checks (D2 sharing, M1 49.87736 Hz) and sanity tests (Tabel 4.8); Level 2 literature cases (Tabel 4.9). Source: `validation/REPORT.md` §1–§2, D-130. |
+| **4.3 Verifikasi M1 dan M2** | 2.5 | M1: Level 1 hand checks with the worked D2 hand calculation (49.87736 Hz, 15.4113 kW, 9.6321 kW) and sanity tests (Tabel 4.8); Level 2 literature cases (Tabel 4.9). M2: constraint check, λ_c/λ_s and sizing on D2-LR and D2H (Tabel 4.9a), D2H limiting constraints named. Source: `validation/REPORT.md` §1–§2, D-130, D-64, `docs/UAT_SCRIPT.md` UAT-04/07. |
 | **4.4 Validasi PSIM lapis 1** | 3 | Case × design matrix (Tabel 4.10); F1 the engine predicts the instability that stops PSIM (Gb 4.10); F2/F4 the PSIM one-step delay, errors halve with the step (Gb 4.11); F3 initial state at the trip. Source: `RESULTS_LAYER1.md`, REPORT §3, §7. |
 | **4.5 Validasi PSIM lapis 2** | 3 | Tier table (Tabel 4.11); $L_c$ halves the growth rate of D2-AB, verdict unchanged (Gb 4.12); PWM ripple on V in DR-01 (Gb 4.13); TS-01 passes (Gb 4.14). Source: `RESULTS_LAYER2.md`, REPORT §4. |
 | **4.6 Uji batas kestabilan** | 3 | Predicted before every run, held out from calibration; σ against k_X per k_m (Gb 4.15); critical k_X against k_m, shift grows with k_m (Gb 4.16); layer 2 with and without $L_c$: $L_c$ stabilises by about 8 s⁻¹, the rest destabilises by about 4 s⁻¹ (Gb 4.17); verdicts (Tabel 4.12); cause A1, both verdicts on attribution reported. Source: `RESULTS_BOUNDARY.md`, REPORT §5, D-163. |
 | **4.7 Kalibrasi indikator validitas** | 1.5 | Six cases (Tabel 4.13); \|Δσ\| against r_τ and κ, no separating threshold (Gb 4.18); CAL_tau0p02 gap unexplained, time step ruled out; r_in at one value. Source: `RESULTS_CALIBRATION.md`, REPORT §6, D-161. |
-| **4.8 Studi parametrik** | 2.5 | λ × k_m: no small-signal boundary, FEASIBLE λ range shrinks with k_m (Gb 4.19); seven 1D sweeps, variable → limiting constraint → ζ_min range (Tabel 4.14); k_X × k_m engine curve (refer to Gb 4.16); 4.8.x Pemilihan rancangan terbaik: R1 screen, ranking top five and screened-out points (Tabel 4.15), with its limits (one variable at a time, engine only, no PSIM run of the selected design). Read with 4.6: the engine is optimistic near the boundary. Source: `validation/parametric/{km_lambda,oned,km_kx,r1}.json`, D-136, D-137, D-141 K463, D-168. |
+| **4.8 Studi parametrik** | 2.5 | λ × k_m: no small-signal boundary, FEASIBLE λ range shrinks with k_m (Gb 4.19); seven 1D sweeps, variable → limiting constraint → ζ_min range (Tabel 4.14); k_X × k_m engine curve (refer to Gb 4.16); 4.8.x Pemilihan rancangan terbaik: R1 screen, ranking top five and screened-out points (Tabel 4.15), with its limits (one variable at a time, engine only, no PSIM run of the selected design); why R1 over R2 and R3 (R3 needs a rating sweep, and k_S changed nothing, D-141 K463). Read with 4.6: the engine is optimistic near the boundary. Source: `validation/parametric/{km_lambda,oned,km_kx,r1}.json`, D-136, D-137, D-141 K463, D-168. |
 | **4.9 Pembahasan** | 3 | |
 | 4.9.1 Jawaban tujuan penelitian | 1.5 | One row per T1–T6: what was asked, the answer, the evidence section (Tabel 4.16). |
 | 4.9.2 Perubahan terhadap rancangan | 0.5 | Catalogue designs, tolerance policies v2/v3, tiered layer 2, comparison start, numerical aids, boundary test (Tabel 4.17). Source: REPORT §8. |
@@ -59,7 +61,7 @@ About 30 pages for Bab 4; adjust to the faculty template.
 | Section | Pages | Plan |
 |---|---|---|
 | 5.1 Kesimpulan | 1.5 | One numbered conclusion per objective T1–T6, each a measured result from H1–H8, no new numbers. |
-| 5.2 Saran | 1 | (1) More calibration cases to give r_τ and κ a threshold (V3). (2) A network-dynamics model beside the reduced-order model for designs near the stability limit, as a separate study, because A1–A6 stay fixed in this work (V2). (3) Boundary test on more designs and on layer 2 at k_m 2 and 4 (V6). (4) Cross-machine replay (V8). (5) Cable sizing on PUIL 2020 (A7). (6) Hardware or HIL test beyond PSIM (V1). |
+| 5.2 Saran | 1 | (1) More calibration cases to give r_τ and κ a threshold (V3). (2) A network-dynamics model beside the reduced-order model for designs near the stability limit, as a separate study, because A1–A6 stay fixed in this work (V2). (3) Boundary test on more designs and on layer 2 at k_m 2 and 4 (V6). (4) Cross-machine replay (V8). (5) Cable sizing on PUIL 2020 (A7). (6) Hardware or HIL test beyond PSIM (V1). (7) A PSIM run of the R1-selected design (D-168 K552). Then one sentence pointing to the out-of-scope list of 1.5. |
 
 ## Figure list (Bab 4)
 
@@ -102,6 +104,7 @@ Left for the appendix (`figures-app.md` L.1–L.7): every screen, dark theme, ru
 | Tabel 4.7 | UAT results | sign-off sheet (pending) |
 | Tabel 4.8 | Level 1 hand checks | REPORT §1 |
 | Tabel 4.9 | Level 2 literature cases | REPORT §2 |
+| Tabel 4.9a | M2 on D2-LR and D2H: verdict, limiting constraints, λ_c, λ_s | UAT dry run; evidence records |
 | Tabel 4.10 | Layer-1 case × design matrix | REPORT §3 |
 | Tabel 4.11 | Layer-2 tiers | REPORT §4 |
 | Tabel 4.12 | Boundary-test verdicts | REPORT §5 |

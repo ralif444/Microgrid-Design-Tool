@@ -1,86 +1,92 @@
-# Review: structure of the skripsi, Bab I–V (mode: undergraduate)
+# Review: structure of the skripsi, Bab I–V, round 2 (mode: undergraduate)
 
-Status: needs-info (author decides findings 1–3 before drafting)
+Status: needs-info (author decides findings 1–4 before drafting)
 
-Reviewed 2026-12-09. Given: the headings and framing text of `Skripsi/Literature Review/Revisi V2/DRAF_TA_Bab1-3_v2.md` (Bab I–III, the newest draft on disk; v3 is not on disk), the planned Bab III edits in `structure.md` part A, and `outline_bab4_bab5.md` (Bab IV–V, with R1 applied, D-168). Structure only: prose, equations and references were not judged, and the existence of references is not checked (that is `citation-check`).
+Reviewed 2026-12-09 after the alignment. Given: `outline_bab1-3.md` (Bab I–III aligned from draft v2) and `outline_bab4_bab5.md` (Bab IV–V, evidence-chain order, R1 applied, D-168). Structure only: no prose, equations or references were judged, and reference existence is not checked (that is `citation-check`). Novelty was not re-checked by literature search (no search tool for it in this session).
 
-**Verdict: 🔄 Minor revisions · Overall 6.6/10 · Novelty: not re-checked by search this time**
+**Verdict: 🔄 Minor revisions · Overall 7.1/10 (round 1: 6.6) · Novelty: not re-checked by search**
+
+## Round 1 findings, now
+
+| # | Round 1 finding | Now |
+|---|---|---|
+| 1 | Bab I–III frame a design-only thesis | Resolved in the outline: RM, T, 1.4–1.6, 3.1, Gambar 3.1, 3.12 reframed |
+| 2 | Bab IV order breaks Tabel 3.1 | Resolved: evidence-chain order kept, Tabel 3.1 "Hasil" column rewritten, Tabel 4.16 walks back RM1–RM6 |
+| 3 | Bab III plan values outdated | Resolved: 3.6.5, 3.8, 3.9, 3.13 carry the values as run |
+| 4 | Extensions outside scope | Resolved: 1.5 paragraph, 3.6.6 |
+| 5 | R2/R3, hand calculation, UAT method had no place | Resolved: 4.8, 4.3, 3.11 |
+| 6 | R1 result needs its frame | Partly: limits stated in 4.8; see finding 2 below |
+| 7 | Saran drift | Resolved: 5.2 points to 1.5 |
+| 8 | No theory home for the software side | Partly: 2.8.x added, sources still [PERLU REF] (finding 4) |
+| 9 | Mermaid diagrams | Open: Gambar 3.1 and 3.2 still to draw |
 
 ## How it reads
 
-Bab I–III describe a *design-only* thesis: the output is a design specification, Bab IV "Pembahasan Rancangan" holds no implementation or test results, and the PSIM results are put off to a later stage (1.5, 1.6, 3.1, 3.12). Bab IV–V as outlined report a *built and validated* tool: a working app, regression and UAT, PSIM layer 1/2, a boundary test, an indicator calibration and a parametric study with rule R1. A reader of Bab I would therefore not expect Bab IV, and that gap is finding 1.
+A reader of the aligned structure now expects what Bab IV delivers: a droop-microgrid design aid that is built, tested as software, checked against hand calculations and the literature, compared with PSIM on two layers, probed at its stability boundary, and used for a parametric study that ends in a selected design. The story is consistent from RM to K. The remaining weaknesses are balance and the links between the validation result and the R1 selection.
 
-## Claims against evidence
+## Claims against evidence (aligned structure)
 
-| Claim | Where | Evidence in the outline | Verdict | Fix |
+| Claim | Where | Evidence | Verdict | Fix |
 |---|---|---|---|---|
-| Output is a design specification; Bab IV has no implementation or test results | 1.5, 1.6, 3.1, 3.12, Gambar 3.1 | Bab IV reports implementation and tests (H1–H8) | **Contradicted by own outline** | Rewrite as rancang bangun with implementation and validation (finding 1) |
-| PSIM test results are a later stage, saran in Bab V | 1.5, 1.6 | Done: REPORT §3–§6 | **Outdated** | Remove from saran; report in Bab IV |
-| T1–T6 "merancang …" | 1.3 | Bab IV shows built and tested modules | **Understated** | "Merancang dan mengimplementasikan …, lalu memverifikasi …" for T1–T3, T5; T6 "… dan menjalankan validasi …" |
-| T4: best design chosen with R1 | 1.3, 3.10 | H8: k_m 0.25 from 48 candidates | Supported, partly | State "one variable at a time around D2-LR, engine result only" with the claim |
-| Manfaat teoretis: assumptions mapped to testable validity indicators | 1.4 | H6: tested, no threshold separates PASS from FAIL | **Partly** | "… indicators that were tested against PSIM; six cases gave no threshold" |
-| Manfaat praktis: verification layer downstream of HOMER | 1.4 | Ratings are entered by hand; no HOMER file import exists | **Partly** | "ratings from a techno-economic tool are entered as input" (no import claim) |
-| Gap: no tool joins droop PF, constraints/λ, sensitivity, small-signal and transient stability with a PSIM validation framework | 2.10.2 | H1 (whole chain in one app), H4–H6 (framework run) | Supported (within reviewed literature) | Keep the careful wording |
-| Out of scope: protection | 1.5 item 2 | Bab IV 4.1.2 shows cable and breaker sizing (Gb 4.4) | **Conflicts** | Finding 4 |
-| Profile only as sensitivity scenario, no chronological simulation | 1.5 | Battery check walks a 24-hour profile (Gb 4.5) | **Conflicts, mildly** | Finding 4 |
-| Each RM → one Bab IV section 4.1–4.6, RM utama 4.7 | Tabel 3.1 | Outline orders Bab IV by evidence chain, 4.1–4.9 | **Mismatch** | Finding 2 |
-| R2, R3 "dibahas pada subbab 4.4" | 3.10 | Not in the outline | **Unsupported** | Finding 5 |
+| Design and implementation with V&V results | 1.2, 1.3, 1.6 | H1–H8 | Supported | — |
+| Assumption → indicator mapping tested | 1.4 | H6: tested, no threshold | Supported as reworded | — |
+| Ratings from a techno-economic tool as input | 1.4 | Entered by hand | Supported as reworded | — |
+| Best design among case studies by R1 | T4, 3.10 | H8: one variable at a time around D2-LR | **Partly** | "best among the 48 one-variable candidates around D2-LR" in T4's answer (4.9.1, K4) |
+| Supporting checks add no equation, state or assumption | 1.5, 3.6.6 | Doc 12 §1; ADR-014/015/017 | Supported | — |
+| RM3: constraint check, initial sizing, loading margin | 1.2, 4.3 | M2 on D2-LR and D2H; sizing advice only as "Advice ready" | **Partly** | Report the sizing advice values from the D2-LR record in Tabel 4.9a |
+| Gap: no tool joins the chain with a PSIM framework | 2.10.2 | H1, H4–H6 | Supported (within reviewed literature) | — |
 
 ## Findings
 
-1. 🔴 **Bab I–III frame a design-only thesis; Bab IV reports a built and validated one.** 1.5 says "Bab IV memuat pembahasan rancangan … pelaporan hasil pengujian terhadap PSIM diusulkan sebagai tahap lanjutan"; 1.6 says Bab IV "tidak memuat hasil implementasi atau pengujian"; 3.1 and 3.12 evaluate the design by completeness and traceability (K_T, Eq. 3.37) only; Gambar 3.1 ends at "Spesifikasi desain (Bab IV)". This is the proposal framing carried into the skripsi. *Why it matters:* an examiner reads Bab I as the contract; results the method never announced look unplanned, and the strongest work (PSIM, boundary test) has no method home. *Fix:* rewrite 1.3 verbs, 1.5 first paragraph, 1.6 Bab IV/V lines, 3.1 output sentence, Gambar 3.1 (add "implementasi", "pengujian dan validasi", "studi parametrik" before Bab IV), and turn 3.12 into "evaluasi hasil" (K_T becomes the requirement coverage 140/145 of Tabel 4.4).
+1. 🟡 **RM1 takes about a third of Bab IV.** 4.1 + 4.2 plan 9 of about 31 pages (implementation, walkthrough, tests, injections, reproducibility, UAT), against 2.5 for the parametric study (RM4). An electrical-engineering examiner may read the thesis as a software project with power-systems examples. *Fix:* cap 4.1–4.2 at about 6 pages: walkthrough figures Gb 4.1–4.6 as one 2×3 panel or two pairs, UAT as a one-table summary with the full sheet in the appendix, injections as Tabel 4.5 plus one screenshot pair instead of three.
 
-2. 🔴 **Bab IV order does not follow Tabel 3.1.** Tabel 3.1 promises one Bab IV section per RM (4.1 = RM1 … 4.6 = RM6, 4.7 = RM utama); the outline orders by evidence chain (implementation, app verification, engine verification, layer 1, layer 2, boundary, calibration, parametric, discussion). *Why it matters:* the one-to-one RM → result → K chain is the backbone the draft itself sets (3.12 consistency check four). *Fix, recommended:* order Bab IV by RM and let the evidence sit where it answers: 4.1 RM1 (app, walkthrough, tests, injections, reproducibility, UAT); 4.2 RM2 M1 (hand checks, literature cases, steady-state PSIM rows); 4.3 RM3 M2 (constraint check, λ_c/λ_s, sizing on D2-LR and D2H); 4.4 RM4 (parametric study, R1, R2/R3 note); 4.5 RM5 M4 (small-signal and transient PSIM rows, boundary test, indicator calibration); 4.6 RM6 M5 (framework as run: layers, policies v2/v3, attribution F1–F4, changes against the plan); 4.7 discussion and limitations. *Alternative:* keep the evidence-chain order and rewrite Tabel 3.1's "Hasil" column to it, with Tabel 4.16 mapping back. The first needs no change to Bab III and keeps K1–K6 clean.
+2. 🟡 **R1 selects on the quantity the boundary test says is least reliable.** On the λ_c plateau (k_m ≤ 0.7, all 3.019) the tie is broken by ζ_min, and 4.6 shows the engine is optimistic in σ near weakly damped boundaries. The selected point (ζ_min 0.476) lies far from that region, which protects the choice, but the outline does not say so. *Fix:* in 4.8 one sentence: the winner and its runners-up all have ζ_min ≥ 0.27, far from the region where the engine error was measured; and add the PSIM run of k_m 0.25 (SS-01-type steady state plus SM-01 small-signal) if time allows, as 5.2 item 7 already names.
 
-3. 🟡 **Bab III still describes plan values that changed.** Tabel 3.10 lists D2 with 70/45 kVA inverters and no D2-LR/D2-AB/D2-LF (the outline's case is D2-LR, catalogue 75/50 kVA); Tabel 3.7 sweep ranges are "[PERLU DATA]" (now Tabel 4.7 grids, D-141); Tabel 3.14 names TOL-POLICY-V1 and PSIM step 10⁻⁵ s (used: policies v2/v3, 2.5 and 1.25 µs reruns); 3.9 says M5 runs "untuk rancangan terpilih" (no PSIM run of k_m 0.25 exists). `structure.md` part A covers none of these four. *Fix:* add them to part A, each with its record (D-116/D-118–D-120, D-141, D-123/D-133, D-161, D-168), or report them in 4.9.2 "Perubahan terhadap rancangan" and keep Bab III as planned with a forward pointer. Do one of the two consistently.
+3. 🟡 **RM2 and RM5 evidence is split across 4.3–4.7.** The layer-1 and layer-2 tables mix M1 (steady-state) and M4 (dynamic) rows; Tabel 3.1 points to "rows of 4.4/4.5". A reader answering RM5 must assemble it. *Fix:* add a column "Modul (M1/M4)" to Tabel 4.10 and 4.11, and open 4.9.1 with Tabel 4.16 so each RM's evidence is gathered in one place.
 
-4. 🟡 **Extensions sit outside the stated scope.** 1.5 puts "proteksi" out of scope and allows only inverter kVA and BESS energy from autonomy hours as sizing, yet Bab IV shows cable and breaker sizing (Gb 4.4), coupling-reactor sizing and a 24-hour battery walk (Gb 4.5). *Fix:* one paragraph in 1.5 naming the app-side extensions (cable and overload-device selection from PUIL 2011 tables, reactor sizing, battery adequacy) as supporting features without new model equations (Doc 12 §1), and move Gb 4.4 to the appendix; or drop them from the main text.
+4. 🟡 **New theory subsections have no sources yet.** 2.8.x (software verification and reproducibility), 2.9.x (pre-registered prediction and held-out points) and the optional 2.8.y (battery) are marked [PERLU REF]. A theory section without sources is worse than none. *Fix:* find two to four sources each before drafting; if none fit, drop 2.8.y and fold 2.9.x into 3.11 as method justification.
 
-5. 🟡 **Promised items with no place.** R2 and R3 "dibahas pada subbab 4.4" (3.10); hand-calculation example "disajikan lengkap … pada Bab IV" (3.12) appears only as a one-row table; the UAT reported in 4.2.4 has no method in Bab III. *Fix:* a half-page in the RM4 section on why R1 over R2/R3 (R3 needs a rating sweep; k_S changed nothing, D-141 K463); a worked hand calculation of D2 M1 (49.87736 Hz) in the RM2 section; one paragraph and the case table of `docs/UAT_SCRIPT.md` in 3.11.
+5. 🟢 **RM3's sizing result has no number in the outline.** UAT-03 records only "Advice ready". *Fix:* report the inverter-plan advice for D2-LR (unit count and rating) from its RunRecord in Tabel 4.9a.
 
-6. 🟡 **The R1 result needs its frame next to it.** Candidates are one-variable-at-a-time variations of D2-LR, the winner moves the binding limit from frequency to bus voltage, and the engine is optimistic near weakly damped boundaries (4.6). *Fix:* present R1 after the boundary test or forward-reference it, and state the three limits of D-168 K552 in the same paragraph; if time allows, one PSIM SS + SM run of k_m 0.25 closes the L9 promise.
+6. 🟢 **The reactor remedy is a result without a home.** UAT-06 shows the coupling-reactor sizing turns the unstable D2-AB into a stable design (1.387 % of base impedance, ζ_min 0.218). It links D2-AB and D2-LR, the two designs the validation leans on. *Fix:* one paragraph in 4.1.2 or 4.3, or name D2-LR's origin in 3.8.4.
 
-7. 🟢 **Bab V saran list drifts from 1.5.** 1.5 says the out-of-scope items "dicatat sebagai saran pada Bab V", and 1.6 lists PSIM reporting as saran. The outline's 5.2 lists six suggestions from the limitations but not the 1.5 items. *Fix:* 5.2 = limitations-driven items, then one sentence pointing to the 1.5 out-of-scope list; drop the PSIM saran.
-
-8. 🟢 **Bab II has no home for the software side Bab IV leans on.** Bab IV 4.1 reports architecture, Engine Port, tests and reproducibility; Bab II 2.8 covers design tools, not software verification theory (register S-07 still open). *Fix:* a short 2.8.x on verification and reproducibility practice in scientific software, with sources; or keep Bab IV 4.1 descriptive and cite Bab III 3.4/3.13 only.
-
-9. 🟢 **Diagrams are Mermaid placeholders** (Gambar 3.1, 3.2, 3.3). The drawn versions exist in `docs/figures/` (validation-chain, request-pipeline, analysis-types). *Fix:* swap them in, and update Gambar 3.1 per finding 1.
+7. 🟢 **Housekeeping.** Tabel 4.9a and the "3.a–3.j" figure ids need final numbering; Gambar 3.1 and 3.2 still to draw; author fields in 1.5 and 3.13 (period, PSIM version and licence, computer).
 
 ## Questions an examiner will ask
 
-1. Bab I says the output is a design; why does Bab IV report an implemented app and PSIM results, and where is that method?
-2. The engine fails all four boundary cases; why should a designer trust its λ_c and ζ_min ranking in the parametric study?
-3. R1 picks k_m 0.25; would PSIM agree, and does a smaller P–f droop hurt power sharing or anything R1 does not measure?
-4. What does the validity indicator tell the user if no threshold exists?
-5. Why are cable and breaker sizing in a thesis that puts protection out of scope?
+1. The engine fails all four boundary cases; why trust its ζ_min to break the R1 tie?
+2. Is k_m 0.25 a good design, or only the best of one-at-a-time changes? What about combinations?
+3. What does a user do with "validity not yet calibrated"?
+4. How much of this is electrical engineering and how much software engineering?
+5. Why PUIL 2011 when PUIL 2020 is mandatory?
 
 ## What is strong
 
-- The evidence chain: pre-registered predictions, held-out boundary points, per-case verdicts with no aggregate score, and every FAIL with a stated cause. Protect this; it is what lifts the work above a "tool demo".
-- Honest negative results (boundary 4/4 FAIL, no indicator threshold) reported with their reading, and a limitations list that matches them.
-- Traceability and reproducibility: hashes, replay of 563 cited records, 140/145 requirements tested; few undergraduate theses can show this.
-- R1 stated before the sweep and applied as stated, with runners-up reported.
+- One consistent story from RM to K, with each research question answered by a named section and a named conclusion.
+- The validation design: predictions frozen before runs, held-out boundary points, per-case verdicts, every FAIL attributed, negative results reported as findings.
+- R1 stated before the sweeps and applied as stated, with runners-up and screened-out points.
+- Reproducibility: hashes, replay of the cited records, figure data generated from records.
 
 ## If you change three things
 
-1. Reframe Bab I–III from design-only to design, implementation and validation (finding 1).
-2. Order Bab IV by RM1–RM6 so Tabel 3.1 holds (finding 2).
-3. Update the Bab III plan values or route them to 4.9.2, one way only (finding 3).
+1. Trim RM1 in Bab IV to about 6 pages, rest to the appendix (finding 1).
+2. Tie the R1 selection to the boundary-test result in one sentence, and run PSIM on k_m 0.25 if time allows (finding 2).
+3. Source or drop the new Bab II subsections before drafting (finding 4).
 
 ## Scorecard (structure only)
 
 | Dimension | Score | Rationale |
 |---|---|---|
-| Clarity | 7 `███████░░░` | Clear chapter roles and RM/T/K labels; Bab IV title and 1.6 description contradict the outline |
-| Methodology rigor | 7 `███████░░░` | Four-level test hierarchy, pre-registration, R1 stated beforehand; UAT and boundary-test method missing from Bab III |
-| Quantitative soundness | 7 `███████░░░` | Per-case metrics, multiple designs, repeated sweeps with equal hashes; R1 on one-at-a-time candidates only |
-| Literature grounding | 7 `███████░░░` | 49 reviewed papers, structured ledger, gap table; software-verification theory thin (S-07) |
-| Novelty | 6 `██████░░░░` | Gap claim carefully scoped to reviewed literature; not re-checked by search in this review |
-| Reproducibility | 8 `████████░░` | Hashes, replay, figure data from records; Bab III still has [PERLU DATA] and ⟨ISI⟩ fields |
-| Impact potential | 6 `██████░░░░` | Practical role (check before detailed simulation) stated; HOMER link overstated |
-| Argumentation | 7 `███████░░░` | Limitations strong and specific; 1.4 benefits overreach the indicator result |
-| Structural coherence | 4 `████░░░░░░` | Bab I–III promise a design-only thesis; Bab IV order breaks Tabel 3.1; R2/R3 and UAT have no place |
-| Tone & conventions | 7 `███████░░░` | Consistent labels and units; Mermaid figures to replace |
-| **Overall** | **6.6** | |
+| Clarity | 7 `███████░░░` | Clear chapter roles, RM/T/K labels and section map; some evidence split across sections |
+| Methodology rigor | 8 `████████░░` | Four-level hierarchy, UAT, boundary test and calibration all have a method home; R1 stated beforehand |
+| Quantitative soundness | 7 `███████░░░` | Per-case metrics, repeated sweeps with equal hashes; R1 on one-variable candidates only |
+| Literature grounding | 7 `███████░░░` | 49 reviewed papers and gap table; new subsections unsourced |
+| Novelty | 6 `██████░░░░` | Gap carefully scoped; not re-checked by search |
+| Reproducibility | 8 `████████░░` | Versions filled, records and hashes; a few author fields open |
+| Impact potential | 7 `███████░░░` | A design aid that names its binding limit and a selected design with its margin |
+| Argumentation | 7 `███████░░░` | Limitations specific; R1–validation link not yet stated |
+| Structural coherence | 7 `███████░░░` | RM → section → K holds; RM1 share heavy |
+| Tone & conventions | 7 `███████░░░` | Consistent labels and units; figure numbering pending |
+| **Overall** | **7.1** | |
 
-The hard part is already done: the results are rigorous, and the problems are almost all in how Bab I–III announce them. Fix the framing and the Bab IV order, and the structure will carry the evidence it now holds.
+The structure now carries the work honestly: what Bab I promises, Bab IV delivers and Bab V concludes. The three changes above are about weight and one missing link, not about the evidence itself.
