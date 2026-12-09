@@ -174,7 +174,7 @@ Every one of these was verified, so any can return without risk if an examiner a
 
 ## Still to confirm (author)
 
-1. **App label:** `frontend/components/lang/id-studies.ts:318` shows "di luar definisi [19]", which is the manuscript's number for Farrokhabadi. In this list Farrokhabadi is [14], and numbers will move again after drafting. Switch the label to an author-year form ("Farrokhabadi dkk., 2020"), which no renumbering can break.
+1. ~~App label~~ done 2026-12-09: the label now reads "(Farrokhabadi et al., 2020)" / "(Farrokhabadi dkk., 2020)" in `kpi.ts`, `id-pages.ts`, `id-studies.ts`, Doc 3 and `engine/docs/m4.md`.
 2. **[38]:** read Pasal 2 and the Lampiran of Permen ESDM 7/2021 for the SNI 0225:2020 wording; the check so far is from a search result.
 3. **[37]:** copy the BSN imprint from your PUIL 2011 copy, and add "Amd. 1:2020" if your copy includes it.
 4. **[54]:** the First Cable page currently returns a server error; save the copy you used.

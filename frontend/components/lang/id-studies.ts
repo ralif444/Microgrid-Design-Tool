@@ -315,7 +315,7 @@ export const ID_STUDIES: Record<string, string> = {
   "Class: {value}": "Kelas: {value}",
   "Lowest damping of the oscillatory modes ζ_min: {value}": "Redaman terendah dari mode osilasi ζ_min: {value}",
   "Damping passes the threshold: {value}": "Redaman memenuhi ambang: {value}",
-  "The operating point violates constraints: outside definition [19].": "Titik operasi melanggar constraint: di luar definisi [19].",
+  "The operating point violates constraints: outside definition (Farrokhabadi et al., 2020).": "Titik operasi melanggar constraint: di luar definisi (Farrokhabadi dkk., 2020).",
   "Dominant modes": "Mode dominan",
   "Eigenvalues": "Nilai eigen",
   "Eigenvalues and modes (Eq. 4.20)": "Nilai eigen dan mode (Pers. 4.20)",

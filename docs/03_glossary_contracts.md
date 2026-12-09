@@ -434,7 +434,7 @@ Convergence: $\max|F_P| < 10^{-3}$ W and $\max|F_Q| < 10^{-3}$ VAR. SOLVER_FAILE
 | Output: participation | {state_names[], factors[mode][state]} or null | — | Eq. 4.21; null when the eigenvector matrix is ill-conditioned (reason in diagnostics). |
 | Output: stability_class | enum | — | STABLE if $\max_k \mathrm{Re}\,\lambda_k < -t_\lambda$, UNSTABLE if $> t_\lambda$, MARGINAL otherwise; $t_\lambda = 10^{-9}\max_k|\lambda_k|$. |
 | Output: indicators | {r_tau, kappa, r_in, epsilon_x} each {value, evaluated, reason} | — | Eq. 4.23, 4.1; thresholds null until stage 1.6, warning VALIDITY_NOT_CALIBRATED. |
-| Output: outside_definition | boolean | — | True when the operating point violates constraints (label "outside definition [19]"). |
+| Output: outside_definition | boolean | — | True when the operating point violates constraints (label "outside definition (Farrokhabadi et al., 2020)"). |
 | Output: damping_pass | boolean or null | — | ζ_min ≥ damping_threshold_ratio; null without a threshold or without oscillatory modes (D-53 K65, D-55 K89). |
 
 Initialised from the M1 payload; requires cond($g_y$) ≤ 10¹² (else SOLVER_FAILED).
