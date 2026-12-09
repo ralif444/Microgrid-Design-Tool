@@ -1,6 +1,8 @@
 # Writing structure: Bab 3 edits, Bab 4 results, 4.7 limitations
 
-Status: ready-for-human
+> **Superseded 2026-12-09.** Built on draft v2 (15-10) and the seminar manuscript. The author's draft v3 (`Skripsi/naskah/01_draf_v3/`, 05–06-12) is the working text; Bab 4–5 follow `outline_bab4_bab5.md`, references follow `references_audit.md`. Kept for history only.
+
+Status: wontfix (superseded by draft v3)
 
 Drafted 2026-12-07, updated 2026-12-08 after the boundary test and WP-1. One line per item: where, what, source. Section numbers follow the skripsi draft as cited in the council and `.scratch/alignment-skripsi-v2/report.md`; draft v3 is not on disk, so map them when writing. Values come only from the named sources. **Pending** = waits on a PSIM run.
 

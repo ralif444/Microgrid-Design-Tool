@@ -1,6 +1,8 @@
 # Review: structure of the skripsi, Bab I–V, round 2 (mode: undergraduate)
 
-Status: needs-info (author decides findings 1–4 before drafting)
+> **Superseded 2026-12-09.** Built on draft v2 (15-10) and the seminar manuscript. The author's draft v3 (`Skripsi/naskah/01_draf_v3/`, 05–06-12) is the working text; Bab 4–5 follow `outline_bab4_bab5.md`, references follow `references_audit.md`. Kept for history only.
+
+Status: wontfix (superseded by draft v3)
 
 Reviewed 2026-12-09 after the alignment. Given: `outline_bab1-3.md` (Bab I–III aligned from draft v2) and `outline_bab4_bab5.md` (Bab IV–V, evidence-chain order, R1 applied, D-168). Structure only: no prose, equations or references were judged, and reference existence is not checked (that is `citation-check`). Novelty was not re-checked by literature search (no search tool for it in this session).
 

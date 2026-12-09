@@ -1,6 +1,8 @@
 # Outline: Bab I–III aligned to the Bab IV–V outline
 
-Status: needs-info (author review of the structure before drafting)
+> **Superseded 2026-12-09.** Built on draft v2 (15-10) and the seminar manuscript. The author's draft v3 (`Skripsi/naskah/01_draf_v3/`, 05–06-12) is the working text; Bab 4–5 follow `outline_bab4_bab5.md`, references follow `references_audit.md`. Kept for history only.
+
+Status: wontfix (superseded by draft v3)
 
 Drafted 2026-12-09. Base: draft v2 (`Skripsi/Literature Review/Revisi V2/DRAF_TA_Bab1-3_v2.md`, 2026-10-15), the newest skripsi Bab I–III on disk. Target: `outline_bab4_bab5.md` (evidence-chain order, decided 2026-12-09). The detailed text changes already listed in `structure.md` part A and `.scratch/alignment-skripsi-v2/naskah_changes.md` (B2–B16, I2, I3) stay valid and are referenced here, not repeated. Structure only; no prose drafted. Every value comes from the record named.
 
