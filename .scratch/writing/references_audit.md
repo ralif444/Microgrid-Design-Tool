@@ -1,8 +1,136 @@
 # Reference audit: Bab I–V (streamlined list)
 
-Status: needs-info (author confirms the items in "Still to confirm" before drafting)
+Status: needs-info (author confirms the items in "Still to confirm" before drafting). Current list: round 2, 44 entries.
 
 Audited 2026-12-09 against the planned text: `outline_bab1-3.md` and `outline_bab4_bab5.md`. Base: the DAFTAR PUSTAKA of draft v2 (`Skripsi/Literature Review/Revisi V2/DRAF_TA_Bab1-3_v2.md`, 63 entries, 13 open [PERLU REF] markers). Candidate sources came from `verified Sources.md`, `docs/CASE_DATA_SOURCES.md`, Doc 13 and the base catalogue (`base-v2.json` provenance).
+
+## Round 2 (2026-12-09, user): cut to 44 — this is the current list
+
+Rules from the user: Bab I cites about 8–10 sources; keep only the design tools the argument needs; methods cite only what is actually used; the whole list under 60; map the model (mathematical) sources to what M1–M5 really use. Round 1 below stays as the verification record; every entry kept here was verified there.
+
+### Bab I: 10 sources, and how 1.1 is rephrased
+
+| 1.1 part | Sources | Rephrasing |
+|---|---|---|
+| 1.1.1 global | [1] SDG7 (access gap), [2] IEA (fossil share), [3] IPCC SYR (warming) | Drop the Riva, Gielen, IPCC WG I and net-zero sentences; one sentence each for access, fossil share, warming. |
+| 1.1.2 remote and Indonesia | [4] Come Zebra (off-grid relies on diesel; hybrid PV–diesel cheaper), [5] PLN (PLTD 3,521 MW, RE 98.33 %), [6] Kepmen BPP (isolated 2,677 vs national 1,025 Rp/kWh) | Drop BIG, Wirawan, Aditya and the NDC: "Indonesia is an archipelago" needs no number; the BPP ratio carries the cost argument. |
+| 1.1.3 causes | [7] Olivares (isolated microgrid: no PCC, V/f held by the DERs, droop widely used and its weaknesses), [8] IEEE 1547.4 (studies required for each island mode) | Keep the four causes as claims and point to Bab II (2.2–2.6) for the detail; move every stacked technical citation ("[37], [38], [39], [10], [40], [29]") out of Bab I. |
+| 1.1.4–1.1.6 tools and gap | [9] Hasan (sizing in HOMER, then a separate power-system tool; "few studies combine both"), [10] De Mel (design models often leave out power flow, giving infeasible designs) | The tool survey moves to 2.8; Bab I states the gap in two sentences on these two sources, scoped to the reviewed literature. |
+
+### Design tools: 5 kept (2.8)
+
+| Kept | Why it is needed |
+|---|---|
+| [9] Hasan 2026 | The two-tool workflow (sizing, then electrical check): the problem the tool addresses |
+| [10] De Mel 2022 | Why sizing alone can give an infeasible design |
+| [31] Polanco 2023 | Closest techno-economic tool for isolated microgrids; stated a pass criterion before testing (the precedent for 3.11); architecture with the calculation layer separate from the display layer (3.4) |
+| [32] Azam 2026 | Island case: HOMER Pro sizing, then a MATLAB stability check |
+| [33] Plietzsch 2022 | Dynamic-tool class: power flow with droop dynamics already exists, so the combination is not claimed as new |
+
+Cut: Perera 2013, Fioriti 2021, Dougier 2021 (examples of sizing tools; Polanco represents the class), Cuesta 2020 (social factors, not the gap), Salehi 2022 (tool list and a control remark). Rephrase 2.8.1 as two classes with one or two examples each.
+
+### Methods: only what is used
+
+| Use in Bab III / IV | Kept |
+|---|---|
+| 3.1 rancang bangun framing | [37] Peffers 2007 |
+| 3.6.5, 3.11, 4.4–4.7 V&V terms; validation is not calibration (WP-1) | [34] Oberkampf & Roy 2010 |
+| 3.11, 4.2.3 reproducibility (versions, hashes, replay) | [35] Sandve 2013 |
+| 3.11, 4.6 boundary test: prediction frozen first; post-hoc pass rule disclosed | [36] Nosek 2018 |
+| 2.7, 3.6.6 cable and overload check | [29] PUIL 2011, [30] Permen ESDM 7/2021 |
+| 3.6.5, 3.13 PSIM layers 1 and 2 | [38] PSIM guide, [19] Pogaku (inverter table), [41] Liserre (p.u. scaling), [42] Holmes (PWM delay), [43] Baeckeland (current limiter) |
+| 3.6.5, 4.4 damping fit | [44] Hua & Sarkar (matrix pencil) |
+| 3.8 catalogue reference designs | [39] TRUMPF manual, [40] First Cable N2XY |
+
+Cut: Jia & Harman 2011. The injection catalogue I1–I8 is described as the author's verification design under [34]; no mutation-testing analogy.
+
+### Model (mathematical) sources: needed vs. not
+
+| Model / use | Needed | Status |
+|---|---|---|
+| Droop law (M1 Eq. 3.1–3.4) | [13] Chandorkar 1993, [14] Guerrero 2011 (slope from the allowed band, midpoint convention 3.6.2) | keep |
+| Power sharing, feasible ≠ stable | [15] Simpson-Porco 2013 | keep |
+| GFM vs GFL, cascaded loops | [11] Rocabert 2012, [12] Rathnayake 2021 | keep |
+| Reduction chain A1–A6, A4 (X at nominal ω) | [16] Schiffer 2016 | keep |
+| ROM and time-scale separation, validity indicators r_τ, κ, r_in (Eq. 3.30) | [17] Mariani 2015, [18] Mariani 2014 (M4 equations 3.6.4) | keep |
+| Small-signal model, participation factors (M4), τ order of magnitude | [19] Pogaku 2007, [28] Eberlein 2021 | keep |
+| Gain limits shrinking with load and R (R1, critical k_m) | [27] Barklund 2008 | keep |
+| Droop power flow without slack (M1), literature cases (4.3) | [20] Abdelaziz 2013, [21] Bayat 2022, [22] Hameed 2019 | keep |
+| Constraints and loadability λ (M2, M3) | [23] Abdelaziz 2014, [24] Abdelaziz & El-Saadany 2014 | keep |
+| λ_s as an optimistic upper bound (M3) | [25] Sauer & Pai 1990 | keep |
+| Stability classes (TS class, R1 screen) | [26] Farrokhabadi 2020 | keep |
+| Other solver families (DBFS, HELM, generalised, unbalanced, QSTS, DE) | Díaz 2016, Morgan 2022, Ren & Zhang 2018, Cunha 2021a, Bai 2022, Kumar 2021 | **cut**: the engine uses Newton; 2.4.2 names the BFS alternative through [22] and says the others exist without a catalogue. Gambar 2.3 is redrawn from [20]–[22]. |
+| GFM steady-state equivalent with limiter | Cunha 2021b | **cut**: the limiter is out of the model (A2); 2.5.7 keeps the statement without the number. |
+| Load models (ZIP, U2 option) | Kumar 2021 | **cut**: the engine is constant PQ. |
+| Quadratic droop | Simpson-Porco 2017 | **cut**: not modelled. |
+| Stability bounds and limit cycles of droop | Böttcher 2023 | **cut**: [27] and the boundary test carry the gain-limit argument. |
+| Rotated droop, coupling L_c/R_c | Campo-Ossa 2025 | **cut**: not modelled (the reactor result has no section). |
+| CIGRE LV case | Song 2021 | **cut**: [26] gives the stability classes. |
+| GFL in low inertia; GFM reviews | Aljarrah 2024, Tozak 2024, Wang 2020, Salem 2025 | **cut**: [11], [12] cover GFM vs GFL; the VSG-equivalence sentence is dropped. |
+| Hierarchical control Part I | Guerrero 2013 | **cut**: [14] carries the band convention. |
+| Accurate power control | Li & Kao 2009 | **cut**: the band-based slope design is in [14]. |
+| Line limits | El-Sayed 2022, Jithendranath 2021, IEEE 738 | **cut**: line current limit = manufacturer ampacity [40] and PUIL [29]; [23] for the constraint form. |
+
+### Count
+
+| Group | Kept |
+|---|---|
+| Bab I background and gap | 10 |
+| Control and model foundations | 18 |
+| Standards and regulation (PUIL, Permen) | 2 |
+| Design tools (beyond Bab I) | 3 |
+| Method (V&V, DSRM) | 4 |
+| PSIM model and catalogue | 7 |
+| **Total** | **44** |
+
+Room for up to 15 more; if the examiner asks for more breadth in 2.10, re-add first from: Wang 2020, El-Sayed 2022, Díaz 2016, Wirawan 2021.
+
+### Current list (IEEE, numbered by planned first citation)
+
+[1] IEA, IRENA, UNSD, World Bank, and WHO, *Tracking SDG 7: The Energy Progress Report 2026*. Washington, DC, USA: World Bank, 2026. [Online]. Available: https://trackingsdg7.esmap.org/
+[2] International Energy Agency, *Global Energy Review 2026*. Paris, France: IEA, 2026. [Online]. Available: https://www.iea.org/reports/global-energy-review-2026
+[3] IPCC, "Summary for policymakers," in *Climate Change 2023: Synthesis Report*, H. Lee and J. Romero, Eds. Geneva, Switzerland: IPCC, 2023, pp. 1–34, doi: 10.59327/IPCC/AR6-9789291691647.001.
+[4] E. I. Come Zebra, H. J. van der Windt, G. Nhumaio, and A. P. C. Faaij, "A review of hybrid renewable energy systems in mini-grids for off-grid electrification in developing countries," *Renew. Sustain. Energy Rev.*, vol. 144, Art. no. 111036, Jul. 2021, doi: 10.1016/j.rser.2021.111036.
+[5] PT PLN (Persero), *Statistik PLN 2023*. Jakarta, Indonesia: PLN, 2024. [Online]. Available: https://web.pln.co.id/statics/uploads/2024/08/Statistik-PLN-2023-29.7.24-1.pdf
+[6] Menteri Energi dan Sumber Daya Mineral, *Keputusan Menteri ESDM No. 1772 K/20/MEM/2018 tentang Besaran Biaya Pokok Penyediaan Pembangkitan PT PLN (Persero) Tahun 2017*. Jakarta, Indonesia: Kementerian ESDM, 2018. [Online]. Available: https://jdih.esdm.go.id/common/dokumen-external/Kepmen-esdm-1772-Thn%202018.pdf
+[7] D. E. Olivares *et al.*, "Trends in microgrid control," *IEEE Trans. Smart Grid*, vol. 5, no. 4, pp. 1905–1919, Jul. 2014, doi: 10.1109/TSG.2013.2295514.
+[8] *IEEE Guide for Design, Operation, and Integration of Distributed Resource Island Systems with Electric Power Systems*, IEEE Std 1547.4-2011, 2011, doi: 10.1109/IEEESTD.2011.5960751.
+[9] M. M. Hasan, K. Refat, M. Ali, M. Alam, O. Obaidi, and M. Ali, "Design and techno-economic validation of a university campus hybrid microgrid using HOMER Pro and DIgSILENT PowerFactory," *Sci. Rep.*, vol. 16, Art. no. 17248, Apr. 2026, doi: 10.1038/s41598-026-45872-9.
+[10] I. A. De Mel, O. V. Klymenko, and M. Short, "Balancing accuracy and complexity in optimisation models of distributed energy systems and microgrids with optimal power flow: A review," *Sustain. Energy Technol. Assess.*, vol. 52, Art. no. 102066, Aug. 2022, doi: 10.1016/j.seta.2022.102066.
+[11] J. Rocabert, A. Luna, F. Blaabjerg, and P. Rodríguez, "Control of power converters in AC microgrids," *IEEE Trans. Power Electron.*, vol. 27, no. 11, pp. 4734–4749, Nov. 2012, doi: 10.1109/TPEL.2012.2199334.
+[12] D. B. Rathnayake, M. Akrami, C. Phurailatpam, S. P. Me, S. Hadavi, G. Jayasinghe, S. Zabihi, and B. Bahrani, "Grid forming inverter modeling, control, and applications," *IEEE Access*, vol. 9, pp. 114781–114807, Aug. 2021, doi: 10.1109/ACCESS.2021.3104617.
+[13] M. C. Chandorkar, D. M. Divan, and R. Adapa, "Control of parallel connected inverters in standalone ac supply systems," *IEEE Trans. Ind. Appl.*, vol. 29, no. 1, pp. 136–143, Jan./Feb. 1993, doi: 10.1109/28.195899.
+[14] J. M. Guerrero, J. C. Vasquez, J. Matas, L. García de Vicuña, and M. Castilla, "Hierarchical control of droop-controlled AC and DC microgrids—A general approach toward standardization," *IEEE Trans. Ind. Electron.*, vol. 58, no. 1, pp. 158–172, Jan. 2011, doi: 10.1109/TIE.2010.2066534.
+[15] J. W. Simpson-Porco, F. Dörfler, and F. Bullo, "Synchronization and power sharing for droop-controlled inverters in islanded microgrids," *Automatica*, vol. 49, no. 9, pp. 2603–2611, Sep. 2013, doi: 10.1016/j.automatica.2013.05.018.
+[16] J. Schiffer, D. Zonetti, R. Ortega, A. M. Stanković, T. Sezi, and J. Raisch, "A survey on modeling of microgrids—From fundamental physics to phasors and voltage sources," *Automatica*, vol. 74, pp. 135–150, 2016, doi: 10.1016/j.automatica.2016.07.036.
+[17] V. Mariani, F. Vasca, J. C. Vásquez, and J. M. Guerrero, "Model order reductions for stability analysis of islanded microgrids with droop control," *IEEE Trans. Ind. Electron.*, vol. 62, no. 7, pp. 4344–4354, Jul. 2015, doi: 10.1109/TIE.2014.2381151.
+[18] V. Mariani, F. Vasca, and J. M. Guerrero, "Analysis of droop controlled parallel inverters in islanded microgrids," in *Proc. IEEE Int. Energy Conf. (ENERGYCON)*, Dubrovnik, Croatia, May 2014, pp. 1304–1309, doi: 10.1109/ENERGYCON.2014.6850591.
+[19] N. Pogaku, M. Prodanovic, and T. C. Green, "Modeling, analysis and testing of autonomous operation of an inverter-based microgrid," *IEEE Trans. Power Electron.*, vol. 22, no. 2, pp. 613–625, Mar. 2007, doi: 10.1109/TPEL.2006.890003.
+[20] M. M. A. Abdelaziz, H. E. Farag, E. F. El-Saadany, and Y. A.-R. I. Mohamed, "A novel and generalized three-phase power flow algorithm for islanded microgrids using a Newton trust region method," *IEEE Trans. Power Syst.*, vol. 28, no. 1, pp. 190–201, Feb. 2013, doi: 10.1109/TPWRS.2012.2195785.
+[21] M. Bayat, M. Mehrabi Koushki, A. A. Ghadimi, M. Tostado-Véliz, and F. Jurado, "Comprehensive enhanced Newton Raphson approach for power flow analysis in droop-controlled islanded AC microgrids," *Int. J. Electr. Power Energy Syst.*, vol. 143, Art. no. 108493, 2022, doi: 10.1016/j.ijepes.2022.108493.
+[22] F. Hameed, M. Al Hosani, and H. H. Zeineldin, "A modified backward/forward sweep load flow method for islanded radial microgrids," *IEEE Trans. Smart Grid*, vol. 10, no. 1, pp. 910–918, Jan. 2019, doi: 10.1109/TSG.2017.2754551.
+[23] M. M. A. Abdelaziz, H. E. Farag, and E. F. El-Saadany, "Optimum droop parameter settings of islanded microgrids with renewable energy resources," *IEEE Trans. Sustain. Energy*, vol. 5, no. 2, pp. 434–445, Apr. 2014, doi: 10.1109/TSTE.2013.2293201.
+[24] M. M. A. Abdelaziz and E. F. El-Saadany, "Maximum loadability consideration in droop-controlled islanded microgrids optimal power flow," *Electr. Power Syst. Res.*, vol. 106, pp. 168–179, 2014, doi: 10.1016/j.epsr.2013.08.020.
+[25] P. W. Sauer and M. A. Pai, "Power system steady-state stability and the load-flow Jacobian," *IEEE Trans. Power Syst.*, vol. 5, no. 4, pp. 1374–1383, Nov. 1990, doi: 10.1109/59.99389.
+[26] M. Farrokhabadi *et al.*, "Microgrid stability definitions, analysis, and examples," *IEEE Trans. Power Syst.*, vol. 35, no. 1, pp. 13–29, Jan. 2020, doi: 10.1109/TPWRS.2019.2925703.
+[27] E. Barklund, N. Pogaku, M. Prodanovic, C. Hernandez-Aramburo, and T. C. Green, "Energy management in autonomous microgrid using stability-constrained droop control of inverters," *IEEE Trans. Power Electron.*, vol. 23, no. 5, pp. 2346–2352, Sep. 2008, doi: 10.1109/TPEL.2008.2001910.
+[28] S. Eberlein and K. Rudion, "Small-signal stability modelling, sensitivity analysis and optimization of droop controlled inverters in LV microgrids," *Int. J. Electr. Power Energy Syst.*, vol. 125, Art. no. 106404, 2021, doi: 10.1016/j.ijepes.2020.106404.
+[29] Badan Standardisasi Nasional, *Persyaratan Umum Instalasi Listrik 2011 (PUIL 2011)*, SNI 0225:2011. Jakarta, Indonesia: BSN, 2011.
+[30] Menteri Energi dan Sumber Daya Mineral, *Peraturan Menteri ESDM No. 7 Tahun 2021 tentang Penerapan Standardisasi Bidang Ketenagalistrikan dan Pembubuhan Tanda SNI dan/atau Tanda Keselamatan*. Jakarta, Indonesia: Kementerian ESDM, 2021. [Online]. Available: https://jdih.esdm.go.id/storage/document/Permen%20ESDM%20No.%207%20Tahun%202021.pdf
+[31] J.-F. Polanco, A. Esparza, J. Singh, M. Gonzalez-Rodríguez, J.-M. Clairand, R. Nutter, and P. Dauenhauer, "A new toolkit for energy planning for isolated microgrids," *IEEE Access*, vol. 11, pp. 93815–93827, 2023, doi: 10.1109/ACCESS.2023.3304546.
+[32] E. Azam, M. F. Ali, and M. A. Razzak, "Smart hybrid microgrid for island electrification: Integrated techno-economic optimization, dynamic stability, and demand response," *Energy Convers. Manage.: X*, vol. 30, Art. no. 101656, May 2026, doi: 10.1016/j.ecmx.2026.101656.
+[33] A. Plietzsch, R. Kogler, S. Auer, J. Merino, A. Gil-de-Muro, J. Liße, C. Vogel, and F. Hellmann, "PowerDynamics.jl—An experimentally validated open-source package for the dynamical analysis of power grids," *SoftwareX*, vol. 17, Art. no. 100861, 2022, doi: 10.1016/j.softx.2021.100861.
+[34] W. L. Oberkampf and C. J. Roy, *Verification and Validation in Scientific Computing*. Cambridge, U.K.: Cambridge Univ. Press, 2010, doi: 10.1017/CBO9780511760396.
+[35] G. K. Sandve, A. Nekrutenko, J. Taylor, and E. Hovig, "Ten simple rules for reproducible computational research," *PLoS Comput. Biol.*, vol. 9, no. 10, Art. no. e1003285, Oct. 2013, doi: 10.1371/journal.pcbi.1003285.
+[36] B. A. Nosek, C. R. Ebersole, A. C. DeHaven, and D. T. Mellor, "The preregistration revolution," *Proc. Natl. Acad. Sci. USA*, vol. 115, no. 11, pp. 2600–2606, Mar. 2018, doi: 10.1073/pnas.1708274114.
+[37] K. Peffers, T. Tuunanen, M. A. Rothenberger, and S. Chatterjee, "A design science research methodology for information systems research," *J. Manage. Inf. Syst.*, vol. 24, no. 3, pp. 45–77, Dec. 2007, doi: 10.2753/MIS0742-1222240302.
+[38] Powersim Inc., *PSIM User's Guide*, Version 9.0, Release 3, May 2010. (Software used: PSIM Professional 9.1.4.400.)
+[39] TRUMPF Hüttinger, *Operator's Manual TruConvert AC 3025, TruConvert System Control, TruConvert Modular*, doc. A67-0141-00.BKen-001-12, Ed. 2025-02-24.
+[40] PT First Cable, "N2XY Cu/XLPE/PVC 600/1000 V, IEC 60502-1," product data page. [Online]. Available: https://firstcable.co.id/product/n2xy-50 (accessed Nov. 16, 2026).
+[41] M. Liserre, F. Blaabjerg, and S. Hansen, "Design and control of an LCL-filter-based three-phase active rectifier," *IEEE Trans. Ind. Appl.*, vol. 41, no. 5, pp. 1281–1291, Sep./Oct. 2005, doi: 10.1109/TIA.2005.853373.
+[42] D. G. Holmes, T. A. Lipo, B. P. McGrath, and W. Y. Kong, "Optimized design of stationary frame three phase AC current regulators," *IEEE Trans. Power Electron.*, vol. 24, no. 11, pp. 2417–2426, Nov. 2009, doi: 10.1109/TPEL.2009.2029548.
+[43] N. Baeckeland, D. Chatterjee, M. Lu, B. Johnson, and G.-S. Seo, "Overcurrent limiting in grid-forming inverters: A comprehensive review and discussion," *IEEE Trans. Power Electron.*, vol. 39, no. 11, pp. 14493–14517, Nov. 2024, doi: 10.1109/TPEL.2024.3430316.
+[44] Y. Hua and T. K. Sarkar, "Matrix pencil method for estimating parameters of exponentially damped/undamped sinusoids in noise," *IEEE Trans. Acoust., Speech, Signal Process.*, vol. 38, no. 5, pp. 814–824, May 1990, doi: 10.1109/29.56027.
 
 ## How each entry was checked
 
@@ -81,7 +209,7 @@ Also removed: the candidates in `verified Sources.md` that were never adopted, b
 
 Nothing is cited for rule R1, the tolerance policies or the indicators: these are the author's own (stated as such in v2 and in Doc 13 §6).
 
-## Final list (IEEE, numbered by planned first citation)
+## Round 1 list (77 entries, superseded by round 2)
 
 The numbers follow the order in which each source is first cited in the outlined chapters. Renumber once more after drafting if the order of first citation changes. "v2" gives the old number.
 
@@ -204,6 +332,6 @@ The numbers follow the order in which each source is first cited in the outlined
 1. **[65]** Read Pasal 2 and the Lampiran of Permen ESDM 7/2021 for the exact SNI 0225:2020 wording; the check so far is from a search result.
 2. **[64]** Copy the BSN imprint (city, year, any amendment) from the cover of your PUIL 2011 PDF. `CABLE_BREAKER_SIZING_GUIDE.md` mentions "+ Amd. 1:2020". If your copy includes that amendment, add it to [64].
 3. **[71]** If a PSIM 9.1.4 user's guide exists in your installation, cite that version instead of 9.0 R3.
-4. **[67]** Confirm you want the mutation-testing analogy for injections I1–I8; if not, drop [67] and let [66] carry 2.8.x.
+4. ~~[67] mutation-testing analogy~~ — cut in round 2.
 5. **[59], [48]** The supporting passages come from the abstract or highlights only; check the full text before quoting.
 6. **Citation density (no change made).** v2 often stacks 4–6 references on one claim; examples are 1.1.1 "[8]–[11]" and 1.1.3 "[37], [38], [39], [10], [40], [29]". Cap each claim at the 2–3 sources that state it directly. This trims the text, not the list.
