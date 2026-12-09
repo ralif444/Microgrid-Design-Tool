@@ -2,7 +2,7 @@
 % engine with L_c (layer-2 prediction, at the run points only), PSIM layer 1 and engine M4a for reference.
 % Data: validation/figdata/boundary_points.csv, engine_sigma_kx.csv (tools/validation_figdata.py).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 E = readtable(fullfile(root, 'figdata', 'engine_sigma_kx.csv'));
 B = readtable(fullfile(root, 'figdata', 'boundary_points.csv'), 'TextType', 'string');
 e = sortrows(E(E.k_m == 1 & E.k_x <= 0.6, :), 'k_x');  % CSV holds a coarse and a fine grid

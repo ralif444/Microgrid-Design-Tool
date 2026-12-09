@@ -4,7 +4,7 @@
 % Data: validation/figdata/engine_sigma_kx.csv, boundary_points.csv, critical_kx.csv (tools/validation_figdata.py).
 % Engine points at k_m 4 carry steady-state status INFEASIBLE; their sigma is valid (figdata/README.md).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 E = readtable(fullfile(root, 'figdata', 'engine_sigma_kx.csv'));
 B = readtable(fullfile(root, 'figdata', 'boundary_points.csv'), 'TextType', 'string');
 B = B(B.layer == 1, :);

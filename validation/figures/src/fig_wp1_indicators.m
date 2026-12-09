@@ -3,7 +3,7 @@
 % Data: validation/figdata/calibration_wp1.csv (tools/validation_figdata.py).
 % Point labels = the change against D2-LR (validation/RESULTS_CALIBRATION.md §1).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 T = readtable(fullfile(root, 'figdata', 'calibration_wp1.csv'), 'TextType', 'string', 'VariableNamingRule', 'preserve');
 T.ratio = T.abs_dsigma ./ T.sigma_tol;
 ids = ["CAL_tau0p01" "CAL_tau0p02" "CAL_tau0p10" "CAL_kR2" "CAL_kR8" "CAL_km2" "D2-LR"];

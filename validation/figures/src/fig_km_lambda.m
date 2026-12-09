@@ -3,7 +3,7 @@
 % lambda against k_m (FEASIBLE set is contiguous from lambda 0.5 at every k_m, checked in the generator run).
 % Data: validation/figdata/km_lambda.csv (tools/validation_figdata.py, from validation/parametric/km_lambda.json).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 K = readtable(fullfile(root, 'figdata', 'km_lambda.csv'), 'TextType', 'string');
 f = figStyle('word', 'full', 0.42);
 t = tiledlayout(f, 1, 2, 'TileSpacing', 'compact', 'Padding', 'loose');

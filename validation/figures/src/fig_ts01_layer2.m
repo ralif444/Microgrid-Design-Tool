@@ -5,7 +5,7 @@
 % Raw V_B2 carries one spike sample at the step through the load aid (RESULTS_LAYER2 tier D); it leaves the axis.
 % Data: validation/figdata/ts01_waveforms.csv (tools/validation_figdata.py).
 here = fileparts(mfilename('fullpath')); root = fullfile(here, '..', '..');
-addpath('C:\Users\Rifky Alif\Desktop\K-Bahan Belajar\Research\matlab-style');
+addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','matlab-style'));
 W = readtable(fullfile(root, 'figdata', 'ts01_waveforms.csv'), 'TextType', 'string');
 t_win = [0.8 5];  % step at 1 s, run ends at 5 s
 W = W(W.t_s >= t_win(1) & W.t_s <= t_win(2), :);
