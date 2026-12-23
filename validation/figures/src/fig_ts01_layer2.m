@@ -30,7 +30,7 @@ for r = 1:2
         if r == 2, xlabel(ax, 'Waktu (s)'); else, ax.XTickLabel = {}; end
         text(ax, 0.97, 0.93, tg(r, c) + "  " + col(c), 'Units', 'normalized', 'HorizontalAlignment', 'right', ...
             'VerticalAlignment', 'top', 'BackgroundColor', 'w', 'Margin', 1);
-        if r == 1 && c == 1, lg = legend(ax, 'PSIM lapis 2', 'Engine (M4b)', 'Batas', 'NumColumns', 3); lg.Layout.Tile = 'north'; end
+        if r == 1 && c == 1, lg = legend(ax, 'PSIM \ittier\rm 2', '\itEngine\rm (M4b)', 'Batas', 'NumColumns', 3); lg.Layout.Tile = 'north'; end
     end
 end
 exportFig(f, fullfile(root, 'figures', 'ts01-layer2.png'));
