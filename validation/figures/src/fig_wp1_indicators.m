@@ -33,8 +33,8 @@ for i = 1:2
     xlabel(ax, xl{i});
     if i == 1, ylabel(ax, '|\Delta\sigma| / toleransi (–)'); end
     text(ax, 0.03, 0.96, tg(i), 'Units', 'normalized', 'VerticalAlignment', 'top');
-    text(ax, 0.97, 1.03, 'batas lolos', 'Units', 'data', 'Position', [max(xlim(ax))*0.95 1.03], ...
+    text(ax, 0.97, 1.03, 'batas lulus', 'Units', 'data', 'Position', [max(xlim(ax))*0.95 1.03], ...
         'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom');
 end
-lg = legend(nexttile(t, 1), 'PASS', 'FAIL', 'NumColumns', 2); lg.ItemTokenSize = [18 8]; lg.Layout.Tile = 'north';
+lg = legend(nexttile(t, 1), 'Lulus', 'Gagal', 'NumColumns', 2); lg.ItemTokenSize = [18 8]; lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'wp1-indicators.png'));

@@ -34,6 +34,6 @@ for i = 1:3
     ax.XTick = 0.2:0.2:1.0; ax.YTick = -10:5:25;
     ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 end
-lg = legend(nexttile(t, 1), '\itEngine\rm (M4a)', 'Model A1A4', 'PSIM \ittier\rm 1', 'k_X kritis \itengine\rm', 'k_X kritis PSIM', 'NumColumns', 3); lg.ItemTokenSize = [18 8];
+lg = legend(nexttile(t, 1), '\itEngine\rm (M4a)', 'Model diagnostik', 'PSIM \ittier\rm 1', 'k_X kritis \itengine\rm', 'k_X kritis PSIM', 'NumColumns', 3); lg.ItemTokenSize = [18 8];
 lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'bt-sigma-kx.png'));
