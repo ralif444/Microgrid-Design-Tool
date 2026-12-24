@@ -9,7 +9,7 @@ t_win = [0.8 2.5];  % layer-2 run ends at 2.5 s; layer-2 aids released at 0.3 s 
 W = W(W.t_s >= t_win(1) & W.t_s <= t_win(2), :);
 E = W(W.source == "engine", :);
 P = {W(W.source == "psim_l1", :), W(W.source == "psim_l2", :)};
-lay = ["PSIM lapis 1", "PSIM lapis 2"]; tg = ["(a)" "(b)"; "(c)" "(d)"; "(e)" "(f)"];
+lay = ["PSIM {\ittier} 1", "PSIM {\ittier} 2"]; tg = ["(a)" "(b)"; "(c)" "(d)"; "(e)" "(f)"];
 f = figStyle('word', 'full', 0.85);
 t = tiledlayout(f, 3, 2, 'TileSpacing', 'compact', 'Padding', 'loose');
 for r = 1:3
