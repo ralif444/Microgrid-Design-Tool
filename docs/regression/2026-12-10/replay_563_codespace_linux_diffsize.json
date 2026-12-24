@@ -1,0 +1,2376 @@
+{
+ "kinds": {
+  "VALUE": 799830
+ },
+ "per_type": {
+  "M2": {
+   "n": 57,
+   "max_abs": 2.842170943040401e-14,
+   "max_rel": 8.35408977247318e-15,
+   "worst": [
+    "c6e0833a268445e293aa78a69a70cc95.mgrun.json.gz",
+    "payload.sizing_check.per_line[0].required_current_a",
+    97.56291344151747,
+    97.5629134415175
+   ]
+  },
+  "M4a": {
+   "n": 114,
+   "max_abs": 3.3816283107057643e-12,
+   "max_rel": 1.252316806920969e-08,
+   "worst": [
+    "c35326808f9349f38666d05586408b22.mgrun.json.gz",
+    "payload.participation.factors[2][4]",
+    0.5623606395422643,
+    0.5623606395388827
+   ]
+  },
+  "M1": {
+   "n": 87,
+   "max_abs": 1.4210854715202004e-14,
+   "max_rel": 2.2138544127815057e-16,
+   "worst": [
+    "0c0bbf8c227244c8a929b1bf7fc07004.mgrun.json.gz",
+    "payload.line_results[3].current_a",
+    73.76164941599791,
+    73.7616494159979
+   ]
+  },
+  "M4b": {
+   "n": 45,
+   "max_abs": 35.38403213629999,
+   "max_rel": 1.5380655318441618,
+   "worst": [
+    "3fcbabb83f6b4788ba24e888e676a21b.mgrun.json.gz",
+    "payload.inverter_p_kw[0].values[637]",
+    1234.3184184431723,
+    1198.9343863068723
+   ]
+  },
+  "M3b": {
+   "n": 27,
+   "max_abs": 3.0318121346795124e-08,
+   "max_rel": 5.144184043932857e-08,
+   "worst": [
+    "17f92b66ae4f42cd93ec3051de05d913.mgrun.json.gz",
+    "payload.points[9].key_metrics.re_lambda_dom_per_s",
+    0.5938272549672083,
+    0.593827224649087
+   ]
+  }
+ },
+ "non_numeric_or_status": [],
+ "n_non_numeric_or_status": 0,
+ "rows": [
+  {
+   "file": "007d9c6b3677433e8cdd7265fa086464.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.87726447611364e-16,
+   "path": "payload.sizing_check.per_line[1].current_a"
+  },
+  {
+   "file": "01379dd992164365b3b3cab40e22855a.mgrun.json.gz",
+   "type": "M4a",
+   "n": 33,
+   "max_rel": 2.1080024403938486e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "026179dbf46f401485f1c59c6b84e752.mgrun.json.gz",
+   "type": "M4a",
+   "n": 20,
+   "max_rel": 1.9073461545331074e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "02edbf1985d145c39540693591c0cb29.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 2.54115896921177e-16,
+   "path": "payload.sizing_check.per_line[2].required_current_a"
+  },
+  {
+   "file": "034505fe27f54e3987694c8e9ffc7aa9.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.2749810289313324e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "03db91fc38a94a60994207d1f54a3438.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 2.399256371532786e-11,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "0473b13b242c403c92730f87806acb40.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 1.88495451117756e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "04770755f8c046ddb8f562745a63812f.mgrun.json.gz",
+   "type": "M4a",
+   "n": 8,
+   "max_rel": 4.598352759462746e-16,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "04a57cc4e43a44e3ad9184d152aa4479.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 1.3906737879575306e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "04cdc210429a4053a03a62a963e3758d.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 1.8933886812536178e-16,
+   "path": "payload.sizing_check.per_line[1].required_current_a"
+  },
+  {
+   "file": "067b1e3fc0994595af67eb822495ce9e.mgrun.json.gz",
+   "type": "M4b",
+   "n": 5347,
+   "max_rel": 0.00867312268537965,
+   "path": "payload.inverter_p_kw[1].values[520]"
+  },
+  {
+   "file": "07008acc4e304aedb9031b7f31bda3f9.mgrun.json.gz",
+   "type": "M4b",
+   "n": 16749,
+   "max_rel": 1.0601634214212592e-09,
+   "path": "payload.bus_angle_deg[2].values[1201]"
+  },
+  {
+   "file": "07290c3289004244860c880074a38c22.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 6.441835629579044e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "07b31ec94dc0477eacac6b370317c33f.mgrun.json.gz",
+   "type": "M3b",
+   "n": 83,
+   "max_rel": 4.6650794819616515e-15,
+   "path": "payload.points[25].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "07cd4a2e579c46c19f8b34cca1b11232.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17902,
+   "max_rel": 8.761328749614037e-11,
+   "path": "payload.bus_angle_deg[2].values[617]"
+  },
+  {
+   "file": "084c96b488ce48ccaaf47b3af1f2fd0c.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.1436221300607034e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "0853ce2fd3b44c99ba49c292d82b2d49.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 9.018431829209308e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "09bac7a5f8c3455dacd49fa03d2832ee.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18971,
+   "max_rel": 7.3533373869239e-11,
+   "path": "payload.bus_angle_deg[2].values[849]"
+  },
+  {
+   "file": "0a41a9d36049475dbdbb0053ec1392bd.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5252336427117116e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "0a4c4359e5e84083b03b770775a08694.mgrun.json.gz",
+   "type": "M4a",
+   "n": 17,
+   "max_rel": 3.372590549991533e-15,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "0a4eb675630c4436809a9e8d95407d41.mgrun.json.gz",
+   "type": "M3b",
+   "n": 47,
+   "max_rel": 2.780439362823468e-14,
+   "path": "payload.points[5].key_metrics.zeta_min"
+  },
+  {
+   "file": "0c0bbf8c227244c8a929b1bf7fc07004.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.9265912337529508e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "0d3d54c1f38647bebba7d049c85538af.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 7.918344088860266e-12,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "0e65cd68ddcf434db9833372eef5682d.mgrun.json.gz",
+   "type": "M4a",
+   "n": 14,
+   "max_rel": 1.4029392639510452e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "0ebc6257df1d42d0a3a4cafccc6b893e.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15713,
+   "max_rel": 2.2236603316505374e-12,
+   "path": "payload.bus_angle_deg[4].values[491]"
+  },
+  {
+   "file": "1020fe6c4ccd4ba3afdc602b89fa9397.mgrun.json.gz",
+   "type": "M4a",
+   "n": 4,
+   "max_rel": 2.451556443629209e-16,
+   "path": "payload.dominant_modes[0].damping_ratio"
+  },
+  {
+   "file": "10712d6cd1764178beab805ad4ec6d15.mgrun.json.gz",
+   "type": "M4b",
+   "n": 5487,
+   "max_rel": 0.018744839360105393,
+   "path": "payload.inverter_p_kw[1].values[546]"
+  },
+  {
+   "file": "115e64191d4949f79c8b405263964b87.mgrun.json.gz",
+   "type": "M3b",
+   "n": 44,
+   "max_rel": 8.902224392208877e-15,
+   "path": "payload.points[11].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "13d73ee2a7544579976f48a1b062994e.mgrun.json.gz",
+   "type": "M4b",
+   "n": 34452,
+   "max_rel": 6.332362088531508e-12,
+   "path": "payload.bus_angle_deg[2].values[1004]"
+  },
+  {
+   "file": "13fcf89c7277467ab0711506d629e099.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815269397e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "141eb0517e354cea9b6672f6e885a1af.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18032,
+   "max_rel": 8.465337568013041e-07,
+   "path": "payload.inverter_q_kvar[1].values[1133]"
+  },
+  {
+   "file": "152d808910b84f34a5f11592c4d265c5.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 1.946178889385131e-11,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "1542f5ce41914475a8aed7b29ec0837f.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 2.027330139653065e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "15a499c90f4646a59b068e519cca2889.mgrun.json.gz",
+   "type": "M4a",
+   "n": 33,
+   "max_rel": 1.3531861546646095e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "17c2b4e2cc7c455eb6b9fccd376a7d2b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 1.484039493455894e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "17f92b66ae4f42cd93ec3051de05d913.mgrun.json.gz",
+   "type": "M3b",
+   "n": 39,
+   "max_rel": 5.144184043932857e-08,
+   "path": "payload.points[9].key_metrics.zeta_min"
+  },
+  {
+   "file": "180accf786164dbc9ba343b54423ea3a.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.1320056688498685e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "18575e8ae72140208114c73e652c0d02.mgrun.json.gz",
+   "type": "M1",
+   "n": 3,
+   "max_rel": 1.5246953815231305e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "199c245dce9f4bc3b497255caa2b6b31.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 1.8836723325409085e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "19a44502f4c14d0c91a60649c227ece5.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 7.794887528693937e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "1afd91d95a71465b885ecaffb8522522.mgrun.json.gz",
+   "type": "M3b",
+   "n": 38,
+   "max_rel": 5.6814780357650296e-14,
+   "path": "payload.points[10].key_metrics.zeta_min"
+  },
+  {
+   "file": "1b6c2ce7a86046659d6e47c6f9c437c3.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 1.818286430834519e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "1cd32d9c92474cb8a069891ccd9339c2.mgrun.json.gz",
+   "type": "M4b",
+   "n": 14916,
+   "max_rel": 1.1403630032302214e-10,
+   "path": "payload.bus_angle_deg[2].values[415]"
+  },
+  {
+   "file": "1d8fac745fc34fc98a45487c2dabb136.mgrun.json.gz",
+   "type": "M4a",
+   "n": 18,
+   "max_rel": 3.31854075391877e-15,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "1e555cf165a34806a58c98228f1eb71d.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 3.59134207288867e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "1f1c96404d0a4e8c8699536278bdbd60.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 7.120055812595797e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "1f53de6ef9654099829c41d8756d1f0b.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17884,
+   "max_rel": 2.2692810342774858e-11,
+   "path": "payload.bus_angle_deg[2].values[554]"
+  },
+  {
+   "file": "2275d9da24cd4a2394b840ec863691e2.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 1.2743236832376696e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "2332c76fb6e24fcea90a0b4d701de83c.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 1.9418427239432232e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "23803bbaa6444c7e9a96ab7efb89bb31.mgrun.json.gz",
+   "type": "M2",
+   "n": 7,
+   "max_rel": 1.903065052332729e-16,
+   "path": "payload.sizing_check.per_line[1].required_current_a"
+  },
+  {
+   "file": "23b01cb1aa7641cca761c732dbb409f2.mgrun.json.gz",
+   "type": "M4a",
+   "n": 14,
+   "max_rel": 3.7852021542959855e-15,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "23f36ed815074a8094d02da2c500de64.mgrun.json.gz",
+   "type": "M4a",
+   "n": 7,
+   "max_rel": 3.5084210157681907e-16,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "23fba7051d524a9aa73aa63c766f3094.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.563301564995895e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "2405a7905b1845eb96f5ac1ed8853f0e.mgrun.json.gz",
+   "type": "M2",
+   "n": 8,
+   "max_rel": 2.1098938946715314e-16,
+   "path": "payload.constraint_margins[7].normalised_margin"
+  },
+  {
+   "file": "25f68dc20fd44bcebc30ff98f15a6e03.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.115757831043124e-16,
+   "path": "payload.sizing_check.per_line[1].current_a"
+  },
+  {
+   "file": "2637dd73c67f473a8b8bfb8f5311daa6.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.4618344479629534e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "26b4b8fdab3c4663b8e8e80b17e0605f.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 2.630962071880211e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "2769046c391645b0a67bfeabf5f00ced.mgrun.json.gz",
+   "type": "M2",
+   "n": 7,
+   "max_rel": 9.591194161407412e-16,
+   "path": "payload.constraint_margins[4].margin"
+  },
+  {
+   "file": "29852403aea94cdfb9b84900399f1ab5.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 3.7766460462085425e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "2a6a9d1b7f624d7ebe818376e17a92f1.mgrun.json.gz",
+   "type": "M4b",
+   "n": 5291,
+   "max_rel": 0.021777592067121838,
+   "path": "payload.inverter_p_kw[0].values[546]"
+  },
+  {
+   "file": "2b20c10e766d4633a2a32818395bfd8d.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 1.876441065324834e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "2b35f8bbaa19407b9edefc1e9030bb8e.mgrun.json.gz",
+   "type": "M4a",
+   "n": 22,
+   "max_rel": 3.5046397024127197e-11,
+   "path": "payload.participation.factors[1][4]"
+  },
+  {
+   "file": "2b52abac18f84d2ab6bf6cdec73c276b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 9.018431829209308e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "2bfa33dfdac148c48f9a319b6a044a67.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5260770138739383e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "2c821bf59cd541c389835bccb526dbed.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.130972706706536e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "2ca7adb9306a4ad7a5823e7fd7e824a9.mgrun.json.gz",
+   "type": "M3b",
+   "n": 47,
+   "max_rel": 5.3710442779003566e-15,
+   "path": "payload.points[1].key_metrics.zeta_min"
+  },
+  {
+   "file": "2ceae5a7bdc047a8a1170b8f57a075d0.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 7.403868603139236e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "2d0472beae584940a6d617528140c8ba.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 3.0626385677025013e-16,
+   "path": "payload.sizing_check.per_line[1].required_current_a"
+  },
+  {
+   "file": "2d4453cf23914d26bb49858183ab2c8d.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815269397e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "2d9369749ed946fd981bd4bead159eb6.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 8.247310258214018e-14,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "2e3987653ac9419d933f9711332d5365.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 1.5980724990639706e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "2e4923b0db114eb3a4a5dd588b0e3bfc.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815230593e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "2f5526df28f54766b4e86ed5d890b492.mgrun.json.gz",
+   "type": "M4a",
+   "n": 29,
+   "max_rel": 9.38875729925549e-14,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "2f7a63f79976480797f1d175e5709fd9.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 3.732033346287814e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "319a0386165b499d972ba0bab52e8e41.mgrun.json.gz",
+   "type": "M4a",
+   "n": 31,
+   "max_rel": 4.797646776589124e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "323be8ddf65b405b8d2e6ba7755c9888.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18303,
+   "max_rel": 5.662684985631499e-11,
+   "path": "payload.bus_angle_deg[2].values[699]"
+  },
+  {
+   "file": "3258f035fcc04e36bf973a61d8c47434.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 2.25706741673624e-11,
+   "path": "payload.participation.factors[1][4]"
+  },
+  {
+   "file": "32804c493b674e9bbf87ad0497fef9bd.mgrun.json.gz",
+   "type": "M4a",
+   "n": 25,
+   "max_rel": 1.6101849981916809e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "32f0fc63dc144cc5b3fbfff8c34409be.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.7608081818130366e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "32fdd5cb54814fe0bc7c2a37766bf7d9.mgrun.json.gz",
+   "type": "M4a",
+   "n": 14,
+   "max_rel": 6.104322597161607e-16,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "330f128cfdaf4491a23c8092a96f5bf5.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995245451e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "3368883d7fcc49edb70818af633903f1.mgrun.json.gz",
+   "type": "M4b",
+   "n": 20869,
+   "max_rel": 4.287230843203957e-11,
+   "path": "payload.bus_angle_deg[2].values[655]"
+  },
+  {
+   "file": "33c0dd274a884a04bec9f643ab764b85.mgrun.json.gz",
+   "type": "M4a",
+   "n": 21,
+   "max_rel": 1.7079580779704655e-13,
+   "path": "payload.participation.factors[2][2]"
+  },
+  {
+   "file": "34265ccb18fa49c783cdd671640ad2e5.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 9.08210010084762e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "34b969dda65d4a4fb462cbab3ac6d6a8.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 1.17892103172417e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "35328ca454fc485ea0519f8620464b3b.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 2.0965060327829762e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "3809bb727c5b4531a4b0c17187eabc6c.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 3.5867343912036663e-11,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "3ae68ef0536a4a8a84c0fa0307648052.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 3.059363441089634e-16,
+   "path": "payload.constraint_margins[9].normalised_margin"
+  },
+  {
+   "file": "3bf2ada152b44edebfb0505de32f5b59.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 2.2216962770103577e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "3c1989a70ea449b196182b425ace1250.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.5213963519166984e-16,
+   "path": "payload.dominant_modes[0].damping_ratio"
+  },
+  {
+   "file": "3d67c114a13f473fa14a5ab757f06d46.mgrun.json.gz",
+   "type": "M4a",
+   "n": 22,
+   "max_rel": 2.521407862612398e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "3e7dcce704b046f99f42884db6057fbb.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 1.1466758487923982e-15,
+   "path": "payload.constraint_margins[7].margin"
+  },
+  {
+   "file": "3fcbabb83f6b4788ba24e888e676a21b.mgrun.json.gz",
+   "type": "M4b",
+   "n": 6425,
+   "max_rel": 1.5380655318441618,
+   "path": "payload.inverter_p_kw[1].values[613]"
+  },
+  {
+   "file": "3fcbb1ea98694a5096470cb4f37d493b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 13,
+   "max_rel": 2.889520662305542e-16,
+   "path": "payload.participation.factors[1][1]"
+  },
+  {
+   "file": "40467aa47e7c4b0fb72d0da04abd3735.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 1.365785927018054e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "406425ccb469473787ff4b47b9752fc8.mgrun.json.gz",
+   "type": "M4b",
+   "n": 19413,
+   "max_rel": 9.966939769135928e-06,
+   "path": "payload.bus_angle_deg[1].values[1173]"
+  },
+  {
+   "file": "4079da939c454e91947d973b52af35ca.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15389,
+   "max_rel": 3.563817602231812e-11,
+   "path": "payload.bus_angle_deg[2].values[813]"
+  },
+  {
+   "file": "4281b7966f1b449faa3b66d63fd27736.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 8.023829349160166e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "42fb9f1637f24a8e988c87a7852d0751.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.6634503709973867e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "43aa2d301f6649648c21fa09e29ae5d3.mgrun.json.gz",
+   "type": "M4a",
+   "n": 33,
+   "max_rel": 1.252316806920969e-08,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "43b1ced86118447199cb1f80faca63de.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.532221984185978e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "447f9a2b39ad4136893cef123332c55d.mgrun.json.gz",
+   "type": "M4a",
+   "n": 14,
+   "max_rel": 1.5941462886813947e-15,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "448cfd072147499aba2066dd8d8f4373.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.5246953815230593e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "44cbb335a6294e718a2fab47be52b5d7.mgrun.json.gz",
+   "type": "M2",
+   "n": 8,
+   "max_rel": 2.886577403548841e-16,
+   "path": "payload.constraint_margins[14].normalised_margin"
+  },
+  {
+   "file": "4555f0ba2cb24ba3ad8c799cf33751d2.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5260770138739383e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "45b2e602c8844390bdadb9258511b523.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.115757831043124e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "46f3f8b7a1e54523a7b8d4298d1f5f2a.mgrun.json.gz",
+   "type": "M4a",
+   "n": 33,
+   "max_rel": 1.1286783117244724e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "474a64e00e5e49ac94de6fdc42a0a7ca.mgrun.json.gz",
+   "type": "M1",
+   "n": 3,
+   "max_rel": 1.5246953815231305e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "47d1689b67314cfca6873815276ebd10.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.sizing_check.per_line[1].current_a"
+  },
+  {
+   "file": "48bdd421d80a4694b3bece5d04dda249.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.426446579995534e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "490089f1b8424b49b14edd06f3c4b582.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 3.2593822982108584e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "4ad6120e4e604c5b9868c2ac1d2fc921.mgrun.json.gz",
+   "type": "M3b",
+   "n": 93,
+   "max_rel": 5.229288778588821e-15,
+   "path": "payload.points[7].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "4b8b26c985b2430b8d740b0def18c465.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995245451e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "4b9614b58bd04339af9284d0601184e0.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.525926139143752e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "4bb9ef327ae0404fa104e09d2c5de854.mgrun.json.gz",
+   "type": "M3b",
+   "n": 22,
+   "max_rel": 2.131012988179206e-13,
+   "path": "payload.points[13].key_metrics.zeta_min"
+  },
+  {
+   "file": "4c83c14f3f334471abadd0c8885e27de.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815269397e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "4ef44aaafaec492ca4e01595d5792d43.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1323239828739886e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "4f7bf1717a704e558460000c8303ca88.mgrun.json.gz",
+   "type": "M4a",
+   "n": 22,
+   "max_rel": 1.2272893268083223e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "502adfae05de4631821a8caa9dd2ead5.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.165105634365934e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "502e452ea34b40d7bfd19d703c94dd56.mgrun.json.gz",
+   "type": "M4a",
+   "n": 28,
+   "max_rel": 3.505213044433404e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "50a31c7bd41f4bd7996c63d9f6880a77.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5288440170390108e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "5231069925c94cfab11a1034c9981a8b.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 2.541158969211566e-16,
+   "path": "payload.sizing_check.per_line[2].required_current_a"
+  },
+  {
+   "file": "52a2c9d6198a4b3ebd2ae0bc89b89346.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815270618e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "5316b8e33ca544e2896d4ea535a33302.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 1.5081380636462347e-16,
+   "path": "payload.constraint_margins[13].value"
+  },
+  {
+   "file": "531af52e6c0949fe8c6a6ab13768e615.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5285344029288118e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "54e11cda466d47f5a8c15f60b3e21137.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.8976574914762901e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "55338087997848d9b08c55ed60506beb.mgrun.json.gz",
+   "type": "M4b",
+   "n": 27651,
+   "max_rel": 1.130783456551687e-11,
+   "path": "payload.bus_angle_deg[2].values[801]"
+  },
+  {
+   "file": "55a20f5b81cd4965b62f2fc45dd02935.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5081380636462347e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "57386237ffb147b79bfb2ef328152add.mgrun.json.gz",
+   "type": "M4a",
+   "n": 20,
+   "max_rel": 3.231952322758359e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "588d4459909f40a19950e6f39fabd780.mgrun.json.gz",
+   "type": "M4b",
+   "n": 30668,
+   "max_rel": 2.612032580503039e-09,
+   "path": "payload.bus_angle_deg[4].values[433]"
+  },
+  {
+   "file": "58a8f5717b8e444db796550e88aa7405.mgrun.json.gz",
+   "type": "M4a",
+   "n": 11,
+   "max_rel": 1.7188753355790437e-14,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "58d35b75b85848bca706221dc84b0342.mgrun.json.gz",
+   "type": "M3b",
+   "n": 74,
+   "max_rel": 3.804729523067727e-15,
+   "path": "payload.points[71].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "59421fcbbcee401ea1dc0334e9e58405.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15117,
+   "max_rel": 7.584240453059016e-11,
+   "path": "payload.inverter_p_kw[1].values[1068]"
+  },
+  {
+   "file": "5950d23f2c07415abd55e65bb2195d56.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.6634503709973867e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "5a5b84c80eea473aa15bd6e2ddbb7796.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18630,
+   "max_rel": 1.0480223813789224e-10,
+   "path": "payload.bus_angle_deg[2].values[832]"
+  },
+  {
+   "file": "5ad760dc75d74702b8ec2de6fb1e8fc2.mgrun.json.gz",
+   "type": "M4a",
+   "n": 8,
+   "max_rel": 7.866873614633911e-16,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "5ccd20d59a514021bf12fa00cc995c9a.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 2.190026803894645e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "5de08ec453a24363b66ae503753f0e9d.mgrun.json.gz",
+   "type": "M3b",
+   "n": 95,
+   "max_rel": 3.7701787419133e-15,
+   "path": "payload.points[29].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "5e67ba277f5f4bd7a73c7cb90a4a8474.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815230593e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "5eb3c68aa9b049189d441ee4284f7b75.mgrun.json.gz",
+   "type": "M4a",
+   "n": 12,
+   "max_rel": 1.0534438645764106e-15,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "5f5e0297d9384843afba318fd8f4a682.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 6.879379783498591e-14,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "5fb5336ff90c4da9af249a9e8a54ceb3.mgrun.json.gz",
+   "type": "M3b",
+   "n": 57,
+   "max_rel": 5.673240233066843e-12,
+   "path": "payload.points[55].key_metrics.zeta_min"
+  },
+  {
+   "file": "6020fbc6d91741dc968b921eff52ac7a.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 2.027330139653065e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "60a17b32b7564d699e80bea6c9ec7cea.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 2.230328994632957e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "6213d7cfd0614cb8a1a1a5ee28648ee6.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 2.343367107065748e-11,
+   "path": "payload.participation.factors[1][4]"
+  },
+  {
+   "file": "624920ddf1d24d2cbf5b75892252aac5.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 9.016094451870205e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "65e43d2f3f8b4368a07556cf8a48f77a.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17263,
+   "max_rel": 1.593688725880867e-07,
+   "path": "payload.bus_angle_deg[2].values[980]"
+  },
+  {
+   "file": "6696bfa88022431294f56cf54343e6ff.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.689441783044221e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "6816bb3cb36a40619dfbce9b209d2c14.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 2.5504016351050806e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "687deb040ec845279f0e091ee9dc25d4.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1324556822343236e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "69e55d82b0114e1eae2ff2ad5c54b2be.mgrun.json.gz",
+   "type": "M3b",
+   "n": 23,
+   "max_rel": 1.4366089264422227e-13,
+   "path": "payload.points[7].key_metrics.zeta_min"
+  },
+  {
+   "file": "6a35b0a07e5a4b17924a0820c0755e30.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.3893163022358929e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "6a9e356b6c2342e48e015b357bd87d7c.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 4.516187298386705e-16,
+   "path": "payload.constraint_margins[7].margin"
+  },
+  {
+   "file": "6ae84d0c9e004a7884152a1864caa3e2.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17643,
+   "max_rel": 1.4789682145704277e-10,
+   "path": "payload.bus_angle_deg[2].values[626]"
+  },
+  {
+   "file": "6bd28ca5fc29427496bb47d6804c01cc.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.9497719304674823e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "6c70e3542e384231bebc16551cd76abd.mgrun.json.gz",
+   "type": "M4a",
+   "n": 22,
+   "max_rel": 4.3510934517575074e-11,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "6d43ef7bf0224863be5adcea0e538c50.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 3.186803100862515e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "6e75862770da4dc9b8c6466bb59097fc.mgrun.json.gz",
+   "type": "M4a",
+   "n": 21,
+   "max_rel": 4.0107325151568675e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "6f003ac8b589483ab48389c8cc6473b2.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.9655089767464924e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "720b9000b0574eaf933bccd61c79555d.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 5.455013767817989e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "734e6d6dc93e40b0bec541376ab8ae37.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.7608081818130366e-16,
+   "path": "payload.sizing_check.per_line[1].current_a"
+  },
+  {
+   "file": "751308e273d84b3490b812b831d0605a.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "75701570a5de42c99c1682b1946f11d0.mgrun.json.gz",
+   "type": "M3b",
+   "n": 23,
+   "max_rel": 4.1861480424523824e-10,
+   "path": "payload.points[12].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "76455f9f454f48d796163c499197c392.mgrun.json.gz",
+   "type": "M4b",
+   "n": 61610,
+   "max_rel": 6.780891633530863e-12,
+   "path": "payload.bus_angle_deg[2].values[2012]"
+  },
+  {
+   "file": "76b29122f87147608e38a35abb3a270d.mgrun.json.gz",
+   "type": "M3b",
+   "n": 28,
+   "max_rel": 1.1654865817400614e-09,
+   "path": "payload.points[17].key_metrics.zeta_min"
+  },
+  {
+   "file": "78dd47de87524e6c97c57e0b815c1d28.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 1.3959909279164637e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "7912928b61594183a417be83a16bf24b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 1.2326711046200798e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "7b9cf81db96f4896a5ad1cb5898b010c.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.1134498910257503e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "7c306f5b21f045959097fe636c56c2f6.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 1.721487590581073e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "7c5a628a681347918f989978b2f6bebd.mgrun.json.gz",
+   "type": "M4b",
+   "n": 5767,
+   "max_rel": 0.7618893054062308,
+   "path": "payload.inverter_p_kw[0].values[575]"
+  },
+  {
+   "file": "7d223aad4d2745349db65ac566cc8a2b.mgrun.json.gz",
+   "type": "M4b",
+   "n": 9043,
+   "max_rel": 1.5411476614510428e-10,
+   "path": "payload.bus_angle_deg[2].values[298]"
+  },
+  {
+   "file": "7d42501e2c344cc38e48b95ed3103a59.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.6634503709973867e-16,
+   "path": "payload.loadability.lambda_ub"
+  },
+  {
+   "file": "7ff6524fd962461797189f2abb673f92.mgrun.json.gz",
+   "type": "M3b",
+   "n": 76,
+   "max_rel": 6.746715964680912e-15,
+   "path": "payload.points[80].key_metrics.zeta_min"
+  },
+  {
+   "file": "82704124ea1b444b8a0bd86113ecf44a.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.4454649578995315e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "8295fa8480394f34ba9015467eb7e5eb.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15995,
+   "max_rel": 5.685762739457983e-11,
+   "path": "payload.bus_angle_deg[2].values[633]"
+  },
+  {
+   "file": "8297b0ebde69467881d691c9c93c6fee.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 5.1650382116024086e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "83089746794b440b8f784cb615ad88fb.mgrun.json.gz",
+   "type": "M4a",
+   "n": 13,
+   "max_rel": 3.7597997767899375e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "85c8f31be99b4e4787ffc64676f4c8e2.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815230593e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "85de986037ad4ea88478ebbba00e07ef.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 2.7117162783945067e-11,
+   "path": "payload.participation.factors[1][4]"
+  },
+  {
+   "file": "85fc116a73f5448ea415f019326cfcb8.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 2.1249683815522205e-16,
+   "path": "payload.sizing_check.per_line[1].required_current_a"
+  },
+  {
+   "file": "868477933c64452ea610db044f35d00f.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 1.789243619324807e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "876355ea830e4a41999eb9893996ed3a.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.132147729821294e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "8833d80d16ca447290d34b765284da8e.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.3959909279164637e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "8bb2d506617c46619a5fb8214e496c5c.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995245451e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "8e6be5b2e5f34d22944a49714398b6f2.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "91072e7252ca4d26a0e8cf87f731cc18.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 1.2326711046200798e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "917abe75f9ae4203b2125876e76ffb70.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 1.3838583665568033e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "920bf1fb0a06455995979b6e437425de.mgrun.json.gz",
+   "type": "M3b",
+   "n": 27,
+   "max_rel": 3.8982635541434223e-11,
+   "path": "payload.points[17].key_metrics.zeta_min"
+  },
+  {
+   "file": "925505b9b47d4bb29be03ddacb84ce39.mgrun.json.gz",
+   "type": "M4a",
+   "n": 16,
+   "max_rel": 4.417319516261796e-15,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "93cc09b4a66445c383d6cc1cff533036.mgrun.json.gz",
+   "type": "M4a",
+   "n": 20,
+   "max_rel": 2.2019174775600502e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "94b329b8a2bb464c90f8799fb8a8f9fc.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.837583140621501e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "9575d14610e84a84850482f89f7a0b70.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5951380367535222e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "95934793a63045c89c93b9cb2e37ab01.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.4618344479629534e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "95f7407a44a24263ad4436c84d8602ac.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.9305408012988544e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "961a76bd16c84858ab8d7deb4804f257.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 2.2082949368765925e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "97550bdf17694402819ac6c47e3eb5f9.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815230593e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "98832d4eaee24f039a505fdf479db10a.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "98b00082a3f6452f9af493152dac5867.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.5395136350102696e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "9a27901553ff4f219623c29cfd196c49.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 1.7566520587870028e-11,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "9aa1a85e9426483dba8738b6dd39dca3.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.3838583665568033e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "9b815314c2bf4b47aa8869fd02fa203a.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 1.9348061722794268e-16,
+   "path": "payload.dominant_modes[0].damping_ratio"
+  },
+  {
+   "file": "9b8be163f26b49bfa2bc6efd8507a97c.mgrun.json.gz",
+   "type": "M3b",
+   "n": 30,
+   "max_rel": 2.695112633721415e-14,
+   "path": "payload.points[6].key_metrics.zeta_min"
+  },
+  {
+   "file": "9c75f62794ce43239b506cec6836caaf.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1317931614498126e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "9f4dd9aee2374bb3b69eaea185efb530.mgrun.json.gz",
+   "type": "M3b",
+   "n": 35,
+   "max_rel": 6.725152436745016e-12,
+   "path": "payload.points[8].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "9f900edad150453ab5766cd58e5df8ae.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.7479004118162757e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "9ffafd8a532e4a839d5f4f609de8c457.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 2.523140313256592e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "a0460abc5d57453ab938802ffe475c36.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18882,
+   "max_rel": 9.219152644322746e-11,
+   "path": "payload.bus_angle_deg[2].values[820]"
+  },
+  {
+   "file": "a1f1e1d225774106840c6ba3a0b0c668.mgrun.json.gz",
+   "type": "M4a",
+   "n": 13,
+   "max_rel": 4.162919417792583e-16,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "a208b4e2be944a978d61b5f87bdfb727.mgrun.json.gz",
+   "type": "M3b",
+   "n": 35,
+   "max_rel": 3.022632077345197e-14,
+   "path": "payload.points[3].key_metrics.zeta_min"
+  },
+  {
+   "file": "a2e35fe3de7d47178e9902c677b1cec8.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17520,
+   "max_rel": 8.554777301476399e-11,
+   "path": "payload.bus_angle_deg[2].values[546]"
+  },
+  {
+   "file": "a440e89c4e1a427d8d4c0fa2bfe27874.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.4457018238499783e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "a46e0030ef754ba8b6dbd0a387d12398.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.3330177662062146e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "a486fd01445d471c91706ff15f78705a.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 1.2087747664601805e-11,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "a4b60350b79c48729b55c72786f1c288.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15750,
+   "max_rel": 6.621433731683456e-11,
+   "path": "payload.bus_angle_deg[2].values[848]"
+  },
+  {
+   "file": "a4f9f3ede6f14d79a8b220e86711bd59.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 4.652654197799955e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "a62367bf858147149d18203241716a20.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815270618e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "a68535066b634d9ea940c10ac5224d23.mgrun.json.gz",
+   "type": "M4a",
+   "n": 40,
+   "max_rel": 7.403868603139236e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "a6b1c0bfc76c440fadc443a27b92b8dc.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815270618e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "a6ea0ac072304b7c8d1fcb5247cc795d.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.6682650371807485e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "a7283b564a63457ca50e0f5adaf87632.mgrun.json.gz",
+   "type": "M2",
+   "n": 1,
+   "max_rel": 1.1793752847658594e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "a790cc51c5234cf0b6a16235248474ef.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995245451e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "a7cb5d8bba3849f390a33052cec99c3c.mgrun.json.gz",
+   "type": "M4b",
+   "n": 19230,
+   "max_rel": 8.47024021395528e-05,
+   "path": "payload.inverter_p_kw[0].values[1139]"
+  },
+  {
+   "file": "a812dfd7e7f64f008e4e7fd0c832e619.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 2.71732265790395e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "a9728a684e144da3a742b5c2bdd98db5.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1324995215648219e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "a97a2c0ab9114b35a81860917e57018b.mgrun.json.gz",
+   "type": "M2",
+   "n": 10,
+   "max_rel": 6.631179396820796e-16,
+   "path": "payload.constraint_margins[6].normalised_margin"
+  },
+  {
+   "file": "a99659ce1e24430da56292cf4479f7e5.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 2.0641070646115717e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "aa240709a4ae494fb69a113aad0a8153.mgrun.json.gz",
+   "type": "M4b",
+   "n": 16409,
+   "max_rel": 5.362217620743239e-11,
+   "path": "payload.bus_angle_deg[2].values[615]"
+  },
+  {
+   "file": "aa94ea0321ce4ad287f9c99889db8d18.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1793752847658594e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "ab540bd99a374319879ce325a073af39.mgrun.json.gz",
+   "type": "M4a",
+   "n": 34,
+   "max_rel": 9.020659227288592e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "ac933a8b455548b1822fc38d7932ef18.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17443,
+   "max_rel": 6.711938086971332e-11,
+   "path": "payload.bus_angle_deg[2].values[863]"
+  },
+  {
+   "file": "b0010ee4b187402e832965297e48c476.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.5402447157949768e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "b00db8febe4346f9881e408fb9b61932.mgrun.json.gz",
+   "type": "M4a",
+   "n": 32,
+   "max_rel": 5.308854822330258e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b15185967c8c4332821d3b063a4394cb.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 1.890266474695751e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b1d5f978776c4e2492c74f40eaf3f95b.mgrun.json.gz",
+   "type": "M4b",
+   "n": 20634,
+   "max_rel": 1.4170006726721693e-10,
+   "path": "payload.bus_angle_deg[2].values[409]"
+  },
+  {
+   "file": "b21beb601207428fbc4e320202165643.mgrun.json.gz",
+   "type": "M4a",
+   "n": 22,
+   "max_rel": 2.521407862612398e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b245fa998df041efb825e8f480e83960.mgrun.json.gz",
+   "type": "M4a",
+   "n": 27,
+   "max_rel": 6.242215180105116e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b26de399ed3b414b9b78b8758c87edf3.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18799,
+   "max_rel": 1.2213285619595546e-10,
+   "path": "payload.bus_angle_deg[2].values[1185]"
+  },
+  {
+   "file": "b29b2f7d9d104ea7b3875120fc5cbfbb.mgrun.json.gz",
+   "type": "M4a",
+   "n": 39,
+   "max_rel": 8.691123440973589e-11,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b2baa7d38a90426b9ae13763b3974a8e.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 6.593747303610626e-10,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "b33884c139fc40dab29e4e18bcb1cf5b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.1494064619268756e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "b376a441865d43d3a057f9763229d7e0.mgrun.json.gz",
+   "type": "M4a",
+   "n": 2,
+   "max_rel": 2.8941009870592085e-16,
+   "path": "payload.participation.factors[0][1]"
+  },
+  {
+   "file": "b643a5cadaae45b4b429360b880da12e.mgrun.json.gz",
+   "type": "M3b",
+   "n": 47,
+   "max_rel": 1.903527896709296e-14,
+   "path": "payload.points[7].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "b7294d7730a347f6b70b64210e3c527e.mgrun.json.gz",
+   "type": "M3b",
+   "n": 45,
+   "max_rel": 1.0795578337022856e-14,
+   "path": "payload.points[7].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "b841f5cfe38e450b82ec05f0c5ce1ab4.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1333344275324886e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "b85abf63022246acb362797875419210.mgrun.json.gz",
+   "type": "M1",
+   "n": 3,
+   "max_rel": 1.5246953815231305e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "b88285197d8346d8921d2804b4bdfcf6.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 2.2138544127815057e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "ba8c7fea6018406ba91ae5e2f04521df.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 1.5558381869799035e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "be377b0ba7684255b892112b40f2d883.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5295330650968024e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "bebaa8513661489b89e1cc2946d36017.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 2.2082949368765925e-16,
+   "path": "payload.constraint_margins[10].value"
+  },
+  {
+   "file": "bfad2fa3198242b994efe6497cee6a9b.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 1.4923322051191712e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "c029abdd6467410bbb5b70630c7a1f92.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 1.9224551542689707e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "c067a9d2878e4e3a91fac08b5803f2c9.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 1.8006275725921863e-16,
+   "path": "payload.constraint_margins[14].value"
+  },
+  {
+   "file": "c205a343bce843efbf2d0a93bd3d0c36.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.6643746910394903e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "c24572c0bb3f491e847f54fa61f30440.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 1.7807278525300987e-13,
+   "path": "payload.participation.factors[2][1]"
+  },
+  {
+   "file": "c31fa19f80bb41b88acadad1a74acad4.mgrun.json.gz",
+   "type": "M4b",
+   "n": 16743,
+   "max_rel": 7.009052184814628e-10,
+   "path": "payload.bus_angle_deg[2].values[1177]"
+  },
+  {
+   "file": "c35326808f9349f38666d05586408b22.mgrun.json.gz",
+   "type": "M4a",
+   "n": 37,
+   "max_rel": 6.430205010453691e-11,
+   "path": "payload.participation.factors[0][4]"
+  },
+  {
+   "file": "c37e2b65844346479b17e5ed069accb4.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.999637178980206e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "c4b29c997e284ccaae9b60f9767863e1.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.1906940640058791e-16,
+   "path": "payload.constraint_margins[15].value"
+  },
+  {
+   "file": "c4d3c3387aac4a4c8a17b401b6af7acc.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 2.07356284717098e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "c506f42036024c3db9846b18cd4f7a0c.mgrun.json.gz",
+   "type": "M4a",
+   "n": 21,
+   "max_rel": 4.388344662499522e-11,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "c5b2f41ef18d4066a4b46cbc2fa58c49.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.563301564995895e-16,
+   "path": "payload.sizing_check.per_line[1].current_a"
+  },
+  {
+   "file": "c646ad78d5d140e28e87d84d277edbb8.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5932359946642588e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "c648fb600f1c4b3aaf7e461cefae85be.mgrun.json.gz",
+   "type": "M2",
+   "n": 8,
+   "max_rel": 2.0786912023703355e-16,
+   "path": "payload.constraint_margins[12].margin"
+  },
+  {
+   "file": "c6e0833a268445e293aa78a69a70cc95.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 5.1679066553466955e-16,
+   "path": "payload.constraint_margins[9].normalised_margin"
+  },
+  {
+   "file": "c7250865fad4421fae0bdaded873f047.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 2.658563394589204e-16,
+   "path": "payload.sizing_check.per_line[0].required_current_a"
+  },
+  {
+   "file": "c7fcc021be6449fe98a8d1e8bf3011dd.mgrun.json.gz",
+   "type": "M2",
+   "n": 3,
+   "max_rel": 3.6897573546358433e-16,
+   "path": "payload.sizing_check.per_line[3].required_current_a"
+  },
+  {
+   "file": "c85ca88dd1d846169fb0243a06887b6a.mgrun.json.gz",
+   "type": "M3b",
+   "n": 80,
+   "max_rel": 2.644584859540736e-15,
+   "path": "payload.points[48].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "c874d76228ee401e9bd86d59afaeb43a.mgrun.json.gz",
+   "type": "M2",
+   "n": 10,
+   "max_rel": 2.190026803894645e-16,
+   "path": "payload.constraint_margins[15].value"
+  },
+  {
+   "file": "c8b6dbf4e76642a6a941c0c4b6b0d817.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.2579036196697857e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "c9876f3d11244272b1cd7ab2ce393800.mgrun.json.gz",
+   "type": "M4a",
+   "n": 14,
+   "max_rel": 2.8188404994121323e-15,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "cb05c5d5ce184de4a3ba8cb472cfd840.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.238464238766943e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "ccc12f5f58bc4646aa79c7e3c5e539a3.mgrun.json.gz",
+   "type": "M4b",
+   "n": 16643,
+   "max_rel": 7.78839492744659e-11,
+   "path": "payload.bus_angle_deg[2].values[644]"
+  },
+  {
+   "file": "cccecb24f5324f79a14b38de540c5cf5.mgrun.json.gz",
+   "type": "M3b",
+   "n": 87,
+   "max_rel": 4.753587537257679e-15,
+   "path": "payload.points[15].key_metrics.zeta_min"
+  },
+  {
+   "file": "cd557097bade434c810fffcb62cd56aa.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.828556114731954e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "ce73cfcb3489480ea57e01370a3e30d4.mgrun.json.gz",
+   "type": "M2",
+   "n": 7,
+   "max_rel": 6.220701770483807e-15,
+   "path": "payload.constraint_margins[4].normalised_margin"
+  },
+  {
+   "file": "ce946755ebbc40b192b8ff707744bc6b.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.426446579995534e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "cf5302150e7643d0abd4687eb47cec1a.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.4996633642169609e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "cfb2cbb3ccf94265a223175de964ddea.mgrun.json.gz",
+   "type": "M4a",
+   "n": 38,
+   "max_rel": 7.329778192918721e-09,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "d1176ad1cd7746c08d5423d4920c1302.mgrun.json.gz",
+   "type": "M4b",
+   "n": 12866,
+   "max_rel": 9.99062586155765e-12,
+   "path": "payload.bus_angle_deg[2].values[406]"
+  },
+  {
+   "file": "d23aa132ad3d41ee9df21398533bd476.mgrun.json.gz",
+   "type": "M4b",
+   "n": 20234,
+   "max_rel": 2.9989730142460276e-06,
+   "path": "payload.inverter_q_kvar[0].values[879]"
+  },
+  {
+   "file": "d2b8c8138ad64a7b9f29d610932f78d6.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1534730925613824e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "d3f9da8d059146a286d90c7f1597bbe4.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 8.35408977247318e-15,
+   "path": "payload.constraint_margins[4].normalised_margin"
+  },
+  {
+   "file": "d5cf1b0ec7b0429fa91c57123dca316b.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.5260770138739383e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "d789cce8270b48cdb81c3437b683a127.mgrun.json.gz",
+   "type": "M4b",
+   "n": 19411,
+   "max_rel": 1.2309114102565803e-06,
+   "path": "payload.bus_angle_deg[3].values[1150]"
+  },
+  {
+   "file": "d7f4b52762214d028abbf16c8453e19f.mgrun.json.gz",
+   "type": "M4a",
+   "n": 23,
+   "max_rel": 3.444234696756516e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "d8c2a5564c634f0c875b3f751c5b693a.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "da1c98153342438e83644983b4a64ce3.mgrun.json.gz",
+   "type": "M3b",
+   "n": 77,
+   "max_rel": 4.31030278085659e-15,
+   "path": "payload.points[27].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "da4ddd17979740c99194347a6c424d18.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.999637178980206e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "dab001c9da1145d99ff13fd8192eb09f.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.87726447611364e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "db009237649445ecaa8a35acfe65b30c.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815270618e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "db4cb7b4bb6f404d84499ffe14155f61.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1302033995216027e-16,
+   "path": "payload.line_results[1].current_a"
+  },
+  {
+   "file": "de3b0316b19545b0947b7f63fade5486.mgrun.json.gz",
+   "type": "M3b",
+   "n": 40,
+   "max_rel": 8.311277722148366e-15,
+   "path": "payload.points[5].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "df0016eadff04d518256b982f5f0b959.mgrun.json.gz",
+   "type": "M4b",
+   "n": 17797,
+   "max_rel": 1.3381640383754915e-10,
+   "path": "payload.bus_angle_deg[2].values[706]"
+  },
+  {
+   "file": "df8d6fcea530429fb382d21f6fe94918.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 1.883672332536052e-16,
+   "path": "payload.sizing_check.per_line[1].required_current_a"
+  },
+  {
+   "file": "e0db23bb52324fd4ad7de6ce7991c8e3.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 1.828556114731954e-16,
+   "path": "payload.constraint_margins[8].value"
+  },
+  {
+   "file": "e14e8651847f4f78a3bce1ac72ecc82f.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1906940640058791e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "e1d090373de74d3f98e6388cc54122a5.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5267906888020748e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "e21dc4e8022e48b9869cf3da64997297.mgrun.json.gz",
+   "type": "M2",
+   "n": 4,
+   "max_rel": 3.24961988411247e-16,
+   "path": "payload.sizing_check.per_line[0].required_current_a"
+  },
+  {
+   "file": "e2fba1b7791348928df21fe8e2624464.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.517684763351677e-16,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "e37efec8b88d42e09380c33fc75e4b5a.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.1136430224506189e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "e419be801c1348f18c744150863a00db.mgrun.json.gz",
+   "type": "M4b",
+   "n": 20814,
+   "max_rel": 2.2726477763662176e-12,
+   "path": "payload.bus_angle_deg[1].values[462]"
+  },
+  {
+   "file": "e622ac8069704539a09e755131544e96.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 2.1582763411009635e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "e653b75ba5e048a6ac0b63da0de49079.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.527877975383445e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "e67264a2fbf4467ea17d9f3d9da45f77.mgrun.json.gz",
+   "type": "M4a",
+   "n": 16,
+   "max_rel": 1.5730728024715285e-15,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "e7a1eb98da3f46e6b5fcc3330ba27d38.mgrun.json.gz",
+   "type": "M4a",
+   "n": 19,
+   "max_rel": 9.336167368166845e-12,
+   "path": "payload.participation.factors[1][3]"
+  },
+  {
+   "file": "e82d4fe92b0c4d1398caa34d44630b98.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.5240747342667292e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "e8f08d5b44394fd084066ea76a2195c1.mgrun.json.gz",
+   "type": "M4a",
+   "n": 28,
+   "max_rel": 8.720454104689534e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "e91a485734964587907979d67bc9d7d7.mgrun.json.gz",
+   "type": "M3b",
+   "n": 28,
+   "max_rel": 5.359296722151681e-13,
+   "path": "payload.points[6].key_metrics.re_lambda_dom_per_s"
+  },
+  {
+   "file": "ea7c0ca57cfc42b49f864535b3e95d1b.mgrun.json.gz",
+   "type": "M2",
+   "n": 5,
+   "max_rel": 2.0991277417626278e-16,
+   "path": "payload.constraint_margins[9].margin"
+  },
+  {
+   "file": "eae3b822a61d45eaa03694892d98aeef.mgrun.json.gz",
+   "type": "M4a",
+   "n": 1,
+   "max_rel": 1.5010798711989805e-16,
+   "path": "payload.indicators.kappa.value"
+  },
+  {
+   "file": "eb042fec65c7421da4da3855b8b2c2b0.mgrun.json.gz",
+   "type": "M2",
+   "n": 2,
+   "max_rel": 1.9305408012988544e-16,
+   "path": "payload.sizing_check.per_line[0].current_a"
+  },
+  {
+   "file": "ebad675b077843688dfc6e181bf1829e.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 3.85026847229463e-11,
+   "path": "payload.participation.factors[0][3]"
+  },
+  {
+   "file": "f0063eecacff42c9828c7e3de2bbd490.mgrun.json.gz",
+   "type": "M4a",
+   "n": 35,
+   "max_rel": 9.565695681689918e-13,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "f029a25f103841cc9545132f05f9c260.mgrun.json.gz",
+   "type": "M1",
+   "n": 3,
+   "max_rel": 1.5246953815231305e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "f0faa3a96b314192bca2317714437da7.mgrun.json.gz",
+   "type": "M4a",
+   "n": 17,
+   "max_rel": 3.372590549991533e-15,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "f12500844d2a4e3b8dd2bf87b3367cb7.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.8006275725921863e-16,
+   "path": "payload.line_results[3].current_a"
+  },
+  {
+   "file": "f207ae95563342a1bf0f0c1cc37511db.mgrun.json.gz",
+   "type": "M4a",
+   "n": 12,
+   "max_rel": 7.794289359704517e-14,
+   "path": "payload.participation.factors[3][1]"
+  },
+  {
+   "file": "f2b88687c32e4f15b4f8c6d725c46303.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.5282328330037143e-16,
+   "path": "payload.line_results[0].current_a"
+  },
+  {
+   "file": "f30cf40f680d48b1b5281fafff6c24d3.mgrun.json.gz",
+   "type": "M4a",
+   "n": 17,
+   "max_rel": 2.4676177334658877e-15,
+   "path": "payload.participation.factors[3][0]"
+  },
+  {
+   "file": "f3a47fcd840347b59397e61041e1c5cd.mgrun.json.gz",
+   "type": "M4b",
+   "n": 15619,
+   "max_rel": 3.8984702828365146e-11,
+   "path": "payload.bus_angle_deg[2].values[738]"
+  },
+  {
+   "file": "f3b5bd373257437295a941b8851300d5.mgrun.json.gz",
+   "type": "M4b",
+   "n": 18551,
+   "max_rel": 8.91195106552493e-10,
+   "path": "payload.bus_angle_deg[2].values[1199]"
+  },
+  {
+   "file": "f54214adddc544b1a641ee2017631ff7.mgrun.json.gz",
+   "type": "M4b",
+   "n": 16418,
+   "max_rel": 0.00012376169059057104,
+   "path": "payload.bus_angle_deg[2].values[391]"
+  },
+  {
+   "file": "f6a485819ab74709813d0a0502449f15.mgrun.json.gz",
+   "type": "M1",
+   "n": 2,
+   "max_rel": 1.527797441611812e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "f6dccfcfdf7b448787ee493854f6d1d1.mgrun.json.gz",
+   "type": "M4a",
+   "n": 5,
+   "max_rel": 1.9348061722794268e-16,
+   "path": "payload.dominant_modes[0].damping_ratio"
+  },
+  {
+   "file": "f709ab4330564967b4e3561ac881d4e1.mgrun.json.gz",
+   "type": "M3b",
+   "n": 30,
+   "max_rel": 5.212610078433731e-10,
+   "path": "payload.points[12].key_metrics.zeta_min"
+  },
+  {
+   "file": "f8c87a83b0014d4fa29bb5cb2891a818.mgrun.json.gz",
+   "type": "M1",
+   "n": 1,
+   "max_rel": 1.5246953815269397e-16,
+   "path": "payload.line_results[2].current_a"
+  },
+  {
+   "file": "facd2ba250044b3f8d0c26719e16e2e0.mgrun.json.gz",
+   "type": "M4a",
+   "n": 12,
+   "max_rel": 8.748546112360447e-16,
+   "path": "payload.participation.factors[1][4]"
+  },
+  {
+   "file": "fb52093e5c0148d09eefd1b060ff081d.mgrun.json.gz",
+   "type": "M4b",
+   "n": 4815,
+   "max_rel": 0.0016834079310110127,
+   "path": "payload.inverter_q_kvar[0].values[524]"
+  },
+  {
+   "file": "fc7dca459b1b4d139e58ff8b0ce94260.mgrun.json.gz",
+   "type": "M4a",
+   "n": 36,
+   "max_rel": 6.202284159047495e-13,
+   "path": "payload.participation.factors[3][2]"
+  },
+  {
+   "file": "fea0715af318437985cf454181ee1f9e.mgrun.json.gz",
+   "type": "M2",
+   "n": 6,
+   "max_rel": 3.873746749559737e-15,
+   "path": "payload.constraint_margins[7].normalised_margin"
+  }
+ ]
+}

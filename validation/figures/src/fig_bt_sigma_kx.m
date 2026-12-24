@@ -28,12 +28,12 @@ for i = 1:3
     text(ax, 0.88, 17, 'batas 0,9', 'HorizontalAlignment', 'right');
     xlim(ax, [0.2 1.0]); ylim(ax, [-10 25]);
     xlabel(ax, 'Faktor reaktansi k_X (–)');
-    if i == 1, ylabel(ax, 'Laju peluruhan \sigma (s^{-1})'); end
+    if i == 1, ylabel(ax, '\itDecay rate\rm \sigma (s^{-1})'); end
     text(ax, 0.97, 0.96, sprintf('%s  k_m = %d', tags(i), kms(i)), 'Units', 'normalized', ...
         'HorizontalAlignment', 'right', 'VerticalAlignment', 'top', 'BackgroundColor', 'w', 'Margin', 1);
     ax.XTick = 0.2:0.2:1.0; ax.YTick = -10:5:25;
     ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 end
-lg = legend(nexttile(t, 1), 'Engine (M4a)', 'Model A1A4', 'PSIM lapis 1', 'k_X kritis engine', 'k_X kritis PSIM', 'NumColumns', 3); lg.ItemTokenSize = [18 8];
+lg = legend(nexttile(t, 1), '\itEngine\rm (M4a)', 'Model A1A4', 'PSIM \ittier\rm 1', 'k_X kritis \itengine\rm', 'k_X kritis PSIM', 'NumColumns', 3); lg.ItemTokenSize = [18 8];
 lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'bt-sigma-kx.png'));

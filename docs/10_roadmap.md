@@ -148,7 +148,7 @@ G3–G6 are the author's earlier rules (Doc 10, 2026-10-21); the user confirmed 
 | 1.5 | Sensitivity, sweep, scenario, stability features; parametric study | Bab 4 (case study, discussion) |
 | 1.7 | Regression logs, demo, evidence package, limitations | Bab 4–5 |
 
-Final chapter mapping is Doc 14 D8 (PENDING-1.7).
+The chapter mapping is kept with the thesis, outside this repository (Doc 14 D8).
 
 ## 7. Open points
 | # | Item | Tag | → doc |

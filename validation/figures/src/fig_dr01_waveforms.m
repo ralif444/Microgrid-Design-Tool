@@ -34,7 +34,7 @@ for r = 1:3
         yt = [0.93 0.07 0.07]; va = ["top" "bottom" "bottom"];  % P, V rows: tag at the bottom, clear of the layer-2 ripple
         text(ax, 0.97, yt(r), tg(r, c) + "  " + lay(c), 'Units', 'normalized', 'HorizontalAlignment', 'right', ...
             'VerticalAlignment', va(r), 'BackgroundColor', 'w', 'Margin', 1);
-        if r == 1 && c == 1, lg = legend(ax, 'PSIM', 'Engine (M4b)', 'NumColumns', 2); lg.Layout.Tile = 'north'; end
+        if r == 1 && c == 1, lg = legend(ax, 'PSIM', '\itEngine\rm (M4b)', 'NumColumns', 2); lg.Layout.Tile = 'north'; end
     end
 end
 exportFig(f, fullfile(root, 'figures', 'dr01-waveforms.png'));

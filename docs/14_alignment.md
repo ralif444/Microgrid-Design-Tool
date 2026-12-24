@@ -71,14 +71,14 @@ Dokumen ini mendaftar semua perbedaan yang diketahui antara dokumen teknis (Doc 
 
 | # | Doc | Item | Manuscript | Status |
 |---|---|---|---|---|
-| D1 | 01 brief | Project objectives and RM/T: final RM (5 + main) and Bloom levels replace RM-P/T-P wording. | 1.2–1.3 | PENDING-1.7 (thesis writing) |
+| D1 | 01 brief | Project objectives and RM/T: final RM (5 + main) and Bloom levels replace RM-P/T-P wording. | 1.2–1.3 | NO CHANGE (checked 2026-12-23): Doc 01 states product objectives only and holds no RM-P/T-P wording |
 | D2 | 04 architecture | 16 components of the local process incl. re-run orchestrator (added to break the RunRecord-service ↔ pipeline cycle); only the execution guard imports the Engine Port; import-linter + dependency-cruiser. | 4.3.1–4.3.2, Gbr 4.4b | APPLIED (2026-11-01) |
 | D3 | 04 / ADRs | Ten decisions with margins and revisit triggers (Tabel 4.11): 10 MiB triggers for storage and stateless backend; 100 ms edit trigger for client state; 30 s trigger for execution model. | 4.4.2 | APPLIED (Doc 04 §10, ADR "Revisit when" lines, 2026-11-01) |
 | D4 | 07 UI | 17 routes (10 Must, 6 Should, 1 Could); stability/transient class wording; indicator label "validity not calibrated" (now "validity not yet calibrated" / "keabsahan belum dikalibrasi", D-127); constraints "not evaluated" display; PS parameter form (6 fields). | 4.3.7, 4.2 | APPLIED (2026-11-01, entry 1.2) |
 | D5 | 08 verification | Seven test seams (Tabel 4.12); nine contract behaviours; defective Fake profile; DoD ten conditions; canonicalisation tests in WP 1.1.4; four-level engine V&V hierarchy; M5 procedure now in Doc 13. | 4.5.1–4.5.3 | APPLIED (2026-11-01) |
 | D6 | 09 register | Close items resolved by the manuscript (time budget, sweep cap, margin warn, browser, defaults policy, disturbance catalogue); add Doc 12/13 open points. | 4.1.3 | APPLIED (Doc 09 §10, appended, 2026-11-01) |
 | D7 | 10 roadmap | Phases P0–P4 → stages 1.1–1.7 with gates of Tabel 4.15, durations (1.1: 1–2 weeks; 1.2: 4–6; 1.5: 3–5; 1.7: 2–3), 39 work packages (Tabel B.1), six gate rules. | 4.5.5–4.5.6, Lampiran B | APPLIED (2026-11-01; gate rules G3–G6 [PERLU VERIFIKASI]) |
-| D8 | 11 traceability | Map docs to final manuscript chapters (Bab 1–5) instead of proposal Bab I–III. | — | PENDING-1.7 |
+| D8 | 11 traceability | Map docs to final manuscript chapters (Bab 1–5) instead of proposal Bab I–III. | — | CLOSED 2026-12-23 without remapping: Doc 11 is the proposal-stage writing map and is kept outside the public repository (Doc 9 D-171) |
 | D9 | CLAUDE.md | Entry point names Doc 12–14 and Seminar.pdf; no-maths guardrail removed. | — | APPLIED |
 | D10 | _agent_rules_docset.md | Addendum C (no equations) cancelled; Addendum A sources updated. | — | APPLIED |
 | D11 | 07 / 03 / 06 | Merge of Doc 12 extensions (FR-61–FR-85, S-18, endpoint 16). | Doc 12 | PARTIAL: catalogue, BatteryBank and sharing merged; X10 CB, BA and catalogue import specified in Doc 12 only (Doc 6 notes endpoint 16 only) |
@@ -114,3 +114,4 @@ Dokumen ini mendaftar semua perbedaan yang diketahui antara dokumen teknis (Doc 
 | 2026-12-06 | D23 added: NRMSE resolution floor, policy v3 for layer 2 (D-133). |
 | 2026-12-07 | D23: supervisor accepted policy v3 (D-135). |
 | 2026-12-08 | D24 added: parametric study scope, boundary-test axis and the offline A1 diagnostic (D-136, D-137, D-141, D-146). |
+| 2026-12-23 | D1 checked, no change needed; D8 closed: Doc 11 leaves the public repository (Doc 9 D-171). |

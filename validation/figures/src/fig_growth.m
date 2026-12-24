@@ -10,9 +10,9 @@ addpath(fullfile(getenv('USERPROFILE'),'Desktop','K-Bahan Belajar','Research','m
 S = readtable(fullfile(root, 'figdata', 'growth_series.csv'), 'TextType', 'string');
 F = readtable(fullfile(root, 'figdata', 'growth_fits.csv'), 'TextType', 'string');
 make(S, F, ["d2ab_l1" "d2lf_l1"], ["(a)  D2-AB" "(b)  D2-LF"], {[0 0.3], [0 5]}, {0:0.05:0.3, 0:1:5}, ...
-    'PSIM lapis 1', fullfile(root, 'figures', 'growth-layer1.png'));  % (a) ends with the fit window: past 0.3 s the swing leaves any useful scale
+    'PSIM \ittier\rm 1', fullfile(root, 'figures', 'growth-layer1.png'));  % (a) ends with the fit window: past 0.3 s the swing leaves any useful scale
 make(S, F, ["d2ab_l2" "d2ab_l2_nolc"], ["(a)  dengan L_c" "(b)  tanpa L_c"], {[0.3 0.85], [0.3 0.53]}, ...
-    {0.3:0.1:0.8, 0.3:0.05:0.5}, 'PSIM lapis 2', fullfile(root, 'figures', 'growth-layer2.png'));
+    {0.3:0.1:0.8, 0.3:0.05:0.5}, 'PSIM \ittier\rm 2', fullfile(root, 'figures', 'growth-layer2.png'));
 
 function make(S, F, cases, tag, xr, xt, psimName, out)
 f = figStyle('word', 'full', 0.75);
@@ -41,7 +41,7 @@ ylabel(ax, 'Frekuensi f_{INV1} (Hz)');
 txt = sprintf('%s   \\sigma_{PSIM} = %+.2f s^{-1},  \\sigma_{M4a} = %+.2f s^{-1}', tag, fit.sigma_psim, fit.sigma_m4a);
 text(ax, 0.02, 0.93, strrep(txt, '.', ','), 'Units', 'normalized', 'VerticalAlignment', 'top', 'BackgroundColor', 'w', 'Margin', 1);
 if withLegend
-    lg = legend(ax, [h1 h2(1) h3(1)], psimName, 'Selubung fit PSIM', 'Selubung engine (M4a)', 'NumColumns', 3);
+    lg = legend(ax, [h1 h2(1) h3(1)], psimName, '\itEnvelope\rm fit PSIM', '\itEnvelope engine\rm (M4a)', 'NumColumns', 3);
     lg.Layout.Tile = 'north';
 end
 end

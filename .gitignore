@@ -45,3 +45,8 @@ docs/gate_log.md
 docs/AUDIT_2026-11-11.md
 docs/*_GUIDELINES.md
 docs/regression/**/*.txt
+docs/regression/**/*.log
+# Thesis-writing material (wrap-up 2026-12-23, D-171).
+SKRIPSI_BRIEF.md
+docs/SKRIPSI_*.md
+docs/11_traceability.md

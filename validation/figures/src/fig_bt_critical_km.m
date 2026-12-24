@@ -20,6 +20,6 @@ set(ax, 'XScale', 'log', 'XMinorGrid', 'off', 'XMinorTick', 'off'); xlim(ax, [0.
 ax.XTick = [0.25 0.5 1 2 4]; ax.XTickLabel = strrep(compose('%g', ax.XTick), '.', ',');
 ax.YTick = 0:0.2:1; ax.YTickLabel = strrep(compose('%g', ax.YTick), '.', ',');
 xlabel(ax, 'Faktor droop k_m (–)'); ylabel(ax, 'k_X kritis (–)');
-lg = legend(ax, 'Engine (M4a)', 'PSIM lapis 1', 'PSIM lapis 1: \geq 0,9', 'NumColumns', 1);
+lg = legend(ax, '\itEngine\rm (M4a)', 'PSIM \ittier\rm 1', 'PSIM \ittier\rm 1: \geq 0,9', 'NumColumns', 1);
 lg.Layout.Tile = 'north';
 exportFig(f, fullfile(root, 'figures', 'bt-critical-km.png'));
